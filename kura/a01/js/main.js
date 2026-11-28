@@ -263,7 +263,8 @@ function showView(name, { animate = true } = {}) {
   view = next;
   { const d = $('guia-dialog'); if (d.open) d.close(); } // la vista previa de un guía no sobrevive a un cambio de pantalla
   const sceneChange = sceneOf(name) !== sceneOf(prev.name);
-  if ((prev.name === 'a09' && name === 'a10') || (prev.name === 'a10' && name === 'a11') || (prev.name === 'a11' && name === 'a12') || (prev.name === 'a12' && name === 'l01')) audio.sfx('transicion'); // paso de escenario hacia adelante
+  if ((prev.name === 'a09' && name === 'a10') || (prev.name === 'a10' && name === 'a11') || (prev.name === 'a11' && name === 'a12')) audio.sfx('transicion');
+  if (name === 'l01') audio.sfx('entrarMundo'); // sonido oficial al entrar al mundo de Alaira // paso de escenario hacia adelante
   const swap = () => {
     prev.el.hidden = true; prev.el.classList.remove('is-active');
     next.el.hidden = false; next.el.classList.add('is-active');
@@ -581,6 +582,12 @@ guiasEl.addEventListener('click', (e) => {
 $('cta-a11').addEventListener('click', (e) => { audio.sfx('start'); primaryFx(VIEWS.a11, e); a11.sparkle(20); try { localStorage.removeItem('kura.tourInicio'); } catch {} toast(t('a11Soon')); });
 $('skip-a11').addEventListener('click', () => { audio.sfx('tap'); a12.prepare(); go('a12'); }); // «Saltar» presenta a Alaira (A12); el tour queda para el final
 $('cta-a12').addEventListener('click', (e) => { audio.sfx('start'); primaryFx(VIEWS.a12, e); l01.prepare(); setTimeout(() => go('l01'), 420); }); // entra al mundo de Alaira (L01)
+// Volver a la app (estaba en segundo plano o se cerró y se reabrió) estando en el mundo de Alaira: suena su entrada.
+{ let hiddenAt = 0; document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = performance.now(); return; }
+  if (view.name === 'l01' && hiddenAt && performance.now() - hiddenAt > 1500) audio.sfx('entrarMundo');
+}); }
+if (view.name === 'l01') audio.sfx('entrarMundo'); // la app se abre directo en el mundo de Alaira
 const hoy = setupHoy({ $, t, lang: currentLang, toast, sfx: (n) => audio.sfx(n), scene: l01, motion });
 document.querySelectorAll('[data-legal]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); legal.open(a.dataset.legal, { sound: a.closest('.prefs') ? 'effects' : 'legal' }); }));
 
@@ -649,7 +656,7 @@ function introA06() {
     .from(V.querySelectorAll('.ch'), { opacity: 0, yPercent: 50, filter: 'blur(8px)', stagger: .03, duration: 1.3 }, .9)
     .from(V.querySelector('.panel'), { y: 60 * u, duration: 1.5 }, 1.2)
     .from(V.querySelector('.panel').children, { opacity: 0, duration: 1.5, clearProps: 'opacity' }, 1.2)
-    .from(V.querySelectorAll('.a06-guide, .a06-question, .a07-info, .a07-field-wrap, .a10-hint, .a10-opt, .a10-actions, .a11-eyebrow, .a11-filete, .a11-sub, .a11-card, .a11-skip, .a12-eyebrow, .a12-filete, .a12-sub, .a12-funciones li, .a12-camino, .l01-aura, .l01-med, .l01-menu, .cta'), { opacity: 0, y: 14 * u, stagger: .05, duration: 1 }, 1.5)
+    .from(V.querySelectorAll('.a06-guide, .a06-question, .a07-info, .a07-field-wrap, .a10-hint, .a10-opt, .a10-actions, .a11-eyebrow, .a11-filete, .a11-sub, .a11-card, .a11-skip, .a12-eyebrow, .a12-filete, .a12-sub, .a12-funciones li, .a12-camino, .l01-aura, .l01-skins, .l01-med, .l01-menu, .cta'), { opacity: 0, y: 14 * u, stagger: .05, duration: 1 }, 1.5)
     .to(reveal, { sky6: inAlaira(view.name) ? 1 : 0, duration: 3, ease: 'sine.inOut' }, .6)
     .to(reveal, { flares: 1, zoom: 1, duration: 2.2, ease: 'sine.inOut' }, 2.2)
     .add(() => setTimeout(invite, 1200), 2.6);

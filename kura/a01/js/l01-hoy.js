@@ -134,6 +134,7 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     sfx('tap');
     toast(`${b.querySelector('.l01-med-nombre').textContent}: ${t('l01Pronto')}`);
   }));
+  $('l01-skins').addEventListener('click', () => { sfx('tap'); toast(t('l01SkinsPronto')); });
   $('l01-aura').addEventListener('click', () => { sfx('tap'); toast(t('l01AuraToast')); });
   document.querySelectorAll('.l01-menu button').forEach((b) => b.addEventListener('click', () => {
     if (b.dataset.tab === 'hoy') return;

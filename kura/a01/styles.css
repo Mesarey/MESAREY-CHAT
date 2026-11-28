@@ -1407,3 +1407,51 @@ html:has(.booting) { overflow: hidden; }
 
 .reduce-motion .scene-l01 *, .reduce-motion .view-l01 *, .reduce-motion .view-l01 *::after, .reduce-motion .l01-hoja * { animation: none !important; }
 @media (prefers-reduced-motion: reduce) { .scene-l01 *, .view-l01 *, .view-l01 *::after, .l01-hoja * { animation: none !important; } }
+
+/* ---------- L01 v3: Alaira 4K quieta con parpadeo de A06, estrella de A06, nivel estilo Genshin, Skins y menú ---------- */
+.scene-l01 .l01-alaira > img.l01-alaira-img { visibility: visible; }
+.l01-parpado { position: absolute; display: block; max-width: none; opacity: 0; pointer-events: none; user-select: none; }
+.l01-estrella3d { position: absolute; pointer-events: none; }
+.l01-estrella2d { position: absolute; width: 16%; aspect-ratio: 1; translate: -50% -50%; background: url(assets/l01/estrella.webp) center / contain no-repeat; mix-blend-mode: screen; }
+.scene-l01.star-3d .l01-estrella2d { visibility: hidden; }
+
+/* Nivel: emblema dorado con estrella de cristal y placa violeta; la estrella gira despacio y la barra brilla */
+.l01-aura { display: block; left: calc(26 * var(--v)); top: calc(146 * var(--v) + var(--safe-top)); width: calc(360 * var(--v)); height: calc(232 * var(--v)); height: auto; aspect-ratio: 900 / 580;
+  padding: 0; border: 0; border-radius: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; filter: drop-shadow(0 0 calc(10 * var(--v)) rgba(190, 150, 255, .35)); }
+.l01-nivel-marco { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.l01-nivel-texto { position: absolute; left: 41%; right: 12%; top: 31%; display: flex; align-items: baseline; justify-content: center; gap: calc(10 * var(--v)); }
+.l01-nivel-eti { font-size: calc(20 * var(--v)); letter-spacing: .22em; text-transform: uppercase; color: #f3d29a; }
+.l01-aura .l01-aura-nivel { margin: 0; font-family: var(--serif); font-style: italic; font-size: calc(36 * var(--v)); color: #fff6e6; text-shadow: 0 0 calc(8 * var(--v)) rgba(255, 220, 160, .7); }
+.l01-nivel-barra { position: absolute; left: 44%; right: 16%; top: 52%; height: calc(5 * var(--v)); border-radius: 9px; background: rgba(20, 12, 50, .6); overflow: hidden; }
+.l01-nivel-barra i { position: absolute; inset: 0 70% 0 0; border-radius: inherit; background: linear-gradient(90deg, #b98cff, #ffe3a8); box-shadow: 0 0 8px #ffd78f; }
+.l01-nivel-barra i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .8), transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: l01-barrido 2.8s ease-in-out infinite; }
+@keyframes l01-barrido { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+.l01-aura::after { content: ''; position: absolute; left: 6.5%; top: 9%; width: 27%; aspect-ratio: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 236, 200, .55), rgba(190, 150, 255, .15) 45%, transparent 70%); animation: l01-late 2.6s ease-in-out infinite alternate; }
+
+/* Skins: arriba a la derecha, bajo el botón de sonido (no tapa el logo) */
+.l01-skins { position: absolute; right: calc(34 * var(--v)); top: calc(150 * var(--v) + var(--safe-top)); display: grid; justify-items: center; gap: calc(2 * var(--v)); width: calc(124 * var(--v)); padding: calc(10 * var(--v)) 0 calc(8 * var(--v));
+  border-radius: calc(28 * var(--v)); border: 1px solid rgba(243, 210, 154, .7); background: linear-gradient(180deg, rgba(70, 48, 140, .55), rgba(30, 20, 66, .6));
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 calc(16 * var(--v)) rgba(255, 200, 130, .3), inset 0 1px 0 rgba(255, 255, 255, .2); }
+.l01-skins img { width: calc(70 * var(--v)); height: calc(70 * var(--v)); object-fit: contain; filter: drop-shadow(0 0 calc(6 * var(--v)) rgba(220, 180, 255, .7)); animation: l01-mece 4s ease-in-out infinite alternate; }
+.l01-skins span { font-family: var(--serif); font-style: italic; font-size: calc(26 * var(--v)); color: #fbf3ff; }
+.l01-skins:active { scale: .94; }
+
+/* Medallones: iconos nuevos, un poco más grandes dentro de la burbuja */
+.l01-burbuja > img { width: 82%; height: 82%; }
+.m-luna { animation: l01-gira 40s linear infinite; }
+.m-pociones, .m-fuente { animation: l01-late-suave 3s ease-in-out infinite alternate; }
+.m-libro { animation: l01-late-suave 2.6s ease-in-out infinite alternate; }
+
+/* Menú: iconos dorados; el activo (Hoy) conserva su ícono */
+.l01-nav-ico { width: calc(58 * var(--v)); height: calc(58 * var(--v)); object-fit: contain; filter: drop-shadow(0 0 calc(5 * var(--v)) rgba(255, 210, 140, .5)); transition: transform .3s ease, filter .3s ease; }
+.l01-menu button:not(.is-on):active .l01-nav-ico { transform: scale(.88); }
+.l01-menu button:not(.is-on):hover .l01-nav-ico { filter: drop-shadow(0 0 calc(9 * var(--v)) rgba(255, 220, 160, .9)); transform: translateY(calc(-3 * var(--v))); }
+.reduce-motion .l01-skins img, .reduce-motion .l01-nivel-barra i::after, .reduce-motion .l01-aura::after { animation: none !important; }
+.l01-aura { width: calc(300 * var(--v)); top: calc(138 * var(--v) + var(--safe-top)); }
+.l01-skins { top: calc(138 * var(--v) + var(--safe-top)); width: calc(116 * var(--v)); }
+.l01-nav-ico { width: calc(68 * var(--v)); height: calc(68 * var(--v)); margin-top: calc(-8 * var(--v)); }
+.l01-aura { width: calc(286 * var(--v)); top: calc(134 * var(--v) + var(--safe-top)); }
+.l01-nivel-texto { left: 40%; right: 8%; top: 27%; white-space: nowrap; gap: calc(8 * var(--v)); }
+.l01-nivel-eti { font-size: calc(15 * var(--v)); }
+.l01-aura .l01-aura-nivel { font-size: calc(30 * var(--v)); white-space: nowrap; }
