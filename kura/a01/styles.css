@@ -1475,3 +1475,25 @@ html:has(.booting) { overflow: hidden; }
 .l01-menu button:not(.is-on) span { color: #fff; opacity: .88; }
 .l01-menu button:not(.is-on):hover .l01-nav-svg { transform: translateY(calc(-3 * var(--v))); opacity: 1; }
 .l01-menu button:not(.is-on):active .l01-nav-svg { transform: scale(.88); }
+
+/* ---------- L01 v5 ---------- */
+/* el HUD de abajo nunca toca el menú: el orbe es algo menor y el bloque sube un poco */
+.panel.panel-l01 { bottom: calc(172 * var(--v) + var(--safe-bottom)); }
+.l01-ritual { width: calc(204 * var(--v)); height: calc(204 * var(--v)); }
+.l01-ritual-texto { font-size: calc(38 * var(--v)); }
+.l01-ritual-onda { bottom: -2%; height: 18%; }
+@media (max-aspect-ratio: 10/19) { .panel.panel-l01 { bottom: calc(184 * var(--v) + var(--safe-bottom)); } }
+/* texto del nivel: legible sobre la placa */
+.l01-nivel-texto { top: 26%; }
+.l01-nivel-eti { font-size: calc(15 * var(--v)); color: #ffe4ad; text-shadow: 0 1px 3px rgba(10, 4, 30, .95); }
+.l01-aura .l01-aura-nivel { font-size: calc(29 * var(--v)); color: #fff; text-shadow: 0 1px 3px rgba(10, 4, 30, .95), 0 0 calc(10 * var(--v)) rgba(255, 220, 160, .8); }
+/* Skins: más sutil (solo el ícono y la palabra, sin caja pesada) */
+.l01-skins { width: calc(96 * var(--v)); padding: calc(6 * var(--v)) 0; border-color: rgba(243, 210, 154, .28); background: rgba(24, 16, 56, .28); box-shadow: none; }
+.l01-skins img { width: calc(54 * var(--v)); height: calc(54 * var(--v)); }
+.l01-skins span { font-size: calc(21 * var(--v)); opacity: .9; }
+/* etiquetas de los medallones con fondo translúcido para que se lean sobre cualquier zona */
+.l01-med-nombre { padding: calc(2 * var(--v)) calc(16 * var(--v)) calc(4 * var(--v)); border-radius: calc(20 * var(--v)); background: rgba(18, 12, 44, .55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(243, 210, 154, .25); font-size: calc(27 * var(--v)); }
+.l01-aura { width: calc(320 * var(--v)); }
+.l01-nivel-eti { font-size: calc(18 * var(--v)); }
+.l01-aura .l01-aura-nivel { font-size: calc(36 * var(--v)); }

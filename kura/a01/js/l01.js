@@ -11,10 +11,10 @@
 import { makeSky, makeScenery, load } from './rig.js';
 
 const ESC = {
-  camara: [18, 11],
+  camara: [26, 16],
   fondo: { src: 'assets/l01/fondo.webp', zonas: 'assets/l01/fondo-zonas.png', box: [-24, -14, 959, 1705], d: [0.08, 0.05] },
   // la capa conserva la proporción de la ilustración (1440 × 2560 = 9:16): así lo que va en % no se desplaza
-  alaira: { src: 'assets/l01/alaira.webp', box: [22, 112, 820, 1458], d: [0.26, 0.14] },
+  alaira: { src: 'assets/l01/alaira.webp', box: [22, 112, 820, 1458], d: [0.7, 0.45] },
   // párpados en proporción de la capa [x, y, ancho, alto]
   parpados: { medio: 'assets/l01/parpado-medio.webp', cerrado: 'assets/l01/parpado-cerrado.webp', rect: [0.39815, 0.12213, 0.27778, 0.08594] },
   // estrella: centro sobre las palmas (proporción de la capa) y ancho de su lienzo
