@@ -730,5 +730,9 @@ function hideBoot() {
   if (!gsap || motion.reduced) { done(); return; }
   gsap.to(boot, { opacity: 0, duration: .6, ease: 'power2.inOut', onComplete: done });
 }
-document.fonts.ready.then(async () => { splitTitle(); await runBoot(); stage.classList.remove('booting'); startStars(); intro(); hideBoot(); });
+// Fuentes antes de mostrar nada: la pantalla de carga espera a que Playfair (y las demás) estén listas, así el
+// texto nunca aparece primero con la letra del sistema y luego cambia. Máximo 3 s por si la red tarda.
+const FONTS = ['italic 400 1em Playfair', '400 1em Playfair', 'italic 500 1em Playfair', '500 1em Cormorant', '400 1em Outfit', '400 1em Michroma'];
+const fontsReady = Promise.race([Promise.all(FONTS.map((f) => document.fonts?.load(f).catch(() => {}))), new Promise((r) => setTimeout(r, 3000))]);
+Promise.all([document.fonts.ready, fontsReady]).then(async () => { splitTitle(); await runBoot(); stage.classList.remove('booting'); startStars(); intro(); hideBoot(); });
 addEventListener('resize', layoutShine);
