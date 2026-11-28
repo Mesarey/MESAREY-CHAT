@@ -1410,3 +1410,26 @@ html:has(.booting) { overflow: hidden; }
 .l01-menu svg { width: calc(50 * var(--v)); height: calc(50 * var(--v)); }
 .l01-afirmacion { left: calc(50% - 360 * var(--v)); width: calc(720 * var(--v)); text-wrap: balance; }
 .l01-afirmacion { left: calc(50% - 330 * var(--v)); width: calc(660 * var(--v)); }
+/* L01 v16 · fondo 4K sacado del diseño: sin velo encima, planetas en su capa, iconos y orbe nítidos y luminosos */
+.scene-l01::after { display: none; }
+.scene-l01 { background: #1b1440; }
+.l01-planetas { inset: 0; }
+.l01-planetas > img { inset: auto; }
+.l01-frente { left: -3% !important; top: -2% !important; width: 106% !important; height: 104% !important; }
+.l01-frente > img { object-fit: cover; object-position: 50% 50%; }
+@keyframes l01-deriva { from { transform: translateX(-.5%); } to { transform: translateX(.5%); } }
+.l01-atajos { left: calc(50% - 500 * var(--v)); width: calc(1000 * var(--v)); }
+.l01-med { gap: calc(12 * var(--v)); }
+.l01-med svg { width: calc(66 * var(--v)); height: calc(66 * var(--v)); stroke: #fff; stroke-width: 1.05;
+  filter: drop-shadow(0 0 calc(3 * var(--v)) rgba(255, 255, 255, .95)) drop-shadow(0 0 calc(10 * var(--v)) rgba(220, 190, 255, .9)) drop-shadow(0 0 calc(22 * var(--v)) rgba(190, 150, 255, .55)); }
+.l01-med-nombre { font-size: calc(26 * var(--v)); color: #fff; text-shadow: 0 0 calc(6 * var(--v)) rgba(230, 210, 255, .85), 0 0 calc(16 * var(--v)) rgba(180, 140, 255, .55); }
+.l01-ritual { --o: calc(var(--sh, 874px) * .14); left: calc(50% - var(--o) / 2); top: calc(81.1% - var(--o) / 2); width: var(--o) !important; height: var(--o) !important; }
+.l01-ritual::before { content: ''; position: absolute; inset: 5.5%; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 calc(var(--o) * .05) calc(var(--o) * .015) rgba(255, 236, 220, .95), 0 0 calc(var(--o) * .16) calc(var(--o) * .03) rgba(255, 200, 225, .6), 0 0 calc(var(--o) * .4) rgba(220, 160, 255, .35), inset 0 0 calc(var(--o) * .08) calc(var(--o) * .02) rgba(255, 228, 215, .75); }
+.l01-ritual-orbe { filter: brightness(1.12) saturate(1.1); }
+.l01-ritual-halo { inset: -22%; background: radial-gradient(circle, rgba(255, 220, 230, .3), rgba(200, 150, 255, .16) 50%, transparent 70%); }
+.l01-ritual-texto { margin-top: 14%; font-size: calc(var(--o) * .2); text-shadow: 0 0 calc(var(--o) * .05) rgba(255, 255, 255, .6), 0 0 calc(var(--o) * .02) rgba(60, 30, 120, .7); }
+.l01-atajos { left: calc(50% - 470 * var(--v)); width: calc(940 * var(--v)); }
+.l01-med svg { width: calc(62 * var(--v)); height: calc(62 * var(--v)); }
+.l01-med-nombre { font-size: calc(24 * var(--v)); }
+.l01-afirmacion { left: calc(50% - 400 * var(--v)); width: calc(800 * var(--v)); font-size: calc(62 * var(--v)) !important; }
