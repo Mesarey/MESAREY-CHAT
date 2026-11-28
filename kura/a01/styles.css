@@ -1514,3 +1514,8 @@ html:has(.booting) { overflow: hidden; }
 .stage.l01-dia .l01-med-nombre { background: rgba(28, 18, 66, .62); }
 .stage.l01-dia .l01-skins { background: rgba(28, 18, 66, .42); }
 .stage.l01-dia.in-l01 .logo { filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 24, 90, .75)) drop-shadow(0 1px 2px rgba(30, 16, 70, .8)); }
+/* Levolution de día: el logo va sobre una placa oscura translúcida para que contraste con el cielo claro */
+.stage.l01-dia.in-l01 .logo { filter: none; }
+.stage.l01-dia.in-l01 .logo::before { content: ''; position: absolute; z-index: -1; inset: calc(-14 * var(--u)) calc(-22 * var(--u)) calc(-12 * var(--u));
+  border-radius: calc(26 * var(--u)); background: radial-gradient(ellipse at center, rgba(16, 10, 40, .62), rgba(16, 10, 40, .38) 70%, rgba(16, 10, 40, .12));
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, .12); }
