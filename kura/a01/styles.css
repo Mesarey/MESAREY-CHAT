@@ -1368,3 +1368,45 @@ html:has(.booting) { overflow: hidden; }
   .l01-ritual { width: calc(180 * var(--v)); height: calc(180 * var(--v)); }
 }
 .view-l01 [hidden] { display: none !important; }
+
+/* ---------- L01 · medidas del diseño aprobado (1080 × 1920) ----------
+   Fondo, escenario y Alaira se escalan con la altura de la pantalla (--sh, en px) igual que el diseño 9:16;
+   el HUD se coloca en el mismo % de altura y su tamaño sigue el ancho (--v). */
+.l01-capa { left: -3%; top: -2%; width: 106%; height: 104%; }
+.scene-l01 .l01-capa > img, .scene-l01 .l01-capa > canvas { object-fit: cover; object-position: 50% 50%; }
+.l01-aurora { mix-blend-mode: screen; opacity: .55; -webkit-mask: url(assets/l01/aurora-mascara.png) 50% 50% / cover no-repeat; mask: url(assets/l01/aurora-mascara.png) 50% 50% / cover no-repeat;
+  filter: brightness(1.5) saturate(1.3); animation: l01-aurora 9s ease-in-out infinite alternate; }
+@keyframes l01-aurora { 0% { opacity: .25; transform: translateX(-.8%) skewX(-1.5deg); } 50% { opacity: .7; } 100% { opacity: .35; transform: translateX(.8%) skewX(1.5deg); } }
+.l01-alaira { --ah: calc(var(--sh, 874px) * .52); top: calc(var(--sh, 874px) * .108) !important; height: var(--ah) !important; width: calc(var(--ah) * 9 / 16) !important; left: calc(50% - var(--ah) * 9 / 32) !important;
+  scale: 1 !important; -webkit-mask: linear-gradient(#000 70%, transparent 80%); mask: linear-gradient(#000 70%, transparent 80%); }
+.l01-frente { left: -4% !important; width: 108% !important; top: 48% !important; height: 55% !important; }
+.l01-frente > img { object-fit: cover; object-position: 50% 0; }
+
+.l01-saludo { top: calc(7.7% - 24 * var(--v) + var(--safe-top)); font-size: calc(38 * var(--v)); }
+.panel.panel-l01 { inset: 0 !important; bottom: auto !important; height: 100%; display: block; pointer-events: none; }
+.panel.panel-l01 > * { pointer-events: auto; }
+.l01-afirmacion { position: absolute; left: calc(50% - 440 * var(--v)); top: calc(55.1% - 70 * var(--v)); width: calc(880 * var(--v)); height: calc(140 * var(--v)); display: grid; place-items: center;
+  font-size: calc(60 * var(--v)) !important; line-height: 1.06; }
+.l01-filete { position: absolute; left: 0; right: 0; top: calc(60.3% - 32 * var(--v)); margin: 0 !important; justify-content: center; }
+.l01-atajos { position: absolute; left: calc(50% - 430 * var(--v)); top: 63.4%; width: calc(860 * var(--v)); }
+.l01-med { gap: calc(10 * var(--v)); }
+.l01-med svg { width: calc(50 * var(--v)); height: calc(50 * var(--v)); stroke: #f6efff; stroke-width: 1.15; filter: drop-shadow(0 0 calc(5 * var(--v)) rgba(214, 180, 255, .85)) drop-shadow(0 0 calc(14 * var(--v)) rgba(190, 150, 255, .45)); }
+.l01-med-nombre { font-size: calc(21 * var(--v)); color: #efe6ff; text-shadow: 0 0 calc(8 * var(--v)) rgba(200, 160, 255, .7), 0 1px 3px rgba(16, 8, 44, .8); }
+.l01-filete-2 { position: absolute; left: calc(50% - 165 * var(--v)); top: 71.6%; margin: 0 !important; }
+.l01-ritual { position: absolute; left: calc(50% - 106 * var(--v)); top: calc(80.5% - 106 * var(--v)); width: calc(212 * var(--v)) !important; height: calc(212 * var(--v)) !important; }
+.l01-ritual-halo { inset: -16%; background: radial-gradient(circle, rgba(255, 214, 200, .35), rgba(200, 150, 255, .18) 45%, transparent 68%); }
+.l01-ritual-orbe { filter: drop-shadow(0 0 calc(14 * var(--v)) rgba(255, 200, 190, .55)); }
+.l01-ritual-texto { margin-top: 18%; font-size: calc(46 * var(--v)); text-shadow: 0 0 calc(10 * var(--v)) rgba(255, 255, 255, .45), 0 0 calc(4 * var(--v)) rgba(60, 30, 120, .8); }
+.l01-ritual::after { content: ''; position: absolute; left: 10%; right: 10%; bottom: -6%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 210, 190, .45), transparent); filter: blur(4px); }
+.l01-menu { bottom: calc(6% - 56 * var(--v) + var(--safe-bottom)); }
+.l01-menu svg { width: calc(44 * var(--v)); height: calc(44 * var(--v)); stroke-width: 1.2; filter: drop-shadow(0 0 calc(5 * var(--v)) rgba(214, 180, 255, .6)); }
+.l01-deshacer { position: absolute; left: 50%; top: calc(60.3% + 20 * var(--v)); bottom: auto; }
+.reduce-motion .l01-aurora { animation: none; }
+.l01-afirmacion { left: calc(50% - 390 * var(--v)); width: calc(780 * var(--v)); font-size: calc(64 * var(--v)) !important; }
+.l01-filete .l01-ico { visibility: hidden; }
+.l01-med svg { width: calc(58 * var(--v)); height: calc(58 * var(--v)); }
+.l01-med-nombre { font-size: calc(24 * var(--v)); }
+.l01-ritual { left: calc(50% - 118 * var(--v)); top: calc(80.5% - 118 * var(--v)); width: calc(236 * var(--v)) !important; height: calc(236 * var(--v)) !important; }
+.l01-menu svg { width: calc(50 * var(--v)); height: calc(50 * var(--v)); }
+.l01-afirmacion { left: calc(50% - 360 * var(--v)); width: calc(720 * var(--v)); text-wrap: balance; }
+.l01-afirmacion { left: calc(50% - 330 * var(--v)); width: calc(660 * var(--v)); }

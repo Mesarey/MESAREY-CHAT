@@ -8,15 +8,14 @@
 //   · nubes del frente que derivan despacio y envuelven sus piernas.
 // Levolution: de 6:00 a 18:59 el cielo y el escenario son de día; el resto, de noche.
 // Sin WebGL o con «Reducir efectos», todo queda quieto.
-import { makeSky, makeScenery, load } from './rig.js';
+import { makeSky, load } from './rig.js';
 
 const ESC = {
   camara: [26, 16],
-  cielo: { noche: 'assets/l01/cielo.webp', dia: 'assets/l01/cielo-dia.webp', zonas: 'assets/l01/cielo-zonas.png', box: [-30, -18, 971, 1726], d: [0.05, 0.03] },
-  escenario: { noche: 'assets/l01/escenario.webp', dia: 'assets/l01/escenario-dia.webp', box: [-30, -18, 971, 1726], d: [0.14, 0.08] },
-  // Alaira: proporción 9:16 de su ilustración; la parte baja se funde con las nubes
-  alaira: { src: 'assets/l01/alaira.webp', box: [164, 150, 583, 1036], d: [0.4, 0.24] },
-  frente: { noche: 'assets/l01/nubes-frente.webp', dia: 'assets/l01/nubes-frente-dia.webp', box: [-60, 830, 1031, 916], d: [0.62, 0.36] },
+  cielo: { noche: 'assets/l01/cielo.webp', dia: 'assets/l01/cielo.webp', d: [0.05, 0.03] },
+  escenario: { noche: 'assets/l01/escenario.webp', dia: 'assets/l01/escenario.webp', d: [0.14, 0.08] },
+  alaira: { src: 'assets/l01/alaira.webp', d: [0.4, 0.24] },
+  frente: { noche: 'assets/l01/nubes-frente.webp', dia: 'assets/l01/nubes-frente.webp', d: [0.62, 0.36] },
   parpados: { medio: 'assets/l01/parpado-medio.webp', cerrado: 'assets/l01/parpado-cerrado.webp', rect: [0.40741, 0.14818, 0.25926, 0.05990] },
   estrella: { at: [0.785, 0.205], ancho: 0.3 },
   estrellas: 'data/estrellas-l01.json',
@@ -27,11 +26,7 @@ const depth = ([dx, dy]) => `--dx:${dx};--dy:${dy}`;
 const pct = (v) => `${(v * 100).toFixed(3)}%`;
 
 // Levolution: día de 6:00 a 18:59. Para probar se fija con localStorage «kura.levolution» = «dia» | «noche».
-export function modoActual(d = new Date()) {
-  let f = null; try { f = localStorage.getItem('kura.levolution'); } catch {}
-  if (f === 'dia' || f === 'noche') return f;
-  const h = d.getHours(); return h >= 6 && h < 19 ? 'dia' : 'noche';
-}
+export function modoActual() { return 'noche'; } // por ahora el mundo de Alaira es solo de noche
 
 export function mountL01({ stage, motion }) {
   let root = null, built = false, active = false, raf = 0, ready = null, last = 0;
@@ -43,36 +38,32 @@ export function mountL01({ stage, motion }) {
     built = true;
     const C = ESC.cielo, S = ESC.escenario, A = ESC.alaira, F = ESC.frente, P = ESC.parpados, E = ESC.estrella;
     const [vx, vy, vw, vh] = STAR.vista, [cx, cy] = STAR.centro;
-    const sw = E.ancho, sh = sw * (A.box[2] / A.box[3]) * (vh / vw), sl = E.at[0] - sw * ((cx - vx) / vw), st = E.at[1] - sh * ((cy - vy) / vh);
+    const sw = E.ancho, sh = sw * (9 / 16) * (vh / vw), sl = E.at[0] - sw * ((cx - vx) / vw), st = E.at[1] - sh * ((cy - vy) / vh);
     const [px, py, pw, ph] = P.rect, lid = `left:${pct(px)};top:${pct(py)};width:${pct(pw)};height:${pct(ph)}`;
     root = document.createElement('div');
     root.className = 'scene-l01' + (modo === 'dia' ? ' is-dia' : ''); root.id = 'scene-l01'; root.setAttribute('aria-hidden', 'true');
-    root.innerHTML = `<div class="a6-layer l01-cielo-capa" style="${box(C.box)};${depth(C.d)}">
-        <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-aurora"></canvas><canvas class="l01-estrellas"></canvas>
+    root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
+        <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><img class="l01-aurora" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
-      <div class="a6-layer l01-escenario" style="${box(S.box)};${depth(S.d)}"><img src="${src(S)}" alt="" decoding="async" draggable="false"></div>
-      <div class="a6-layer l01-alaira" style="${box(A.box)};${depth(A.d)}">
+      <div class="a6-layer l01-capa l01-escenario" style="${depth(S.d)}"><img src="${src(S)}" alt="" decoding="async" draggable="false"></div>
+      <div class="a6-layer l01-alaira" style="${depth(A.d)}">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false">
         <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
         <i class="l01-estrella2d" style="left:${pct(E.at[0])};top:${pct(E.at[1])}"></i>
         <canvas class="l01-estrella3d" style="left:${pct(sl)};top:${pct(st)};width:${pct(sw)};height:${pct(sh)}"></canvas>
       </div>
-      <div class="a6-layer l01-frente" style="${box(F.box)};${depth(F.d)}"><img src="${src(F)}" alt="" decoding="async" draggable="false"></div>`;
+      <div class="a6-layer l01-frente" style="${depth(F.d)}"><img src="${src(F)}" alt="" decoding="async" draggable="false"></div>`;
     stage.querySelector('#scene').after(root);
     sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas);
-    new ResizeObserver(() => { aurora?.fit(); sky.fit(); }).observe(root);
+    // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
+    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); sky.fit(); }).observe(root);
     stage.classList.toggle('l01-dia', modo === 'dia');
   }
   function prefetch() { const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)); idle(() => build(), { timeout: 9000 }); }
-  function auroraFor(img) {
-    if (!zonas || modo === 'dia') { aurora = null; root.classList.remove('has-aurora'); return; }
-    try { aurora = makeScenery(root.querySelector('.l01-aurora'), img, zonas); } catch { aurora = null; }
-    if (aurora) { root.classList.add('has-aurora'); aurora.fit(); aurora.draw(0); }
-  }
+  function auroraFor() {}
   function prepare() {
     build();
-    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.cielo.zonas), load(src(ESC.escenario)), load(ESC.alaira.src)])
-      .then(([img, zon]) => { zonas = zon; auroraFor(img); }).catch(() => {});
+    ready ??= Promise.all([load(src(ESC.cielo)), load(src(ESC.escenario)), load(ESC.alaira.src)]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
@@ -112,7 +103,7 @@ export function mountL01({ stage, motion }) {
     if (!active || document.hidden) return;
     const r = motion.reduced;
     setLids(held ?? (r ? 0 : blinkAt(now)));
-    if (now - last >= 32) { last = now; aurora?.draw(r ? 0 : now / 1000); if (modo === 'noche') sky?.draw(r ? 0 : now); }
+    if (now - last >= 32) { last = now; if (modo === 'noche') sky?.draw(r ? 0 : now); }
     if (!r) raf = requestAnimationFrame(frame);
   }
   const run = () => { if (!raf && active && !document.hidden) raf = requestAnimationFrame(frame); };
@@ -120,7 +111,7 @@ export function mountL01({ stage, motion }) {
     if (document.hidden) { star?.stop(); return; }
     setModo(modoActual()); if (active) { if (!motion.reduced) star?.start(); run(); }
   });
-  motion.onChange?.((r) => { if (r) { look([0, 0]); setLids(0); star?.stop(); star?.renderOnce(); aurora?.draw(0); sky?.draw(0); } else { if (active) star?.start(); run(); } });
+  motion.onChange?.((r) => { if (r) { look([0, 0]); setLids(0); star?.stop(); star?.renderOnce(); sky?.draw(0); } else { if (active) star?.start(); run(); } });
 
   function look([x, y]) {
     if (!root) return;
@@ -145,7 +136,7 @@ export function mountL01({ stage, motion }) {
     get modo() { return modo; },
     glow() { star?.shine(); },
     enter() {
-      build(); prepare().then(() => { aurora?.fit(); sky?.fit(); run(); });
+      build(); prepare().then(() => { sky?.fit(); run(); });
       active = true; root.classList.add('is-on'); schedule(performance.now()); if (!motion.reduced) star?.start(); run();
     },
     leave() { active = false; root?.classList.remove('is-on'); star?.stop(); if (raf) cancelAnimationFrame(raf); raf = 0; },
