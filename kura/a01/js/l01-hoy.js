@@ -136,6 +136,26 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   });
   $('cta-l01').addEventListener('click', () => { sfx('tap'); scene.glow(); paintSub(); rd.showModal(); });
 
+  /* ---------- Carrusel de funciones: se desliza con el dedo, con el mouse (arrastrar) o con la rueda ---------- */
+  const rail = document.querySelector('.l01-atajos');
+  let drag = null, moved = false;
+  rail.addEventListener('pointerdown', (e) => {
+    moved = false;
+    if (e.pointerType !== 'mouse') return;
+    drag = { x: e.clientX, s: rail.scrollLeft };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x; if (!moved && Math.abs(dx) > 6) { moved = true; rail.classList.add('is-drag'); }
+    if (!moved) return;
+    rail.scrollLeft = drag.s - dx;
+  });
+  addEventListener('pointerup', () => { if (!drag) return; drag = null; rail.classList.remove('is-drag'); });
+  rail.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  rail.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { rail.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
+  const edges = () => { const m = rail.scrollWidth - rail.clientWidth; rail.classList.toggle('at-start', rail.scrollLeft < 4); rail.classList.toggle('at-end', rail.scrollLeft > m - 4); };
+  rail.addEventListener('scroll', edges, { passive: true }); edges(); addEventListener('resize', edges);
+
   /* ---------- Medallones, Aura y menú ---------- */
   document.querySelectorAll('.l01-med').forEach((b) => b.addEventListener('click', () => {
     b.classList.remove('is-tap'); void b.offsetWidth; b.classList.add('is-tap');

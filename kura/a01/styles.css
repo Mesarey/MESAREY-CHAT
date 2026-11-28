@@ -1433,3 +1433,69 @@ html:has(.booting) { overflow: hidden; }
 .l01-med svg { width: calc(62 * var(--v)); height: calc(62 * var(--v)); }
 .l01-med-nombre { font-size: calc(24 * var(--v)); }
 .l01-afirmacion { left: calc(50% - 400 * var(--v)); width: calc(800 * var(--v)); font-size: calc(62 * var(--v)) !important; }
+/* L01 v17 · fondo del usuario en 4K, Alaira en su caja (cover), carrusel de funciones, guardar/ocultar a los lados
+   de la afirmación y orbe del Ritual con volumen, asentado en las nubes */
+.l01-alaira { left: -3% !important; top: -2% !important; width: 106% !important; height: 104% !important; -webkit-mask: none !important; mask: none !important; }
+.l01-caja { position: absolute; }
+.l01-caja > img.l01-alaira-img { position: absolute; display: block; max-width: none; }
+.l01-frente > img { animation-duration: 40s; }
+.l01-saludo { top: calc(5.6% - 24 * var(--v) + var(--safe-top)); }
+/* afirmación y sus dos acciones a los lados */
+.l01-afirmacion { left: calc(50% - 360 * var(--v)) !important; width: calc(720 * var(--v)) !important; top: calc(58.2% - 70 * var(--v)) !important; font-size: calc(60 * var(--v)) !important; }
+.l01-lado { position: absolute; top: calc(58.2% - 42 * var(--v)); width: calc(84 * var(--v)); height: calc(84 * var(--v)); border-radius: 50%; color: rgba(255, 255, 255, .86);
+  transition: color .2s, transform .2s, background-color .2s; }
+.l01-lado svg { width: calc(46 * var(--v)); height: calc(46 * var(--v)); stroke-width: 1.3; filter: drop-shadow(0 0 calc(6 * var(--v)) rgba(220, 190, 255, .8)); }
+.l01-lado-izq { left: calc(34 * var(--v)); } .l01-lado-der { right: calc(34 * var(--v)); }
+.l01-lado:hover, .l01-lado:focus-visible { color: #fff; background: rgba(255, 255, 255, .08); }
+.l01-lado:active { transform: scale(.9); }
+.l01-lado[aria-pressed='true'] { color: #ffe1a6; } .l01-lado[aria-pressed='true'] svg { fill: rgba(255, 225, 166, .35); }
+.l01-filete { top: calc(64.2% - 32 * var(--v)) !important; }
+.l01-deshacer { top: calc(64.2% + 6 * var(--v)) !important; }
+/* carrusel de funciones: se desliza con el dedo o el mouse; los bordes se desvanecen */
+.l01-atajos { left: 0 !important; right: 0; width: auto !important; top: 65.6% !important; display: flex !important; grid-template-columns: none !important;
+  overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scroll-padding-inline: calc(64 * var(--v)); padding: calc(8 * var(--v)) calc(64 * var(--v)) calc(10 * var(--v));
+  scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; cursor: grab;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 calc(70 * var(--v)), #000 calc(100% - 70 * var(--v)), transparent); mask: linear-gradient(90deg, transparent, #000 calc(70 * var(--v)), #000 calc(100% - 70 * var(--v)), transparent); }
+.l01-atajos.at-start { -webkit-mask: linear-gradient(90deg, #000 calc(100% - 70 * var(--v)), transparent); mask: linear-gradient(90deg, #000 calc(100% - 70 * var(--v)), transparent); }
+.l01-atajos.at-end { -webkit-mask: linear-gradient(90deg, transparent, #000 calc(70 * var(--v))); mask: linear-gradient(90deg, transparent, #000 calc(70 * var(--v))); }
+.l01-atajos::-webkit-scrollbar { display: none; }
+.l01-atajos.is-drag { cursor: grabbing; scroll-snap-type: none; }
+.l01-atajos.is-drag .l01-med { pointer-events: none; }
+.l01-med { flex: 0 0 calc(200 * var(--v)); scroll-snap-align: start; gap: calc(14 * var(--v)) !important; user-select: none; -webkit-user-select: none; }
+.l01-med svg { width: calc(82 * var(--v)) !important; height: calc(82 * var(--v)) !important; stroke-width: 1 !important; }
+.l01-med-nombre { font-size: calc(28 * var(--v)) !important; }
+.l01-filete-2 { top: 75.4% !important; }
+/* orbe del Ritual: esfera de vidrio con nebulosa que gira dentro, reflejo que sigue la mirada y nubes que lo abrazan */
+.l01-ritual { --o: calc(var(--sh, 874px) * .145); top: calc(84% - var(--o) / 2) !important; left: calc(50% - var(--o) / 2) !important; width: var(--o) !important; height: var(--o) !important;
+  animation: none !important; overflow: visible; }
+.l01-ritual::before, .l01-ritual::after { display: none !important; }
+.l01-ritual-halo { inset: -38% !important; background: radial-gradient(circle, rgba(255, 214, 230, .34), rgba(196, 150, 255, .18) 42%, transparent 68%) !important; mix-blend-mode: screen; }
+.l01-ritual-esfera { position: absolute; inset: 0; border-radius: 50%; animation: l01-flota 4.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 calc(var(--o) * .05) calc(var(--o) * .08) rgba(20, 8, 60, .55)) drop-shadow(0 0 calc(var(--o) * .12) rgba(255, 210, 225, .45)); }
+.l01-ritual-orbe { position: absolute; inset: 0; width: 100%; height: 100%; filter: none !important; }
+.l01-ritual-nebula { position: absolute; inset: 12.5%; width: 75%; height: 75%; border-radius: 50%; mix-blend-mode: screen; opacity: .55;
+  animation: l01-gira 46s linear infinite; translate: calc(var(--lx, 0) * var(--o) * .025) calc(var(--ly, 0) * var(--o) * .02); transition: translate .5s ease-out; }
+.l01-ritual-brillo { position: absolute; inset: 4%; border-radius: 50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(circle at calc(32% - var(--lx, 0) * 7%) calc(26% - var(--ly, 0) * 6%), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 18%),
+    radial-gradient(circle at 50% 108%, rgba(255, 214, 190, .5), transparent 42%);
+  transition: background-position .5s; animation: l01-respira 4.2s ease-in-out infinite alternate; }
+@keyframes l01-gira { to { rotate: 360deg; } }
+@keyframes l01-respira { from { opacity: .75; } to { opacity: 1; } }
+.l01-ritual-texto { position: relative; z-index: 2; margin-top: 4% !important; font-size: calc(var(--o) * .2) !important; animation: l01-flota 4.8s ease-in-out infinite alternate;
+  text-shadow: 0 0 calc(var(--o) * .06) rgba(255, 240, 255, .8), 0 calc(var(--o) * .01) calc(var(--o) * .03) rgba(40, 16, 90, .8) !important; }
+.l01-ritual-nube, .l01-ritual-nube-atras { position: absolute; left: 50%; max-width: none; pointer-events: none; user-select: none; }
+.l01-ritual-nube { z-index: 3; width: calc(var(--o) * 2.5); bottom: calc(var(--o) * -.34); translate: -50% 0; opacity: .97; animation: l01-nube 18s ease-in-out infinite alternate; }
+.l01-ritual-nube-atras { z-index: 0; width: calc(var(--o) * 2.9); bottom: calc(var(--o) * .02); translate: -50% 0; opacity: .8; animation: l01-nube 24s ease-in-out infinite alternate-reverse; }
+@keyframes l01-nube { from { transform: translateX(-3%); } to { transform: translateX(3%); } }
+.l01-ritual:hover .l01-ritual-esfera, .l01-ritual:focus-visible .l01-ritual-esfera { filter: drop-shadow(0 calc(var(--o) * .05) calc(var(--o) * .08) rgba(20, 8, 60, .55)) drop-shadow(0 0 calc(var(--o) * .2) rgba(255, 220, 235, .7)); }
+.l01-ritual:active .l01-ritual-esfera { scale: .95; }
+.reduce-motion .l01-ritual-nebula, .reduce-motion .l01-ritual-nube, .reduce-motion .l01-ritual-nube-atras { animation: none; }
+.l01-ritual-nube { width: calc(var(--o) * 2.1); bottom: calc(var(--o) * -.5); opacity: .92; filter: saturate(.8) brightness(.82) hue-rotate(-10deg); }
+.l01-ritual-nube-atras { width: calc(var(--o) * 2.7); bottom: calc(var(--o) * .06); opacity: .62; filter: saturate(.75) brightness(.7) hue-rotate(-12deg); }
+.l01-ritual { top: calc(83% - var(--o) / 2) !important; }
+.l01-ritual { --o: calc(var(--sh, 874px) * .135); top: calc(84.2% - var(--o) / 2) !important; }
+.l01-filete-2 { top: 74.6% !important; }
+.l01-ritual-nube { width: calc(var(--o) * 1.9); bottom: calc(var(--o) * -.4); opacity: .95; filter: saturate(1.05) brightness(.86);
+  -webkit-mask: linear-gradient(#000 55%, transparent 92%); mask: linear-gradient(#000 55%, transparent 92%); }
+.l01-ritual-nube-atras { display: none; }
+.l01-ritual-nube { filter: hue-rotate(-16deg) saturate(.92) brightness(.86); }

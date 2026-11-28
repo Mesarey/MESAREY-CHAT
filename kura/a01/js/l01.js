@@ -4,9 +4,10 @@
 //   · cielo: el fondo del diseño (aurora, vía láctea, ciudad-castillo y mar de nubes); la aurora ondula con una máscara
 //     y las estrellas titilan;
 //   · planetas: los dos mundos de KURA y la luna, en su propia capa para que siempre se vean completos en pantallas angostas;
-//   · Alaira 4K quieta con el parpadeo suave de A06 (párpados a medio y cerrado que se funden) y la estrella de A06
-//     en sus dedos (su lienzo vive dentro de la capa de Alaira: en cualquier pantalla queda en su mano);
-//   · nubes del frente que derivan despacio y envuelven sus piernas.
+//   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
+//     cerrado que se funden) y la estrella de A06 en sus dedos. Todo va en una «caja» del tamaño exacto del fondo en
+//     pantalla (como object-fit: cover), así ojos y estrella quedan en su lugar en cualquier pantalla;
+//   · nubes del frente que derivan despacio.
 // Sin WebGL o con «Reducir efectos», todo queda quieto.
 import { makeSky, load } from './rig.js';
 
@@ -14,11 +15,12 @@ const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp', dia: 'assets/l01/cielo.webp', d: [0.08, 0.05] },
   // los planetas en px del fondo 2160×3840 (x, y, ancho, alto)
-  planetas: { src: 'assets/l01/planetas.webp', rect: [1524, 152, 591, 706], d: [0.04, 0.025] },
-  alaira: { src: 'assets/l01/alaira.webp', d: [0.4, 0.24] },
+  planetas: { src: 'assets/l01/planetas.webp', rect: [1530, 156, 576, 694], d: [0.04, 0.025] },
+  // Alaira y sus detalles en proporción del fondo completo (x, y, ancho, alto)
+  alaira: { src: 'assets/l01/alaira.webp', rect: [0.14120, 0.08229, 0.73056, 0.43724], d: [0.3, 0.18] },
   frente: { noche: 'assets/l01/nubes-frente.webp', dia: 'assets/l01/nubes-frente.webp', d: [0.62, 0.36] },
-  parpados: { medio: 'assets/l01/parpado-medio.webp', cerrado: 'assets/l01/parpado-cerrado.webp', rect: [0.40741, 0.14818, 0.25926, 0.05990] },
-  estrella: { at: [0.785, 0.205], ancho: 0.3 },
+  parpados: { medio: 'assets/l01/parpado-medio.webp', cerrado: 'assets/l01/parpado-cerrado.webp', rect: [0.45394, 0.15565, 0.13403, 0.03039] },
+  estrella: { at: [0.6546, 0.1901], ancho: 0.17 },
   estrellas: 'data/estrellas-l01.json',
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
@@ -47,15 +49,15 @@ export function mountL01({ stage, motion }) {
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><img class="l01-aurora" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
       <div class="a6-layer l01-planetas" style="${depth(ESC.planetas.d)}"><img src="${ESC.planetas.src}" alt="" decoding="async" draggable="false"></div>
-      <div class="a6-layer l01-alaira" style="${depth(A.d)}">
-        <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false">
+      <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
+        <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
         <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
         <i class="l01-estrella2d" style="left:${pct(E.at[0])};top:${pct(E.at[1])}"></i>
         <canvas class="l01-estrella3d" style="left:${pct(sl)};top:${pct(st)};width:${pct(sw)};height:${pct(sh)}"></canvas>
-      </div>
+      </div></div>
       <div class="a6-layer l01-capa l01-frente" style="${depth(F.d)}"><img src="${src(F)}" alt="" decoding="async" draggable="false"></div>`;
     stage.querySelector('#scene').after(root);
-    sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas);
+    sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas, { cometas: true });
     // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
     new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placePlanets(); sky.fit(); }).observe(root);
     stage.classList.toggle('l01-dia', modo === 'dia');
@@ -67,8 +69,10 @@ export function mountL01({ stage, motion }) {
     const z = Math.min(1, (W / H) / 0.5625 + 0.06), pw = w * k * z, ph = h * k * z; // en pantallas angostas, un poco más chicos
     const left = Math.min(ox + (x + w / 2) * k - pw / 2, W - pw - W * 0.02), top = oy + y * k + (h * k - ph) * 0.3;
     Object.assign(img.style, { left: left + 'px', top: top + 'px', width: pw + 'px', height: ph + 'px' });
-    // las estrellas que titilan van sobre las estrellas reales del fondo (el lienzo cubre la imagen igual que el cover)
-    Object.assign(root.querySelector('.l01-estrellas').style, { left: (1.06 * W - 2160 * k) / 2 + 'px', top: (1.04 * H - 3840 * k) / 2 + 'px', width: 2160 * k + 'px', height: 3840 * k + 'px' });
+    // las estrellas que titilan (sobre las reales del fondo) y la caja de Alaira cubren la imagen igual que el cover
+    const cover = { left: (1.06 * W - 2160 * k) / 2 + 'px', top: (1.04 * H - 3840 * k) / 2 + 'px', width: 2160 * k + 'px', height: 3840 * k + 'px' };
+    Object.assign(root.querySelector('.l01-estrellas').style, cover);
+    Object.assign(root.querySelector('.l01-caja').style, cover);
   }
   function prefetch() { const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)); idle(() => build(), { timeout: 9000 }); }
   function auroraFor() {}
@@ -128,14 +132,16 @@ export function mountL01({ stage, motion }) {
     const r = motion.reduced, nx = r ? 0 : Math.max(-1, Math.min(1, x)), ny = r ? 0 : Math.max(-1, Math.min(1, y));
     root.style.setProperty('--cx', (-nx * ESC.camara[0]).toFixed(3));
     root.style.setProperty('--cy', (-ny * ESC.camara[1]).toFixed(3));
+    // el orbe del Ritual (en el HUD) también lo sigue: el reflejo del vidrio se mueve al revés que la nebulosa
+    stage.style.setProperty('--lx', nx.toFixed(3)); stage.style.setProperty('--ly', ny.toFixed(3));
   }
 
   // tocarle la cara: parpadea; tocar la estrella: brilla
   stage.addEventListener('pointerdown', (e) => {
     if (!active || e.target.closest('button, a, dialog')) return;
-    const r = root.querySelector('.l01-alaira').getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-    if (fx > .3 && fx < .72 && fy > .04 && fy < .24) { blinkNext = performance.now(); run(); }
-    else if (Math.hypot(fx - ESC.estrella.at[0], (fy - ESC.estrella.at[1]) * 1.8) < .1) star?.shine();
+    const r = root.querySelector('.l01-caja').getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    if (fx > .4 && fx < .64 && fy > .1 && fy < .22) { blinkNext = performance.now(); run(); }
+    else if (Math.hypot(fx - ESC.estrella.at[0], (fy - ESC.estrella.at[1]) * 1.78) < .06) star?.shine();
   });
 
   return {

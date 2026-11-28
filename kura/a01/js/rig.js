@@ -71,7 +71,8 @@ export function makeRig(canvas, imgs, { eye, tex }) {
    Pocas estrellas sobre el cielo del fondo (sin saturarlo), en posiciones fijas
    (un JSON de [x, y, tamaño] en proporción del fondo) y aquí cobra vida en su lugar: titila, las grandes
    llevan destello en cruz y un destello óptico horizontal lento como los de A01; de vez en cuando cruza una fugaz. */
-export function makeSky(canvas, url) {
+// opts.cometas: la estela de la estrella fugaz sigue exactamente su dirección de vuelo (en píxeles), con ángulo variable.
+export function makeSky(canvas, url, opts = {}) {
   const g = canvas.getContext('2d');
   let W = 1, H = 1, stars = [], shoot = null, nextShoot = 2500;
   const sprite = (inner, outer) => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d');
@@ -107,8 +108,17 @@ export function makeSky(canvas, url) {
         g.save(); g.translate(x, y); g.rotate(Math.PI / 2); g.drawImage(streak, -c * 0.4, -1.5 * u, c * 0.8, 3 * u); g.restore();
       }
     }
-    if (!shoot && now > nextShoot) { shoot = { x: 0.1 + Math.random() * 0.5, y: 0.03 + Math.random() * 0.15, t0: now }; nextShoot = now + 6000 + Math.random() * 8000; }
-    if (shoot) {
+    if (!shoot && now > nextShoot) { shoot = { x: 0.1 + Math.random() * 0.5, y: 0.03 + Math.random() * 0.15, t0: now, a: (18 + Math.random() * 24) * Math.PI / 180 }; nextShoot = now + 6000 + Math.random() * 8000; }
+    if (shoot && opts.cometas) {
+      const e = (now - shoot.t0) / 1300; if (e > 1) shoot = null; else {
+        const dx = Math.cos(shoot.a), dy = Math.sin(shoot.a), D = 0.42 * W * e, len = 120 * u * (0.6 + 0.4 * Math.sin(e * Math.PI));
+        const x = shoot.x * W + dx * D, y = shoot.y * H + dy * D;
+        const gr = g.createLinearGradient(x, y, x - dx * len, y - dy * len); gr.addColorStop(0, 'rgba(255,250,255,.95)'); gr.addColorStop(1, 'rgba(210,180,255,0)');
+        g.globalAlpha = Math.sin(e * Math.PI); g.strokeStyle = gr; g.lineWidth = 1.8 * u; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x - dx * len, y - dy * len); g.stroke();
+        g.drawImage(dot, x - 6 * u, y - 6 * u, 12 * u, 12 * u);
+      }
+    } else if (shoot) {
       const e = (now - shoot.t0) / 1100; if (e > 1) shoot = null; else {
         const x = (shoot.x + e * 0.32) * W, y = (shoot.y + e * 0.12) * H, len = 110 * u;
         const gr = g.createLinearGradient(x, y, x - len, y - len * 0.37); gr.addColorStop(0, 'rgba(255,250,255,.95)'); gr.addColorStop(1, 'rgba(210,180,255,0)');
