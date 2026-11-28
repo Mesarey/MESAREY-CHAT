@@ -1433,7 +1433,7 @@ html:has(.booting) { overflow: hidden; }
 .l01-skins { position: absolute; right: calc(34 * var(--v)); top: calc(150 * var(--v) + var(--safe-top)); display: grid; justify-items: center; gap: calc(2 * var(--v)); width: calc(124 * var(--v)); padding: calc(10 * var(--v)) 0 calc(8 * var(--v));
   border-radius: calc(28 * var(--v)); border: 1px solid rgba(243, 210, 154, .7); background: linear-gradient(180deg, rgba(70, 48, 140, .55), rgba(30, 20, 66, .6));
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 0 calc(16 * var(--v)) rgba(255, 200, 130, .3), inset 0 1px 0 rgba(255, 255, 255, .2); }
-.l01-skins img { width: calc(70 * var(--v)); height: calc(70 * var(--v)); object-fit: contain; filter: drop-shadow(0 0 calc(6 * var(--v)) rgba(220, 180, 255, .7)); animation: l01-mece 4s ease-in-out infinite alternate; }
+.l01-skins img { width: calc(70 * var(--v)); height: calc(70 * var(--v)); object-fit: contain; filter: drop-shadow(0 0 calc(6 * var(--v)) rgba(220, 180, 255, .7)); }
 .l01-skins span { font-family: var(--serif); font-style: italic; font-size: calc(26 * var(--v)); color: #fbf3ff; }
 .l01-skins:active { scale: .94; }
 
@@ -1455,3 +1455,23 @@ html:has(.booting) { overflow: hidden; }
 .l01-nivel-texto { left: 40%; right: 8%; top: 27%; white-space: nowrap; gap: calc(8 * var(--v)); }
 .l01-nivel-eti { font-size: calc(15 * var(--v)); }
 .l01-aura .l01-aura-nivel { font-size: calc(30 * var(--v)); white-space: nowrap; }
+
+/* ---------- L01 v4 ---------- */
+/* iconos de los medallones quietos: solo la burbuja respira */
+.l01-burbuja > img, .m-luna, .m-cartas, .m-pociones, .m-fuente, .m-libro, .m-flores { animation: none !important; transform: none; rotate: none; }
+/* nivel: texto más pequeño dentro de la placa */
+.l01-nivel-eti { font-size: calc(12 * var(--v)); letter-spacing: .2em; }
+.l01-aura .l01-aura-nivel { font-size: calc(23 * var(--v)); }
+.l01-nivel-texto { top: 29%; gap: calc(6 * var(--v)); }
+/* saludo con el nombre y afirmación más grande */
+.l01-saludo { margin: 0 auto calc(6 * var(--v)); display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--v)); font-family: var(--serif); font-style: italic;
+  font-size: calc(34 * var(--v)); color: #f3d29a; letter-spacing: .02em; text-shadow: 0 0 calc(12 * var(--v)) rgba(20, 10, 50, .95); }
+.l01-saludo::before, .l01-saludo::after { content: ''; width: calc(70 * var(--v)); height: 1px; background: linear-gradient(90deg, transparent, rgba(243, 210, 154, .8)); }
+.l01-saludo::after { transform: scaleX(-1); }
+.l01-afirmacion { font-size: calc(66 * var(--v)); line-height: 1.12; width: calc(860 * var(--v)); }
+.l01-afirmacion.is-vacia { font-size: calc(44 * var(--v)); }
+/* menú: iconos blancos, lineales y modernos */
+.l01-nav-svg { width: calc(48 * var(--v)); height: calc(48 * var(--v)); fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .92; transition: transform .25s ease, opacity .25s ease; }
+.l01-menu button:not(.is-on) span { color: #fff; opacity: .88; }
+.l01-menu button:not(.is-on):hover .l01-nav-svg { transform: translateY(calc(-3 * var(--v))); opacity: 1; }
+.l01-menu button:not(.is-on):active .l01-nav-svg { transform: scale(.88); }

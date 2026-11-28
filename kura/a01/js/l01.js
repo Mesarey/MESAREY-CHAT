@@ -18,11 +18,11 @@ const ESC = {
   // párpados en proporción de la capa [x, y, ancho, alto]
   parpados: { medio: 'assets/l01/parpado-medio.webp', cerrado: 'assets/l01/parpado-cerrado.webp', rect: [0.39815, 0.12213, 0.27778, 0.08594] },
   // estrella: centro sobre las palmas (proporción de la capa) y ancho de su lienzo
-  estrella: { at: [0.597, 0.322], ancho: 0.62 },
+  estrella: { at: [0.597, 0.279], ancho: 0.5 },
   cielo: 'data/estrellas-l01.json',
 };
 // la estrella usa las coordenadas de su diseño original (A06): su lienzo enmarca ese recuadro
-const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 1.3 };
+const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.95 };
 const box = ([x, y, w, h]) => `left:calc(${x} * var(--v));top:calc(${y} * var(--v));width:calc(${w} * var(--v));height:calc(${h} * var(--v))`;
 const depth = ([dx, dy]) => `--dx:${dx};--dy:${dy}`;
 const pct = (v) => `${(v * 100).toFixed(3)}%`;

@@ -92,6 +92,15 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     show(lastHidden); lastHidden = null; undo.hidden = true; clearTimeout(undoTimer);
   });
 
+  /* ---------- Saludo: Alaira sabe tu nombre (el de A07, guardado solo en este dispositivo) ---------- */
+  const saludo = $('l01-saludo-texto');
+  const paintSaludo = () => {
+    let n = ''; try { n = (localStorage.getItem('kura.nombre') || '').trim(); } catch {}
+    saludo.textContent = n ? t('l01Hola').replace('{n}', n) : t('l01HolaSolo');
+  };
+  paintSaludo(); document.addEventListener('kura:lang', paintSaludo);
+  addEventListener('hashchange', paintSaludo);
+
   /* ---------- Hojas (categorías y ritual) ---------- */
   const sheet = (id) => {
     const d = $(id);
