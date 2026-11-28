@@ -1497,3 +1497,10 @@ html:has(.booting) { overflow: hidden; }
 .l01-aura { width: calc(320 * var(--v)); }
 .l01-nivel-eti { font-size: calc(18 * var(--v)); }
 .l01-aura .l01-aura-nivel { font-size: calc(36 * var(--v)); }
+/* nivel: texto centrado dentro de la placa violeta (40–57 % de alto, 43–89 % de ancho del emblema) */
+.l01-nivel-texto { left: 43%; right: 11%; top: 40%; height: 15%; display: flex; align-items: center; justify-content: center; gap: calc(8 * var(--v)); line-height: 1; }
+.l01-nivel-eti { font-size: calc(13 * var(--v)); letter-spacing: .24em; }
+.l01-aura .l01-aura-nivel { font-size: calc(27 * var(--v)); line-height: 1; translate: 0 calc(1 * var(--v)); }
+.l01-nivel-barra { left: 47%; right: 15%; top: 55.5%; height: calc(3 * var(--v)); }
+.l01-nivel-texto { top: 38.5%; }
+.l01-nivel-barra { top: 52.6%; left: 48%; right: 17%; height: calc(2.5 * var(--v)); }
