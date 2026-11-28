@@ -12,7 +12,7 @@ import { makeSky, makeScenery, load } from './rig.js';
 
 const ESC = {
   camara: [26, 16],
-  fondo: { src: 'assets/l01/fondo.webp', zonas: 'assets/l01/fondo-zonas.png', box: [-24, -14, 959, 1705], d: [0.08, 0.05] },
+  fondo: { src: 'assets/l01/fondo.webp', dia: 'assets/l01/fondo-dia.webp', zonas: 'assets/l01/fondo-zonas.png', box: [-24, -14, 959, 1705], d: [0.08, 0.05] },
   // la capa conserva la proporción de la ilustración (1440 × 2560 = 9:16): así lo que va en % no se desplaza
   alaira: { src: 'assets/l01/alaira.webp', box: [22, 112, 820, 1458], d: [0.7, 0.45] },
   // párpados en proporción de la capa [x, y, ancho, alto]
@@ -25,6 +25,13 @@ const ESC = {
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.95 };
 const box = ([x, y, w, h]) => `left:calc(${x} * var(--v));top:calc(${y} * var(--v));width:calc(${w} * var(--v));height:calc(${h} * var(--v))`;
 const depth = ([dx, dy]) => `--dx:${dx};--dy:${dy}`;
+// Levolution: el mundo sigue la hora del teléfono. Día de 6:00 a 18:59, noche el resto.
+// Para probar se puede fijar con localStorage «kura.levolution» = «dia» | «noche» (lo usa el visor).
+export function modoActual(d = new Date()) {
+  let f = null; try { f = localStorage.getItem('kura.levolution'); } catch {}
+  if (f === 'dia' || f === 'noche') return f;
+  const h = d.getHours(); return h >= 6 && h < 19 ? 'dia' : 'noche';
+}
 const pct = (v) => `${(v * 100).toFixed(3)}%`;
 
 /* Luciérnagas: pocas, cálidas, con vuelo lento y errático; aparecen y se apagan. */
@@ -60,7 +67,8 @@ function makeFireflies(canvas) {
 
 export function mountL01({ stage, motion }) {
   let root = null, built = false, active = false, raf = 0, ready = null, last = 0;
-  let sky = null, flies = null, scenery = null, star = null, starReady = null;
+  let sky = null, flies = null, scenery = null, star = null, starReady = null, modo = modoActual(), zonas = null;
+  const srcFondo = () => (modo === 'dia' ? ESC.fondo.dia : ESC.fondo.src);
 
   function build() {
     if (built) return;
@@ -71,9 +79,9 @@ export function mountL01({ stage, motion }) {
     const sw = E.ancho, sh = sw * ar, sl = E.at[0] - sw * ((cx - vx) / vw), st = E.at[1] - sh * ((cy - vy) / vh);
     const [px, py, pw, ph] = P.rect;
     root = document.createElement('div');
-    root.className = 'scene-l01'; root.id = 'scene-l01'; root.setAttribute('aria-hidden', 'true');
+    root.className = 'scene-l01' + (modo === 'dia' ? ' is-dia' : ''); root.id = 'scene-l01'; root.setAttribute('aria-hidden', 'true');
     root.innerHTML = `<div class="a6-layer l01-fondo" style="${box(F.box)};${depth(F.d)}">
-        <img class="l01-fondo-img" src="${F.src}" alt="" decoding="async" draggable="false">
+        <img class="l01-fondo-img" src="${srcFondo()}" alt="" decoding="async" draggable="false">
         <canvas class="l01-paisaje"></canvas><canvas class="l01-cielo"></canvas><canvas class="l01-luciernagas"></canvas>
       </div>
       <div class="a6-layer l01-alaira" style="${box(A.box)};${depth(A.d)}">
@@ -91,8 +99,9 @@ export function mountL01({ stage, motion }) {
   function prefetch() { const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)); idle(() => build(), { timeout: 9000 }); }
   function prepare() {
     build();
-    ready ??= Promise.all([load(ESC.fondo.src), load(ESC.fondo.zonas), load(ESC.alaira.src)])
+    ready ??= Promise.all([load(srcFondo()), load(ESC.fondo.zonas), load(ESC.alaira.src)])
       .then(([img, zon]) => {
+        zonas = zon;
         try { scenery = makeScenery(root.querySelector('.l01-paisaje'), img, zon); } catch { scenery = null; }
         if (scenery) { root.classList.add('has-paisaje'); scenery.fit(); scenery.draw(0); }
       }).catch(() => {});
@@ -123,12 +132,26 @@ export function mountL01({ stage, motion }) {
     return t < c ? ease(t / c) : t < c + s ? 1 : 1 - ease((t - c - s) / a);
   }
 
+  // cambio de día a noche (o al revés) sin recargar: nueva imagen del paisaje y su animación
+  function setModo(m) {
+    if (!root || m === modo) return;
+    modo = m; root.classList.toggle('is-dia', m === 'dia');
+    stage.classList.toggle('l01-dia', m === 'dia');
+    load(srcFondo()).then((img) => {
+      root.querySelector('.l01-fondo-img').src = img.src;
+      if (zonas) { try { scenery = makeScenery(root.querySelector('.l01-paisaje'), img, zonas); scenery?.fit(); scenery?.draw(0); } catch {} }
+    }).catch(() => {});
+  }
+  setInterval(() => setModo(modoActual()), 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setModo(modoActual()); });
+  stage.classList.toggle('l01-dia', modo === 'dia');
+
   function frame(now) {
     raf = 0;
     if (!active || document.hidden) return;
     const r = motion.reduced;
     setLids(held ?? (r ? 0 : blinkAt(now)));
-    if (now - last >= 32) { last = now; scenery?.draw(r ? 0 : now / 1000); sky?.draw(r ? 0 : now); if (!r) flies?.draw(now); }
+    if (now - last >= 32) { last = now; scenery?.draw(r ? 0 : now / 1000); sky?.draw(r ? 0 : now); if (!r && modo === 'noche') flies?.draw(now); }
     if (!r) raf = requestAnimationFrame(frame);
   }
   const run = () => { if (!raf && active && !document.hidden) raf = requestAnimationFrame(frame); };
@@ -155,6 +178,8 @@ export function mountL01({ stage, motion }) {
     get el() { return root; },
     get active() { return active; },
     get animated() { return !!star; },
+    get modo() { return modo; },
+    setModo,
     glow() { star?.shine(); },
     enter() {
       build(); prepare().then(() => { scenery?.fit(); sky?.fit(); flies?.fit(); run(); });

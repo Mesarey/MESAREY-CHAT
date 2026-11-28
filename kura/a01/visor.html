@@ -129,6 +129,9 @@
       <button type="button" data-screen="a11" title="¿Listo para KURA?">A11</button>
       <button type="button" data-screen="a12" title="Alaira, tu guía principal">A12</button>
         <button type="button" data-screen="l01" title="Hoy con Alaira (portada de su mundo)">L01</button>
+        <button type="button" data-levo="dia" title="Levolution: mundo de día">☀ Día</button>
+        <button type="button" data-levo="noche" title="Levolution: mundo de noche">☾ Noche</button>
+        <button type="button" data-levo="auto" title="Levolution: según la hora del teléfono">Auto</button>
     </div>
     <div class="row"><button type="button" id="star3d" title="La estrella de la mano de Alaira, de cerca">★ Estrella 3D de cerca</button></div>
     <div class="row"><button type="button" id="reload">↻ Ver la entrada de nuevo</button></div>
@@ -195,6 +198,12 @@
       if (s === 'a05') { openApp('a05'); return; }
       if (onStar()) { openApp(s); return; } // venía de la vista de la estrella: se carga la app
       app.contentWindow.location.hash = s;
+    }));
+    // Levolution: fija día o noche en la app (o vuelve a la hora real) sin recargar
+    document.querySelectorAll('[data-levo]').forEach((b) => b.addEventListener('click', () => {
+      const w = app.contentWindow, m = b.dataset.levo;
+      try { if (m === 'auto') w.localStorage.removeItem('kura.levolution'); else w.localStorage.setItem('kura.levolution', m); } catch {}
+      const l = w.__kura?.l01?.(); if (l) l.setModo(m === 'auto' ? (new Date().getHours() >= 6 && new Date().getHours() < 19 ? 'dia' : 'noche') : m);
     }));
     $('reload').addEventListener('click', () => openApp('a01'));
     $('star3d').addEventListener('click', () => { app.src = 'estrella.html'; });

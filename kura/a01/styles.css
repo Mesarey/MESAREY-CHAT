@@ -1504,3 +1504,13 @@ html:has(.booting) { overflow: hidden; }
 .l01-nivel-barra { left: 47%; right: 15%; top: 55.5%; height: calc(3 * var(--v)); }
 .l01-nivel-texto { top: 38.5%; }
 .l01-nivel-barra { top: 52.6%; left: 48%; right: 17%; height: calc(2.5 * var(--v)); }
+
+/* ---------- Levolution: L01 de día ----------
+   De día no hay estrellas ni luciérnagas; el degradado de abajo es lavanda (no azul noche) y los textos llevan
+   sombra más marcada para leerse sobre el cielo claro. */
+.scene-l01.is-dia .l01-cielo, .scene-l01.is-dia .l01-luciernagas { display: none; }
+.scene-l01.is-dia::after { background: linear-gradient(180deg, rgba(60, 44, 110, 0), rgba(64, 46, 116, .5) 26%, rgba(52, 38, 100, .86) 48%, #33265f 70%); }
+.scene-l01.is-dia { background: #33265f; }
+.stage.l01-dia .l01-med-nombre { background: rgba(28, 18, 66, .62); }
+.stage.l01-dia .l01-skins { background: rgba(28, 18, 66, .42); }
+.stage.l01-dia.in-l01 .logo { filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(40, 24, 90, .75)) drop-shadow(0 1px 2px rgba(30, 16, 70, .8)); }
