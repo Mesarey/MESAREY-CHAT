@@ -8,7 +8,7 @@ const VS = 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.
 const FS = `precision mediump float;
 varying vec2 uv;
 uniform sampler2D tex,wts,lidH,lidC;
-uniform float t,blink;
+uniform float t,blink,amp;
 uniform vec4 eye;
 uniform vec2 px,look;
 void main(){
@@ -19,7 +19,7 @@ void main(){
   d.x+=w.g*(11.*sin(t*1.25+uv.y*7.+uv.x*4.)+3.*sin(t*2.3+uv.y*13.-uv.x*5.)+1.2*sin(t*3.7+uv.y*21.));
   d.y+=w.g*(4.*cos(t*1.05+uv.x*6.)+1.5*sin(t*2.6+uv.x*11.));
   d+=w.b*vec2(1.5*sin(t*.55)+look.x*3.,.9*sin(t*.8)+look.y*1.6);
-  vec2 s=uv-d*px;
+  vec2 s=uv-d*amp*px;
   vec4 c=texture2D(tex,s);
   vec2 e=(s-eye.xy)/eye.zw;
   if(blink>.01&&e.x>0.&&e.x<1.&&e.y>0.&&e.y<1.){
@@ -30,8 +30,11 @@ void main(){
   gl_FragColor=c;
 }`;
 
-export function makeRig(canvas, imgs, { eye, tex }) {
-  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+// amp: escala del movimiento (1 = como en A12). mip: usa WebGL2 con mipmaps para la imagen de Alaira, así una textura
+// 4K se reduce al tamaño de la pantalla con la mejor calidad (sin perder nitidez ni centellear).
+export function makeRig(canvas, imgs, { eye, tex, amp = 1, mip = false }) {
+  const opts = { premultipliedAlpha: true, alpha: true, antialias: false };
+  const gl = (mip && canvas.getContext('webgl2', opts)) || canvas.getContext('webgl', opts);
   if (!gl) return null;
   const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
   const prog = gl.createProgram();
@@ -48,10 +51,13 @@ export function makeRig(canvas, imgs, { eye, tex }) {
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
     gl.uniform1i(gl.getUniformLocation(prog, name), unit);
   };
-  texture(imgs.tex, 0, 'tex'); texture(imgs.wts, 1, 'wts'); texture(imgs.lidH, 2, 'lidH'); texture(imgs.lidC, 3, 'lidC');
+  texture(imgs.tex, 0, 'tex');
+  if (mip && typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext) {
+    gl.activeTexture(gl.TEXTURE0); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  } texture(imgs.wts, 1, 'wts'); texture(imgs.lidH, 2, 'lidH'); texture(imgs.lidC, 3, 'lidC');
   const U = (n) => gl.getUniformLocation(prog, n);
   const uT = U('t'), uBlink = U('blink'), uLook = U('look');
-  gl.uniform4fv(U('eye'), eye);
+  gl.uniform4fv(U('eye'), eye); gl.uniform1f(U('amp'), amp);
   gl.uniform2f(U('px'), 1 / tex[0], 1 / tex[1]);
   gl.clearColor(0, 0, 0, 0);
   return {

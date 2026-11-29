@@ -1518,3 +1518,6 @@ html:has(.booting) { overflow: hidden; }
 .l01-ritual-nube { width: calc(var(--o) * 1.9); bottom: calc(var(--o) * -.22) !important;
   -webkit-mask: linear-gradient(#000 50%, transparent 86%) !important; mask: linear-gradient(#000 50%, transparent 86%) !important; }
 .l01-ritual-halo { inset: -30% !important; }
+.l01-ritual-nube { filter: none !important; }
+.l01-rig { position: absolute; pointer-events: none; }
+.scene-l01.has-rig .l01-alaira-img, .scene-l01.has-rig .l01-parpado { visibility: hidden; }
