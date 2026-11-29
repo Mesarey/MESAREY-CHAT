@@ -14,13 +14,14 @@ import { makeSky, load } from './rig.js';
 import { animoAlaira } from './animo.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=38';
+const V = '?v=41';
 const ESC = {
   camara: [26, 16],
-  cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
+  // Levolution: el mundo cambia con la hora (amanecer, día, hora dorada, noche); cada momento tiene su cielo y su luz sobre Alaira
+  cielo: { noche: 'assets/l01/cielo.webp' + V, amanecer: 'assets/l01/cielo-amanecer.webp' + V, dia: 'assets/l01/cielo-dia.webp' + V, atardecer: 'assets/l01/cielo-atardecer.webp' + V, d: [0.08, 0.05] },
   // Alaira y sus detalles en proporción del fondo completo (x, y, ancho, alto)
   alaira: { src: 'assets/l01/alaira.webp' + V, rect: [0.14120, 0.08229, 0.73056, 0.43724], d: [0.3, 0.18] },
-  frente: { noche: 'assets/l01/nubes-frente.webp' + V, dia: 'assets/l01/nubes-frente.webp' + V, d: [0.62, 0.36] },
+  frente: { noche: 'assets/l01/nubes-frente.webp' + V, amanecer: 'assets/l01/nubes-frente-amanecer.webp' + V, dia: 'assets/l01/nubes-frente-dia.webp' + V, atardecer: 'assets/l01/nubes-frente-atardecer.webp' + V, d: [0.62, 0.36] },
   parpados: { medio: 'assets/l01/parpado-medio.webp' + V, cerrado: 'assets/l01/parpado-cerrado.webp' + V, rect: [0.45394, 0.15565, 0.13403, 0.03039] },
   estrella: { at: [0.6546, 0.1901], ancho: 0.17 },
   // la luz de la aurora va en su propia capa (se suma con «screen») encima del cielo: pasa por delante de los planetas
@@ -45,13 +46,22 @@ const depth = ([dx, dy]) => `--dx:${dx};--dy:${dy}`;
 const pct = (v) => `${(v * 100).toFixed(3)}%`;
 
 // Levolution: día de 6:00 a 18:59. Para probar se fija con localStorage «kura.levolution» = «dia» | «noche».
-export function modoActual() { return 'noche'; } // por ahora el mundo de Alaira es solo de noche
+// Momentos del día: amanecer 7:00–10:59 · día 11:00–16:59 · hora dorada 17:00–18:59 · noche 19:00–6:59.
+// Para probar (visor), localStorage «kura.levolution» lo fija: amanecer | dia | atardecer | noche.
+export const MODOS = ['amanecer', 'dia', 'atardecer', 'noche'];
+export function modoActual(d = new Date()) {
+  try { const f = localStorage.getItem('kura.levolution'); if (MODOS.includes(f)) return f; } catch {}
+  const h = d.getHours();
+  return h >= 7 && h < 11 ? 'amanecer' : h >= 11 && h < 17 ? 'dia' : h >= 17 && h < 19 ? 'atardecer' : 'noche';
+}
+// cada imagen de Alaira (y sus párpados) existe en las cuatro luces: «x.webp» de noche, «x-amanecer.webp», etc.
+const enLuz = (f, m) => (m === 'noche' ? f : f.replace(/\.webp(\?|$)/, `-${m}.webp$1`));
 
 export function mountL01({ stage, motion }) {
   let root = null, built = false, active = false, raf = 0, ready = null, last = 0;
   let sky = null, aurora = null, zonas = null, star = null, starReady = null, modo = modoActual(), animo = 'normal';
   const lookN = [0, 0];
-  const src = (o) => (modo === 'dia' ? o.dia : o.noche);
+  const src = (o) => o[modo] || o.noche;
 
   function build() {
     if (built) return;
@@ -61,7 +71,7 @@ export function mountL01({ stage, motion }) {
     const sw = E.ancho, sh = sw * (9 / 16) * (vh / vw), sl = E.at[0] - sw * ((cx - vx) / vw), st = E.at[1] - sh * ((cy - vy) / vh);
     const [px, py, pw, ph] = P.rect, lid = `left:${pct(px)};top:${pct(py)};width:${pct(pw)};height:${pct(ph)}`;
     root = document.createElement('div');
-    root.className = 'scene-l01' + (modo === 'dia' ? ' is-dia' : ''); root.id = 'scene-l01'; root.setAttribute('aria-hidden', 'true');
+    root.className = 'scene-l01 luz-' + modo; root.id = 'scene-l01'; root.setAttribute('aria-hidden', 'true');
     root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
@@ -69,7 +79,7 @@ export function mountL01({ stage, motion }) {
       <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><canvas class="l01-aurora-cv"></canvas></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
-        <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
+        <img class="l01-parpado" src="${enLuz(P.medio, modo)}" alt="" style="${lid}"><img class="l01-parpado" src="${enLuz(P.cerrado, modo)}" alt="" style="${lid}">
         <i class="l01-estrella2d" style="left:${pct(E.at[0])};top:${pct(E.at[1])}"></i>
         <canvas class="l01-estrella3d" style="left:${pct(sl)};top:${pct(st)};width:${pct(sw)};height:${pct(sh)}"></canvas>
       </div></div>
@@ -78,7 +88,7 @@ export function mountL01({ stage, motion }) {
     sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas, { cometas: true });
     // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
     new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placeLayers(); sky.fit(); }).observe(root);
-    stage.classList.toggle('l01-dia', modo === 'dia');
+    stage.classList.toggle('l01-dia', modo === 'dia'); stage.dataset.luz = modo;
     setAnimo(animoAlaira());
   }
 
@@ -93,7 +103,7 @@ export function mountL01({ stage, motion }) {
     animo = ESC.animos[m] ? m : 'normal';
     const a = ESC.animos[animo] || { src: ESC.alaira.src, rect: ESC.alaira.rect, estrella: ESC.estrella };
     const img = root.querySelector('.l01-alaira-img'), [x, y, w, h] = a.rect;
-    if (!img.src.endsWith(a.src)) img.src = a.src;
+    const f = enLuz(a.src, modo); if (!img.src.endsWith(f)) img.src = f;
     Object.assign(img.style, { left: pct(x), top: pct(y), width: pct(w), height: pct(h) });
     if (a.estrella) Object.assign(root.querySelector('.l01-estrella3d').style, starBox(a.estrella));
     root.classList.remove('animo-normal', 'animo-enojada', 'animo-furiosa'); root.classList.add('animo-' + animo);
@@ -148,10 +158,9 @@ export function mountL01({ stage, motion }) {
     return { fit, draw, set(img) { src = img; Wc = 0; fit(); } };
   })();
   function prefetch() { const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)); idle(() => build(), { timeout: 9000 }); }
-  function auroraFor() {}
   function prepare() {
     build();
-    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load((ESC.animos[animo] || ESC.alaira).src), ...ESC.planetas.items.map(([f]) => load(f))]).catch(() => {});
+    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load(enLuz((ESC.animos[animo] || ESC.alaira).src, modo)), ...ESC.planetas.items.map(([f]) => load(f))]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); s.setPalma?.(!ESC.animos[animo]?.estrella?.roja); s.setTinte?.(ESC.animos[animo]?.estrella?.roja ? ROJA : null); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
@@ -159,12 +168,21 @@ export function mountL01({ stage, motion }) {
     return ready;
   }
 
-  // cambio de día a noche (o al revés) sin recargar
+  // cambio de momento del día sin recargar: cielo, nubes, luz sobre Alaira y párpados se funden al nuevo
   function setModo(m) {
-    if (!root || m === modo) return;
-    modo = m; root.classList.toggle('is-dia', m === 'dia'); stage.classList.toggle('l01-dia', m === 'dia');
-    root.querySelector('.l01-frente img').src = src(ESC.frente);
-    load(src(ESC.cielo)).then((img) => { root.querySelector('.l01-cielo-img').src = img.src; auroraFor(img); }).catch(() => {});
+    if (!root || !MODOS.includes(m) || m === modo) return;
+    modo = m;
+    const a = ESC.animos[animo] || ESC.alaira, P = ESC.parpados;
+    Promise.all([load(src(ESC.cielo)), load(src(ESC.frente)), load(enLuz(a.src, m))]).then(() => {
+      if (modo !== m) return;
+      MODOS.forEach((x) => root.classList.toggle('luz-' + x, x === m));
+      stage.classList.toggle('l01-dia', m === 'dia'); stage.dataset.luz = m;
+      root.querySelector('.l01-cielo-img').src = src(ESC.cielo);
+      root.querySelector('.l01-frente img').src = src(ESC.frente);
+      const [l1, l2] = root.querySelectorAll('.l01-parpado'); l1.src = enLuz(P.medio, m); l2.src = enLuz(P.cerrado, m);
+      setAnimo(animo);
+      document.dispatchEvent(new CustomEvent('kura:luz', { detail: m }));
+    }).catch(() => {});
   }
   setInterval(() => setModo(modoActual()), 60000);
 
@@ -190,7 +208,7 @@ export function mountL01({ stage, motion }) {
     if (!active || document.hidden) return;
     const r = motion.reduced;
     setLids(held ?? (r ? 0 : blinkAt(now)));
-    if (now - last >= 32) { last = now; if (modo === 'noche') sky?.draw(r ? 0 : now); aur.draw(now); }
+    if (now - last >= 32) { last = now; if (modo !== 'dia') sky?.draw(r ? 0 : now); aur.draw(now); }
     if (!r) raf = requestAnimationFrame(frame);
   }
   const run = () => { if (!raf && active && !document.hidden) raf = requestAnimationFrame(frame); };
@@ -225,6 +243,7 @@ export function mountL01({ stage, motion }) {
     get active() { return active; },
     get animated() { return !!star; },
     get modo() { return modo; },
+    modoReal: () => modoActual(),
     glow() { star?.shine(); },
     enter() {
       build(); prepare().then(() => { sky?.fit(); run(); });

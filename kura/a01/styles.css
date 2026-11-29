@@ -1613,3 +1613,16 @@ html:has(.booting) { overflow: hidden; }
 .l01-saludo.l01-globo::after { transform: scaleX(-1); }
 @keyframes l01-dice { from { opacity: 0; scale: .92; translate: 0 calc(10 * var(--v)); } }
 .l01-saludo.l01-globo { font-size: calc(58 * var(--v) * var(--fit, 1)) !important; }
+/* L01 · Levolution: la escena cambia con la hora (luz-amanecer, luz-dia, luz-atardecer, luz-noche) */
+.scene-l01 .l01-aurora-capa, .scene-l01 .l01-estrellas, .scene-l01 .l01-planetas { transition: opacity 1.2s ease; }
+.scene-l01.luz-amanecer .l01-aurora-capa { opacity: .45; }
+.scene-l01.luz-atardecer .l01-aurora-capa { opacity: .6; }
+.scene-l01.luz-dia .l01-aurora-capa { opacity: 0; }
+.scene-l01.luz-amanecer .l01-estrellas { opacity: .45; }
+.scene-l01.luz-atardecer .l01-estrellas { opacity: .65; }
+.scene-l01.luz-dia .l01-estrellas { opacity: 0; }
+.scene-l01.luz-dia .l01-planeta { opacity: .85; }
+/* nubes del Ritual con la luz de cada momento: rosada al amanecer, blanca de día, dorada en la hora dorada */
+.stage[data-luz='amanecer'] .l01-ritual-nube, .stage[data-luz='amanecer'] .l01-bruma img { filter: sepia(.35) hue-rotate(-25deg) saturate(1.25) brightness(1.08) !important; }
+.stage[data-luz='dia'] .l01-ritual-nube, .stage[data-luz='dia'] .l01-bruma img { filter: saturate(.45) brightness(1.35) !important; }
+.stage[data-luz='atardecer'] .l01-ritual-nube, .stage[data-luz='atardecer'] .l01-bruma img { filter: sepia(.75) saturate(2.2) hue-rotate(-12deg) brightness(1.02) !important; }

@@ -29,7 +29,7 @@
     button:hover, .file:hover { border-color: rgba(240, 218, 255, .5); background: rgba(255, 255, 255, .1); }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .grid button { padding: 0; font-weight: 600; }
-    [data-animo].is-on { outline: 2px solid #f3d29a; }
+    [data-animo].is-on, [data-levo].is-on { outline: 2px solid #f3d29a; }
     .row { display: flex; gap: 8px; margin-top: 8px; }
     .file { display: flex; align-items: center; justify-content: center; margin-top: 8px; position: relative; }
     .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -131,6 +131,15 @@
       <button type="button" data-screen="a12" title="Alaira, tu guía principal">A12</button>
         <button type="button" data-screen="l01" title="Hoy con Alaira (portada de su mundo)">L01</button>
     </div>
+    <h2>Hora del día (L01)</h2>
+    <div class="grid">
+      <button type="button" data-levo="auto" title="Según la hora del teléfono">Real</button>
+      <button type="button" data-levo="amanecer" title="Amanecer · 7:00 a 10:59">Amanecer</button>
+      <button type="button" data-levo="dia" title="Día · 11:00 a 16:59">Día</button>
+      <button type="button" data-levo="atardecer" title="Hora dorada · 17:00 a 18:59">Dorada</button>
+      <button type="button" data-levo="noche" title="Noche · 19:00 a 6:59">Noche</button>
+    </div>
+    <p class="note">Amanecer 7–11 · Día 11–17 · Hora dorada 17–19 · Noche 19–7. Real sigue la hora del teléfono.</p>
     <h2>Ánimo de Alaira (L01)</h2>
     <div class="grid">
       <button type="button" data-animo="" title="Según tus visitas: normal, enojada si faltaste 2 días o más, furiosa si pasó más de un mes">Real</button>
@@ -209,7 +218,8 @@
     document.querySelectorAll('[data-levo]').forEach((b) => b.addEventListener('click', () => {
       const w = app.contentWindow, m = b.dataset.levo;
       try { if (m === 'auto') w.localStorage.removeItem('kura.levolution'); else w.localStorage.setItem('kura.levolution', m); } catch {}
-      const l = w.__kura?.l01?.(); if (l) l.setModo(m === 'auto' ? (new Date().getHours() >= 6 && new Date().getHours() < 19 ? 'dia' : 'noche') : m);
+      document.querySelectorAll('[data-levo]').forEach((x) => x.classList.toggle('is-on', x === b));
+      const l = w.__kura?.l01?.(); if (l && w.__kura.view() === 'l01') l.setModo(m === 'auto' ? l.modoReal() : m); else if (onStar()) openApp('l01'); else w.location.hash = 'l01';
     }));
     // Ánimo de Alaira: lo fija en la app (o vuelve al real) y abre L01 para verlo
     document.querySelectorAll('[data-animo]').forEach((b) => b.addEventListener('click', () => {
