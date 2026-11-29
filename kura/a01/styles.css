@@ -1552,3 +1552,15 @@ html:has(.booting) { overflow: hidden; }
   -webkit-mask: linear-gradient(transparent, #000 25%, #000 75%, transparent) !important; mask: linear-gradient(transparent, #000 25%, #000 75%, transparent) !important; }
 .l01-bruma-atras img:nth-child(1) { top: 34% !important; }
 .l01-bruma-atras img:nth-child(2) { top: 52% !important; }
+/* L01 v22 · aurora viva y sutil: las cortinas se mecen despacio y una onda de luz recorre las franjas */
+.l01-aurora-luz { transform-origin: 50% 0; animation: l01-aurora-mece 14s ease-in-out infinite alternate !important; }
+@keyframes l01-aurora-mece {
+  0% { opacity: .8; transform: translateX(-.5%) skewX(-.8deg) scaleY(.995); }
+  50% { opacity: 1; }
+  100% { opacity: .88; transform: translateX(.5%) skewX(.8deg) scaleY(1.01); } }
+.l01-aurora-brillo { opacity: .55; animation: l01-aurora-mece 14s ease-in-out infinite alternate, l01-aurora-onda 9s linear infinite !important;
+  -webkit-mask: linear-gradient(100deg, transparent 0 35%, #000 48%, transparent 62% 100%) 0 0 / 300% 100% no-repeat;
+  mask: linear-gradient(100deg, transparent 0 35%, #000 48%, transparent 62% 100%) 0 0 / 300% 100% no-repeat; }
+@keyframes l01-aurora-onda { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+.reduce-motion .l01-aurora-luz { animation: none !important; }
+.reduce-motion .l01-aurora-brillo { display: none; }

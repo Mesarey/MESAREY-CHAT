@@ -52,7 +52,7 @@ export function mountL01({ stage, motion }) {
     root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
-      <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><img class="l01-aurora-luz" src="${ESC.aurora}" alt="" decoding="async" draggable="false"></div>
+      <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><img class="l01-aurora-luz" src="${ESC.aurora}" alt="" decoding="async" draggable="false"><img class="l01-aurora-luz l01-aurora-brillo" src="${ESC.aurora}" alt="" decoding="async" draggable="false"></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
         <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
