@@ -1,10 +1,9 @@
 // L01 · Hoy con Alaira (portada del mundo de Alaira; se llega con «Entrar al mundo de Alaira» en A12).
 // Diseño minimalista e inmersivo: Alaira de frente con su ciudad-castillo sobre el mar de nubes y un cielo HD.
 // Capas 4K (2160×3840, sacadas del diseño aprobado) con paralaje (cursor o giroscopio), de lejos a cerca:
-//   · cielo: el fondo del diseño (vía láctea, ciudad-castillo y mar de nubes);
+//   · cielo: el fondo del diseño (vía láctea, ciudad-castillo y mar de nubes) y las estrellas que titilan;
 //   · luna: la luna creciente dorada, sola, lejos de la aurora;
-//     y las estrellas titilan;
-//   · aurora: su luz en una capa aparte que se suma encima del cielo y de los planetas; sus cortinas ondulan
+//   · aurora: su luz en una capa aparte que se suma encima del cielo; sus cortinas ondulan
 //     en un lienzo y una onda de luz las recorre;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
 //     cerrado que se funden) y la estrella de A06 en sus dedos. Todo va en una «caja» del tamaño exacto del fondo en
