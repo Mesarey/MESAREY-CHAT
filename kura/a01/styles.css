@@ -1546,8 +1546,3 @@ html:has(.booting) { overflow: hidden; }
 .reduce-motion .l01-planeta { animation: none; }
 /* L01 v25 · sin aurora (se usará en otra página); planetas de A06 en HD en su capa */
 .l01-planetas-caja { position: absolute; }
-/* L01 v26 · acabado mate: colores menos vivos y un poco más suaves (filtro fijo en cada imagen, no en la capa que se mueve) */
-.scene-l01 img { filter: saturate(.68) contrast(.9) brightness(.97); }
-.scene-l01 .l01-planeta { filter: saturate(.68) contrast(.9) brightness(.97) drop-shadow(0 0 calc(var(--sh, 874px) * .01) rgba(190, 160, 240, .3)); }
-.scene-l01 .l01-estrellas { opacity: .85; }
-.l01-ritual-orbe, .l01-ritual-nube, .l01-bruma img { filter: saturate(.72) contrast(.92) !important; }
