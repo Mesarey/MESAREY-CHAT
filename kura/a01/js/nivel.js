@@ -1,9 +1,13 @@
 // Nivel de Alaira (L01): medalla bajo el logo de KURA con su número.
 // 51 niveles: Cobre (1–10), Plata (11–20), Oro (21–30), Platino (31–40), Etéreo (41–50)
 // y el nivel máximo, Alma de KURA (51). Arte de la colección «Alaira / Colección de medallas».
-// Al tocar la medalla se abre un panel corto con el nivel, la barra de XP y el siguiente nivel.
+// Al tocar la medalla se abre un panel corto con el nivel, la barra de XP y el siguiente nivel;
+// al tocar la medalla del panel se abre la hoja con los 51 niveles (los que faltan, en gris).
+// Los Etéreos (41–50) y Alma de KURA (51) llevan un aura de partículas 3D (three.js) detrás de la medalla.
 // La XP total se guarda en localStorage (kura.nivel.xp). Por ahora solo se mueve desde el KURA Visor;
 // las actividades (rituales, rachas, compromisos) la sumarán cuando exista el sistema de puntos.
+import { crearAura } from './aura-eterea.js';
+
 const KEY = 'kura.nivel.xp';
 export const NIVELES = 51;
 /** XP para pasar del nivel n al n + 1. */
@@ -21,6 +25,8 @@ export function nivelDe(total) {
 export function setupNivel({ $, t, sfx, motion }) {
   const btn = $('l01-nivel'), medalla = $('l01-nivel-img'), num = $('l01-nivel-num'), pop = $('l01-nivel-pop'), chispas = btn.querySelector('.l01-nivel-chispas');
   const grande = $('l01-nivel-medalla'), nombre = $('l01-nivel-nombre'), barra = $('l01-nivel-barra'), xpTxt = $('l01-nivel-xp'), sig = $('l01-nivel-sig');
+  const hoja = $('niveles-hoja'), lista = $('l01-niveles-lista');
+  const aura = crearAura($('l01-nivel-aura'), { motion });
   const leer = () => { try { return +localStorage.getItem(KEY) || 0; } catch { return 0; } };
   let total = leer();
   /** «Nivel 12 · Plata» o «Alma de KURA». */
@@ -34,6 +40,8 @@ export function setupNivel({ $, t, sfx, motion }) {
     if (!anim) pop.classList.add('sin-trans');
     if (medalla.dataset.n !== String(n)) { medalla.src = img(n); grande.src = img(n); medalla.dataset.n = n; precarga(n); }
     num.textContent = n; btn.classList.toggle('es-alma', tope); pop.classList.toggle('tope', tope);
+    aura.set(n >= 41); $('l01-nivel-aura').classList.toggle('es-alma', tope);
+    if (hoja.open) llenaLista();
     nombre.textContent = titulo(n);
     barra.style.setProperty('--p', (tope ? 1 : xp / max).toFixed(4));
     xpTxt.textContent = tope ? t('l01RangoTope') : t('l01RangoXP').replace('{x}', xp).replace('{m}', max);
@@ -67,7 +75,27 @@ export function setupNivel({ $, t, sfx, motion }) {
   document.addEventListener('click', (e) => { if (pop.classList.contains('open') && !pop.contains(e.target)) abre(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pop.classList.contains('open')) abre(false); });
   // la medalla entra girando cuando se abre el mundo de Alaira
-  document.addEventListener('kura:view', (e) => { if (e.detail === 'l01') gira(btn); });
+  document.addEventListener('kura:view', (e) => { if (e.detail === 'l01') { gira(btn); aura.set(nivelDe(total).n >= 41); } });
+
+  /* ---------- Hoja «Niveles de Alaira»: los 51, los que faltan en gris ---------- */
+  function llenaLista() {
+    const { n: actual } = nivelDe(total);
+    const serie = (desde, hasta, titulo) => {
+      let h = `<h4 class="l01-rangos-serie"><span>${titulo}</span><small>${desde === hasta ? desde : `${desde}–${hasta}`}</small></h4><ul class="l01-rangos-grid${desde === hasta ? ' es-alma' : ''}">`;
+      for (let k = desde; k <= hasta; k++) {
+        const est = k < actual ? 'ok' : k === actual ? 'aqui' : 'bloq';
+        h += `<li class="l01-rango is-${est}"><span class="l01-rango-img"><img src="${img(k)}" alt="" loading="lazy" draggable="false"></span><b>${k}</b>${k === actual ? `<i>${t('l01RangoAqui')}</i>` : ''}</li>`;
+      }
+      return h + '</ul>';
+    };
+    lista.innerHTML = [1, 2, 3, 4, 5].map((s) => serie(s * 10 - 9, s * 10, t(`l01Tier${s}`))).join('') + serie(51, 51, t('l01Nivel51'));
+  }
+  $('l01-nivel-ver').addEventListener('click', (e) => {
+    e.stopPropagation(); abre(false); llenaLista(); sfx?.('tap'); hoja.showModal();
+    requestAnimationFrame(() => lista.querySelector('.is-aqui')?.scrollIntoView({ block: 'center' }));
+  });
+  hoja.addEventListener('click', (e) => { if (e.target === hoja) hoja.close('cancel'); });
+  hoja.addEventListener('close', () => sfx?.('closeLegal'));
 
   /** Suma XP: la barra avanza y, si alcanza, sube de nivel con festejo. */
   const ganar = (x) => {
