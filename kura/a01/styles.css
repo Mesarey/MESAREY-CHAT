@@ -1739,3 +1739,18 @@ html:has(.booting) { overflow: hidden; }
 @keyframes l01-nivel-barre { 0% { background-position: 160% 0; } 55%, 100% { background-position: -60% 0; } }
 @keyframes l01-nivel-punta { 50% { scale: 1.35; opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { .l01-nivel, .l01-nivel *, .l01-nivel::after, .l01-nivel-pop *, .l01-nivel-pop *::before, .l01-nivel-pop *::after, .l01-rangos * { animation: none !important; } }
+
+/* ---------- L01 · Aviso «Afirmación borrada · Deshacer»: entre el saludo y la afirmación, fácil de tocar ---------- */
+.l01-deshacer { position: absolute; left: 50% !important; right: auto !important; bottom: auto !important; top: 0; translate: -50% 0; z-index: 8; display: flex; align-items: center; gap: calc(10 * var(--v));
+  padding: calc(4 * var(--v)) calc(6 * var(--v)) calc(4 * var(--v)) calc(24 * var(--v)); border-radius: 99px; white-space: nowrap;
+  background: linear-gradient(180deg, #2a1c66e6, #170f3ee6); box-shadow: 0 0 0 1px #f3d29a66, 0 calc(6 * var(--v)) calc(20 * var(--v)) #05021480; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font: 500 calc(24 * var(--v)) system-ui, sans-serif; color: #e9defc; }
+.l01-deshacer button { display: inline-flex; align-items: center; gap: calc(8 * var(--v)); min-height: calc(76 * var(--v)); padding: 0 calc(26 * var(--v)); border-radius: 99px; border: 0;
+  background: linear-gradient(180deg, #f8dea8, #e9bf78); color: #2a1a52; font: 700 calc(24 * var(--v)) system-ui, sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 0 calc(14 * var(--v)) #f3d29a77; }
+.l01-deshacer button svg { width: calc(30 * var(--v)); height: calc(30 * var(--v)); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.l01-deshacer button:active { scale: .95; }
+.l01-deshacer[hidden] { display: none !important; }
+.l01-deshacer.is-on { animation: l01-deshacer-in .35s cubic-bezier(.2,.8,.2,1); }
+@keyframes l01-deshacer-in { from { opacity: 0; translate: -50% calc(8 * var(--v)); scale: .94; } }
+.l01-saludo { transition: opacity .3s; }
+.l01-saludo.cede { opacity: 0; }

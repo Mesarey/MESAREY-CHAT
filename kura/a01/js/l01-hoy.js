@@ -70,28 +70,31 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   refill(); nextPhrase(false);
   document.addEventListener('kura:lang', paint);
 
-  phrase.addEventListener('click', () => { if (!cur) { openCats(); return; } sfx('tap'); nextPhrase(); });
+  phrase.addEventListener('click', () => { if (!cur) { openCats(); return; } sfx('frase'); nextPhrase(); });
   saveBtn.addEventListener('click', () => {
     if (!cur) return;
     const on = !saved.has(cur);
     on ? saved.add(cur) : saved.delete(cur); write(K.guardadas, [...saved]);
-    saveBtn.setAttribute('aria-pressed', String(on)); sfx(on ? 'start' : 'toggle');
+    saveBtn.setAttribute('aria-pressed', String(on)); sfx(on ? 'guardar' : 'desguardar');
     if (on) scene.glow();
     toast(t(on ? 'l01Guardada' : 'l01Quitada'));
   });
   $('l01-escuchar').addEventListener('click', () => { sfx('tap'); toast(t('l01VozPronto')); });
   $('l01-ocultar').addEventListener('click', () => {
     if (!cur) return;
-    lastHidden = cur; hidden.add(cur); write(K.ocultas, [...hidden]); sfx('toggle');
+    lastHidden = cur; hidden.add(cur); write(K.ocultas, [...hidden]); sfx('borrar');
     deck = deck.filter((id) => id !== cur); nextPhrase();
-    undo.hidden = false; undo.classList.remove('is-on'); void undo.offsetWidth; undo.classList.add('is-on');
-    clearTimeout(undoTimer); undoTimer = setTimeout(() => { undo.hidden = true; lastHidden = null; }, 4500);
+    // aviso entre el saludo y la afirmación, con «Deshacer» grande para tocarlo
+    undo.hidden = false; undo.classList.remove('is-on');
+    const af = $('l01-afirmacion'); undo.style.setProperty("top", `${af.offsetTop - undo.offsetHeight - 8}px`, "important");
+    void undo.offsetWidth; undo.classList.add('is-on'); $('l01-saludo').classList.add('cede');
+    clearTimeout(undoTimer); undoTimer = setTimeout(() => { undo.hidden = true; lastHidden = null; $('l01-saludo').classList.remove('cede'); }, 6000);
   });
   $('l01-deshacer-btn').addEventListener('click', () => {
     if (!lastHidden) return;
     hidden.delete(lastHidden); write(K.ocultas, [...hidden]); sfx('tap');
     if (cur) deck.unshift(cur);
-    show(lastHidden); lastHidden = null; undo.hidden = true; clearTimeout(undoTimer);
+    show(lastHidden); lastHidden = null; undo.hidden = true; clearTimeout(undoTimer); $('l01-saludo').classList.remove('cede');
   });
 
   /* ---------- Saludo: Alaira sabe tu nombre (el de A07, guardado solo en este dispositivo) ---------- */
