@@ -1657,8 +1657,8 @@ html:has(.booting) { overflow: hidden; }
 .l01-dial.is-auto .l01-dial-perilla { border-style: dashed; }
 
 /* ---------- L01 · Nivel de Alaira: medalla bajo el logo (51 niveles: Cobre, Plata, Oro, Platino, Etéreo y Alma de KURA) ---------- */
-/* Centrada bajo el logo (centro en x = 145u) y separada de él. Solo la medalla y su número: al tocarla se abre el panel. */
-.l01-nivel { position: absolute; z-index: 6; left: calc(145 * var(--u)); top: calc(178 * var(--u) + var(--safe-top)); width: calc(104 * var(--u)); height: calc(104 * var(--u)); margin: 0 0 0 calc(-52 * var(--u)); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; perspective: calc(500 * var(--u)); }
+/* Bajo el logo, un poco a la izquierda (centro en x = 118u) y separada de él. Solo la medalla y su número: al tocarla se abre el panel. */
+.l01-nivel { position: absolute; z-index: 6; left: calc(118 * var(--u)); top: calc(178 * var(--u) + var(--safe-top)); width: calc(104 * var(--u)); height: calc(104 * var(--u)); margin: 0 0 0 calc(-52 * var(--u)); padding: 0; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; perspective: calc(500 * var(--u)); }
 .l01-nivel.es-alma { width: calc(132 * var(--u)); height: calc(150 * var(--u)); margin-left: calc(-66 * var(--u)); top: calc(166 * var(--u) + var(--safe-top)); }
 .l01-nivel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; user-select: none; pointer-events: none;
   filter: drop-shadow(0 calc(3 * var(--u)) calc(7 * var(--u)) #0a0420b0); animation: l01-nivel-flota 5s ease-in-out infinite, l01-nivel-brillo 3.6s ease-in-out infinite; }
@@ -1683,7 +1683,7 @@ html:has(.booting) { overflow: hidden; }
   opacity: 0; translate: 0 calc(-10 * var(--u)); scale: .94; transform-origin: 18% 0; pointer-events: none; transition: opacity .25s, translate .35s cubic-bezier(.2,.8,.2,1), scale .35s cubic-bezier(.2,.8,.2,1); }
 .l01-nivel-pop.open { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
 .l01-nivel.es-alma ~ .l01-nivel-pop { top: calc(342 * var(--u) + var(--safe-top)); }
-.l01-nivel-pop::before { content: ''; position: absolute; left: calc(98 * var(--u)); top: calc(-7 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); rotate: 45deg; background: #2a1c66; box-shadow: -1px -1px 0 #f3d29a59; }
+.l01-nivel-pop::before { content: ''; position: absolute; left: calc(81 * var(--u)); top: calc(-7 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); rotate: 45deg; background: #2a1c66; box-shadow: -1px -1px 0 #f3d29a59; }
 .l01-nivel-medalla { flex: none; width: calc(84 * var(--u)); height: calc(84 * var(--u)); object-fit: contain; filter: drop-shadow(0 0 calc(8 * var(--u)) #c9a2ff77); user-select: none; pointer-events: none; }
 .l01-nivel-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
 .l01-nivel-nombre { font: italic 600 calc(28 * var(--u)) 'Playfair Display', Georgia, serif; line-height: 1.1; color: #fff3e0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1702,7 +1702,7 @@ html:has(.booting) { overflow: hidden; }
 .l01-nivel-pop.tope .l01-nivel-ranura > i { background: linear-gradient(90deg, #c9a2ff, #ffe9b8 50%, #c9a2ff); animation: none; }
 
 /* aura 3D de partículas (three.js) detrás de la medalla: solo Etéreos (41–50) y Alma de KURA (51) */
-.l01-nivel-aura { position: absolute; z-index: 5; left: calc(145 * var(--u)); top: calc(230 * var(--u) + var(--safe-top)); width: calc(300 * var(--u)); height: calc(300 * var(--u));
+.l01-nivel-aura { position: absolute; z-index: 5; left: calc(118 * var(--u)); top: calc(230 * var(--u) + var(--safe-top)); width: calc(300 * var(--u)); height: calc(300 * var(--u));
   margin: calc(-150 * var(--u)) 0 0 calc(-150 * var(--u)); pointer-events: none; opacity: 0; transition: opacity .8s; }
 .l01-nivel-aura.on { opacity: 1; }
 .l01-nivel-aura.es-alma { top: calc(241 * var(--u) + var(--safe-top)); width: calc(360 * var(--u)); height: calc(360 * var(--u)); margin: calc(-180 * var(--u)) 0 0 calc(-180 * var(--u)); }
