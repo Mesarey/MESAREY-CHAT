@@ -14,7 +14,7 @@ import { makeSky, load } from './rig.js';
 import { animoAlaira } from './animo.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=41';
+const V = '?v=42';
 const ESC = {
   camara: [26, 16],
   // Levolution: el mundo cambia con la hora (amanecer, día, hora dorada, noche); cada momento tiene su cielo y su luz sobre Alaira
@@ -88,7 +88,7 @@ export function mountL01({ stage, motion }) {
     sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas, { cometas: true });
     // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
     new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placeLayers(); sky.fit(); }).observe(root);
-    stage.classList.toggle('l01-dia', modo === 'dia'); stage.dataset.luz = modo;
+    stage.classList.toggle('l01-dia', modo === 'dia'); stage.dataset.luz = modo; nubesOrbe(modo);
     setAnimo(animoAlaira());
   }
 
@@ -168,6 +168,12 @@ export function mountL01({ stage, motion }) {
     return ready;
   }
 
+  // las nubes del orbe del Ritual y su bruma (en el HUD) tienen su propia versión para cada luz
+  function nubesOrbe(m) {
+    const v = (f) => (m === 'noche' ? f : f.replace('.webp', `-${m}.webp`)) + V;
+    const n = document.querySelector('.l01-ritual-nube'); if (n) n.src = v('assets/l01/orbe-nube.webp');
+    document.querySelectorAll('.l01-bruma img').forEach((im, i) => { im.src = v(`assets/l01/bruma-${i + 1}.webp`); });
+  }
   // cambio de momento del día sin recargar: cielo, nubes, luz sobre Alaira y párpados se funden al nuevo
   function setModo(m) {
     if (!root || !MODOS.includes(m) || m === modo) return;
@@ -181,6 +187,7 @@ export function mountL01({ stage, motion }) {
       root.querySelector('.l01-frente img').src = src(ESC.frente);
       const [l1, l2] = root.querySelectorAll('.l01-parpado'); l1.src = enLuz(P.medio, m); l2.src = enLuz(P.cerrado, m);
       setAnimo(animo);
+      nubesOrbe(m);
       document.dispatchEvent(new CustomEvent('kura:luz', { detail: m }));
     }).catch(() => {});
   }
