@@ -79,7 +79,8 @@ export const config = {
     // Auditoría de volumen: ajuste en dB por sonido para que todos lleguen al mismo nivel
     // (pico de corto plazo ≈ −24 dBFS medido dentro de la app). Medido con audio._measure(nombre).
     sfxLevels: { tap: 14, focus: 20.5, toggle: 17, error: 18, granted: -10, legal: -7, effects: 2.5, createAccount: -9.3, soundIcon: 4, closeLegal: -6.8, start: 14, starFloat: -1, decline: 3, fireworks: -29, greet: -15.4,
-      guiaAmaya: -2.1, guiaAzara: -11.5, guiaNova: -21.1, guiaOrion: -1.6, transicion: 1.5, entrarMundo: -9.6 },
+      guiaAmaya: -2.1, guiaAzara: -11.5, guiaNova: -21.1, guiaOrion: -1.6, transicion: 1.5, entrarMundo: -9.6,
+      ritual: -8.6, guardar: -7.6, quitar: -9.2, deshacer: -5.9 },  // L01: mismo nivel que los demás (≈ −22 dB)
     // los cuatro sonidos de guía de A11 quedan iguales entre sí y 5 dB por debajo del resto de los efectos
     // fireworks: más bajo que la estrella (≈ −49 dB), como un eco lejano
     // starFloat es un fondo muy sutil (≈ 23 dB por debajo de los demás sonidos), en bucle mientras se ve A06
@@ -102,6 +103,10 @@ export const config = {
       guiaAzara: 'audio/sfx/guia-azara.wav',       // A11: elegir a Azara
       guiaNova: 'audio/sfx/guia-nova.wav',         // A11: elegir a Nova
       guiaOrion: 'audio/sfx/guia-orion.wav',       // A11: elegir a Orion
+      ritual: 'audio/sfx/l01-ritual.wav',          // L01: tocar el orbe del Ritual
+      guardar: 'audio/sfx/l01-guardar.wav',        // L01: guardar la afirmación en favoritos
+      quitar: 'audio/sfx/l01-quitar.wav',          // L01: quitar la afirmación o sacarla de favoritos
+      deshacer: 'audio/sfx/l01-deshacer.wav',      // L01: deshacer al quitar una afirmación
     },
   },
   performance: {

@@ -75,21 +75,21 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     if (!cur) return;
     const on = !saved.has(cur);
     on ? saved.add(cur) : saved.delete(cur); write(K.guardadas, [...saved]);
-    saveBtn.setAttribute('aria-pressed', String(on)); sfx(on ? 'start' : 'toggle');
+    saveBtn.setAttribute('aria-pressed', String(on)); sfx(on ? 'guardar' : 'quitar');
     if (on) scene.glow();
     toast(t(on ? 'l01Guardada' : 'l01Quitada'));
   });
   $('l01-escuchar').addEventListener('click', () => { sfx('tap'); toast(t('l01VozPronto')); });
   $('l01-ocultar').addEventListener('click', () => {
     if (!cur) return;
-    lastHidden = cur; hidden.add(cur); write(K.ocultas, [...hidden]); sfx('toggle');
+    lastHidden = cur; hidden.add(cur); write(K.ocultas, [...hidden]); sfx('quitar');
     deck = deck.filter((id) => id !== cur); nextPhrase();
     undo.hidden = false; undo.classList.remove('is-on'); void undo.offsetWidth; undo.classList.add('is-on');
     clearTimeout(undoTimer); undoTimer = setTimeout(() => { undo.hidden = true; lastHidden = null; }, 4500);
   });
   $('l01-deshacer-btn').addEventListener('click', () => {
     if (!lastHidden) return;
-    hidden.delete(lastHidden); write(K.ocultas, [...hidden]); sfx('tap');
+    hidden.delete(lastHidden); write(K.ocultas, [...hidden]); sfx('deshacer');
     if (cur) deck.unshift(cur);
     show(lastHidden); lastHidden = null; undo.hidden = true; clearTimeout(undoTimer);
   });
@@ -145,7 +145,7 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     if (which === 'mundos') { sfx('decline'); toast(t('l01PassPronto')); return; }
     sfx('start'); scene.glow(); toast(t('l01RitualPronto'));
   });
-  $('cta-l01').addEventListener('click', () => { sfx('tap'); scene.glow(); paintSub(); rd.showModal(); });
+  $('cta-l01').addEventListener('click', () => { sfx('ritual'); scene.glow(); paintSub(); rd.showModal(); });
 
   /* ---------- Carrusel de funciones: se desliza con el dedo, con el mouse (arrastrar) o con la rueda ---------- */
   const rail = document.querySelector('.l01-atajos');
