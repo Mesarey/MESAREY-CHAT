@@ -1521,3 +1521,22 @@ html:has(.booting) { overflow: hidden; }
 .l01-ritual-nube { filter: none !important; }
 .l01-rig { position: absolute; pointer-events: none; }
 .scene-l01.has-rig .l01-alaira-img, .scene-l01.has-rig .l01-parpado { visibility: hidden; }
+/* L01 v19 · aurora encima de los planetas (luz que se suma), sin animación de Alaira, bruma que cruza el orbe */
+.l01-aurora-luz { mix-blend-mode: screen; animation: l01-aurora-respira 10s ease-in-out infinite alternate; }
+@keyframes l01-aurora-respira { from { opacity: .82; transform: translateX(-.4%); } to { opacity: 1; transform: translateX(.4%); } }
+.reduce-motion .l01-aurora-luz { animation: none; }
+.l01-bruma { position: absolute; left: 0; right: 0; top: 72%; height: 18%; overflow: hidden; pointer-events: none;
+  -webkit-mask: linear-gradient(transparent, #000 22%, #000 70%, transparent); mask: linear-gradient(transparent, #000 22%, #000 70%, transparent); }
+.l01-bruma-atras { z-index: 0; } .l01-ritual { z-index: 1; } .l01-bruma-frente { z-index: 2; }
+.l01-bruma img { position: absolute; left: -78%; width: 78%; max-width: none; user-select: none; animation: l01-cruza 46s linear infinite; }
+@keyframes l01-cruza { from { transform: translateX(0); } to { transform: translateX(229%); } }
+.l01-bruma-atras img { opacity: .5; }
+.l01-bruma-atras img:nth-child(1) { top: 30%; animation-duration: 58s; animation-delay: -20s; }
+.l01-bruma-atras img:nth-child(2) { top: 52%; width: 64%; left: -64%; animation-duration: 70s; animation-delay: -52s; animation-name: l01-cruza-2; }
+.l01-bruma-frente img { opacity: .34; }
+.l01-bruma-frente img:nth-child(1) { top: 44%; animation-duration: 42s; animation-delay: -14s; }
+.l01-bruma-frente img:nth-child(2) { top: 24%; width: 58%; left: -58%; opacity: .26; animation-duration: 54s; animation-delay: -38s; animation-name: l01-cruza-2; }
+@keyframes l01-cruza-2 { from { transform: translateX(0); } to { transform: translateX(273%); } }
+.reduce-motion .l01-bruma img { animation-play-state: paused; }
+.l01-aurora-luz { mix-blend-mode: normal; }
+.l01-aurora-capa { mix-blend-mode: screen; }

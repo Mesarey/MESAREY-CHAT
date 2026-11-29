@@ -4,14 +4,13 @@
 //   · cielo: el fondo del diseño (aurora, vía láctea, ciudad-castillo y mar de nubes); la aurora ondula con una máscara
 //     y las estrellas titilan;
 //   · planetas: los dos mundos de KURA y la luna, en su propia capa para que siempre se vean completos en pantallas angostas;
+//   · aurora: su luz en una capa aparte, encima de los planetas (los cruza como en el cielo real) y respira despacio;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
 //     cerrado que se funden) y la estrella de A06 en sus dedos. Todo va en una «caja» del tamaño exacto del fondo en
 //     pantalla (como object-fit: cover), así ojos y estrella quedan en su lugar en cualquier pantalla;
-//   · Alaira se anima en WebGL de forma sutil (cabello, borde de la falda y un vaivén mínimo de la cabeza), a la
-//     resolución real de la pantalla para no perder nitidez;
 //   · nubes del frente que derivan despacio.
 // Sin WebGL o con «Reducir efectos», todo queda quieto.
-import { makeRig, makeSky, load } from './rig.js';
+import { makeSky, load } from './rig.js';
 
 const ESC = {
   camara: [26, 16],
@@ -20,12 +19,11 @@ const ESC = {
   planetas: { src: 'assets/l01/planetas.webp', rect: [1530, 156, 576, 694], d: [0.04, 0.025] },
   // Alaira y sus detalles en proporción del fondo completo (x, y, ancho, alto)
   alaira: { src: 'assets/l01/alaira.webp', rect: [0.14120, 0.08229, 0.73056, 0.43724], d: [0.3, 0.18] },
-  // animación sutil (WebGL, como A12): solo las puntas del cabello, el borde de la falda y un vaivén mínimo de la cabeza;
-  // el torso, la bolsa, los brazos, las manos, la cara y las piernas quedan quietos (mapa de pesos R cabello, G falda, B cabeza).
-  rig: { pesos: 'assets/l01/pesos.png', tex: [1578, 1679], ojos: [0.42808, 0.16778, 0.18346, 0.06951], amp: 1.6 },
   frente: { noche: 'assets/l01/nubes-frente.webp', dia: 'assets/l01/nubes-frente.webp', d: [0.62, 0.36] },
   parpados: { medio: 'assets/l01/parpado-medio.webp', cerrado: 'assets/l01/parpado-cerrado.webp', rect: [0.45394, 0.15565, 0.13403, 0.03039] },
   estrella: { at: [0.6546, 0.1901], ancho: 0.17 },
+  // la luz de la aurora va en su propia capa (se suma con «screen») por encima de los planetas: pasa delante de ellos
+  aurora: 'assets/l01/aurora.webp',
   estrellas: 'data/estrellas-l01.json',
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
@@ -38,7 +36,7 @@ export function modoActual() { return 'noche'; } // por ahora el mundo de Alaira
 
 export function mountL01({ stage, motion }) {
   let root = null, built = false, active = false, raf = 0, ready = null, last = 0;
-  let sky = null, aurora = null, zonas = null, star = null, starReady = null, rig = null, rigReady = null, modo = modoActual();
+  let sky = null, aurora = null, zonas = null, star = null, starReady = null, modo = modoActual();
   const lookN = [0, 0];
   const src = (o) => (modo === 'dia' ? o.dia : o.noche);
 
@@ -52,12 +50,12 @@ export function mountL01({ stage, motion }) {
     root = document.createElement('div');
     root.className = 'scene-l01' + (modo === 'dia' ? ' is-dia' : ''); root.id = 'scene-l01'; root.setAttribute('aria-hidden', 'true');
     root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
-        <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><img class="l01-aurora" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
+        <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
       <div class="a6-layer l01-planetas" style="${depth(ESC.planetas.d)}"><img src="${ESC.planetas.src}" alt="" decoding="async" draggable="false"></div>
+      <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><img class="l01-aurora-luz" src="${ESC.aurora}" alt="" decoding="async" draggable="false"></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
-        <canvas class="l01-rig" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}"></canvas>
         <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
         <i class="l01-estrella2d" style="left:${pct(E.at[0])};top:${pct(E.at[1])}"></i>
         <canvas class="l01-estrella3d" style="left:${pct(sl)};top:${pct(st)};width:${pct(sw)};height:${pct(sh)}"></canvas>
@@ -66,7 +64,7 @@ export function mountL01({ stage, motion }) {
     stage.querySelector('#scene').after(root);
     sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas, { cometas: true });
     // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
-    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placePlanets(); sky.fit(); rig?.fit(); drawRig(performance.now()); }).observe(root);
+    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placePlanets(); sky.fit(); }).observe(root);
     stage.classList.toggle('l01-dia', modo === 'dia');
   }
   // los planetas van donde los pone el fondo (cover), pero sin salirse por la derecha en pantallas angostas
@@ -86,12 +84,6 @@ export function mountL01({ stage, motion }) {
   function prepare() {
     build();
     ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.planetas.src), load(ESC.alaira.src)]).catch(() => {});
-    rigReady ??= Promise.all([load(ESC.alaira.src), load(ESC.rig.pesos), load(ESC.parpados.medio), load(ESC.parpados.cerrado)])
-      .then(([tex, wts, lidH, lidC]) => {
-        const R = ESC.rig;
-        try { rig = makeRig(root.querySelector('.l01-rig'), { tex, wts, lidH, lidC }, { eye: R.ojos, tex: R.tex, amp: R.amp, mip: true }); } catch { rig = null; }
-        if (rig) { root.classList.add('has-rig'); rig.fit(); drawRig(performance.now()); run(); }
-      }).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
@@ -129,20 +121,16 @@ export function mountL01({ stage, motion }) {
     raf = 0;
     if (!active || document.hidden) return;
     const r = motion.reduced;
-    const b = held ?? (r ? 0 : blinkAt(now));
-    if (rig) { if (b > 0 || now - last >= 32) drawRig(now, b); } else setLids(b);
+    setLids(held ?? (r ? 0 : blinkAt(now)));
     if (now - last >= 32) { last = now; if (modo === 'noche') sky?.draw(r ? 0 : now); }
     if (!r) raf = requestAnimationFrame(frame);
   }
-  // Alaira animada: el parpadeo va dentro del mismo dibujo (párpados a medio y cerrados que siguen a la cabeza)
-  let lastB = 0;
-  function drawRig(now, b = lastB) { if (!rig) return; lastB = b; rig.draw(motion.reduced ? 0 : now / 1000, b * 2, motion.reduced ? [0, 0] : lookN); }
   const run = () => { if (!raf && active && !document.hidden) raf = requestAnimationFrame(frame); };
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { star?.stop(); return; }
     setModo(modoActual()); if (active) { if (!motion.reduced) star?.start(); run(); }
   });
-  motion.onChange?.((r) => { if (r) { look([0, 0]); setLids(0); drawRig(0, 0); star?.stop(); star?.renderOnce(); sky?.draw(0); } else { if (active) star?.start(); run(); } });
+  motion.onChange?.((r) => { if (r) { look([0, 0]); setLids(0); star?.stop(); star?.renderOnce(); sky?.draw(0); } else { if (active) star?.start(); run(); } });
 
   function look([x, y]) {
     if (!root) return;
