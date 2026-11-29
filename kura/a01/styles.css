@@ -1541,3 +1541,9 @@ html:has(.booting) { overflow: hidden; }
 .l01-aurora-luz { mix-blend-mode: normal; }
 .l01-aurora-capa { mix-blend-mode: screen; }
 .panel.panel-l01 > .l01-bruma, .l01-bruma * { pointer-events: none !important; }
+/* L01 v20 · bruma solo detrás del orbe y muy lenta; iconos del menú más grandes */
+.l01-bruma-atras img { opacity: .55; }
+.l01-bruma-atras img:nth-child(1) { animation-duration: 150s; animation-delay: -60s; }
+.l01-bruma-atras img:nth-child(2) { animation-duration: 190s; animation-delay: -140s; opacity: .45; }
+.l01-menu svg { width: calc(66 * var(--v)) !important; height: calc(66 * var(--v)) !important; stroke-width: 1.15 !important; }
+.l01-menu .is-on::after { bottom: calc(8 * var(--v)); }

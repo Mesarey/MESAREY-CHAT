@@ -3,8 +3,8 @@
 // Capas 4K (2160×3840, sacadas del diseño aprobado) con paralaje (cursor o giroscopio), de lejos a cerca:
 //   · cielo: el fondo del diseño (aurora, vía láctea, ciudad-castillo y mar de nubes); la aurora ondula con una máscara
 //     y las estrellas titilan;
-//   · planetas: los dos mundos de KURA y la luna, en su propia capa para que siempre se vean completos en pantallas angostas;
-//   · aurora: su luz en una capa aparte, encima de los planetas (los cruza como en el cielo real) y respira despacio;
+//     los dos mundos de KURA y la luna son parte del arte del cielo (más chicos, siempre completos en pantalla);
+//   · aurora: su luz en una capa aparte que se suma encima del cielo, así pasa por delante de los planetas y respira despacio;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
 //     cerrado que se funden) y la estrella de A06 en sus dedos. Todo va en una «caja» del tamaño exacto del fondo en
 //     pantalla (como object-fit: cover), así ojos y estrella quedan en su lugar en cualquier pantalla;
@@ -15,14 +15,12 @@ import { makeSky, load } from './rig.js';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp', dia: 'assets/l01/cielo.webp', d: [0.08, 0.05] },
-  // los planetas en px del fondo 2160×3840 (x, y, ancho, alto)
-  planetas: { src: 'assets/l01/planetas.webp', rect: [1530, 156, 576, 694], d: [0.04, 0.025] },
   // Alaira y sus detalles en proporción del fondo completo (x, y, ancho, alto)
   alaira: { src: 'assets/l01/alaira.webp', rect: [0.14120, 0.08229, 0.73056, 0.43724], d: [0.3, 0.18] },
   frente: { noche: 'assets/l01/nubes-frente.webp', dia: 'assets/l01/nubes-frente.webp', d: [0.62, 0.36] },
   parpados: { medio: 'assets/l01/parpado-medio.webp', cerrado: 'assets/l01/parpado-cerrado.webp', rect: [0.45394, 0.15565, 0.13403, 0.03039] },
   estrella: { at: [0.6546, 0.1901], ancho: 0.17 },
-  // la luz de la aurora va en su propia capa (se suma con «screen») por encima de los planetas: pasa delante de ellos
+  // la luz de la aurora va en su propia capa (se suma con «screen») encima del cielo: pasa por delante de los planetas
   aurora: 'assets/l01/aurora.webp',
   estrellas: 'data/estrellas-l01.json',
 };
@@ -52,7 +50,6 @@ export function mountL01({ stage, motion }) {
     root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
-      <div class="a6-layer l01-planetas" style="${depth(ESC.planetas.d)}"><img src="${ESC.planetas.src}" alt="" decoding="async" draggable="false"></div>
       <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><img class="l01-aurora-luz" src="${ESC.aurora}" alt="" decoding="async" draggable="false"></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
@@ -64,16 +61,12 @@ export function mountL01({ stage, motion }) {
     stage.querySelector('#scene').after(root);
     sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas, { cometas: true });
     // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
-    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placePlanets(); sky.fit(); }).observe(root);
+    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placeLayers(); sky.fit(); }).observe(root);
     stage.classList.toggle('l01-dia', modo === 'dia');
   }
-  // los planetas van donde los pone el fondo (cover), pero sin salirse por la derecha en pantallas angostas
-  function placePlanets() {
-    const W = root.clientWidth, H = root.clientHeight, [x, y, w, h] = ESC.planetas.rect, img = root.querySelector('.l01-planetas img');
-    const k = Math.max(1.06 * W / 2160, 1.04 * H / 3840), ox = -0.03 * W + (1.06 * W - 2160 * k) / 2, oy = -0.02 * H + (1.04 * H - 3840 * k) / 2;
-    const z = Math.min(1, (W / H) / 0.5625 + 0.06), pw = w * k * z, ph = h * k * z; // en pantallas angostas, un poco más chicos
-    const left = Math.min(ox + (x + w / 2) * k - pw / 2, W - pw - W * 0.02), top = oy + y * k + (h * k - ph) * 0.3;
-    Object.assign(img.style, { left: left + 'px', top: top + 'px', width: pw + 'px', height: ph + 'px' });
+  // la caja de Alaira y el lienzo de las estrellas cubren la imagen del fondo igual que object-fit: cover
+  function placeLayers() {
+    const W = root.clientWidth, H = root.clientHeight, k = Math.max(1.06 * W / 2160, 1.04 * H / 3840);
     // las estrellas que titilan (sobre las reales del fondo) y la caja de Alaira cubren la imagen igual que el cover
     const cover = { left: (1.06 * W - 2160 * k) / 2 + 'px', top: (1.04 * H - 3840 * k) / 2 + 'px', width: 2160 * k + 'px', height: 3840 * k + 'px' };
     Object.assign(root.querySelector('.l01-estrellas').style, cover);
@@ -83,7 +76,7 @@ export function mountL01({ stage, motion }) {
   function auroraFor() {}
   function prepare() {
     build();
-    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.planetas.src), load(ESC.alaira.src)]).catch(() => {});
+    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora), load(ESC.alaira.src)]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
