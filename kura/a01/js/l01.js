@@ -1,10 +1,8 @@
 // L01 · Hoy con Alaira (portada del mundo de Alaira; se llega con «Entrar al mundo de Alaira» en A12).
 // Diseño minimalista e inmersivo: Alaira de frente con su ciudad-castillo sobre el mar de nubes y un cielo HD.
 // Capas 4K (2160×3840, sacadas del diseño aprobado) con paralaje (cursor o giroscopio), de lejos a cerca:
-//   · cielo: el fondo del diseño (aurora, vía láctea, ciudad-castillo y mar de nubes); la aurora ondula con una máscara
-//     y las estrellas titilan;
-//     los dos mundos de KURA y la luna son parte del arte del cielo (más chicos, siempre completos en pantalla);
-//   · aurora: su luz en una capa aparte que se suma encima del cielo, así pasa por delante de los planetas y respira despacio;
+//   · cielo: una sola imagen 4K (aurora, vía láctea, ciudad-castillo y mar de nubes) y las estrellas titilan;
+//     los dos mundos de KURA y la luna son parte del mismo arte, con la aurora pintada por delante de ellos;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
 //     cerrado que se funden) y la estrella de A06 en sus dedos. Todo va en una «caja» del tamaño exacto del fondo en
 //     pantalla (como object-fit: cover), así ojos y estrella quedan en su lugar en cualquier pantalla;
@@ -13,7 +11,7 @@
 import { makeSky, load } from './rig.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=22';
+const V = '?v=25';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -22,8 +20,6 @@ const ESC = {
   frente: { noche: 'assets/l01/nubes-frente.webp' + V, dia: 'assets/l01/nubes-frente.webp' + V, d: [0.62, 0.36] },
   parpados: { medio: 'assets/l01/parpado-medio.webp' + V, cerrado: 'assets/l01/parpado-cerrado.webp' + V, rect: [0.45394, 0.15565, 0.13403, 0.03039] },
   estrella: { at: [0.6546, 0.1901], ancho: 0.17 },
-  // la luz de la aurora va en su propia capa (se suma con «screen») encima del cielo: pasa por delante de los planetas
-  aurora: 'assets/l01/aurora.webp' + V,
   estrellas: 'data/estrellas-l01.json' + V,
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
@@ -52,7 +48,6 @@ export function mountL01({ stage, motion }) {
     root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
-      <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><img class="l01-aurora-luz" src="${ESC.aurora}" alt="" decoding="async" draggable="false"></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
         <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
@@ -78,7 +73,7 @@ export function mountL01({ stage, motion }) {
   function auroraFor() {}
   function prepare() {
     build();
-    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora), load(ESC.alaira.src)]).catch(() => {});
+    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.alaira.src)]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
