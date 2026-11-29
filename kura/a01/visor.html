@@ -148,6 +148,13 @@
       <button type="button" data-animo="furiosa" title="Más de un mes sin entrar a KURA">Furiosa</button>
     </div>
     <p class="note">Enojada: cuando rompes tu racha o un compromiso (por ahora, al regresar después de faltar 2 días o más). Furiosa: cuando no entras a KURA en más de un mes.</p>
+    <h2>Nivel de Alaira (L01)</h2>
+    <div class="grid">
+      <button type="button" data-nivel="xp" title="Suma 40 XP: la barra se llena">+ XP</button>
+      <button type="button" data-nivel="subir" title="Completa el nivel y sube con festejo">Subir de nivel</button>
+      <button type="button" data-nivel="reset" title="Vuelve al nivel 1">Reiniciar</button>
+    </div>
+    <p class="note">La medalla bajo el logo muestra el nivel y su barra de XP. Por ahora la XP solo se mueve desde aquí; después la darán los rituales, las rachas y los compromisos.</p>
     <div class="row"><button type="button" id="star3d" title="La estrella de la mano de Alaira, de cerca">★ Estrella 3D de cerca</button></div>
     <div class="row"><button type="button" id="reload">↻ Ver la entrada de nuevo</button></div>
 
@@ -229,6 +236,15 @@
       const l = w.__kura?.l01?.();
       if (l && w.__kura.view() === 'l01' && m) { l.setAnimo(m); return; }
       if (onStar()) openApp('l01'); else if (w.__kura?.view() !== 'l01') w.location.hash = 'l01'; else w.location.reload();
+    }));
+    // Nivel de Alaira: suma XP, sube de nivel o reinicia (abre L01 si no está a la vista)
+    document.querySelectorAll('[data-nivel]').forEach((b) => b.addEventListener('click', () => {
+      const w = app.contentWindow, a = b.dataset.nivel, nv = w.__kura?.nivel?.();
+      const hazlo = (x) => { if (a === 'xp') x.ganar(40); else if (a === 'subir') x.subir(); else x.reset(); };
+      if (nv && w.__kura.view() === 'l01') { hazlo(nv); return; }
+      if (a === 'reset') { try { w.localStorage.removeItem('kura.nivel.xp'); } catch {} }
+      else { try { const v = +w.localStorage.getItem('kura.nivel.xp') || 0; w.localStorage.setItem('kura.nivel.xp', String(v + (a === 'xp' ? 40 : 100))); } catch {} }
+      if (onStar()) openApp('l01'); else w.location.hash = 'l01';
     }));
     $('reload').addEventListener('click', () => openApp('a01'));
     $('star3d').addEventListener('click', () => { app.src = 'estrella.html'; });

@@ -18,6 +18,7 @@ import { mountA11 } from './a11.js';
 import { mountA12 } from './a12.js';
 import { mountL01 } from './l01.js';
 import { setupHoy } from './l01-hoy.js';
+import { setupNivel } from './nivel.js';
 import { GUIAS } from './a11-capas.js';
 import { guidePreview, guideSound } from './a11-guias.js';
 import { makeCombo } from './fecha.js';
@@ -243,7 +244,7 @@ audio.onChange(updateSoundButton);
 updateSoundButton();
 window.__kura = { audio, view: () => view.name, tilt,
   /** Visor: idioma de la app ('es' | 'en'), o null para seguir el del teléfono. */
-  setLang: (l) => { if (l) applyLanguage(l, { manual: true }); else { try { sessionStorage.removeItem('kura.lang'); } catch {} location.reload(); } }, flares: () => stars?.rects?.(), a06: () => a06, a10: () => a10, a11: () => a11, a12: () => a12, l01: () => l01 };
+  setLang: (l) => { if (l) applyLanguage(l, { manual: true }); else { try { sessionStorage.removeItem('kura.lang'); } catch {} location.reload(); } }, flares: () => stars?.rects?.(), a06: () => a06, a10: () => a10, a11: () => a11, a12: () => a12, l01: () => l01, nivel: () => nivel };
 
 /* ---------- Términos y privacidad ---------- */
 const legal = legalDialog({ t, sfx: (n) => audio.sfx(n), lang: currentLang });
@@ -589,6 +590,7 @@ $('cta-a12').addEventListener('click', (e) => { audio.sfx('start'); primaryFx(VI
 }); }
 if (view.name === 'l01') audio.sfx('entrarMundo'); // la app se abre directo en el mundo de Alaira
 const hoy = setupHoy({ $, t, lang: currentLang, toast, sfx: (n) => audio.sfx(n), scene: l01, motion });
+const nivel = setupNivel({ $, t, motion });
 document.querySelectorAll('[data-legal]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); legal.open(a.dataset.legal, { sound: a.closest('.prefs') ? 'effects' : 'legal' }); }));
 
 /* ---------- Preferencias ---------- */
