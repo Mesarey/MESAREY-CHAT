@@ -1,10 +1,11 @@
 // L01 · Hoy con Alaira (portada del mundo de Alaira; se llega con «Entrar al mundo de Alaira» en A12).
 // Diseño minimalista e inmersivo: Alaira de frente con su ciudad-castillo sobre el mar de nubes y un cielo HD.
 // Capas 4K (2160×3840, sacadas del diseño aprobado) con paralaje (cursor o giroscopio), de lejos a cerca:
-//   · cielo: el fondo del diseño (vía láctea, ciudad-castillo y mar de nubes) con los planetas;
+//   · cielo: el fondo del diseño (vía láctea, ciudad-castillo y mar de nubes);
+//   · planetas: los dos mundos de KURA (los mismos de A06, en HD) delante de la aurora;
 //     y las estrellas titilan;
 //     los dos mundos de KURA y la luna son parte del arte del cielo (más chicos, siempre completos en pantalla);
-//   · aurora: su luz en una capa aparte que se suma encima del cielo (pasa por delante de los planetas); sus cortinas ondulan
+//   · aurora: su luz en una capa aparte que se suma encima del cielo, hasta atrás; sus cortinas ondulan
 //     en un lienzo y una onda de luz las recorre;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
 //     cerrado que se funden) y la estrella de A06 en sus dedos. Todo va en una «caja» del tamaño exacto del fondo en
@@ -14,7 +15,7 @@
 import { makeSky, load } from './rig.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=29';
+const V = '?v=30';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -27,6 +28,8 @@ const ESC = {
   aurora: 'assets/l01/aurora.webp' + V,
   // zona del fondo (px de 2160×3840) donde vive la aurora: solo esa parte se anima
   auroraZona: [560, 0, 1260, 720],
+  // los dos planetas de KURA (como en A06), encima de la aurora: la aurora queda hasta atrás. [imagen, centro x, centro y, diámetro] en px del fondo
+  planetas: { d: [0.1, 0.06], items: [['assets/l01/planeta-grande.webp' + V, 1555, 420, 300], ['assets/l01/planeta-pequeno.webp' + V, 1760, 650, 112]] },
   estrellas: 'data/estrellas-l01.json' + V,
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
@@ -56,6 +59,7 @@ export function mountL01({ stage, motion }) {
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
       <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><canvas class="l01-aurora-cv"></canvas></div>
+      <div class="a6-layer l01-capa l01-planetas" style="${depth(ESC.planetas.d)}"><div class="l01-planetas-caja">${ESC.planetas.items.map(([f, x, y, d]) => `<img class="l01-planeta" src="${f}" alt="" decoding="async" draggable="false" style="left:${pct((x - d / 2) / 2160)};top:${pct((y - d / 2) / 3840)};width:${pct(d / 2160)};height:${pct(d / 3840)}">`).join('')}</div></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
         <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
@@ -76,6 +80,7 @@ export function mountL01({ stage, motion }) {
     const cover = { left: (1.06 * W - 2160 * k) / 2 + 'px', top: (1.04 * H - 3840 * k) / 2 + 'px', width: 2160 * k + 'px', height: 3840 * k + 'px' };
     Object.assign(root.querySelector('.l01-estrellas').style, cover);
     Object.assign(root.querySelector('.l01-caja').style, cover);
+    Object.assign(root.querySelector('.l01-planetas-caja').style, cover);
     const [zx, zy, zw, zh] = ESC.auroraZona, ox = (1.06 * W - 2160 * k) / 2, oy = (1.04 * H - 3840 * k) / 2;
     Object.assign(root.querySelector('.l01-aurora-cv').style, { left: ox + zx * k + 'px', top: oy + zy * k + 'px', width: zw * k + 'px', height: zh * k + 'px' });
     aur.fit();

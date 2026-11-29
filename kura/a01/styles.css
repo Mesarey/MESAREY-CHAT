@@ -1566,3 +1566,9 @@ html:has(.booting) { overflow: hidden; }
 .reduce-motion .l01-aurora-brillo { display: none; }
 /* L01 v23 · la aurora se anima en su lienzo (ondas), sin las animaciones CSS de antes */
 .l01-aurora-cv { position: absolute; display: block; pointer-events: none; }
+/* L01 v24 · planetas de A06 (HD) en su capa, encima de la aurora */
+.l01-planetas-caja { position: absolute; }
+.l01-planeta { position: absolute; display: block; max-width: none; user-select: none; }
+.l01-planeta { animation: a6-float 14s ease-in-out infinite alternate; filter: drop-shadow(0 0 calc(var(--sh, 874px) * .012) rgba(200, 160, 255, .45)); }
+.l01-planeta + .l01-planeta { animation-duration: 9s; animation-delay: -4s; }
+.reduce-motion .l01-planeta { animation: none; }
