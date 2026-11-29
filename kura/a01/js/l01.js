@@ -2,7 +2,7 @@
 // Diseño minimalista e inmersivo: Alaira de frente con su ciudad-castillo sobre el mar de nubes y un cielo HD.
 // Capas 4K (2160×3840, sacadas del diseño aprobado) con paralaje (cursor o giroscopio), de lejos a cerca:
 //   · cielo: el fondo del diseño (vía láctea, ciudad-castillo y mar de nubes) y las estrellas que titilan;
-//   · luna: la luna creciente dorada, sola, lejos de la aurora;
+//   · luna: la luna llena lavanda del arte original, más chica, detrás de la aurora y en un hueco que la aurora no cruza;
 //   · aurora: su luz en una capa aparte que se suma encima del cielo; sus cortinas ondulan
 //     en un lienzo y una onda de luz las recorre;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
@@ -13,7 +13,7 @@
 import { makeSky, load } from './rig.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=34';
+const V = '?v=35';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -26,8 +26,8 @@ const ESC = {
   aurora: 'assets/l01/aurora.webp' + V,
   // zona del fondo (px de 2160×3840) donde vive la aurora: solo esa parte se anima
   auroraZona: [560, 0, 1260, 720],
-  // la luna creciente, sola, en un hueco del cielo que la aurora nunca cruza (ni al ondular). [imagen, centro x, centro y, diámetro] en px del fondo
-  planetas: { d: [0.06, 0.035], items: [['assets/l01/luna.webp' + V, 1730, 400, 160]] },
+  // la luna llena lavanda, sola, detrás de la aurora, en un hueco del cielo que la aurora nunca cruza (ni al ondular). [imagen, centro x, centro y, diámetro] en px del fondo
+  planetas: { d: [0.06, 0.035], items: [['assets/l01/luna.webp' + V, 1655, 760, 190]] },
   estrellas: 'data/estrellas-l01.json' + V,
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };

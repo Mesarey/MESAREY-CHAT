@@ -1576,3 +1576,5 @@ html:has(.booting) { overflow: hidden; }
 .l01-planeta { filter: drop-shadow(0 0 calc(var(--sh, 874px) * .008) rgba(150, 140, 230, .28)) !important; }
 /* L01 v27 · solo la luna: brillo cálido suave y flota apenas */
 .l01-planeta { filter: drop-shadow(0 0 calc(var(--sh, 874px) * .012) rgba(255, 214, 150, .4)) !important; animation-duration: 12s; }
+/* L01 v28 · luna llena lavanda: brillo frío y suave */
+.l01-planeta { filter: drop-shadow(0 0 calc(var(--sh, 874px) * .012) rgba(190, 170, 255, .35)) !important; }
