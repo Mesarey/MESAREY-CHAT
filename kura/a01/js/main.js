@@ -266,6 +266,7 @@ function showView(name, { animate = true } = {}) {
   const sceneChange = sceneOf(name) !== sceneOf(prev.name);
   if ((prev.name === 'a09' && name === 'a10') || (prev.name === 'a10' && name === 'a11') || (prev.name === 'a11' && name === 'a12')) audio.sfx('transicion');
   if (name === 'l01') audio.sfx('entrarMundo'); // sonido oficial al entrar al mundo de Alaira // paso de escenario hacia adelante
+  if (name === 'l01') setTimeout(() => document.dispatchEvent(new CustomEvent('kura:view', { detail: name })), 700); // la medalla de nivel entra girando
   const swap = () => {
     prev.el.hidden = true; prev.el.classList.remove('is-active');
     next.el.hidden = false; next.el.classList.add('is-active');
