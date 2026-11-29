@@ -59,7 +59,20 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     phrase.textContent = cur ? text(cur) : (lang() === 'en' ? 'No affirmations left here. Change your categories.' : 'No quedan afirmaciones aquí. Cambia tus categorías.');
     saveBtn.setAttribute('aria-pressed', String(!!cur && saved.has(cur)));
     saveBtn.disabled = !cur; $('l01-ocultar').disabled = !cur;
+    requestAnimationFrame(ajustaFilete);
   }
+  // Si la afirmación es larga (3 líneas), su texto pasa de la caja: la línea separadora baja hasta donde termina.
+  const filete = phrase.parentElement.querySelector('.l01-filete');
+  const cajaTexto = () => { const r = document.createRange(); r.selectNodeContents(phrase); return r.getBoundingClientRect(); };
+  function ajustaFilete() {
+    if (!filete) return;
+    filete.style.removeProperty('top');
+    const tb = cajaTexto(), fr = filete.getBoundingClientRect();
+    if (!tb.height || !fr.height) return;
+    const falta = tb.bottom + 12 - (fr.top + fr.height / 2);
+    if (falta > 0) filete.style.setProperty('top', `${filete.offsetTop + falta}px`, 'important');
+  }
+  addEventListener('resize', () => requestAnimationFrame(ajustaFilete));
   function show(next, animate = true) {
     const go = () => { cur = next; paint(); };
     if (!animate || motion.reduced) { go(); return; }
@@ -86,13 +99,14 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     deck = deck.filter((id) => id !== cur); nextPhrase();
     // aviso entre el saludo y la afirmación, con «Deshacer» grande para tocarlo
     undo.hidden = false; undo.classList.remove('is-on');
-    const af = $('l01-afirmacion'); undo.style.setProperty("top", `${af.offsetTop - undo.offsetHeight - 8}px`, "important");
+    const af = $('l01-afirmacion'), arriba = Math.min(af.offsetTop, af.offsetTop + cajaTexto().top - af.getBoundingClientRect().top);
+    undo.style.setProperty('top', `${arriba - undo.offsetHeight - 8}px`, 'important');
     void undo.offsetWidth; undo.classList.add('is-on'); $('l01-saludo').classList.add('cede');
     clearTimeout(undoTimer); undoTimer = setTimeout(() => { undo.hidden = true; lastHidden = null; $('l01-saludo').classList.remove('cede'); }, 6000);
   });
   $('l01-deshacer-btn').addEventListener('click', () => {
     if (!lastHidden) return;
-    hidden.delete(lastHidden); write(K.ocultas, [...hidden]); sfx('tap');
+    hidden.delete(lastHidden); write(K.ocultas, [...hidden]); sfx('borrar');
     if (cur) deck.unshift(cur);
     show(lastHidden); lastHidden = null; undo.hidden = true; clearTimeout(undoTimer); $('l01-saludo').classList.remove('cede');
   });

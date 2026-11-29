@@ -1751,11 +1751,11 @@ html:has(.booting) { overflow: hidden; }
   font: italic 400 calc(27 * var(--v)) var(--serif); color: #dcd0f4; }
 .l01-deshacer > span::before { content: ''; width: calc(8 * var(--v)); height: calc(8 * var(--v)); border-radius: 50%; background: #c9a2ff; box-shadow: 0 0 calc(10 * var(--v)) #c9a2ff; }
 .l01-deshacer button { position: relative; display: inline-flex; align-items: center; gap: calc(10 * var(--v)); padding: 0 calc(30 * var(--v)) 0 calc(24 * var(--v)); border: 0; border-radius: 0;
-  background: none; color: #f6d79a; font: italic 600 calc(28 * var(--v)) var(--serif); letter-spacing: .01em; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  background: none; color: #fff; font: italic 600 calc(28 * var(--v)) var(--serif); letter-spacing: .01em; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .l01-deshacer button::before { content: ''; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: linear-gradient(transparent, #f3d29a80, transparent); }
-.l01-deshacer button svg { width: calc(30 * var(--v)); height: calc(30 * var(--v)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 calc(6 * var(--v)) #f3d29a88); }
-.l01-deshacer button span { text-shadow: 0 0 calc(12 * var(--v)) #f3d29a66; }
-.l01-deshacer button:active { background: #f3d29a1f; }
+.l01-deshacer button svg { width: calc(30 * var(--v)); height: calc(30 * var(--v)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 calc(4 * var(--v)) #fff) drop-shadow(0 0 calc(10 * var(--v)) #d9c2ff); }
+.l01-deshacer button span { text-shadow: 0 0 calc(4 * var(--v)) #fff, 0 0 calc(12 * var(--v)) #e6d6ff, 0 0 calc(22 * var(--v)) #b98cffaa; }
+.l01-deshacer button:active { background: #ffffff1a; }
 /* línea de tiempo */
 .l01-deshacer::after { content: ''; position: absolute; left: calc(26 * var(--v)); right: calc(26 * var(--v)); bottom: calc(6 * var(--v)); height: 1.5px; border-radius: 2px; transform-origin: left;
   background: linear-gradient(90deg, #c9a2ff00, #f3d29acc 40%, #fff4dc); }
