@@ -104,7 +104,11 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     fitSaludo();
   };
   // el saludo es un globo de diálogo junto a Alaira: al cambiar (ánimo, idioma) aparece de nuevo, como si hablara
-  const fitSaludo = () => { const p = saludo.parentElement; p.classList.remove('is-dice'); void p.offsetWidth; p.classList.add('is-dice'); };
+  const fitSaludo = () => {
+    const p = saludo.parentElement; p.classList.remove('is-dice'); void p.offsetWidth; p.classList.add('is-dice');
+    // si no cabe a lo ancho (nombre largo), se achica
+    p.style.removeProperty('--fit'); const max = p.clientWidth * .78, w = saludo.scrollWidth; if (w > max) p.style.setProperty('--fit', (max / w).toFixed(3));
+  };
   paintSaludo(); document.addEventListener('kura:lang', paintSaludo); document.addEventListener('kura:animo', paintSaludo);
   addEventListener('hashchange', paintSaludo);
 

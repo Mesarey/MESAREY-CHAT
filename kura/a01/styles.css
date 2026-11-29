@@ -1601,3 +1601,15 @@ html:has(.booting) { overflow: hidden; }
 .l01-saludo.l01-globo.is-dice { animation: l01-dice .7s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes l01-dice { from { opacity: 0; scale: .7; translate: calc(14 * var(--v)) calc(8 * var(--v)); } }
 .reduce-motion .l01-saludo.l01-globo.is-dice { animation: none; }
+/* L01 · el saludo va sobre las nubes, a la altura de las piernas de Alaira (sin globo): grande, sin tapar su cara ni su cuerpo */
+.l01-saludo.l01-globo { left: 0 !important; right: 0 !important; top: calc(48.6% - 34 * var(--v)) !important; max-width: none; margin: 0 auto; padding: 0;
+  display: flex; justify-content: center; align-items: center; gap: calc(18 * var(--v)); text-align: center;
+  font-size: calc(58 * var(--v)) !important; line-height: 1.1; border: 0; border-radius: 0; background: none; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; transform-origin: 50% 50%;
+  text-shadow: 0 0 calc(18 * var(--v)) rgba(20, 10, 50, .95), 0 0 calc(5 * var(--v)) rgba(20, 10, 50, .9), 0 0 calc(30 * var(--v)) rgba(170, 130, 255, .45); }
+.l01-saludo.l01-globo > span { white-space: nowrap; }
+.l01-saludo.l01-globo::before, .l01-saludo.l01-globo::after { display: block; content: ''; position: static; width: calc(46 * var(--v)); height: 1px; transform: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 245, 230, .8)); border: 0; }
+.l01-saludo.l01-globo::after { transform: scaleX(-1); }
+@keyframes l01-dice { from { opacity: 0; scale: .92; translate: 0 calc(10 * var(--v)); } }
+.l01-saludo.l01-globo { font-size: calc(58 * var(--v) * var(--fit, 1)) !important; }
