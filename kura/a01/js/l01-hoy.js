@@ -5,6 +5,8 @@
 //   · Categorías: hoja con temas de Alaira (también desde el medallón «Afirmaciones»).
 //   · Orbe «Ritual»: hoja «Elige tu ritual» — Ritual de Alaira (gratis) o Ritual de los mundos (KURA PASS).
 //   · Medallones del jardín y menú inferior: cada uno abre su sección (por ahora avisan que llegan pronto).
+import { GLIFOS, signoDe } from './signos.js';
+
 const AF = {
   gratitud: [
     ['Hoy elijo agradecer lo que ya florece en mí.', 'Today I choose to be grateful for what is already blooming in me.'],
@@ -155,6 +157,25 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   rail.addEventListener('wheel', (e) => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { rail.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
   const edges = () => { const m = rail.scrollWidth - rail.clientWidth; rail.classList.toggle('at-start', rail.scrollLeft < 4); rail.classList.toggle('at-end', rail.scrollLeft > m - 4); };
   rail.addEventListener('scroll', edges, { passive: true }); edges(); addEventListener('resize', edges);
+  // flechas: avanzan una función (o regresan); se apagan en los extremos
+  const arrows = [...document.querySelectorAll('.l01-flecha')];
+  arrows.forEach((f) => f.addEventListener('click', () => {
+    const step = rail.querySelector('.l01-med').getBoundingClientRect().width;
+    rail.scrollBy({ left: +f.dataset.dir * step * 2, behavior: motion.reduced ? 'auto' : 'smooth' }); sfx('tap');
+  }));
+  const paintArrows = () => { arrows[0].disabled = rail.classList.contains('at-start'); arrows[1].disabled = rail.classList.contains('at-end'); };
+  rail.addEventListener('scroll', paintArrows, { passive: true }); addEventListener('resize', paintArrows); paintArrows();
+
+  /* ---------- Horóscopo: el glifo es el signo de la persona (por su fecha de nacimiento de A08) ---------- */
+  const horo = document.querySelector('.l01-med[data-fn=horoscopo]');
+  const paintSigno = () => {
+    let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {}
+    const sg = signoDe(iso);
+    horo.querySelector('svg').innerHTML = GLIFOS[sg ? sg.id : 'generico'];
+    horo.dataset.signo = sg ? sg.id : '';
+    horo.title = sg ? t('l01TuSigno').replace('{s}', lang() === 'en' ? sg.en : sg.es) : '';
+  };
+  paintSigno(); addEventListener('hashchange', paintSigno); document.addEventListener('kura:lang', paintSigno);
 
   /* ---------- Medallones, Aura y menú ---------- */
   document.querySelectorAll('.l01-med').forEach((b) => b.addEventListener('click', () => {
