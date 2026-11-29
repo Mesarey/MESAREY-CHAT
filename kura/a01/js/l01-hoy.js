@@ -7,6 +7,10 @@
 //   · Medallones del jardín y menú inferior: cada uno abre su sección (por ahora avisan que llegan pronto).
 import { GLIFOS, signoDe } from './signos.js';
 
+// Opciones de sonido para comparar en el KURA Visor (localStorage kura.sfx.<evento> = 'A' | 'B' | ...).
+const SFX_DEF = { ritual: '', guardar: 'A', quitar: 'A', horaListo: 'A', frase: 'A' };
+const sfxDe = (ev) => { let v = SFX_DEF[ev]; try { v = localStorage.getItem('kura.sfx.' + ev) ?? v; } catch {} return ev + (v === 'A' && ev === 'ritual' ? '' : v); };
+
 const AF = {
   gratitud: [
     ['Hoy elijo agradecer lo que ya florece en mí.', 'Today I choose to be grateful for what is already blooming in me.'],
@@ -70,19 +74,19 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   refill(); nextPhrase(false);
   document.addEventListener('kura:lang', paint);
 
-  phrase.addEventListener('click', () => { if (!cur) { openCats(); return; } sfx('tap'); nextPhrase(); });
+  phrase.addEventListener('click', () => { if (!cur) { openCats(); return; } sfx(sfxDe('frase')); nextPhrase(); });
   saveBtn.addEventListener('click', () => {
     if (!cur) return;
     const on = !saved.has(cur);
     on ? saved.add(cur) : saved.delete(cur); write(K.guardadas, [...saved]);
-    saveBtn.setAttribute('aria-pressed', String(on)); sfx(on ? 'guardar' : 'quitar');
+    saveBtn.setAttribute('aria-pressed', String(on)); sfx(sfxDe(on ? 'guardar' : 'quitar'));
     if (on) scene.glow();
     toast(t(on ? 'l01Guardada' : 'l01Quitada'));
   });
   $('l01-escuchar').addEventListener('click', () => { sfx('tap'); toast(t('l01VozPronto')); });
   $('l01-ocultar').addEventListener('click', () => {
     if (!cur) return;
-    lastHidden = cur; hidden.add(cur); write(K.ocultas, [...hidden]); sfx('quitar');
+    lastHidden = cur; hidden.add(cur); write(K.ocultas, [...hidden]); sfx(sfxDe('quitar'));
     deck = deck.filter((id) => id !== cur); nextPhrase();
     undo.hidden = false; undo.classList.remove('is-on'); void undo.offsetWidth; undo.classList.add('is-on');
     clearTimeout(undoTimer); undoTimer = setTimeout(() => { undo.hidden = true; lastHidden = null; }, 4500);
@@ -145,7 +149,7 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     if (which === 'mundos') { sfx('decline'); toast(t('l01PassPronto')); return; }
     sfx('start'); scene.glow(); toast(t('l01RitualPronto'));
   });
-  $('cta-l01').addEventListener('click', () => { sfx('ritual'); scene.glow(); paintSub(); rd.showModal(); });
+  $('cta-l01').addEventListener('click', () => { sfx(sfxDe('ritual')); scene.glow(); paintSub(); rd.showModal(); });
 
   /* ---------- Carrusel de funciones: se desliza con el dedo, con el mouse (arrastrar) o con la rueda ---------- */
   const rail = document.querySelector('.l01-atajos');
@@ -251,7 +255,7 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     }
     const v = sel === 'auto' ? 'auto' : nearest(ang).id;
     try { if (v === 'auto') localStorage.removeItem('kura.levolution'); else localStorage.setItem('kura.levolution', v); } catch {}
-    sfx('closeLegal'); scene.setModo?.(scene.modoReal?.());
+    sfx(sfxDe('horaListo')); scene.setModo?.(scene.modoReal?.());
     toast(v === 'auto' ? t('l01HoraAutoToast') : t('l01HoraFija').replace('{m}', t(MOM.find((m) => m.id === v).k)));
   });
 
