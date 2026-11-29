@@ -2,9 +2,8 @@
 // Diseño minimalista e inmersivo: Alaira de frente con su ciudad-castillo sobre el mar de nubes y un cielo HD.
 // Capas 4K (2160×3840, sacadas del diseño aprobado) con paralaje (cursor o giroscopio), de lejos a cerca:
 //   · cielo: el fondo del diseño (vía láctea, ciudad-castillo y mar de nubes);
-//   · planetas: los dos mundos de KURA (diseño de A06 con la luz de este cielo), detrás de la aurora;
+//   · luna: la luna creciente dorada, sola, lejos de la aurora;
 //     y las estrellas titilan;
-//     los dos mundos de KURA y la luna son parte del arte del cielo (más chicos, siempre completos en pantalla);
 //   · aurora: su luz en una capa aparte que se suma encima del cielo y de los planetas; sus cortinas ondulan
 //     en un lienzo y una onda de luz las recorre;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
@@ -15,7 +14,7 @@
 import { makeSky, load } from './rig.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=33';
+const V = '?v=34';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -28,8 +27,8 @@ const ESC = {
   aurora: 'assets/l01/aurora.webp' + V,
   // zona del fondo (px de 2160×3840) donde vive la aurora: solo esa parte se anima
   auroraZona: [560, 0, 1260, 720],
-  // los dos planetas de KURA (diseño de A06 con la luz y la bruma de este cielo), DETRÁS de la aurora: la aurora los cruza por delante. [imagen, centro x, centro y, diámetro] en px del fondo
-  planetas: { d: [0.06, 0.035], items: [['assets/l01/planeta-grande.webp' + V, 1520, 285, 260], ['assets/l01/planeta-pequeno.webp' + V, 1725, 495, 100]] },
+  // la luna creciente, sola, en un hueco del cielo que la aurora nunca cruza (ni al ondular). [imagen, centro x, centro y, diámetro] en px del fondo
+  planetas: { d: [0.06, 0.035], items: [['assets/l01/luna.webp' + V, 1730, 400, 160]] },
   estrellas: 'data/estrellas-l01.json' + V,
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
