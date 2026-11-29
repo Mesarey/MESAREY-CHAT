@@ -98,9 +98,22 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   const saludo = $('l01-saludo-texto');
   const paintSaludo = () => {
     let n = ''; try { n = (localStorage.getItem('kura.nombre') || '').trim(); } catch {}
-    saludo.textContent = n ? t('l01Hola').replace('{n}', n) : t('l01HolaSolo');
+    // el saludo cambia con el ánimo de Alaira (js/animo.js): normal, enojada o furiosa
+    const a = document.documentElement.dataset.alairaAnimo, k = a === 'enojada' ? 'l01HolaEnojada' : a === 'furiosa' ? 'l01HolaFuriosa' : 'l01Hola';
+    saludo.textContent = n ? t(k).replace('{n}', n) : t(k === 'l01Hola' ? 'l01HolaSolo' : k + 'Solo');
+    fitSaludo();
   };
-  paintSaludo(); document.addEventListener('kura:lang', paintSaludo);
+  // el saludo nunca toca el logo ni el botón de sonido: si no cabe (nombre largo, saludo enojado), se achica
+  const fitSaludo = () => {
+    const p = saludo.parentElement; p.style.removeProperty('--fit');
+    requestAnimationFrame(() => {
+      // espacio libre: del logo al botón de sonido, menos las dos líneas decorativas del saludo
+      const max = p.clientWidth * 0.35, w = saludo.scrollWidth;
+      if (w > max) p.style.setProperty('--fit', (max / w).toFixed(3));
+    });
+  };
+  addEventListener('resize', fitSaludo);
+  paintSaludo(); document.addEventListener('kura:lang', paintSaludo); document.addEventListener('kura:animo', paintSaludo);
   addEventListener('hashchange', paintSaludo);
 
   /* ---------- Hojas (categorías y ritual) ---------- */

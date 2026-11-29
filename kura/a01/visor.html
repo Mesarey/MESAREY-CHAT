@@ -29,6 +29,7 @@
     button:hover, .file:hover { border-color: rgba(240, 218, 255, .5); background: rgba(255, 255, 255, .1); }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .grid button { padding: 0; font-weight: 600; }
+    [data-animo].is-on { outline: 2px solid #f3d29a; }
     .row { display: flex; gap: 8px; margin-top: 8px; }
     .file { display: flex; align-items: center; justify-content: center; margin-top: 8px; position: relative; }
     .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -130,6 +131,14 @@
       <button type="button" data-screen="a12" title="Alaira, tu guía principal">A12</button>
         <button type="button" data-screen="l01" title="Hoy con Alaira (portada de su mundo)">L01</button>
     </div>
+    <h2>Ánimo de Alaira (L01)</h2>
+    <div class="grid">
+      <button type="button" data-animo="" title="Según tus visitas: normal, enojada si faltaste 2 días o más, furiosa si pasó más de un mes">Real</button>
+      <button type="button" data-animo="normal" title="Alaira contenta">Normal</button>
+      <button type="button" data-animo="enojada" title="Rompiste tu racha o un compromiso">Enojada</button>
+      <button type="button" data-animo="furiosa" title="Más de un mes sin entrar a KURA">Furiosa</button>
+    </div>
+    <p class="note">Enojada: cuando rompes tu racha o un compromiso (por ahora, al regresar después de faltar 2 días o más). Furiosa: cuando no entras a KURA en más de un mes.</p>
     <div class="row"><button type="button" id="star3d" title="La estrella de la mano de Alaira, de cerca">★ Estrella 3D de cerca</button></div>
     <div class="row"><button type="button" id="reload">↻ Ver la entrada de nuevo</button></div>
 
@@ -201,6 +210,15 @@
       const w = app.contentWindow, m = b.dataset.levo;
       try { if (m === 'auto') w.localStorage.removeItem('kura.levolution'); else w.localStorage.setItem('kura.levolution', m); } catch {}
       const l = w.__kura?.l01?.(); if (l) l.setModo(m === 'auto' ? (new Date().getHours() >= 6 && new Date().getHours() < 19 ? 'dia' : 'noche') : m);
+    }));
+    // Ánimo de Alaira: lo fija en la app (o vuelve al real) y abre L01 para verlo
+    document.querySelectorAll('[data-animo]').forEach((b) => b.addEventListener('click', () => {
+      const w = app.contentWindow, m = b.dataset.animo;
+      try { if (m) w.localStorage.setItem('kura.alaira.animo', m); else { w.localStorage.removeItem('kura.alaira.animo'); w.sessionStorage.removeItem('kura.alaira.animoSesion'); } } catch {}
+      document.querySelectorAll('[data-animo]').forEach((x) => x.classList.toggle('is-on', x === b));
+      const l = w.__kura?.l01?.();
+      if (l && w.__kura.view() === 'l01' && m) { l.setAnimo(m); return; }
+      if (onStar()) openApp('l01'); else if (w.__kura?.view() !== 'l01') w.location.hash = 'l01'; else w.location.reload();
     }));
     $('reload').addEventListener('click', () => openApp('a01'));
     $('star3d').addEventListener('click', () => { app.src = 'estrella.html'; });

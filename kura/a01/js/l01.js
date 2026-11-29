@@ -11,9 +11,10 @@
 //   · nubes del frente que derivan despacio.
 // Sin WebGL o con «Reducir efectos», todo queda quieto.
 import { makeSky, load } from './rig.js';
+import { animoAlaira } from './animo.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=36';
+const V = '?v=37';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -29,6 +30,13 @@ const ESC = {
   // la luna llena lavanda, sola, detrás de la aurora, en un hueco del cielo que la aurora nunca cruza (ni al ondular). [imagen, centro x, centro y, diámetro] en px del fondo
   planetas: { d: [0.06, 0.035], items: [['assets/l01/luna.webp' + V, 1700, 725, 184]] },
   estrellas: 'data/estrellas-l01.json' + V,
+  // ánimo de Alaira (js/animo.js): misma pose base, recortada en 4K; cada una con su caja (proporción del fondo) y su estrella.
+  //   normal: parpadea y lleva la estrella 3D; enojada (racha o compromiso roto): brazos cruzados, la estrella 3D sobre la
+  //   de su mano; furiosa (más de un mes sin entrar): manos en la cintura y su estrella roja es parte del dibujo.
+  animos: {
+    enojada: { src: 'assets/l01/alaira-enojada.webp' + V, rect: [0.14583, 0.07943, 0.71667, 0.43984], estrella: { at: [0.6565, 0.2224], ancho: 0.17 } },
+    furiosa: { src: 'assets/l01/alaira-furiosa.webp' + V, rect: [0.1412, 0.08125, 0.73889, 0.43802], estrella: null },
+  },
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
 const box = ([x, y, w, h]) => `left:calc(${x} * var(--v));top:calc(${y} * var(--v));width:calc(${w} * var(--v));height:calc(${h} * var(--v))`;
@@ -40,7 +48,7 @@ export function modoActual() { return 'noche'; } // por ahora el mundo de Alaira
 
 export function mountL01({ stage, motion }) {
   let root = null, built = false, active = false, raf = 0, ready = null, last = 0;
-  let sky = null, aurora = null, zonas = null, star = null, starReady = null, modo = modoActual();
+  let sky = null, aurora = null, zonas = null, star = null, starReady = null, modo = modoActual(), animo = 'normal';
   const lookN = [0, 0];
   const src = (o) => (modo === 'dia' ? o.dia : o.noche);
 
@@ -70,6 +78,27 @@ export function mountL01({ stage, motion }) {
     // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
     new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placeLayers(); sky.fit(); }).observe(root);
     stage.classList.toggle('l01-dia', modo === 'dia');
+    setAnimo(animoAlaira());
+  }
+
+  /* ---------- Ánimo: normal, enojada o furiosa (cambia su imagen, su estrella y el saludo) ---------- */
+  function starBox(E) {
+    const [vx, vy, vw, vh] = STAR.vista, [cx, cy] = STAR.centro;
+    const sw = E.ancho, sh = sw * (9 / 16) * (vh / vw);
+    return { left: pct(E.at[0] - sw * ((cx - vx) / vw)), top: pct(E.at[1] - sh * ((cy - vy) / vh)), width: pct(sw), height: pct(sh) };
+  }
+  function setAnimo(m) {
+    if (!root) return;
+    animo = ESC.animos[m] ? m : 'normal';
+    const a = ESC.animos[animo] || { src: ESC.alaira.src, rect: ESC.alaira.rect, estrella: ESC.estrella };
+    const img = root.querySelector('.l01-alaira-img'), [x, y, w, h] = a.rect;
+    if (!img.src.endsWith(a.src)) img.src = a.src;
+    Object.assign(img.style, { left: pct(x), top: pct(y), width: pct(w), height: pct(h) });
+    if (a.estrella) Object.assign(root.querySelector('.l01-estrella3d').style, starBox(a.estrella));
+    root.classList.remove('animo-normal', 'animo-enojada', 'animo-furiosa'); root.classList.add('animo-' + animo);
+    root.classList.toggle('sin-estrella', !a.estrella);
+    document.documentElement.dataset.alairaAnimo = animo;
+    document.dispatchEvent(new CustomEvent('kura:animo', { detail: animo }));
   }
   // la caja de Alaira y el lienzo de las estrellas cubren la imagen del fondo igual que object-fit: cover
   function placeLayers() {
@@ -118,7 +147,7 @@ export function mountL01({ stage, motion }) {
   function auroraFor() {}
   function prepare() {
     build();
-    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load(ESC.alaira.src), ...ESC.planetas.items.map(([f]) => load(f))]).catch(() => {});
+    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load((ESC.animos[animo] || ESC.alaira).src), ...ESC.planetas.items.map(([f]) => load(f))]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
@@ -181,12 +210,13 @@ export function mountL01({ stage, motion }) {
   stage.addEventListener('pointerdown', (e) => {
     if (!active || e.target.closest('button, a, dialog')) return;
     const r = root.querySelector('.l01-caja').getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-    if (fx > .4 && fx < .64 && fy > .1 && fy < .22) { blinkNext = performance.now(); run(); }
-    else if (Math.hypot(fx - ESC.estrella.at[0], (fy - ESC.estrella.at[1]) * 1.78) < .06) star?.shine();
+    if (animo === 'normal' && fx > .4 && fx < .64 && fy > .1 && fy < .22) { blinkNext = performance.now(); run(); }
+    else { const E = animo === 'normal' ? ESC.estrella : ESC.animos[animo]?.estrella; if (E && Math.hypot(fx - E.at[0], (fy - E.at[1]) * 1.78) < .06) star?.shine(); }
   });
 
   return {
-    prepare, prefetch, look, setModo,
+    prepare, prefetch, look, setModo, setAnimo,
+    get animo() { return animo; },
     get el() { return root; },
     get active() { return active; },
     get animated() { return !!star; },
