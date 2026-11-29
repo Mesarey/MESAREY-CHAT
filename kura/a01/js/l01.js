@@ -13,7 +13,7 @@
 import { makeSky, load } from './rig.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=35';
+const V = '?v=36';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -27,7 +27,7 @@ const ESC = {
   // zona del fondo (px de 2160×3840) donde vive la aurora: solo esa parte se anima
   auroraZona: [560, 0, 1260, 720],
   // la luna llena lavanda, sola, detrás de la aurora, en un hueco del cielo que la aurora nunca cruza (ni al ondular). [imagen, centro x, centro y, diámetro] en px del fondo
-  planetas: { d: [0.06, 0.035], items: [['assets/l01/luna.webp' + V, 1655, 760, 190]] },
+  planetas: { d: [0.06, 0.035], items: [['assets/l01/luna.webp' + V, 1700, 725, 184]] },
   estrellas: 'data/estrellas-l01.json' + V,
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
@@ -56,7 +56,7 @@ export function mountL01({ stage, motion }) {
     root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
-      <div class="a6-layer l01-capa l01-planetas" style="${depth(ESC.planetas.d)}"><div class="l01-planetas-caja">${ESC.planetas.items.map(([f, x, y, d]) => `<img class="l01-planeta" src="${f}" alt="" decoding="async" draggable="false" style="left:${pct((x - d / 2) / 2160)};top:${pct((y - d / 2) / 3840)};width:${pct(d / 2160)};height:${pct(d / 3840)}">`).join('')}</div></div>
+      <div class="a6-layer l01-capa l01-planetas" style="${depth(ESC.planetas.d)}"><div class="l01-planetas-caja">${ESC.planetas.items.map(([f, x, y, d]) => `<img class="l01-planeta" src="${f}" alt="" decoding="sync" draggable="false" style="left:${pct((x - d / 2) / 2160)};top:${pct((y - d / 2) / 3840)};width:${pct(d / 2160)};height:${pct(d / 3840)}">`).join('')}</div></div>
       <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><canvas class="l01-aurora-cv"></canvas></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
@@ -118,7 +118,7 @@ export function mountL01({ stage, motion }) {
   function auroraFor() {}
   function prepare() {
     build();
-    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load(ESC.alaira.src)]).catch(() => {});
+    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load(ESC.alaira.src), ...ESC.planetas.items.map(([f]) => load(f))]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })

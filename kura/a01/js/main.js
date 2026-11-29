@@ -581,7 +581,7 @@ guiasEl.addEventListener('click', (e) => {
 });
 $('cta-a11').addEventListener('click', (e) => { audio.sfx('start'); primaryFx(VIEWS.a11, e); a11.sparkle(20); try { localStorage.removeItem('kura.tourInicio'); } catch {} toast(t('a11Soon')); });
 $('skip-a11').addEventListener('click', () => { audio.sfx('tap'); a12.prepare(); go('a12'); }); // «Saltar» presenta a Alaira (A12); el tour queda para el final
-$('cta-a12').addEventListener('click', (e) => { audio.sfx('start'); primaryFx(VIEWS.a12, e); l01.prepare(); setTimeout(() => go('l01'), 420); }); // entra al mundo de Alaira (L01)
+$('cta-a12').addEventListener('click', (e) => { audio.sfx('start'); primaryFx(VIEWS.a12, e); const wait = (ms) => new Promise((r) => setTimeout(r, ms)); Promise.all([wait(420), Promise.race([l01.prepare(), wait(2500)])]).then(() => go('l01')); }); // entra al mundo de Alaira (L01) cuando sus imágenes ya cargaron: todo aparece a la vez
 // Volver a la app (estaba en segundo plano o se cerró y se reabrió) estando en el mundo de Alaira: suena su entrada.
 { let hiddenAt = 0; document.addEventListener('visibilitychange', () => {
   if (document.hidden) { hiddenAt = performance.now(); return; }
