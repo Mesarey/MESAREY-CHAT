@@ -72,7 +72,7 @@ export async function createStar3D({ canvas, motion, centro: [sx, sy], vista: [v
   dustGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(DUST * 3), 3));
   dustGeo.setAttribute('aSeed', new THREE.Float32BufferAttribute(seeds, 4));
   const dust = new THREE.Points(dustGeo, new THREE.ShaderMaterial({
-    uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uC: { value: new THREE.Vector2(sx, sy) }, uGlow: { value: 1 }, uS: { value: S } },
+    uniforms: { uTime: { value: 0 }, uScale: { value: 1 }, uC: { value: new THREE.Vector2(sx, sy) }, uGlow: { value: 1 }, uS: { value: S }, uTint: { value: new THREE.Vector3(1, 1, 1) } },
     vertexShader: /* glsl */`
       attribute vec4 aSeed; // fase, vida (s), tamaño (px), tipo
       uniform float uTime, uScale, uS; uniform vec2 uC;
@@ -93,12 +93,12 @@ export async function createStar3D({ canvas, motion, centro: [sx, sy], vista: [v
         gl_Position = projectionMatrix * modelViewMatrix * vec4(p.x, -p.y, 0., 1.);
       }`,
     fragmentShader: /* glsl */`
-      uniform float uGlow; varying float vA; varying float vHot;
+      uniform float uGlow; uniform vec3 uTint; varying float vA; varying float vHot;
       void main() {
         vec2 q = gl_PointCoord - .5; float d = length(q) * 2.;
         float core = exp(-d * d * 9.), halo = exp(-d * d * 2.6) * .45;
         float rays = vHot * (exp(-abs(q.x) * 40.) + exp(-abs(q.y) * 40.)) * (1. - d) * .5; // destello en cruz
-        vec3 c = mix(vec3(1., .66, .28), vec3(1., .95, .82), core);
+        vec3 c = mix(vec3(1., .66, .28), vec3(1., .95, .82), core) * uTint;
         gl_FragColor = vec4(c, min((core + halo + rays) * vA * uGlow, 1.));
       }`,
     transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
@@ -124,7 +124,7 @@ export async function createStar3D({ canvas, motion, centro: [sx, sy], vista: [v
     if (!o.isMesh) return;
     o.renderOrder = 25;
     const mt = o.material;
-    if (mt && !seen.has(mt)) { seen.add(mt); mt.envMapIntensity = .8; mt.emissiveIntensity *= 1.6; mt.transparent = true; }
+    if (mt && !seen.has(mt)) { seen.add(mt); mt.envMapIntensity = .8; mt.emissiveIntensity *= 1.6; mt.transparent = true; mt.userData.base = { c: mt.color?.clone(), e: mt.emissive?.clone() }; }
   });
   const star = new THREE.Group(); star.position.set(sx, -sy, 0); star.add(holder); scene.add(star);
 
@@ -182,6 +182,22 @@ export async function createStar3D({ canvas, motion, centro: [sx, sy], vista: [v
     renderOnce() { tick(performance.now()); },
     /** Toque sobre la estrella: brilla un instante. */
     shine() { pulse = 1; },
+    /** Muestra u oculta el reflejo dorado en la palma (sin mano debajo, no se dibuja). */
+    setPalma(v) { palm.visible = !!v; },
+    /** Tiñe toda la estrella (modelo, brillos, órbita y polvo); null la regresa a su oro. Ej.: [1, .22, .2] roja. */
+    setTinte(t) {
+      const k = t || [1, 1, 1];
+      dust.material.uniforms.uTint.value.set(...k);
+      for (const o of [halo, flare, core, glint1, glint2, ...sparks.map((x) => x.s)]) o.material.color.setRGB(...k);
+      for (const o of [orbitBack, orbitFront]) o.material.color.setRGB(2.9 * k[0], 2.1 * k[1], 1.1 * k[2]);
+      for (const mt of seen) {
+        const b = mt.userData.base; if (!b) continue;
+        if (b.c) mt.color.setRGB(t ? k[0] : b.c.r, t ? b.c.g * k[1] : b.c.g, t ? b.c.b * k[2] : b.c.b);
+        if (b.e) mt.emissive.setRGB(t ? Math.max(b.e.r, .35) * k[0] : b.e.r, t ? b.e.g * k[1] : b.e.g, t ? b.e.b * k[2] : b.e.b);
+      }
+      key.color.set(t ? 0xff4a3a : 0xffd49a);
+      if (!running) tick(performance.now());
+    },
     get angle() { return holder.rotation.y; },
     dispose() { this.stop(); ro.disconnect(); renderer.dispose(); },
   };

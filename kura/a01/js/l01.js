@@ -14,7 +14,7 @@ import { makeSky, load } from './rig.js';
 import { animoAlaira } from './animo.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=37';
+const V = '?v=38';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -32,12 +32,13 @@ const ESC = {
   estrellas: 'data/estrellas-l01.json' + V,
   // ánimo de Alaira (js/animo.js): misma pose base, recortada en 4K; cada una con su caja (proporción del fondo) y su estrella.
   //   normal: parpadea y lleva la estrella 3D; enojada (racha o compromiso roto): brazos cruzados, la estrella 3D sobre la
-  //   de su mano; furiosa (más de un mes sin entrar): manos en la cintura y su estrella roja es parte del dibujo.
+  //   de su mano; furiosa (más de un mes sin entrar): manos en la cintura y la misma estrella 3D, roja, flotando a su lado.
   animos: {
     enojada: { src: 'assets/l01/alaira-enojada.webp' + V, rect: [0.14583, 0.07943, 0.71667, 0.43984], estrella: { at: [0.6565, 0.2224], ancho: 0.17 } },
-    furiosa: { src: 'assets/l01/alaira-furiosa.webp' + V, rect: [0.1412, 0.08125, 0.73889, 0.43802], estrella: null },
+    furiosa: { src: 'assets/l01/alaira-furiosa.webp' + V, rect: [0.1412, 0.08125, 0.73889, 0.43802], estrella: { at: [0.6727, 0.1961], ancho: 0.26, roja: true } },
   },
 };
+const ROJA = [1, .2, .18]; // tinte de la estrella de Alaira furiosa
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
 const box = ([x, y, w, h]) => `left:calc(${x} * var(--v));top:calc(${y} * var(--v));width:calc(${w} * var(--v));height:calc(${h} * var(--v))`;
 const depth = ([dx, dy]) => `--dx:${dx};--dy:${dy}`;
@@ -97,6 +98,9 @@ export function mountL01({ stage, motion }) {
     if (a.estrella) Object.assign(root.querySelector('.l01-estrella3d').style, starBox(a.estrella));
     root.classList.remove('animo-normal', 'animo-enojada', 'animo-furiosa'); root.classList.add('animo-' + animo);
     root.classList.toggle('sin-estrella', !a.estrella);
+    root.classList.toggle('estrella-roja', !!a.estrella?.roja);
+    star?.setPalma?.(!a.estrella?.roja); // flotando sin mano: sin el reflejo de la palma
+    star?.setTinte?.(a.estrella?.roja ? ROJA : null);
     document.documentElement.dataset.alairaAnimo = animo;
     document.dispatchEvent(new CustomEvent('kura:animo', { detail: animo }));
   }
@@ -150,7 +154,7 @@ export function mountL01({ stage, motion }) {
     ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load((ESC.animos[animo] || ESC.alaira).src), ...ESC.planetas.items.map(([f]) => load(f))]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
-      .then((s) => { star = s; root.classList.add('star-3d'); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
+      .then((s) => { star = s; root.classList.add('star-3d'); s.setPalma?.(!ESC.animos[animo]?.estrella?.roja); s.setTinte?.(ESC.animos[animo]?.estrella?.roja ? ROJA : null); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
       .catch(() => null);
     return ready;
   }
