@@ -1572,3 +1572,5 @@ html:has(.booting) { overflow: hidden; }
 .l01-planeta { animation: a6-float 14s ease-in-out infinite alternate; filter: drop-shadow(0 0 calc(var(--sh, 874px) * .012) rgba(200, 160, 255, .45)); }
 .l01-planeta + .l01-planeta { animation-duration: 9s; animation-delay: -4s; }
 .reduce-motion .l01-planeta { animation: none; }
+/* L01 v26 · planetas detrás de la aurora, con la luz de este cielo: brillo tenue y frío */
+.l01-planeta { filter: drop-shadow(0 0 calc(var(--sh, 874px) * .008) rgba(150, 140, 230, .28)) !important; }

@@ -2,10 +2,10 @@
 // Diseño minimalista e inmersivo: Alaira de frente con su ciudad-castillo sobre el mar de nubes y un cielo HD.
 // Capas 4K (2160×3840, sacadas del diseño aprobado) con paralaje (cursor o giroscopio), de lejos a cerca:
 //   · cielo: el fondo del diseño (vía láctea, ciudad-castillo y mar de nubes);
-//   · planetas: los dos mundos de KURA (los mismos de A06, en HD) delante de la aurora;
+//   · planetas: los dos mundos de KURA (diseño de A06 con la luz de este cielo), detrás de la aurora;
 //     y las estrellas titilan;
 //     los dos mundos de KURA y la luna son parte del arte del cielo (más chicos, siempre completos en pantalla);
-//   · aurora: su luz en una capa aparte que se suma encima del cielo, hasta atrás; sus cortinas ondulan
+//   · aurora: su luz en una capa aparte que se suma encima del cielo y de los planetas; sus cortinas ondulan
 //     en un lienzo y una onda de luz las recorre;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
 //     cerrado que se funden) y la estrella de A06 en sus dedos. Todo va en una «caja» del tamaño exacto del fondo en
@@ -15,7 +15,7 @@
 import { makeSky, load } from './rig.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=30';
+const V = '?v=33';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -28,8 +28,8 @@ const ESC = {
   aurora: 'assets/l01/aurora.webp' + V,
   // zona del fondo (px de 2160×3840) donde vive la aurora: solo esa parte se anima
   auroraZona: [560, 0, 1260, 720],
-  // los dos planetas de KURA (como en A06), encima de la aurora: la aurora queda hasta atrás. [imagen, centro x, centro y, diámetro] en px del fondo
-  planetas: { d: [0.1, 0.06], items: [['assets/l01/planeta-grande.webp' + V, 1555, 420, 300], ['assets/l01/planeta-pequeno.webp' + V, 1760, 650, 112]] },
+  // los dos planetas de KURA (diseño de A06 con la luz y la bruma de este cielo), DETRÁS de la aurora: la aurora los cruza por delante. [imagen, centro x, centro y, diámetro] en px del fondo
+  planetas: { d: [0.06, 0.035], items: [['assets/l01/planeta-grande.webp' + V, 1520, 285, 260], ['assets/l01/planeta-pequeno.webp' + V, 1725, 495, 100]] },
   estrellas: 'data/estrellas-l01.json' + V,
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
@@ -58,8 +58,8 @@ export function mountL01({ stage, motion }) {
     root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
-      <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><canvas class="l01-aurora-cv"></canvas></div>
       <div class="a6-layer l01-capa l01-planetas" style="${depth(ESC.planetas.d)}"><div class="l01-planetas-caja">${ESC.planetas.items.map(([f, x, y, d]) => `<img class="l01-planeta" src="${f}" alt="" decoding="async" draggable="false" style="left:${pct((x - d / 2) / 2160)};top:${pct((y - d / 2) / 3840)};width:${pct(d / 2160)};height:${pct(d / 3840)}">`).join('')}</div></div>
+      <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><canvas class="l01-aurora-cv"></canvas></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
         <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
@@ -103,13 +103,14 @@ export function mountL01({ stage, motion }) {
     }
     function draw(now) {
       if (!off) return;
-      const t = motion.reduced ? 0 : now / 1000, step = Math.max(2, Math.round(Wc / 220)), A = Hc * 0.022;
+      const t = motion.reduced ? 0 : now / 1000, step = Math.max(2, Math.round(Wc / 300)), A = Hc * 0.022;
       g.clearRect(0, 0, Wc, Hc);
       for (let x = 0; x < Wc; x += step) {
         const u = x / Wc;
         const dy = A * (Math.sin(t * 0.55 + u * 7.5) + 0.55 * Math.sin(t * 0.9 - u * 13 + 1.7));
         g.globalAlpha = 0.72 + 0.28 * (0.5 + 0.5 * Math.sin(t * 0.7 - u * 9)) * (0.6 + 0.4 * Math.sin(t * 0.23 + u * 3));
-        g.drawImage(off, x, pad + dy, step + 1, Hc, x, 0, step + 1, Hc);
+        const w = Math.min(step, Wc - x); // franjas que no se enciman: sin rayas
+        g.drawImage(off, x, pad + dy, w, Hc, x, 0, w, Hc);
       }
       g.globalAlpha = 1;
     }
