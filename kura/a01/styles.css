@@ -1547,3 +1547,8 @@ html:has(.booting) { overflow: hidden; }
 .l01-bruma-atras img:nth-child(2) { animation-duration: 190s; animation-delay: -140s; opacity: .45; }
 .l01-menu svg { width: calc(66 * var(--v)) !important; height: calc(66 * var(--v)) !important; stroke-width: 1.15 !important; }
 .l01-menu .is-on::after { bottom: calc(8 * var(--v)); }
+/* L01 v21 · la bruma pasa más abajo, detrás de la base del orbe, casi en la zona del menú (el menú sigue encima de todo) */
+.l01-bruma { top: 80% !important; height: 15% !important;
+  -webkit-mask: linear-gradient(transparent, #000 25%, #000 75%, transparent) !important; mask: linear-gradient(transparent, #000 25%, #000 75%, transparent) !important; }
+.l01-bruma-atras img:nth-child(1) { top: 34% !important; }
+.l01-bruma-atras img:nth-child(2) { top: 52% !important; }
