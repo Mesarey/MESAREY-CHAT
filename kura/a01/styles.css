@@ -1703,8 +1703,7 @@ html:has(.booting) { overflow: hidden; }
 
 /* aura 3D de partículas (three.js) detrás de la medalla: solo Etéreos (41–50) y Alma de KURA (51) */
 .l01-nivel-aura { position: absolute; z-index: 5; left: calc(145 * var(--u)); top: calc(230 * var(--u) + var(--safe-top)); width: calc(300 * var(--u)); height: calc(300 * var(--u));
-  margin: calc(-150 * var(--u)) 0 0 calc(-150 * var(--u)); pointer-events: none; opacity: 0; transition: opacity .8s; mix-blend-mode: screen; }
-.l01-nivel-aura { background: radial-gradient(circle, #a46bff3d 0, #7c4dff1f 22%, transparent 46%); }
+  margin: calc(-150 * var(--u)) 0 0 calc(-150 * var(--u)); pointer-events: none; opacity: 0; transition: opacity .8s; }
 .l01-nivel-aura.on { opacity: 1; }
 .l01-nivel-aura.es-alma { top: calc(241 * var(--u) + var(--safe-top)); width: calc(360 * var(--u)); height: calc(360 * var(--u)); margin: calc(-180 * var(--u)) 0 0 calc(-180 * var(--u)); }
 /* la medalla del panel abre la hoja de niveles */
