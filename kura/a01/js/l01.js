@@ -12,17 +12,19 @@
 // Sin WebGL o con «Reducir efectos», todo queda quieto.
 import { makeSky, load } from './rig.js';
 
+// versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
+const V = '?v=22';
 const ESC = {
   camara: [26, 16],
-  cielo: { noche: 'assets/l01/cielo.webp', dia: 'assets/l01/cielo.webp', d: [0.08, 0.05] },
+  cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
   // Alaira y sus detalles en proporción del fondo completo (x, y, ancho, alto)
-  alaira: { src: 'assets/l01/alaira.webp', rect: [0.14120, 0.08229, 0.73056, 0.43724], d: [0.3, 0.18] },
-  frente: { noche: 'assets/l01/nubes-frente.webp', dia: 'assets/l01/nubes-frente.webp', d: [0.62, 0.36] },
-  parpados: { medio: 'assets/l01/parpado-medio.webp', cerrado: 'assets/l01/parpado-cerrado.webp', rect: [0.45394, 0.15565, 0.13403, 0.03039] },
+  alaira: { src: 'assets/l01/alaira.webp' + V, rect: [0.14120, 0.08229, 0.73056, 0.43724], d: [0.3, 0.18] },
+  frente: { noche: 'assets/l01/nubes-frente.webp' + V, dia: 'assets/l01/nubes-frente.webp' + V, d: [0.62, 0.36] },
+  parpados: { medio: 'assets/l01/parpado-medio.webp' + V, cerrado: 'assets/l01/parpado-cerrado.webp' + V, rect: [0.45394, 0.15565, 0.13403, 0.03039] },
   estrella: { at: [0.6546, 0.1901], ancho: 0.17 },
   // la luz de la aurora va en su propia capa (se suma con «screen») encima del cielo: pasa por delante de los planetas
-  aurora: 'assets/l01/aurora.webp',
-  estrellas: 'data/estrellas-l01.json',
+  aurora: 'assets/l01/aurora.webp' + V,
+  estrellas: 'data/estrellas-l01.json' + V,
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
 const box = ([x, y, w, h]) => `left:calc(${x} * var(--v));top:calc(${y} * var(--v));width:calc(${w} * var(--v));height:calc(${h} * var(--v))`;
