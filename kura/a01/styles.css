@@ -1540,3 +1540,4 @@ html:has(.booting) { overflow: hidden; }
 .reduce-motion .l01-bruma img { animation-play-state: paused; }
 .l01-aurora-luz { mix-blend-mode: normal; }
 .l01-aurora-capa { mix-blend-mode: screen; }
+.panel.panel-l01 > .l01-bruma, .l01-bruma * { pointer-events: none !important; }
