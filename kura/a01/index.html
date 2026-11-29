@@ -406,10 +406,17 @@
           <span class="l01-nivel-chispas" aria-hidden="true"></span>
         </button>
         <div class="l01-nivel-pop" id="l01-nivel-pop" role="dialog" aria-labelledby="l01-nivel-nombre">
-          <div class="l01-nivel-t"><b id="l01-nivel-nombre"></b><span id="l01-nivel-sub"></span></div>
-          <div class="l01-nivel-ranura"><i id="l01-nivel-barra"></i></div>
-          <div class="l01-nivel-xp" id="l01-nivel-xp"></div>
-          <div class="l01-nivel-sig" id="l01-nivel-sig"><span data-i18n="l01RangoSig">Siguiente</span><img alt=""><b></b></div>
+          <img class="l01-nivel-marco" src="assets/l01/rango-panel.webp" alt="" draggable="false">
+          <span class="l01-nivel-polvo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <img class="l01-nivel-medalla" id="l01-nivel-medalla" alt="" draggable="false">
+          <div class="l01-nivel-info">
+            <span class="l01-nivel-rango" id="l01-nivel-sub">Rango 1</span>
+            <b class="l01-nivel-nombre" id="l01-nivel-nombre"></b>
+            <span class="l01-nivel-sig" id="l01-nivel-sig"><span data-i18n="l01RangoSig">Siguiente</span> <img alt=""> <b></b></span>
+          </div>
+          <button class="l01-nivel-ver" id="l01-nivel-ver" type="button"><span data-i18n="l01RangoVer">Ver rangos</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <span class="l01-nivel-xp" id="l01-nivel-xp"></span>
+          <span class="l01-nivel-ranura"><i id="l01-nivel-barra"><s></s></i></span>
         </div>
         <p class="l01-saludo l01-globo" id="l01-saludo" aria-live="polite"><span id="l01-saludo-texto">Hola</span></p>
         <button class="l01-aura" id="l01-aura" type="button" hidden></button>
@@ -532,6 +539,15 @@
       </form>
     </dialog>
     <!-- L01 · Categorías de afirmaciones de Alaira -->
+    <dialog class="l01-hoja l01-rangos" id="rangos-hoja" aria-labelledby="rangos-hoja-titulo">
+      <form method="dialog" class="l01-hoja-card">
+        <i class="l01-hoja-asa" aria-hidden="true"></i>
+        <button class="l01-rangos-x" value="cancel" data-i18n-attr="aria-label:l01Cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <h3 class="l01-hoja-titulo" id="rangos-hoja-titulo"><span aria-hidden="true">✦</span> <span data-i18n="l01RangosTitulo">Rangos de Alaira</span> <span aria-hidden="true">✦</span></h3>
+        <p class="l01-hoja-sub" data-i18n="l01RangosSub">Cada ritual, racha y compromiso cumplido te da XP. Al llenar la barra subes de rango y desbloqueas su medalla.</p>
+        <div class="l01-rangos-lista" id="l01-rangos-lista"></div>
+      </form>
+    </dialog>
     <dialog class="l01-hoja" id="hora-hoja" aria-labelledby="hora-hoja-titulo">
       <form method="dialog" class="l01-hoja-card">
         <i class="l01-hoja-asa" aria-hidden="true"></i>
