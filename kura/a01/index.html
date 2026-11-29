@@ -527,13 +527,18 @@
         <i class="l01-hoja-asa" aria-hidden="true"></i>
         <h3 class="l01-hoja-titulo" id="hora-hoja-titulo"><span aria-hidden="true">✦</span> <span data-i18n="l01HoraTitulo">Hora del mundo</span> <span aria-hidden="true">✦</span></h3>
         <p class="l01-hoja-sub" data-i18n="l01HoraSub">En automático, el mundo de Alaira sigue la hora de tu teléfono. También puedes dejar fijo tu momento favorito.</p>
-        <div class="l01-chips l01-horas" id="l01-horas">
-          <label><input type="radio" name="hora" value="auto"><span data-i18n="l01HoraAuto">Automático</span></label>
-          <label><input type="radio" name="hora" value="amanecer"><span data-i18n="l01HoraAmanecer">Amanecer</span></label>
-          <label><input type="radio" name="hora" value="dia"><span data-i18n="l01HoraDia">Día</span></label>
-          <label><input type="radio" name="hora" value="atardecer"><span data-i18n="l01HoraDorada">Hora dorada</span></label>
-          <label><input type="radio" name="hora" value="noche"><span data-i18n="l01HoraNoche">Noche</span></label>
+        <div class="l01-dial" id="l01-dial">
+          <svg class="l01-dial-svg" viewBox="0 0 320 178" aria-hidden="true">
+            <defs><linearGradient id="l01-dial-arco" x1="0" x2="1"><stop offset="0" stop-color="#ffb3c7"/><stop offset=".38" stop-color="#cfe6ff"/><stop offset=".68" stop-color="#ffc56b"/><stop offset="1" stop-color="#8f7cff"/></linearGradient></defs>
+            <path class="l01-dial-base" d="M30 160 A130 130 0 0 1 290 160"/>
+            <path class="l01-dial-luz" d="M30 160 A130 130 0 0 1 290 160"/>
+            <line class="l01-dial-horizonte" x1="12" y1="160" x2="308" y2="160"/>
+            <g class="l01-dial-marcas"></g>
+          </svg>
+          <div class="l01-dial-perilla" id="l01-dial-perilla" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="3" data-i18n-attr="aria-label:l01HoraTitulo"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></div>
+          <div class="l01-dial-centro"><span class="l01-dial-nombre" id="l01-dial-nombre"></span><span class="l01-dial-rango" id="l01-dial-rango"></span></div>
         </div>
+        <button class="l01-dial-auto" id="l01-dial-auto" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4.5v4h-4"/></svg><span data-i18n="l01HoraAuto">Automático</span></button>
         <button class="l01-hoja-cta" value="ok" data-i18n="l01Listo">Listo</button>
       </form>
     </dialog>

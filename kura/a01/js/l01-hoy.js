@@ -186,18 +186,73 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   };
   paintSigno(); addEventListener('hashchange', paintSigno); document.addEventListener('kura:lang', paintSigno);
 
-  /* ---------- Hora del mundo: automático (hora del teléfono) o un momento fijo (kura.levolution) ---------- */
-  const hd = sheet('hora-hoja'), horas = [...$('l01-horas').querySelectorAll('input')];
-  const NOMBRE = { amanecer: 'l01HoraAmanecer', dia: 'l01HoraDia', atardecer: 'l01HoraDorada', noche: 'l01HoraNoche' };
-  const horaFija = () => { try { const v = localStorage.getItem('kura.levolution'); return NOMBRE[v] ? v : 'auto'; } catch { return 'auto'; } };
-  function openHora() { const f = horaFija(); horas.forEach((h) => { h.checked = h.value === f; }); sfx('tap'); hd.showModal(); }
-  $('l01-horas').addEventListener('change', () => sfx('tap'));
+  /* ---------- Hora del mundo: selector de medio círculo (el recorrido del sol) que se arrastra con el dedo ----------
+     Amanecer a la izquierda (horizonte), día arriba, hora dorada a la derecha y noche al ocultarse. Al soltar se acomoda en
+     el momento más cercano y el mundo lo muestra al instante; «Automático» vuelve a seguir la hora del teléfono. */
+  const hd = sheet('hora-hoja');
+  const MOM = [
+    { id: 'amanecer', k: 'l01HoraAmanecer', a: 180, ico: '<path d="M4 17h16M7 17a5 5 0 0 1 10 0M12 7.5V10M6.3 10.3l1.6 1.6M17.7 10.3l-1.6 1.6"/>' },
+    { id: 'dia', k: 'l01HoraDia', a: 120, ico: '<circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18"/>' },
+    { id: 'atardecer', k: 'l01HoraDorada', a: 60, ico: '<path d="M4 16h16M6.5 16a5.5 5.5 0 0 1 11 0M12 6v2.5M5.8 9.8l1.5 1.5M18.2 9.8l-1.5 1.5M8 19.5h8"/>' },
+    { id: 'noche', k: 'l01HoraNoche', a: 0, ico: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/>' },
+  ];
+  const CX = 160, CY = 160, R = 130;
+  const dial = $('l01-dial'), knob = $('l01-dial-perilla'), autoBtn = $('l01-dial-auto');
+  const pos = (a) => [CX + R * Math.cos(a * Math.PI / 180), CY - R * Math.sin(a * Math.PI / 180)];
+  dial.querySelector('.l01-dial-marcas').innerHTML = MOM.map((m) => { const [x, y] = pos(m.a); return `<circle class="l01-dial-punto" data-id="${m.id}" cx="${x}" cy="${y}" r="5"/>`; }).join('');
+  const horaFija = () => { try { const v = localStorage.getItem('kura.levolution'); return MOM.some((m) => m.id === v) ? v : 'auto'; } catch { return 'auto'; } };
+  let sel = 'auto', ang = 120, prev = null;
+  const nearest = (a) => MOM.reduce((b, m) => (Math.abs(m.a - a) < Math.abs(b.a - a) ? m : b));
+  function pintaDial(a, live) {
+    ang = Math.max(0, Math.min(180, a));
+    const [x, y] = pos(ang), w = dial.clientWidth / 320;
+    knob.style.left = x * w + 'px'; knob.style.top = y * w + 'px';
+    const m = nearest(ang); knob.querySelector('svg').innerHTML = m.ico;
+    $('l01-dial-nombre').textContent = t(m.k);
+    $('l01-dial-rango').textContent = sel === 'auto' ? t('l01HoraAutoSub') : t('l01HoraR_' + m.id);
+    dial.querySelectorAll('.l01-dial-punto').forEach((p) => p.classList.toggle('is-on', p.dataset.id === m.id));
+    dial.style.setProperty('--p', ((180 - ang) / 180).toFixed(3));
+    knob.setAttribute('aria-valuenow', MOM.indexOf(m)); knob.setAttribute('aria-valuetext', t(m.k));
+    if (live && m.id !== prev) { prev = m.id; navigator.vibrate?.(8); sfx('tap'); scene.setModo?.(m.id); }
+  }
+  function choose(id) {
+    sel = id; autoBtn.setAttribute('aria-pressed', String(id === 'auto')); dial.classList.toggle('is-auto', id === 'auto');
+    const m = MOM.find((x) => x.id === (id === 'auto' ? scene.modoReal?.() : id)) || MOM[1];
+    prev = m.id; pintaDial(m.a, false); scene.setModo?.(m.id);
+  }
+  function openHora() {
+    hd.showModal();
+    const f = horaFija();
+    // en automático la perilla muestra la hora real del teléfono
+    try { localStorage.removeItem('kura.levolution'); } catch {}
+    const real = scene.modoReal?.() || 'noche';
+    try { if (f !== 'auto') localStorage.setItem('kura.levolution', f); } catch {}
+    sel = f; autoBtn.setAttribute('aria-pressed', String(f === 'auto')); dial.classList.toggle('is-auto', f === 'auto');
+    const m = MOM.find((x) => x.id === (f === 'auto' ? real : f)); prev = m.id;
+    requestAnimationFrame(() => pintaDial(m.a, false)); sfx('tap');
+    hd.dataset.antes = f;
+  }
+  // arrastrar la perilla (o tocar el arco) con el dedo o el mouse
+  let girando = false;
+  const angleAt = (e) => { const r = dial.getBoundingClientRect(), w = r.width / 320; const dx = e.clientX - (r.left + CX * w), dy = (r.top + CY * w) - e.clientY; return Math.atan2(Math.max(dy, 0), dx) * 180 / Math.PI; };
+  dial.addEventListener('pointerdown', (e) => { girando = true; dial.setPointerCapture(e.pointerId); dial.classList.add('is-drag'); sel = 'fijo'; autoBtn.setAttribute('aria-pressed', 'false'); dial.classList.remove('is-auto'); pintaDial(angleAt(e), true); });
+  dial.addEventListener('pointermove', (e) => { if (girando) pintaDial(angleAt(e), true); });
+  const soltar = () => { if (!girando) return; girando = false; dial.classList.remove('is-drag'); const m = nearest(ang); sel = m.id; pintaDial(m.a, true); };
+  dial.addEventListener('pointerup', soltar); dial.addEventListener('pointercancel', soltar);
+  knob.addEventListener('keydown', (e) => {
+    const i = MOM.indexOf(nearest(ang)), d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0;
+    if (!d) return; e.preventDefault(); const m = MOM[Math.max(0, Math.min(3, i + d))]; sel = m.id; autoBtn.setAttribute('aria-pressed', 'false'); dial.classList.remove('is-auto'); pintaDial(m.a, true);
+  });
+  autoBtn.addEventListener('click', () => { sfx('tap'); try { localStorage.removeItem('kura.levolution'); } catch {} choose('auto'); });
   hd.addEventListener('close', () => {
-    if (hd.returnValue !== 'ok') return;
-    const v = horas.find((h) => h.checked)?.value || 'auto';
+    if (hd.returnValue !== 'ok') { // cancelado: regresa a como estaba
+      try { const a = hd.dataset.antes; if (a === 'auto') localStorage.removeItem('kura.levolution'); else localStorage.setItem('kura.levolution', a); } catch {}
+      scene.setModo?.(scene.modoReal?.()); return;
+    }
+    const v = sel === 'auto' ? 'auto' : nearest(ang).id;
     try { if (v === 'auto') localStorage.removeItem('kura.levolution'); else localStorage.setItem('kura.levolution', v); } catch {}
-    sfx('closeLegal'); scene.setModo?.(scene.modoReal?.() ?? v);
-    toast(v === 'auto' ? t('l01HoraAutoToast') : t('l01HoraFija').replace('{m}', t(NOMBRE[v])));
+    sfx('closeLegal'); scene.setModo?.(scene.modoReal?.());
+    toast(v === 'auto' ? t('l01HoraAutoToast') : t('l01HoraFija').replace('{m}', t(MOM.find((m) => m.id === v).k)));
   });
 
   /* ---------- Medallones, Aura y menú ---------- */
