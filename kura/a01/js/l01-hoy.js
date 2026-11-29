@@ -186,10 +186,25 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   };
   paintSigno(); addEventListener('hashchange', paintSigno); document.addEventListener('kura:lang', paintSigno);
 
+  /* ---------- Hora del mundo: automático (hora del teléfono) o un momento fijo (kura.levolution) ---------- */
+  const hd = sheet('hora-hoja'), horas = [...$('l01-horas').querySelectorAll('input')];
+  const NOMBRE = { amanecer: 'l01HoraAmanecer', dia: 'l01HoraDia', atardecer: 'l01HoraDorada', noche: 'l01HoraNoche' };
+  const horaFija = () => { try { const v = localStorage.getItem('kura.levolution'); return NOMBRE[v] ? v : 'auto'; } catch { return 'auto'; } };
+  function openHora() { const f = horaFija(); horas.forEach((h) => { h.checked = h.value === f; }); sfx('tap'); hd.showModal(); }
+  $('l01-horas').addEventListener('change', () => sfx('tap'));
+  hd.addEventListener('close', () => {
+    if (hd.returnValue !== 'ok') return;
+    const v = horas.find((h) => h.checked)?.value || 'auto';
+    try { if (v === 'auto') localStorage.removeItem('kura.levolution'); else localStorage.setItem('kura.levolution', v); } catch {}
+    sfx('closeLegal'); scene.setModo?.(scene.modoReal?.() ?? v);
+    toast(v === 'auto' ? t('l01HoraAutoToast') : t('l01HoraFija').replace('{m}', t(NOMBRE[v])));
+  });
+
   /* ---------- Medallones, Aura y menú ---------- */
   document.querySelectorAll('.l01-med').forEach((b) => b.addEventListener('click', () => {
     b.classList.remove('is-tap'); void b.offsetWidth; b.classList.add('is-tap');
     if (b.dataset.fn === 'afirmaciones') { openCats(); return; }
+    if (b.dataset.fn === 'hora') { openHora(); return; }
     sfx('tap');
     toast(`${b.querySelector('.l01-med-nombre').textContent}: ${t('l01Pronto')}`);
   }));
@@ -200,5 +215,5 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     sfx('tap'); toast(`${b.querySelector('span').textContent}: ${t('l01Pronto')}`);
   }));
 
-  return { close() { if (cd.open) cd.close('cancel'); if (rd.open) rd.close('cancel'); } };
+  return { close() { if (cd.open) cd.close('cancel'); if (rd.open) rd.close('cancel'); if (hd.open) hd.close('cancel'); } };
 }
