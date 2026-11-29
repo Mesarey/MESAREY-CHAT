@@ -24,7 +24,7 @@ export function nivelDe(total) {
 
 export function setupNivel({ $, t, sfx, motion }) {
   const btn = $('l01-nivel'), medalla = $('l01-nivel-img'), num = $('l01-nivel-num'), pop = $('l01-nivel-pop'), chispas = btn.querySelector('.l01-nivel-chispas');
-  const grande = $('l01-nivel-medalla'), nombre = $('l01-nivel-nombre'), barra = $('l01-nivel-barra'), xpTxt = $('l01-nivel-xp'), sig = $('l01-nivel-sig');
+  const grande = $('l01-nivel-medalla'), nombre = $('l01-nivel-nombre'), serie = $('l01-nivel-serie'), barra = $('l01-nivel-barra'), xpTxt = $('l01-nivel-xp'), sig = $('l01-nivel-sig');
   const hoja = $('niveles-hoja'), lista = $('l01-niveles-lista');
   const aura = crearAura($('l01-nivel-aura'), { motion });
   const leer = () => { try { return +localStorage.getItem(KEY) || 0; } catch { return 0; } };
@@ -42,11 +42,14 @@ export function setupNivel({ $, t, sfx, motion }) {
     num.textContent = n; btn.classList.toggle('es-alma', tope); pop.classList.toggle('tope', tope);
     aura.set(n >= 41); $('l01-nivel-aura').classList.toggle('es-alma', tope);
     if (hoja.open) llenaLista();
-    nombre.textContent = titulo(n);
+    const tier = tope ? 6 : Math.ceil(n / 10);
+    nombre.textContent = tope ? t('l01Nivel51') : t('l01RangoN').replace('{n}', n);
+    serie.textContent = tope ? t('l01NivelMax') : t(`l01Tier${tier}`);
+    pop.dataset.serie = tier;
     barra.style.setProperty('--p', (tope ? 1 : xp / max).toFixed(4));
     xpTxt.textContent = tope ? t('l01RangoTope') : t('l01RangoXP').replace('{x}', xp).replace('{m}', max);
     if (tope) sig.hidden = true;
-    else { sig.hidden = false; sig.querySelector('img').src = img(n + 1); sig.querySelector('b').textContent = t('l01RangoN').replace('{n}', n + 1); }
+    else { sig.hidden = false; sig.textContent = t('l01RangoN').replace('{n}', n + 1); }
     btn.setAttribute('aria-label', t('l01RangoLabel').replace('{r}', titulo(n)));
     if (!anim) requestAnimationFrame(() => requestAnimationFrame(() => pop.classList.remove('sin-trans')));
   };

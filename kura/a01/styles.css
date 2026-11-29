@@ -1675,26 +1675,41 @@ html:has(.booting) { overflow: hidden; }
 .l01-nivel.gira img, .l01-nivel-medalla.gira { animation: l01-nivel-gira .45s cubic-bezier(.15,.85,.25,1) both, l01-nivel-flota 5s .45s ease-in-out infinite; }
 .l01-nivel.gira .l01-nivel-num { animation: l01-nivel-num .45s .2s cubic-bezier(.2,.8,.2,1) both; }
 
-/* Panel corto y minimalista al tocar */
-.l01-nivel-pop { position: absolute; z-index: 7; left: calc(30 * var(--u)); top: calc(306 * var(--u) + var(--safe-top)); width: calc(520 * var(--u)); display: flex; align-items: center; gap: calc(16 * var(--u));
-  padding: calc(16 * var(--u)) calc(22 * var(--u)) calc(16 * var(--u)) calc(14 * var(--u)); border-radius: calc(28 * var(--u)); color: #ece6ff;
-  background: linear-gradient(180deg, #2a1c66e0, #150e3ae6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px #f3d29a59, inset 0 1px 0 #ffffff26, 0 calc(14 * var(--u)) calc(34 * var(--u)) #05021499;
-  opacity: 0; translate: 0 calc(-10 * var(--u)); scale: .94; transform-origin: 18% 0; pointer-events: none; transition: opacity .25s, translate .35s cubic-bezier(.2,.8,.2,1), scale .35s cubic-bezier(.2,.8,.2,1); }
+/* Banner del nivel al tocar: cristal con el color de su serie (Cobre, Plata, Oro, Platino, Etéreo, Alma de KURA),
+   medalla a la izquierda con divisor de luz, «Nivel N» grande, pastilla de la serie, barra y pie alineados. */
+.l01-nivel-pop { --c1: #3b2330; --c2: #24172a; --bd: #d49478; --pill: #6b3a2e; --pbd: #e0a184; --luz: #ffb38a;
+  position: absolute; z-index: 7; left: calc(22 * var(--u)); top: calc(306 * var(--u) + var(--safe-top)); width: calc(800 * var(--u)); display: flex; align-items: center;
+  padding: calc(22 * var(--u)) calc(32 * var(--u)) calc(22 * var(--u)) calc(20 * var(--u)); border-radius: calc(30 * var(--u)); color: #f7eedd;
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--luz) 16%, transparent), transparent 55%), linear-gradient(180deg, var(--c1), var(--c2));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bd) 70%, transparent), inset 0 1px 0 #ffffff2e, inset 0 0 calc(24 * var(--u)) color-mix(in srgb, var(--luz) 14%, transparent),
+    0 0 calc(18 * var(--u)) color-mix(in srgb, var(--bd) 30%, transparent), 0 calc(14 * var(--u)) calc(34 * var(--u)) #05021499;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; translate: 0 calc(-10 * var(--u)); scale: .94; transform-origin: 14% 0; pointer-events: none; transition: opacity .25s, translate .35s cubic-bezier(.2,.8,.2,1), scale .35s cubic-bezier(.2,.8,.2,1); }
+.l01-nivel-pop[data-serie="2"] { --c1: #34306a; --c2: #211d48; --bd: #aeb0ee; --pill: #3d3a72; --pbd: #c2c2f2; --luz: #b9b4ff; }
+.l01-nivel-pop[data-serie="3"] { --c1: #3e2f2c; --c2: #251b22; --bd: #e0b679; --pill: #5c4630; --pbd: #ecc78f; --luz: #ffc978; }
+.l01-nivel-pop[data-serie="4"] { --c1: #2a3b5c; --c2: #1a2440; --bd: #a7bce6; --pill: #33466e; --pbd: #bcd0f4; --luz: #9fc0ff; }
+.l01-nivel-pop[data-serie="5"] { --c1: #3e2470; --c2: #26164c; --bd: #b991f2; --pill: #4d2d80; --pbd: #cfaaff; --luz: #b77dff; }
+.l01-nivel-pop[data-serie="6"] { --c1: #3e2470; --c2: #26164c; --bd: #f3d29a; --pill: #5a3f6e; --pbd: #f6dcae; --luz: #ffe2a8; }
 .l01-nivel-pop.open { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
 .l01-nivel.es-alma ~ .l01-nivel-pop { top: calc(342 * var(--u) + var(--safe-top)); }
-.l01-nivel-pop::before { content: ''; position: absolute; left: calc(81 * var(--u)); top: calc(-7 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); rotate: 45deg; background: #2a1c66; box-shadow: -1px -1px 0 #f3d29a59; }
-.l01-nivel-medalla { flex: none; width: calc(84 * var(--u)); height: calc(84 * var(--u)); object-fit: contain; filter: drop-shadow(0 0 calc(8 * var(--u)) #c9a2ff77); user-select: none; pointer-events: none; }
-.l01-nivel-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
-.l01-nivel-nombre { font: italic 600 calc(28 * var(--u)) 'Playfair Display', Georgia, serif; line-height: 1.1; color: #fff3e0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.l01-nivel-pie { display: flex; align-items: center; justify-content: space-between; gap: calc(10 * var(--u)); font: 600 calc(16 * var(--u)) system-ui, sans-serif; letter-spacing: .04em; color: #e7dcff; }
-.l01-nivel-sig { display: inline-flex; align-items: center; gap: calc(5 * var(--u)); font-weight: 500; letter-spacing: 0; color: #cdbfee; white-space: nowrap; }
-.l01-nivel-sig img { width: calc(24 * var(--u)); height: calc(24 * var(--u)); object-fit: contain; }
-.l01-nivel-sig b { font-weight: 600; color: #ffe9b8; }
+.l01-nivel-pop::before { content: ''; position: absolute; left: calc(89 * var(--u)); top: calc(-7 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); rotate: 45deg;
+  background: var(--c1); box-shadow: -1px -1px 0 color-mix(in srgb, var(--bd) 70%, transparent); }
+.l01-nivel-medalla { flex: none; width: calc(124 * var(--u)); height: calc(124 * var(--u)); object-fit: contain; filter: drop-shadow(0 0 calc(10 * var(--u)) color-mix(in srgb, var(--luz) 45%, transparent)); user-select: none; pointer-events: none; }
+.l01-nivel-div { flex: none; align-self: stretch; width: 1px; margin: calc(4 * var(--u)) calc(24 * var(--u)) calc(4 * var(--u)) calc(18 * var(--u));
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bd) 80%, white 20%), transparent); }
+.l01-nivel-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
+.l01-nivel-cab { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); }
+.l01-nivel-nombre { min-width: 0; font: 600 calc(54 * var(--u)) 'Playfair Display', Georgia, serif; line-height: 1; color: #fbf1df; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 calc(2 * var(--u)) calc(6 * var(--u)) #0006; }
+.l01-nivel-serie { flex: none; padding: calc(5 * var(--u)) calc(26 * var(--u)); border-radius: 99px; font: 500 calc(26 * var(--u)) 'Playfair Display', Georgia, serif; line-height: 1.25; color: #fbf1df;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 85%, white 15%), var(--pill)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pbd) 75%, transparent), 0 0 calc(10 * var(--u)) color-mix(in srgb, var(--pbd) 25%, transparent); }
+.l01-nivel-pie { display: flex; align-items: baseline; justify-content: space-between; gap: calc(10 * var(--u)); font: 500 calc(25 * var(--u)) 'Playfair Display', Georgia, serif; color: #efe3cf; }
+.l01-nivel-sig { white-space: nowrap; }
+.l01-nivel-medalla-btn::after { right: calc(-4 * var(--u)); bottom: 0; }
 /* barra fina con luz que fluye, destello y estrella en la punta (idle) */
-.l01-nivel-ranura { position: relative; height: calc(10 * var(--u)); border-radius: 99px; background: #0a0620cc; box-shadow: inset 0 0 0 1px #f3d29a40; }
+.l01-nivel-ranura { position: relative; height: calc(17 * var(--u)); border-radius: 99px; background: #ffffff0f; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bd) 45%, transparent), inset 0 1px 2px #0006; }
 .l01-nivel-ranura > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); border-radius: inherit; transition: width 1s .15s cubic-bezier(.2,.8,.2,1);
-  background: linear-gradient(90deg, #6d3fd6, #b98cff 40%, #e9c9ff 70%, #ffe9b8); background-size: 200% 100%; animation: l01-nivel-fluye 4s linear infinite; box-shadow: 0 0 calc(8 * var(--u)) #d9b8ffbb; }
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bd) 70%, black 10%), var(--luz) 45%, #fff3dc 75%, var(--bd)); background-size: 200% 100%; animation: l01-nivel-fluye 4s linear infinite; box-shadow: 0 0 calc(8 * var(--u)) color-mix(in srgb, var(--luz) 70%, transparent); }
 .l01-nivel-ranura > i::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, transparent 0 40%, #ffffffcc 50%, transparent 60% 100%) no-repeat; background-size: 250% 100%; animation: l01-nivel-barre 3.2s ease-in-out infinite; }
 .l01-nivel-ranura > i::after { content: ''; position: absolute; right: calc(-8 * var(--u)); top: 50%; width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin-top: calc(-8 * var(--u));
   background: radial-gradient(circle, #fff 0 18%, #ffe9b8cc 30%, #c9a2ff55 52%, transparent 70%); animation: l01-nivel-punta 1.8s ease-in-out infinite; }
