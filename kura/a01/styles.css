@@ -1740,17 +1740,29 @@ html:has(.booting) { overflow: hidden; }
 @keyframes l01-nivel-punta { 50% { scale: 1.35; opacity: .75; } }
 @media (prefers-reduced-motion: reduce) { .l01-nivel, .l01-nivel *, .l01-nivel::after, .l01-nivel-pop *, .l01-nivel-pop *::before, .l01-nivel-pop *::after, .l01-rangos * { animation: none !important; } }
 
-/* ---------- L01 · Aviso «Afirmación borrada · Deshacer»: entre el saludo y la afirmación, fácil de tocar ---------- */
-.l01-deshacer { position: absolute; left: 50% !important; right: auto !important; bottom: auto !important; top: 0; translate: -50% 0; z-index: 8; display: flex; align-items: center; gap: calc(10 * var(--v));
-  padding: calc(4 * var(--v)) calc(6 * var(--v)) calc(4 * var(--v)) calc(24 * var(--v)); border-radius: 99px; white-space: nowrap;
-  background: linear-gradient(180deg, #2a1c66e6, #170f3ee6); box-shadow: 0 0 0 1px #f3d29a66, 0 calc(6 * var(--v)) calc(20 * var(--v)) #05021480; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-  font: 500 calc(24 * var(--v)) system-ui, sans-serif; color: #e9defc; }
-.l01-deshacer button { display: inline-flex; align-items: center; gap: calc(8 * var(--v)); min-height: calc(76 * var(--v)); padding: 0 calc(26 * var(--v)); border-radius: 99px; border: 0;
-  background: linear-gradient(180deg, #f8dea8, #e9bf78); color: #2a1a52; font: 700 calc(24 * var(--v)) system-ui, sans-serif; text-decoration: none; cursor: pointer; box-shadow: 0 0 calc(14 * var(--v)) #f3d29a77; }
-.l01-deshacer button svg { width: calc(30 * var(--v)); height: calc(30 * var(--v)); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.l01-deshacer button:active { scale: .95; }
+/* ---------- L01 · Aviso «Afirmación borrada · Deshacer»: entre el saludo y la afirmación ---------- */
+/* Cristal fino con borde dorado tenue, serif como el resto de KURA; «Deshacer» en dorado con área de toque amplia
+   y una línea de luz que se consume mientras dura el aviso (6 s). */
+.l01-deshacer { position: absolute; left: 50% !important; right: auto !important; bottom: auto !important; top: 0; translate: -50% 0; z-index: 8; display: flex; align-items: stretch;
+  height: calc(78 * var(--v)); padding: 0; border-radius: 99px; white-space: nowrap; overflow: hidden;
+  background: linear-gradient(180deg, #ffffff14, #ffffff05), #1b1245b3; backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px #f3d29a40, inset 0 1px 0 #ffffff22, 0 calc(8 * var(--v)) calc(26 * var(--v)) #05021466; }
+.l01-deshacer > span { display: flex; align-items: center; gap: calc(12 * var(--v)); padding: 0 calc(22 * var(--v)) 0 calc(28 * var(--v));
+  font: italic 400 calc(27 * var(--v)) var(--serif); color: #dcd0f4; }
+.l01-deshacer > span::before { content: ''; width: calc(8 * var(--v)); height: calc(8 * var(--v)); border-radius: 50%; background: #c9a2ff; box-shadow: 0 0 calc(10 * var(--v)) #c9a2ff; }
+.l01-deshacer button { position: relative; display: inline-flex; align-items: center; gap: calc(10 * var(--v)); padding: 0 calc(30 * var(--v)) 0 calc(24 * var(--v)); border: 0; border-radius: 0;
+  background: none; color: #f6d79a; font: italic 600 calc(28 * var(--v)) var(--serif); letter-spacing: .01em; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.l01-deshacer button::before { content: ''; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: linear-gradient(transparent, #f3d29a80, transparent); }
+.l01-deshacer button svg { width: calc(30 * var(--v)); height: calc(30 * var(--v)); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 calc(6 * var(--v)) #f3d29a88); }
+.l01-deshacer button span { text-shadow: 0 0 calc(12 * var(--v)) #f3d29a66; }
+.l01-deshacer button:active { background: #f3d29a1f; }
+/* línea de tiempo */
+.l01-deshacer::after { content: ''; position: absolute; left: calc(26 * var(--v)); right: calc(26 * var(--v)); bottom: calc(6 * var(--v)); height: 1.5px; border-radius: 2px; transform-origin: left;
+  background: linear-gradient(90deg, #c9a2ff00, #f3d29acc 40%, #fff4dc); }
+.l01-deshacer.is-on::after { animation: l01-deshacer-tiempo 6s linear forwards; }
 .l01-deshacer[hidden] { display: none !important; }
-.l01-deshacer.is-on { animation: l01-deshacer-in .35s cubic-bezier(.2,.8,.2,1); }
-@keyframes l01-deshacer-in { from { opacity: 0; translate: -50% calc(8 * var(--v)); scale: .94; } }
+.l01-deshacer.is-on { animation: l01-deshacer-in .4s cubic-bezier(.2,.8,.2,1); }
+@keyframes l01-deshacer-in { from { opacity: 0; translate: -50% calc(10 * var(--v)); scale: .92; filter: blur(4px); } }
+@keyframes l01-deshacer-tiempo { from { transform: scaleX(1); } to { transform: scaleX(0); opacity: .3; } }
 .l01-saludo { transition: opacity .3s; }
 .l01-saludo.cede { opacity: 0; }
