@@ -1564,3 +1564,5 @@ html:has(.booting) { overflow: hidden; }
 @keyframes l01-aurora-onda { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
 .reduce-motion .l01-aurora-luz { animation: none !important; }
 .reduce-motion .l01-aurora-brillo { display: none; }
+/* L01 v23 · la aurora se anima en su lienzo (ondas), sin las animaciones CSS de antes */
+.l01-aurora-cv { position: absolute; display: block; pointer-events: none; }

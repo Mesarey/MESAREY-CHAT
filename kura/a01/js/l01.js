@@ -1,10 +1,11 @@
 // L01 · Hoy con Alaira (portada del mundo de Alaira; se llega con «Entrar al mundo de Alaira» en A12).
 // Diseño minimalista e inmersivo: Alaira de frente con su ciudad-castillo sobre el mar de nubes y un cielo HD.
 // Capas 4K (2160×3840, sacadas del diseño aprobado) con paralaje (cursor o giroscopio), de lejos a cerca:
-//   · cielo: el fondo del diseño (aurora, vía láctea, ciudad-castillo y mar de nubes); la aurora ondula con una máscara
+//   · cielo: el fondo del diseño (vía láctea, ciudad-castillo y mar de nubes) con los planetas;
 //     y las estrellas titilan;
 //     los dos mundos de KURA y la luna son parte del arte del cielo (más chicos, siempre completos en pantalla);
-//   · aurora: su luz en una capa aparte que se suma encima del cielo, así pasa por delante de los planetas y respira despacio;
+//   · aurora: su luz en una capa aparte que se suma encima del cielo (pasa por delante de los planetas); sus cortinas ondulan
+//     en un lienzo y una onda de luz las recorre;
 //   · Alaira 4K (recortada del mismo fondo, se funde con las nubes) con el parpadeo suave de A06 (párpados a medio y
 //     cerrado que se funden) y la estrella de A06 en sus dedos. Todo va en una «caja» del tamaño exacto del fondo en
 //     pantalla (como object-fit: cover), así ojos y estrella quedan en su lugar en cualquier pantalla;
@@ -13,7 +14,7 @@
 import { makeSky, load } from './rig.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
-const V = '?v=3A';
+const V = '?v=29';
 const ESC = {
   camara: [26, 16],
   cielo: { noche: 'assets/l01/cielo.webp' + V, dia: 'assets/l01/cielo.webp' + V, d: [0.08, 0.05] },
@@ -24,6 +25,8 @@ const ESC = {
   estrella: { at: [0.6546, 0.1901], ancho: 0.17 },
   // la luz de la aurora va en su propia capa (se suma con «screen») encima del cielo: pasa por delante de los planetas
   aurora: 'assets/l01/aurora.webp' + V,
+  // zona del fondo (px de 2160×3840) donde vive la aurora: solo esa parte se anima
+  auroraZona: [560, 0, 1260, 720],
   estrellas: 'data/estrellas-l01.json' + V,
 };
 const STAR = { centro: [161, 594], vista: [6, 414, 310, 340], escala: 0.8 };
@@ -52,7 +55,7 @@ export function mountL01({ stage, motion }) {
     root.innerHTML = `<div class="a6-layer l01-capa l01-cielo-capa" style="${depth(C.d)}">
         <img class="l01-cielo-img" src="${src(C)}" alt="" decoding="async" draggable="false"><canvas class="l01-estrellas"></canvas>
       </div>
-      <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><img class="l01-aurora-luz" src="${ESC.aurora}" alt="" decoding="async" draggable="false"><img class="l01-aurora-luz l01-aurora-brillo" src="${ESC.aurora}" alt="" decoding="async" draggable="false"></div>
+      <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><canvas class="l01-aurora-cv"></canvas></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
         <img class="l01-parpado" src="${P.medio}" alt="" style="${lid}"><img class="l01-parpado" src="${P.cerrado}" alt="" style="${lid}">
@@ -73,12 +76,45 @@ export function mountL01({ stage, motion }) {
     const cover = { left: (1.06 * W - 2160 * k) / 2 + 'px', top: (1.04 * H - 3840 * k) / 2 + 'px', width: 2160 * k + 'px', height: 3840 * k + 'px' };
     Object.assign(root.querySelector('.l01-estrellas').style, cover);
     Object.assign(root.querySelector('.l01-caja').style, cover);
+    const [zx, zy, zw, zh] = ESC.auroraZona, ox = (1.06 * W - 2160 * k) / 2, oy = (1.04 * H - 3840 * k) / 2;
+    Object.assign(root.querySelector('.l01-aurora-cv').style, { left: ox + zx * k + 'px', top: oy + zy * k + 'px', width: zw * k + 'px', height: zh * k + 'px' });
+    aur.fit();
   }
+
+  /* ---------- Aurora viva: las cortinas ondulan (franjas verticales que suben y bajan en ola) y una onda de luz las recorre ---------- */
+  const aur = (() => {
+    let cv = null, g = null, src = null, off = null, Wc = 0, Hc = 0, pad = 0;
+    function fit() {
+      cv ||= root.querySelector('.l01-aurora-cv'); g ||= cv.getContext('2d');
+      const r = cv.getBoundingClientRect(); if (!r.width || !src) return;
+      const q = Math.min(2, devicePixelRatio || 1), w = Math.round(r.width * q), h = Math.round(r.height * q);
+      if (w === Wc && h === Hc) return;
+      Wc = cv.width = w; Hc = cv.height = h; pad = Math.round(h * 0.06);
+      // la aurora ya escalada al tamaño del lienzo (con margen arriba y abajo para la ola)
+      off = document.createElement('canvas'); off.width = w; off.height = h + pad * 2;
+      const [zx, zy, zw, zh] = ESC.auroraZona, c = off.getContext('2d'); c.imageSmoothingQuality = 'high';
+      c.drawImage(src, zx, zy, zw, zh, 0, pad, w, h);
+      draw(performance.now());
+    }
+    function draw(now) {
+      if (!off) return;
+      const t = motion.reduced ? 0 : now / 1000, step = Math.max(2, Math.round(Wc / 220)), A = Hc * 0.022;
+      g.clearRect(0, 0, Wc, Hc);
+      for (let x = 0; x < Wc; x += step) {
+        const u = x / Wc;
+        const dy = A * (Math.sin(t * 0.55 + u * 7.5) + 0.55 * Math.sin(t * 0.9 - u * 13 + 1.7));
+        g.globalAlpha = 0.72 + 0.28 * (0.5 + 0.5 * Math.sin(t * 0.7 - u * 9)) * (0.6 + 0.4 * Math.sin(t * 0.23 + u * 3));
+        g.drawImage(off, x, pad + dy, step + 1, Hc, x, 0, step + 1, Hc);
+      }
+      g.globalAlpha = 1;
+    }
+    return { fit, draw, set(img) { src = img; Wc = 0; fit(); } };
+  })();
   function prefetch() { const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)); idle(() => build(), { timeout: 9000 }); }
   function auroraFor() {}
   function prepare() {
     build();
-    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora), load(ESC.alaira.src)]).catch(() => {});
+    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load(ESC.alaira.src)]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
@@ -117,7 +153,7 @@ export function mountL01({ stage, motion }) {
     if (!active || document.hidden) return;
     const r = motion.reduced;
     setLids(held ?? (r ? 0 : blinkAt(now)));
-    if (now - last >= 32) { last = now; if (modo === 'noche') sky?.draw(r ? 0 : now); }
+    if (now - last >= 32) { last = now; if (modo === 'noche') sky?.draw(r ? 0 : now); aur.draw(now); }
     if (!r) raf = requestAnimationFrame(frame);
   }
   const run = () => { if (!raf && active && !document.hidden) raf = requestAnimationFrame(frame); };
@@ -125,7 +161,7 @@ export function mountL01({ stage, motion }) {
     if (document.hidden) { star?.stop(); return; }
     setModo(modoActual()); if (active) { if (!motion.reduced) star?.start(); run(); }
   });
-  motion.onChange?.((r) => { if (r) { look([0, 0]); setLids(0); star?.stop(); star?.renderOnce(); sky?.draw(0); } else { if (active) star?.start(); run(); } });
+  motion.onChange?.((r) => { if (r) { look([0, 0]); setLids(0); star?.stop(); star?.renderOnce(); sky?.draw(0); aur.draw(0); } else { if (active) star?.start(); run(); } });
 
   function look([x, y]) {
     if (!root) return;
