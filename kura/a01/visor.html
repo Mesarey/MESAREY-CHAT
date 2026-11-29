@@ -30,10 +30,6 @@
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .grid button { padding: 0; font-weight: 600; }
     [data-animo].is-on, [data-levo].is-on { outline: 2px solid #f3d29a; }
-    .sfxopt { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
-    .sfxopt span { flex: 1; font-size: 13px; }
-    .sfxopt button { min-width: 38px; }
-    .sfxopt button.is-on { outline: 2px solid #f3d29a; }
     .row { display: flex; gap: 8px; margin-top: 8px; }
     .file { display: flex; align-items: center; justify-content: center; margin-top: 8px; position: relative; }
     .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
@@ -152,13 +148,6 @@
       <button type="button" data-animo="furiosa" title="Más de un mes sin entrar a KURA">Furiosa</button>
     </div>
     <p class="note">Enojada: cuando rompes tu racha o un compromiso (por ahora, al regresar después de faltar 2 días o más). Furiosa: cuando no entras a KURA en más de un mes.</p>
-    <h2>Sonidos de L01</h2>
-    <div class="sfxopt" data-ev="ritual"><span>Orbe del Ritual</span><button type="button" data-v="A">A</button><button type="button" data-v="B">B</button><button type="button" data-v="C">C</button><button type="button" data-v="D">D</button></div>
-    <div class="sfxopt" data-ev="frase"><span>Cambiar afirmación</span><button type="button" data-v="A">A</button><button type="button" data-v="B">B</button></div>
-    <div class="sfxopt" data-ev="guardar"><span>Guardar afirmación</span><button type="button" data-v="A">A</button><button type="button" data-v="B">B</button></div>
-    <div class="sfxopt" data-ev="quitar"><span>Quitar afirmación</span><button type="button" data-v="A">A</button><button type="button" data-v="B">B</button></div>
-    <div class="sfxopt" data-ev="horaListo"><span>«Listo» de la Hora</span><button type="button" data-v="A">A</button><button type="button" data-v="B">B</button></div>
-    <p class="note">Toca una letra para escucharla; queda fijada en la app para probarla en su botón. Si no suena, toca una vez la pantalla del teléfono para activar el audio.</p>
     <div class="row"><button type="button" id="star3d" title="La estrella de la mano de Alaira, de cerca">★ Estrella 3D de cerca</button></div>
     <div class="row"><button type="button" id="reload">↻ Ver la entrada de nuevo</button></div>
 
@@ -241,15 +230,6 @@
       if (l && w.__kura.view() === 'l01' && m) { l.setAnimo(m); return; }
       if (onStar()) openApp('l01'); else if (w.__kura?.view() !== 'l01') w.location.hash = 'l01'; else w.location.reload();
     }));
-    // Sonidos de L01: escucha una opción y la deja fijada en la app
-    const SFX_DEF = { ritual: 'A', guardar: 'A', quitar: 'A', horaListo: 'A', frase: 'A' };
-    const pintaSfx = () => document.querySelectorAll('.sfxopt').forEach((g) => { let v = SFX_DEF[g.dataset.ev]; try { v = app.contentWindow.localStorage.getItem('kura.sfx.' + g.dataset.ev) ?? v; } catch {} g.querySelectorAll('button').forEach((x) => x.classList.toggle('is-on', x.dataset.v === v)); });
-    document.querySelectorAll('.sfxopt button').forEach((b) => b.addEventListener('click', () => {
-      const w = app.contentWindow, ev = b.closest('.sfxopt').dataset.ev, v = b.dataset.v;
-      try { w.localStorage.setItem('kura.sfx.' + ev, v); } catch {}
-      pintaSfx(); try { w.__kura?.audio?.sfx(ev + (ev === 'ritual' && v === 'A' ? '' : v)); } catch {}
-    }));
-    app.addEventListener('load', pintaSfx);
     $('reload').addEventListener('click', () => openApp('a01'));
     $('star3d').addEventListener('click', () => { app.src = 'estrella.html'; });
 
