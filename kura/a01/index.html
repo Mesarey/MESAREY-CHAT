@@ -401,12 +401,15 @@
            funciones de Alaira y el orbe del Ritual sobre las nubes; menú de iconos. -->
       <div class="view view-l01" id="view-l01" data-view="l01" hidden>
         <h2 class="sr" id="titulo-l01" data-i18n="l01Title">Hoy con Alaira</h2>
-        <div class="l01-nivel" id="l01-nivel" role="img" aria-label="Nivel 1">
-          <img src="assets/l01/nivel-medalla.webp" alt="" draggable="false">
-          <span class="l01-nivel-ranura" aria-hidden="true"><i class="l01-nivel-barra"></i></span>
-          <span class="l01-nivel-halo" aria-hidden="true"></span>
-          <span class="l01-nivel-num" id="l01-nivel-num" aria-hidden="true">1</span>
+        <button class="l01-nivel" id="l01-nivel" type="button" aria-expanded="false" aria-controls="l01-nivel-pop" aria-label="Rango">
+          <img id="l01-nivel-img" src="assets/l01/rangos/rango-1.webp" alt="" draggable="false">
           <span class="l01-nivel-chispas" aria-hidden="true"></span>
+        </button>
+        <div class="l01-nivel-pop" id="l01-nivel-pop" role="dialog" aria-labelledby="l01-nivel-nombre">
+          <div class="l01-nivel-t"><b id="l01-nivel-nombre"></b><span id="l01-nivel-sub"></span></div>
+          <div class="l01-nivel-ranura"><i id="l01-nivel-barra"></i></div>
+          <div class="l01-nivel-xp" id="l01-nivel-xp"></div>
+          <div class="l01-nivel-sig" id="l01-nivel-sig"><span data-i18n="l01RangoSig">Siguiente</span><img alt=""><b></b></div>
         </div>
         <p class="l01-saludo l01-globo" id="l01-saludo" aria-live="polite"><span id="l01-saludo-texto">Hola</span></p>
         <button class="l01-aura" id="l01-aura" type="button" hidden></button>

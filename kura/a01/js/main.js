@@ -590,7 +590,7 @@ $('cta-a12').addEventListener('click', (e) => { audio.sfx('start'); primaryFx(VI
 }); }
 if (view.name === 'l01') audio.sfx('entrarMundo'); // la app se abre directo en el mundo de Alaira
 const hoy = setupHoy({ $, t, lang: currentLang, toast, sfx: (n) => audio.sfx(n), scene: l01, motion });
-const nivel = setupNivel({ $, t, motion });
+const nivel = setupNivel({ $, t, sfx: (n) => audio.sfx(n), motion });
 document.querySelectorAll('[data-legal]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); legal.open(a.dataset.legal, { sound: a.closest('.prefs') ? 'effects' : 'legal' }); }));
 
 /* ---------- Preferencias ---------- */
