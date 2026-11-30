@@ -101,7 +101,9 @@ export function lectura(i, p, l = 'es', d = fechaActual()) {
   const ck = `${key}|${l}`; if (cache.has(ck)) return cache.get(ck);
   const tema = s.temas[rotacion(s.temas.length, d, i * 7)[p]][l];
   const ventana = C.ventanas[p][l][(k + i) % 3];
-  const ind = { energia: 1 + num(5, key, 'energia'), amor: 1 + num(5, key, 'amor'), enfoque: 1 + num(5, key, 'enfoque') };
+  // la Energía no contradice al texto: temas de impulso 4–5 estrellas, temas de pausa 2–3, el resto 2–5
+  const [e0, eN] = { alta: [4, 2], baja: [2, 2], media: [2, 4] }[s.temas[rotacion(s.temas.length, d, i * 7)[p]].energia || 'media'];
+  const ind = { energia: e0 + num(eN, key, 'energia'), amor: 1 + num(5, key, 'amor'), enfoque: 1 + num(5, key, 'enfoque') };
   const areas = {};
   ORDEN_AREAS.forEach((a, j) => {
     const filas = C.areas[a], [resumen, texto, consejo] = filas[rotacion(filas.length, d, i * 3 + j * 5)[p]][l];

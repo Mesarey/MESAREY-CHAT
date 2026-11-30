@@ -77,6 +77,9 @@ def reading(d, p, i, lang):
     tema = s['temas'][rotacion(len(s['temas']), d, i * 7)[p]][lang]
     window = C['ventanas'][p][lang][(k + i) % 3]
     metrics = {m: 1 + num(key, m) % 5 for m in ('energia', 'amor', 'enfoque')}
+    # la Energía no contradice al texto: temas de impulso 4–5 estrellas, temas de pausa 2–3, el resto 2–5
+    rango = {'alta': (4, 2), 'baja': (2, 2), 'media': (2, 4)}[s['temas'][rotacion(len(s['temas']), d, i * 7)[p]].get('energia', 'media')]
+    metrics['energia'] = rango[0] + num(key, 'energia') % rango[1]
     areas = {}
     for j, a in enumerate(ORDER):
         rows = C['areas'][a]

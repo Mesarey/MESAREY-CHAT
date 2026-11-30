@@ -1,8 +1,8 @@
 {
   "version": 3,
   "nota": {
-    "es": "Las estrellas y los porcentajes son una guía para reflexionar; no miden ni predicen nada.",
-    "en": "Stars and percentages are a guide for reflection; they don't measure or predict anything."
+    "es": "Resultado calculado con el modelo astrológico de KURA, basado en la astrología tradicional: el elemento, la modalidad y la distancia entre los signos. Úsalo como una guía para conocerse mejor.",
+    "en": "Result calculated with KURA's astrological model, based on traditional astrology: each sign's element, modality and the distance between signs. Use it as a guide to get to know each other better."
   },
   "elementos": {
     "fuego": {
@@ -71,7 +71,8 @@
             "a": "Set aside ten minutes for the first step.",
             "p": "What can I start without having it all figured out?",
             "f": "I can move forward without doing everything today."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -89,7 +90,8 @@
             "a": "Wait a few minutes before sending that message.",
             "p": "What do I want to happen after this conversation?",
             "f": "I can say things clearly and kindly."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -107,7 +109,8 @@
             "a": "Go for a fifteen-minute walk.",
             "p": "Where do I feel the rush in my body?",
             "f": "I can use my energy in my favor."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -125,7 +128,8 @@
             "a": "Ask someone you trust for one specific thing.",
             "p": "What am I carrying that I could share?",
             "f": "Asking for help doesn't make me less strong."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -143,7 +147,8 @@
             "a": "Close one task before starting another.",
             "p": "What did I leave halfway that would feel good to finish?",
             "f": "I finish what I start, at my own pace."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -161,7 +166,8 @@
             "a": "In your next conversation, listen without interrupting.",
             "p": "What do I miss when I answer too fast?",
             "f": "Listening is a way of moving forward too."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -179,7 +185,8 @@
             "a": "Set yourself a mini challenge with a close date.",
             "p": "What challenge would make me proud to complete?",
             "f": "I like to grow with challenges I can achieve."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -197,7 +204,8 @@
             "a": "Take three slow breaths before deciding.",
             "p": "What am I rushing for no reason?",
             "f": "My calm is strength too."
-          }
+          },
+          "energia": "baja"
         }
       ]
     },
@@ -235,7 +243,8 @@
             "a": "Pause to enjoy something simple.",
             "p": "What small habit keeps me steady?",
             "f": "I value what gives me stability."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -253,7 +262,8 @@
             "a": "Change one detail of your routine for a week.",
             "p": "What am I afraid to let go of, and why?",
             "f": "I can change without losing myself."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -271,7 +281,8 @@
             "a": "Eat something you like without screens.",
             "p": "What makes me feel at peace right now?",
             "f": "I deserve to enjoy simple things."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -289,7 +300,8 @@
             "a": "Ask a question before giving your opinion.",
             "p": "Where could the other person be right?",
             "f": "I can hold my beliefs and still listen."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -307,7 +319,8 @@
             "a": "Write down your expenses from the last three days.",
             "p": "Which expense gives me peace and which doesn't?",
             "f": "I take care of my resources calmly."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -325,7 +338,8 @@
             "a": "Give yourself a small treat and enjoy it calmly.",
             "p": "When did I last treat myself?",
             "f": "I deserve to enjoy."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -343,7 +357,8 @@
             "a": "Write down one small step forward you've made.",
             "p": "What is growing even if I can't see it yet?",
             "f": "I trust my rhythm."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -361,7 +376,8 @@
             "a": "Try something small and new.",
             "p": "What would I like to try with no commitment?",
             "f": "I can explore without losing my calm."
-          }
+          },
+          "energia": "baja"
         }
       ]
     },
@@ -399,7 +415,8 @@
             "a": "Ask with curiosity instead of guessing.",
             "p": "What am I taking for granted?",
             "f": "I can ask before jumping to conclusions."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -417,7 +434,8 @@
             "a": "Work for twenty minutes on just one task.",
             "p": "What can I leave for later without any problem?",
             "f": "My attention is valuable and I take care of it."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -425,7 +443,7 @@
             "r": "Una plática distinta puede darte justo la idea que te faltaba.",
             "c": "Las personas que piensan diferente te despiertan. Acércate a alguien con quien casi no hablas y escucha su punto de vista con interés.",
             "a": "Escríbele a alguien con quien no hablas seguido.",
-            "p": "¿Quién podría enseñarme algo esta semana?",
+            "p": "¿Quién podría enseñarme algo pronto?",
             "f": "Aprendo algo de cada persona."
           },
           "en": {
@@ -433,9 +451,10 @@
             "r": "A different conversation could give you just the idea you were missing.",
             "c": "People who think differently wake you up. Reach out to someone you rarely talk to and listen to their point of view with interest.",
             "a": "Message someone you don't talk to often.",
-            "p": "Who could teach me something this week?",
+            "p": "Who could teach me something soon?",
             "f": "I learn something from every person."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -453,7 +472,8 @@
             "a": "Make a list of what's on your mind.",
             "p": "Which of my ideas excites me the most?",
             "f": "My ideas take shape when I organize them."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -471,7 +491,8 @@
             "a": "Spend ten minutes without screens or noise.",
             "p": "What happens in my mind when everything calms down?",
             "f": "My mind deserves rest too."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -489,7 +510,8 @@
             "a": "Learn one new fact about something that intrigues you.",
             "p": "What would I like to understand better?",
             "f": "My curiosity helps me grow."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -507,7 +529,8 @@
             "a": "Keep one small promise you have pending.",
             "p": "What did I say I'd do and haven't yet?",
             "f": "My words and actions go together."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -525,7 +548,8 @@
             "a": "Swap one harsh sentence about yourself for a kind one.",
             "p": "How do I talk to myself when I make a mistake?",
             "f": "I speak to myself with respect and care."
-          }
+          },
+          "energia": "media"
         }
       ]
     },
@@ -563,7 +587,8 @@
             "a": "Keep a moment of your schedule free.",
             "p": "What do I need even if no one asks?",
             "f": "My needs matter too."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -581,7 +606,8 @@
             "a": "Tidy just one space at home.",
             "p": "What makes me feel at home?",
             "f": "I create places where I feel safe."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -599,7 +625,8 @@
             "a": "Share one feeling with someone you trust.",
             "p": "What is hard for me to say?",
             "f": "My feelings deserve to be heard."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -617,7 +644,8 @@
             "a": "Do something that brings you joy.",
             "p": "What did I learn from what still weighs on me?",
             "f": "I can honor my past and live my present."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -635,7 +663,8 @@
             "a": "Ask for one specific thing that would make you feel good.",
             "p": "What would I like to receive that I haven't asked for?",
             "f": "Asking is also taking care of myself."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -653,7 +682,8 @@
             "a": "Message someone who has known you for a long time.",
             "p": "Who makes me feel at home?",
             "f": "My bonds hold me up."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -671,7 +701,8 @@
             "a": "Step away for a while from something that weighs on you.",
             "p": "Which spaces make me feel good?",
             "f": "I choose what brings me peace."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -689,7 +720,8 @@
             "a": "Make something with your hands and enjoy it.",
             "p": "What activity makes me feel calm?",
             "f": "What I do with care fills me up."
-          }
+          },
+          "energia": "media"
         }
       ]
     },
@@ -727,7 +759,8 @@
             "a": "Spend ten minutes creating without posting it.",
             "p": "What do I enjoy even if no one sees it?",
             "f": "My creativity has value even if it's just for me."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -745,7 +778,8 @@
             "a": "Tell someone something you admire about them.",
             "p": "Who haven't I thanked yet?",
             "f": "My light grows when I share it."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -763,7 +797,8 @@
             "a": "Delegate one task without correcting it afterward.",
             "p": "What would happen if I don't do it perfectly?",
             "f": "I can shine without carrying everything."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -781,7 +816,8 @@
             "a": "Make a fun plan for the coming days.",
             "p": "When was the last time I laughed out loud?",
             "f": "I give myself permission to have fun."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -799,7 +835,8 @@
             "a": "Mention one of your achievements proudly and without embarrassment.",
             "p": "Where do I feel my effort isn't seen?",
             "f": "I recognize my worth."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -817,7 +854,8 @@
             "a": "Ask two questions before telling your story.",
             "p": "Who around me has something to say?",
             "f": "My light shines on others too."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -835,7 +873,8 @@
             "a": "Thank someone who takes care of you.",
             "p": "Do I receive the love I give?",
             "f": "I deserve the love I give."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -853,7 +892,8 @@
             "a": "Wear something that makes you feel good about yourself.",
             "p": "What makes me feel comfortable with my look?",
             "f": "I like how I look when I take care of myself."
-          }
+          },
+          "energia": "media"
         }
       ]
     },
@@ -891,7 +931,8 @@
             "a": "Define what “good enough” means for one task.",
             "p": "Is this revision improving anything, or just delaying the finish?",
             "f": "I trust my judgment to call something done."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -909,7 +950,8 @@
             "a": "Drink a glass of water and stretch for five minutes.",
             "p": "What signal from my body have I ignored?",
             "f": "Taking care of myself is part of my day, not an extra."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -927,14 +969,15 @@
             "a": "Say no, or “not now”, to one request.",
             "p": "Am I helping because I want to or out of obligation?",
             "f": "I can help others and still respect my limits."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
             "t": "Ordena lo de todos los días",
             "r": "Un sistema sencillo te quita estrés y te deja tiempo para lo que te gusta.",
             "c": "Piensa en algo que se te complica seguido, como las llaves o los pendientes del día. Crea una solución simple y dale una semana de prueba.",
-            "a": "Prepara algo que te facilite el día de mañana.",
+            "a": "Prepara algo que te facilite lo que sigue.",
             "p": "¿Qué pequeña complicación se repite en mi día?",
             "f": "Lo simple también funciona."
           },
@@ -942,10 +985,11 @@
             "t": "Organize the everyday",
             "r": "A simple system takes stress off you and leaves time for what you enjoy.",
             "c": "Think of something that often gets complicated, like your keys or the day's to-dos. Create a simple fix and give it a one-week trial.",
-            "a": "Prepare something that makes tomorrow easier.",
+            "a": "Prepare something that makes what comes next easier.",
             "p": "What small hassle keeps repeating in my day?",
             "f": "Simple things work too."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -963,7 +1007,8 @@
             "a": "Write down three things you did well.",
             "p": "What would someone who loves me say?",
             "f": "I deserve my own patience."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -981,7 +1026,8 @@
             "a": "Let someone else handle one task.",
             "p": "What am I carrying that isn't mine?",
             "f": "I don't have to do everything."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -999,7 +1045,8 @@
             "a": "Tidy one small spot.",
             "p": "What mess distracts me the most?",
             "f": "Order gives me clarity."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1017,7 +1064,8 @@
             "a": "Spend fifteen minutes doing nothing productive.",
             "p": "What do I feel when I'm not doing something?",
             "f": "I don't have to earn my rest."
-          }
+          },
+          "energia": "baja"
         }
       ]
     },
@@ -1055,7 +1103,8 @@
             "a": "Share a preference without over-explaining it.",
             "p": "What would I choose if either answer were welcome?",
             "f": "My opinion has a place in the conversation."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -1073,7 +1122,8 @@
             "a": "Give yourself a deadline for a pending decision.",
             "p": "Which option gives me more peace?",
             "f": "I trust my decisions."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1091,7 +1141,8 @@
             "a": "Change one detail in your space to make it look nicer.",
             "p": "What makes me feel balanced?",
             "f": "I surround myself with what's good for me."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1109,7 +1160,8 @@
             "a": "Respectfully name something that bothers you.",
             "p": "What am I keeping quiet to avoid a bad moment?",
             "f": "I can be honest and stay calm."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1127,7 +1179,8 @@
             "a": "Make a plan just for you.",
             "p": "What do I do when no one asks anything of me?",
             "f": "Time alone balances me too."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1145,7 +1198,8 @@
             "a": "Send a kind message to someone.",
             "p": "Who would I like to be closer to?",
             "f": "My bonds grow with small gestures."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1163,7 +1217,8 @@
             "a": "Write down your first answer before analyzing it.",
             "p": "What did I know before I started doubting?",
             "f": "I trust what I feel."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1181,7 +1236,8 @@
             "a": "Share a song or a photo you like.",
             "p": "What beautiful thing could I share?",
             "f": "Beautiful things grow when shared."
-          }
+          },
+          "energia": "media"
         }
       ]
     },
@@ -1219,7 +1275,8 @@
             "a": "Write a sentence that starts with “This matters to me because…”.",
             "p": "What do I want to protect in this situation?",
             "f": "I can talk about what matters to me calmly."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -1237,7 +1294,8 @@
             "a": "Tell someone you trust something you usually keep to yourself.",
             "p": "Who do I feel safe opening up to?",
             "f": "I can open up at my own pace."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1255,7 +1313,8 @@
             "a": "Write down what you feel, then tear up the page.",
             "p": "What would I gain by letting this anger go?",
             "f": "I let go of what no longer does me good."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1273,7 +1332,8 @@
             "a": "Spend half an hour learning about something that intrigues you.",
             "p": "What topic hooks me without my noticing?",
             "f": "My ability to focus is a strength."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -1291,7 +1351,8 @@
             "a": "Go to bed a little earlier.",
             "p": "What helps me release tension?",
             "f": "Resting is power too."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -1309,7 +1370,8 @@
             "a": "Say one important thing directly.",
             "p": "What am I saying through hints?",
             "f": "My honesty is clear and careful."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1327,7 +1389,8 @@
             "a": "Change one small habit for a week.",
             "p": "Which habit no longer fits me?",
             "f": "I can transform little by little."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -1345,7 +1408,8 @@
             "a": "Write down what your intuition says about a decision.",
             "p": "What do I feel that I haven't said yet?",
             "f": "My intuition takes care of me."
-          }
+          },
+          "energia": "baja"
         }
       ]
     },
@@ -1383,7 +1447,8 @@
             "a": "Read or listen to something about a topic you like.",
             "p": "What do I want to know better without needing to master it?",
             "f": "My curiosity opens paths for me."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1401,7 +1466,8 @@
             "a": "Check your schedule before accepting a new plan.",
             "p": "What did I say yes to without thinking?",
             "f": "My word matters and I take care of it."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1419,7 +1485,8 @@
             "a": "Go somewhere new, even if it's close to home.",
             "p": "What small adventure would do me good?",
             "f": "I give myself room to explore."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1437,7 +1504,8 @@
             "a": "Give an opinion starting with something positive.",
             "p": "How can I say this without hurting anyone?",
             "f": "Honesty and kindness can go together."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1455,7 +1523,8 @@
             "a": "Ask someone about something they do well.",
             "p": "Who inspires me to learn?",
             "f": "Every person teaches me something."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1473,7 +1542,8 @@
             "a": "Finish one task before starting something new.",
             "p": "What did I leave open for something more exciting?",
             "f": "I finish what I start and keep exploring."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1491,7 +1561,8 @@
             "a": "Share something funny with someone.",
             "p": "What am I taking too seriously?",
             "f": "My joy lightens the way."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1509,7 +1580,8 @@
             "a": "Set a date for a plan that excites you.",
             "p": "Where would I like to go?",
             "f": "I have beautiful things ahead of me."
-          }
+          },
+          "energia": "alta"
         }
       ]
     },
@@ -1547,7 +1619,8 @@
             "a": "Mark one priority and move a to-do that isn't urgent.",
             "p": "What would make this time feel well spent?",
             "f": "I move forward with focus and I rest too."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -1565,7 +1638,8 @@
             "a": "Put some work-free time on your calendar.",
             "p": "When did I last truly rest?",
             "f": "Rest is part of my success."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -1583,7 +1657,8 @@
             "a": "Write down three achievements from this year.",
             "p": "What achievement makes me feel proud?",
             "f": "I recognize my effort."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -1601,7 +1676,8 @@
             "a": "Tell someone close how you really feel.",
             "p": "What feeling have I been holding in?",
             "f": "Showing what I feel is strength too."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1619,7 +1695,8 @@
             "a": "Ask for support with a complicated task.",
             "p": "What am I carrying for no reason?",
             "f": "Asking for help is a smart decision."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1637,7 +1714,8 @@
             "a": "Notice one part of your day that you enjoy.",
             "p": "What do I enjoy about what I do?",
             "f": "I enjoy myself while I move forward."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1655,7 +1733,8 @@
             "a": "Drop or shorten a commitment that isn't a priority.",
             "p": "Where does my time go without my noticing?",
             "f": "My time is valuable and I take care of it."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1673,7 +1752,8 @@
             "a": "Write down a goal for a year from now.",
             "p": "How would I like to be in a year?",
             "f": "I build my future calmly."
-          }
+          },
+          "energia": "media"
         }
       ]
     },
@@ -1711,7 +1791,8 @@
             "a": "Ask for feedback on one specific part of your idea.",
             "p": "Who can I think out loud with?",
             "f": "My ideas grow when I share them."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1729,7 +1810,8 @@
             "a": "Call someone instead of texting.",
             "p": "Who do I miss and haven't told?",
             "f": "My relationships nourish me."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1747,7 +1829,8 @@
             "a": "Do something your way without asking for approval.",
             "p": "Where do I feel free to be myself?",
             "f": "The way I am has value."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1765,7 +1848,8 @@
             "a": "Write the first step of an idea and give it a date.",
             "p": "Which idea deserves a small test?",
             "f": "I turn my ideas into actions."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -1783,7 +1867,8 @@
             "a": "Do one helpful thing for someone nearby.",
             "p": "How can I contribute to my surroundings?",
             "f": "My small actions add up."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1801,7 +1886,8 @@
             "a": "Move your body for twenty minutes.",
             "p": "What is my body feeling right now?",
             "f": "My body thinks with me too."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -1819,7 +1905,8 @@
             "a": "Accept the help you're offered.",
             "p": "Why is it hard for me to accept support?",
             "f": "I can be free and have company."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1837,7 +1924,8 @@
             "a": "Do a routine task in a new way.",
             "p": "What do I always do the same way without thinking?",
             "f": "My creativity improves my day."
-          }
+          },
+          "energia": "media"
         }
       ]
     },
@@ -1875,7 +1963,8 @@
             "a": "Write down where you feel it and a possible emotion.",
             "p": "What word comes closest to what I feel?",
             "f": "I recognize what I feel with patience."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -1893,7 +1982,8 @@
             "a": "Take a moment alone after a heavy conversation.",
             "p": "Is this feeling mine or someone else's?",
             "f": "I can support others without losing myself."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1911,7 +2001,8 @@
             "a": "Spend some time on something creative without judging it.",
             "p": "What do I imagine when no one interrupts me?",
             "f": "My imagination guides me."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1929,7 +2020,8 @@
             "a": "Take one small action toward something you want.",
             "p": "What small step can I take now?",
             "f": "My dreams move forward step by step."
-          }
+          },
+          "energia": "alta"
         },
         {
           "es": {
@@ -1947,7 +2039,8 @@
             "a": "Say no to something that drains you.",
             "p": "Where do I need a boundary?",
             "f": "My boundaries take care of me."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1965,7 +2058,8 @@
             "a": "Listen to three songs that bring you peace.",
             "p": "Which song describes how I feel?",
             "f": "I give myself room to feel."
-          }
+          },
+          "energia": "media"
         },
         {
           "es": {
@@ -1983,7 +2077,8 @@
             "a": "Finish a simple, practical task.",
             "p": "What concrete thing would make me feel in order?",
             "f": "I can dream and also come down to earth."
-          }
+          },
+          "energia": "baja"
         },
         {
           "es": {
@@ -2001,7 +2096,8 @@
             "a": "Write down something you forgive yourself for.",
             "p": "What guilt can I let go of?",
             "f": "I treat myself with compassion."
-          }
+          },
+          "energia": "media"
         }
       ]
     }
