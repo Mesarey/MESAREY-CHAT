@@ -6,6 +6,7 @@
 import { GLIFOS, signoDe } from './signos.js';
 import { setupL023 } from './l023.js';
 import { areasDe, montaAreas } from './l022.js';
+import { setupL021 } from './l021.js';
 
 const ORDEN = ['aries', 'tauro', 'geminis', 'cancer', 'leo', 'virgo', 'libra', 'escorpio', 'sagitario', 'capricornio', 'acuario', 'piscis'];
 const NOMBRE = {
@@ -163,7 +164,10 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     const a = $('l022'); a.classList.remove('cambia'); void a.offsetWidth; a.classList.add('cambia');
     pintaTexto();
   }));
-  $('l02-ver').addEventListener('click', () => { sfx?.('tap'); toast?.(t('l02Pronto')); });
+  // L02.01 · Mi día / semana / mes: la lectura completa del periodo elegido
+  const dia = setupL021({ $, t, sfx, toast });
+  const datosDia = () => ({ id: ORDEN[sel], nombre: NOMBRE[L()][sel], per, clave: `${per}|${periodo(per)}`, l: L() });
+  $('l02-ver').addEventListener('click', () => { sfx?.('tap'); dia.abrir(datosDia()); });
   // L02.03 · Compatibilidad: tu signo (de tu fecha de nacimiento; si no hay, el de la rueda) con otro
   const tuSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : sel; };
   const compat = setupL023({ $, t, lang, sfx, toast, nombre: (i) => NOMBRE[L()][i], tuSigno });
@@ -189,7 +193,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   };
   const abrir = () => {
     // si ya está abierto (por ejemplo desde L02.02 o L02.03), vuelve a la L02 principal sin encimar las sub-páginas
-    if (abierta) { compat.cerrar(); cerrarArea(); if (location.hash !== '#l02') history.replaceState(null, '', '#l02'); return; }
+    if (abierta) { compat.cerrar(); cerrarArea(); dia.cerrar(); if (location.hash !== '#l02') history.replaceState(null, '', '#l02'); return; }
     abierta = true; alSigno(); per = 'hoy';
     root.querySelectorAll('.l02-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.per === 'hoy')));
     pintaRueda(); pintaTexto(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
@@ -197,7 +201,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (location.hash !== '#l02') history.replaceState(null, '', '#l02');
   };
   const cerrar = () => {
-    if (!abierta) return; compat.cerrar(); cerrarArea(); abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
+    if (!abierta) return; compat.cerrar(); cerrarArea(); dia.cerrar(); abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) root.hidden = true; }, motion?.reduced ? 0 : 420);
   };
   // «Atrás» y Escape: primero cierran el selector de signo, luego Compatibilidad y al final el Horóscopo
@@ -205,16 +209,19 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (compat.hojaAbierta()) { sfx?.('closeLegal'); compat.cerrarHoja(); return; }
     if (compat.activa()) { sfx?.('closeLegal'); compat.cerrar(); return; }
     if (area) { sfx?.('closeLegal'); cerrarArea(); return; }
+    if (dia.activa()) { sfx?.('closeLegal'); dia.cerrar(); return; }
     cerrar();
   };
   $('l02-atras').addEventListener('click', atras);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierta && !document.querySelector('dialog[open]')) atras(); });
-  document.addEventListener('kura:lang', () => { if (abierta) pintaTexto(); if (area) $('l02-h').textContent = t('l02Area'); });
+  document.addEventListener('kura:lang', () => { if (abierta) pintaTexto(); if (area) $('l02-h').textContent = t('l02Area'); if (dia.activa()) dia.pinta(datosDia()); });
 
   return {
     abrir, cerrar, abierta: () => abierta,
     /** abre L02.03 · Compatibilidad (abre antes el Horóscopo si hace falta) */
     compat() { abrir(); compat.abrir(); },
+    /** abre L02.01 · Mi día (o la semana / el mes elegidos) */
+    dia() { abrir(); dia.abrir(datosDia()); },
     /** abre L02.02 · Por área */
     area() { abrir(); compat.cerrar(); abrirArea(); },
     /** paralaje: n = [-1..1, -1..1] (cursor o giroscopio) */

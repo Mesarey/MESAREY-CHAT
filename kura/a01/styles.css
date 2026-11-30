@@ -2204,3 +2204,116 @@ body.en-l02 .toast { z-index: 22; }
 @media (prefers-reduced-motion: reduce) { .l02-flecha svg, .l02 .l02-estrella > img, .l02 .l02-estrella::after, .l02 .l02-estrella::before { animation: none !important; } }
 /* Compatibilidad: glifos del tamaño del concepto */
 .l023-glifo { stroke-width: 1; }
+
+/* =====================================================================================================
+   L02 · responsive, HUD con paralaje, flechas fijas, Compatibilidad en flujo y L02.01 · Mi día
+   ===================================================================================================== */
+/* el HUD vive en una columna de proporción 9:16 como máximo: en pantallas anchas (tablet, escritorio) las medidas
+   en cqw ya no crecen de más y nada se encima; en teléfonos ocupa todo el ancho como antes */
+.l02-hud { position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 56.25cqh); translate: -50% 0; container-type: size; pointer-events: none; }
+.l02-hud > :not(.l021, .l022, .l023) { pointer-events: auto; }
+/* paralaje del HUD: textos, pestañas y tarjetas se mueven con el teléfono; la estrella del centro se queda fija, como un pilar de fondo */
+.l02 :is(.l02-nombre, .l02-rango, .l02-nac, .l02-tabs, #l02-card, .l02-acc, .l022-nombre, .l022-lista, .l023-par, .l023-pct, .l023-af, .l023-abajo, .l021-sub, .l021-sello, .l021-card) {
+  transform: translate(calc(var(--px) * -8px), calc(var(--py) * -5px)); }
+
+/* flechas: círculo de cristal desenfocado con filo dorado, fijas cerca de los extremos (no se mueven con el largo del nombre) */
+.l02-nombre-fila, .l022-nombre-fila { position: relative; display: flex; justify-content: center; align-items: center; gap: 0; }
+.l02-nombre-fila .l02-flecha, .l022-nombre-fila .l02-flecha { position: absolute; top: 50%; translate: 0 -50%; width: 10.6cqw; height: 10.6cqw;
+  background: linear-gradient(180deg, #c8a8a01f, #a8889212); backdrop-filter: blur(8px) saturate(.85); -webkit-backdrop-filter: blur(8px) saturate(.85);
+  box-shadow: inset 0 1px 0 #ffeee230, 0 0 2cqw #e0a47f2e, inset 0 0 1.6cqw #e0a47f1f; }
+.l02-nombre-fila .l02-flecha::before, .l022-nombre-fila .l02-flecha::before { content: ''; position: absolute; inset: 0; border-radius: 50%; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, #ffe7c8cc, #e9b48e55 40%, #c9a3bd33 60%, #ffe7c8aa);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.l02-nombre-fila .izq, .l022-nombre-fila .izq { left: 4.4cqw; }
+.l02-nombre-fila .der, .l022-nombre-fila .der { right: 4.4cqw; }
+.l02-nombre-fila .l02-flecha svg, .l022-nombre-fila .l02-flecha svg { width: 50%; height: 50%; animation: none; opacity: .95; }
+.l02-flecha:active { scale: .9; background: linear-gradient(180deg, #f0b88a33, #a888921a); }
+.l022-nombre-fila .l02-flecha { width: 9.6cqw; height: 9.6cqw; }
+/* el nombre largo (Capricornio) nunca toca las flechas */
+.l02-nombre { max-width: 70cqw; }
+
+/* ---------- L02.03 · Compatibilidad: tarjeta, «¿Por qué?» y Guardar en una columna que fluye (sin choques en ninguna resolución) ---------- */
+.l023-abajo { position: absolute; left: 6.6cqw; right: 6.6cqw; top: 54.6cqh; bottom: calc(4.4cqh + var(--safe-bottom, 0px)); display: flex; flex-direction: column; align-items: center; }
+.l02-card.l023-card { position: relative; left: auto; right: auto; top: auto; width: 100%; flex: none; }
+.l023-porque { position: relative; left: auto; top: auto; translate: none; flex: none; margin: 1.3cqh 0 1.6cqh; }
+.l02-ver.l023-guardar { position: relative; left: auto; right: auto; top: auto; flex: none; width: 53.4cqw; margin-top: auto; }
+/* estrella del arco: una copia de la de la L02 (su misma luz), viva y fija en su eje */
+.l023-estrella { translate: calc(-50% + var(--px) * 4px) calc(-50% + var(--py) * 2px); width: 42cqw; }
+.l023-estrella > img { filter: none; animation: l02-viva 7.4s cubic-bezier(.45, 0, .55, 1) infinite; }
+.l023-estrella::after { background: radial-gradient(circle, #fff8ec 0, #ffe2bd99 28%, #f0b88a33 55%, transparent 72%); animation: l02-nucleo-vivo 4.6s ease-in-out infinite; }
+.l023-estrella::before { background: linear-gradient(90deg, transparent, #fff4e2cc 50%, transparent) center / 100% 1.5px no-repeat, linear-gradient(transparent, #fff4e2cc 50%, transparent) center / 1.5px 100% no-repeat;
+  filter: drop-shadow(0 0 3px #ffd9a8); animation: l02-destello 10.5s ease-in-out 2.5s infinite; }
+.l023-glifo { stroke-width: .92; }
+
+/* ---------- L02.01 · Mi día ---------- */
+.l02.en-dia :is(.l02-rueda, .l02-estrella, .l02-signo, .l02-tabs, #l02-card, .l02-acc) { opacity: 0; pointer-events: none; }
+.l021 { position: absolute; inset: 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .45s ease .08s, visibility 0s .55s; }
+.l02.en-dia .l021 { opacity: 1; visibility: visible; transition: opacity .45s ease .08s; }
+.l021-sub { position: absolute; left: 0; right: 0; top: 9.6cqh; margin: 0; display: flex; align-items: center; justify-content: center; gap: 3.4cqw;
+  font: italic 400 4.1cqw var(--serif); color: #f1e1d6; text-shadow: 0 0 1.4cqw #e8b49444; white-space: nowrap; }
+.l021-sub::before, .l021-sub::after { content: ''; width: 14cqw; height: 1px; background: linear-gradient(90deg, transparent, #eab998b3); }
+.l021-sub::after { background: linear-gradient(90deg, #eab998b3, transparent); }
+.l021-sello { position: absolute; left: 50%; top: 14.3cqh; translate: -50% 0; display: flex; flex-direction: column; align-items: center; }
+.l021-aro { width: 13.3cqw; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle, #2a1f3c33 55%, #e0a47f22);
+  box-shadow: inset 0 0 0 1px #f6cfa6, 0 0 2cqw #e0a47f99, inset 0 0 2cqw #e0a47f44; animation: l023-invita 4.2s ease-in-out infinite; }
+.l021-aro svg { width: 62%; height: 62%; fill: none; stroke: #fbdcbc; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px #f0a670cc); }
+.l021-hilo { display: block; width: 6cqw; height: max(2cqh, calc(12.3cqh - 13.3cqw)); background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 7 5 12 6 7 7 6 12 5 7 0 6 5 5Z' fill='%23ffe6c6'/%3E%3C/svg%3E") center 55% / 3.4cqw 3.4cqw no-repeat,
+  linear-gradient(#f6cfa6cc, #f6cfa644) center / 1px 100% no-repeat; filter: drop-shadow(0 0 3px #f0a670); }
+.l02-card.l021-card { left: 5.8cqw; right: 5.8cqw; top: 26.6cqh; bottom: calc(9cqh + var(--safe-bottom, 0px)); padding: 0; overflow: hidden; text-align: left; border-radius: 5.2cqw; }
+.l021-scroll { position: relative; z-index: 1; height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; display: flex; flex-direction: column; padding: 2.6cqh 6.2cqw 2.8cqh; }
+.l021-scroll::-webkit-scrollbar { display: none; }
+.l021-scroll::before { content: ''; flex: none; align-self: center; width: 44cqw; height: 12px; margin-bottom: 1.4cqh; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 7 5 12 6 7 7 6 12 5 7 0 6 5 5Z' fill='%23ffe6c6'/%3E%3C/svg%3E") center / 11px 11px no-repeat,
+  linear-gradient(90deg, transparent, #eab998b3 44%, transparent 44% 56%, #eab998b3 56%, transparent) center / 100% 1px no-repeat; filter: drop-shadow(0 0 3px #f0b88a); }
+.l021-titulo { margin: 0 0 2cqh; text-align: center; font: italic 400 6.5cqw/1.12 var(--serif); color: #f4e5d9; text-shadow: 0 0 1.8cqw #f0b88a44; text-wrap: balance; }
+.l021-texto p { margin: 0 0 1.3cqh; font: 300 3.1cqw/1.42 var(--l02-sans); letter-spacing: .01em; color: #eee2d8; }
+.l021-medidas { margin: 1cqh 7cqw 2.2cqh; }
+.l021-medida { display: flex; align-items: center; justify-content: space-between; padding: .85cqh 3cqw; }
+.l021-medida + .l021-medida { border-top: 1px solid transparent; border-image: linear-gradient(90deg, #eab99822, #eab99899 50%, #eab99822) 1; }
+.l021-medida > span:first-child { font: italic 400 4.1cqw var(--serif); color: #f0e0d4; }
+.l021-medida .l022-est { gap: 2cqw; }
+.l021-medida .l022-est i { width: 3.6cqw; }
+.l021-consejo { position: relative; flex: none; margin: 0 -2.2cqw; padding: 1.6cqh 5cqw 2cqh; border-radius: 4.4cqw; text-align: center; background: linear-gradient(180deg, #d8b4a01a, #9a7a8a12); }
+.l021-consejo::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(120deg, #ffe7c88c, #e9b48e40 35%, #c9a3bd2e 60%, #ffe7c873);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.l021-consejo h4 { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; margin: 0 0 1cqh; font: italic 400 4.6cqw var(--serif); color: #f4e5d9; }
+.l021-consejo h4::before, .l021-consejo h4::after { content: ''; width: 12cqw; height: 12px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 7 5 12 6 7 7 6 12 5 7 0 6 5 5Z' fill='%23ffe6c6'/%3E%3C/svg%3E") right center / 8px 8px no-repeat,
+  linear-gradient(90deg, transparent, #eab998cc) center / 100% 1px no-repeat; filter: drop-shadow(0 0 3px #f0b88a); }
+.l021-consejo h4::after { scale: -1 1; }
+.l021-consejo p { margin: 0; font: 300 3.1cqw/1.5 var(--l02-sans); color: #eee2d8; }
+.l02-ver.l021-guardar { flex: none; align-self: center; margin-top: 2.4cqh; min-width: 0; width: 44cqw; padding: 1.2cqh 0; font: italic 400 5cqw var(--serif); }
+.l021.entra .l021-card { animation: l022-entra .6s cubic-bezier(.2,.8,.2,1) .1s both; }
+.l021.entra :is(.l021-sub, .l021-sello) { animation: l022-entra .6s cubic-bezier(.2,.8,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .l021.entra .l021-card, .l021.entra :is(.l021-sub, .l021-sello), .l021-aro { animation: none; } }
+/* Mi día: espaciado interno en cqw (las proporciones del concepto), así la tarjeta cabe completa en cualquier teléfono */
+.l021-scroll { padding: 3.4cqw 6.2cqw 4cqw; }
+.l021-scroll::before { margin-bottom: 2.4cqw; }
+.l021-titulo { margin-bottom: 2.8cqw; font-size: 6.2cqw; line-height: 1.06; }
+.l021-texto p { margin-bottom: 1.9cqw; font-size: 2.95cqw; line-height: 1.27; }
+.l021-medidas { margin: 1.4cqw 7cqw 3.4cqw; }
+.l021-medida { padding: 1.15cqw 3cqw; }
+.l021-medida > span:first-child { font-size: 4cqw; line-height: 1.12; }
+.l021-consejo { padding: 2.4cqw 5cqw 3cqw; }
+.l021-consejo h4 { margin-bottom: 1.4cqw; font-size: 4.4cqw; }
+.l021-consejo p { font-size: 2.95cqw; line-height: 1.36; }
+.l02-ver.l021-guardar { margin-top: 3.2cqw; padding: 1.9cqw 0; }
+/* Compatibilidad: cada bloque empieza donde termina el de arriba si la pantalla es más ancha que el diseño */
+.l023-pct { top: max(44.2cqh, calc(37.6cqh + 11cqw)); }
+.l023-af { top: max(50.2cqh, calc(44.2cqh + 12.4cqw), calc(37.6cqh + 23.4cqw)); }
+.l023-abajo { top: max(54.6cqh, calc(50.2cqh + 6.6cqw), calc(44.2cqh + 19cqw), calc(37.6cqh + 30cqw)); }
+.l02-card.l021-card { bottom: calc(6.4cqh + var(--safe-bottom, 0px)); }
+.l021-texto p { font-size: 2.88cqw; margin-bottom: 1.6cqw; }
+.l021-titulo { font-size: 6cqw; margin-bottom: 2.4cqw; }
+/* la tarjeta de Mi día mide lo que su contenido (sin hueco en teléfonos altos) y solo se desplaza si no cabe */
+.l02-card.l021-card { bottom: auto; }
+.l021-scroll { height: auto; max-height: calc(100cqh - 26.6cqh - 6.4cqh - var(--safe-bottom, 0px)); }
+.l021-texto p, .l021-consejo p { font-size: max(11px, 2.88cqw); }
+.l021-medidas { margin-bottom: 2.6cqw; }
+.l021-consejo p { font-size: 2.88cqw; }
+/* rueda y estrella: paralaje suave + transiciones de Por área (esta regla gana a la de :is(#l02-card…)) */
+#l02 :is(.l02-rueda, .l02-estrella) { transition: opacity .38s ease, translate .38s ease, scale .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1); }
+/* Mi día: la tarjeta (desplazamiento y «Guardar lectura») sí recibe toques */
+.l02.en-dia .l021-card { pointer-events: auto; }
