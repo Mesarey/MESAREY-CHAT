@@ -156,6 +156,7 @@
       <button type="button" data-nivel="reset" title="Vuelve al nivel 1">Reiniciar</button>
     </div>
     <p class="note">51 niveles: Cobre (1–10), Plata (11–20), Oro (21–30), Platino (31–40), Etéreo (41–50) y Alma de KURA (51). Bajo el logo se ve la medalla con su número; al tocarla se abre el panel con la barra y la XP. Por ahora la XP solo se mueve desde aquí.</p>
+    <div class="row"><button type="button" id="ver-l02" title="Abre la página de Horóscopo">☉ Horóscopo (L02)</button></div>
     <div class="row"><button type="button" id="star3d" title="La estrella de la mano de Alaira, de cerca">★ Estrella 3D de cerca</button></div>
     <div class="row"><button type="button" id="reload">↻ Ver la entrada de nuevo</button></div>
 
@@ -247,6 +248,12 @@
       else { try { const v = +w.localStorage.getItem('kura.nivel.xp') || 0; w.localStorage.setItem('kura.nivel.xp', String(a === 'alma' ? 99999 : v + (a === 'xp' ? 40 : 100))); } catch {} }
       if (onStar()) openApp('l01'); else w.location.hash = 'l01';
     }));
+    $('ver-l02').addEventListener('click', () => {
+      const w = app.contentWindow, abre = () => w.__kura?.l02?.()?.abrir();
+      if (w.__kura?.view?.() === 'l01') { abre(); return; }
+      if (onStar()) openApp('l01'); else w.location.hash = 'l01';
+      setTimeout(() => app.contentWindow.__kura?.l02?.()?.abrir(), 4500);
+    });
     $('reload').addEventListener('click', () => openApp('a01'));
     $('star3d').addEventListener('click', () => { app.src = 'estrella.html'; });
 

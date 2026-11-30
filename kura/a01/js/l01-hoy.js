@@ -281,6 +281,7 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     b.classList.remove('is-tap'); void b.offsetWidth; b.classList.add('is-tap');
     if (b.dataset.fn === 'afirmaciones') { openCats(); return; }
     if (b.dataset.fn === 'hora') { openHora(); return; }
+    if (b.dataset.fn === 'horoscopo') { sfx('tap'); document.dispatchEvent(new CustomEvent('kura:horoscopo')); return; }
     sfx('tap');
     toast(`${b.querySelector('.l01-med-nombre').textContent}: ${t('l01Pronto')}`);
   }));

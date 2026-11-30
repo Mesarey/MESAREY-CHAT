@@ -1786,3 +1786,75 @@ html:has(.booting) { overflow: hidden; }
 #hora-hoja .l01-hoja-card { background: linear-gradient(180deg, rgba(70, 50, 140, .34), rgba(30, 20, 70, .46)); backdrop-filter: blur(26px) saturate(1.3); -webkit-backdrop-filter: blur(26px) saturate(1.3); }
 #hora-hoja::backdrop { background: rgba(10, 6, 30, .25); backdrop-filter: blur(2px); }
 .l01-deshacer > span { cursor: pointer; }
+
+/* ======================= L02 · Horóscopo ======================= */
+/* Pantalla completa sobre la L01. Capas con paralaje (--px/--py de -1 a 1): cielo lejos, aurora aparte, nubes cerca. */
+.l02 { position: absolute; inset: 0; z-index: 20; overflow: hidden; color: #f3ead9; background: #2a2150; --px: 0; --py: 0;
+  opacity: 0; transition: opacity .42s ease; }
+.l02.abierta { opacity: 1; }
+.l02[hidden] { display: none; }
+body.en-l02 .sound { z-index: 21; }
+body.en-l02 .toast { z-index: 22; }
+.l02-capa { position: absolute; pointer-events: none; will-change: translate; }
+.l02-capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.l02-cielo { inset: -3%; translate: calc(var(--px) * -6px) calc(var(--py) * -4px); }
+.l02-aurora { left: -4%; right: -4%; top: -3%; height: 62%; translate: calc(var(--px) * -10px) calc(var(--py) * -6px); mix-blend-mode: screen; opacity: .72; }
+.l02-aurora img { object-position: 50% 0; animation: l02-aurora 14s ease-in-out infinite alternate; transform-origin: 70% 0; }
+.l02-nubes { left: -5%; right: -5%; bottom: -2%; height: 30%; translate: calc(var(--px) * -22px) calc(var(--py) * -10px); }
+.l02-nubes img { object-fit: cover; object-position: 50% 100%; animation: l02-deriva 30s ease-in-out infinite alternate; }
+@keyframes l02-aurora { 0% { transform: translateX(-1.5%) skewX(-2deg); opacity: .85; } 50% { opacity: 1; } 100% { transform: translateX(1.5%) skewX(2deg); opacity: .8; } }
+@keyframes l02-deriva { from { transform: translateX(-1.2%); } to { transform: translateX(1.2%); } }
+
+/* barra superior (el botón de sonido global queda a la derecha) */
+.l02-top { position: absolute; left: 0; right: 0; top: calc(26 * var(--u) + var(--safe-top)); height: calc(60 * var(--u)); display: flex; align-items: center; justify-content: center; }
+.l02-atras { position: absolute; left: calc(36 * var(--u)); top: 50%; translate: 0 -50%; width: calc(64 * var(--u)); height: calc(64 * var(--u)); padding: 0; border: 0; background: none; color: #efe4d2; cursor: pointer; }
+.l02-atras svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.l02-h { margin: 0; font: italic 400 calc(56 * var(--u)) var(--serif); color: #f4ebdc; letter-spacing: .01em; text-shadow: 0 0 calc(14 * var(--u)) #c9b0ff55; }
+
+/* media rueda */
+.l02-rueda { position: absolute; left: 50%; top: 13%; width: 94%; translate: calc(-50% + var(--px) * -4px) calc(var(--py) * -2px); }
+.l02-arco { display: block; width: 100%; height: auto; overflow: visible; cursor: grab; touch-action: none; outline: none; }
+.l02-arco.girando { cursor: grabbing; }
+.l02-anillo { fill: none; stroke: #f2d7a8; stroke-opacity: .55; stroke-width: .9; }
+.l02-anillo-in { stroke-opacity: .4; }
+.l02-seleccion { fill: url(#l02-sel); stroke: #f6d79a; stroke-opacity: .55; stroke-width: .6; }
+.l02-punto { fill: #fff3d8; filter: drop-shadow(0 0 4px #ffd890); }
+.l02-eje { stroke: #f2d7a8; stroke-opacity: .25; stroke-width: .6; }
+.l02-g { transition: opacity .2s; }
+.l02-gi { transform: translate(-11px, -11px) scale(.92); fill: none; stroke: #f0dcc0; stroke-opacity: .82; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.l02-g.on .l02-gi { stroke: #fff1d2; stroke-opacity: 1; stroke-width: 1.5; filter: drop-shadow(0 0 3px #ffd890); transform: translate(-13px, -13px) scale(1.08); }
+.l02-estrella path { fill: #fff6e2; filter: drop-shadow(0 0 4px #ffe0a0); }
+.l02-estrella { animation: l02-late 4s ease-in-out infinite; transform-origin: 200px 150px; }
+@keyframes l02-late { 50% { opacity: .78; transform: scale(.92); } }
+
+/* signo, fechas, pestañas, tarjeta y accesos */
+.l02-cuerpo { position: absolute; left: 5.5%; right: 5.5%; top: 39%; bottom: calc(26 * var(--u) + var(--safe-bottom)); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: calc(34 * var(--u)); }
+.l02-signo { text-align: center; }
+.l02-nombre { margin: 0; font: italic 400 calc(104 * var(--u)) var(--serif); line-height: 1.05; color: #f6eddc; text-shadow: 0 0 calc(18 * var(--u)) #b99cff44; }
+.l02-rango { position: relative; display: inline-flex; align-items: center; gap: calc(26 * var(--u)); margin: calc(8 * var(--u)) 0 0; font: italic 400 calc(32 * var(--u)) var(--serif); color: #e9ddca; }
+.l02-rango::before, .l02-rango::after { content: ''; width: calc(150 * var(--u)); height: 1px; background: linear-gradient(90deg, transparent, #f2d7a880, transparent); }
+.l02-nac { margin: calc(6 * var(--u)) 0 0; font: italic 400 calc(24 * var(--u)) var(--serif); color: #cbbfdc; }
+.l02-tabs { display: flex; align-items: center; gap: calc(30 * var(--u)); }
+.l02-tab { position: relative; padding: calc(6 * var(--u)) calc(34 * var(--u)); border: 1px solid transparent; border-radius: 99px; background: none; color: #e6dbca; font: italic 400 calc(30 * var(--u)) var(--serif); cursor: pointer; }
+.l02-tab + .l02-tab::before { content: ''; position: absolute; left: calc(-16 * var(--u)); top: 25%; bottom: 25%; width: 1px; background: #f2d7a866; }
+.l02-tab[aria-selected="true"] { border-color: #f2d7a8b0; background: #ffffff0d; color: #fff3df; box-shadow: 0 0 calc(12 * var(--u)) #f2d7a833; }
+.l02-card { align-self: stretch; padding: calc(26 * var(--u)) calc(40 * var(--u)) calc(34 * var(--u)); border-radius: calc(34 * var(--u)); text-align: center;
+  background: linear-gradient(180deg, #ffffff17, #ffffff08); border: 1px solid #f2d7a840; box-shadow: inset 0 1px 0 #ffffff22, 0 calc(14 * var(--u)) calc(40 * var(--u)) #0a061e55;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.l02-card.cambia { animation: l02-cambia .4s ease; }
+@keyframes l02-cambia { from { opacity: .3; translate: 0 calc(6 * var(--u)); } }
+.l02-card-t { display: flex; align-items: center; justify-content: center; gap: calc(22 * var(--u)); margin: 0; font: italic 400 calc(48 * var(--u)) var(--serif); color: #f6ecdb; }
+.l02-card-t::before, .l02-card-t::after { content: '✦'; font-size: .38em; color: #f2d7a8; text-shadow: 0 0 6px #ffd890; }
+.l02-card-t span::before, .l02-card-t span::after { content: ''; display: inline-block; vertical-align: middle; width: calc(90 * var(--u)); height: 1px; margin: 0 calc(14 * var(--u)); background: linear-gradient(90deg, transparent, #f2d7a8aa); }
+.l02-card-t span::after { background: linear-gradient(90deg, #f2d7a8aa, transparent); }
+.l02-texto { margin: calc(16 * var(--u)) 0 calc(26 * var(--u)); font: italic 400 calc(33 * var(--u)) var(--serif); line-height: 1.38; color: #eee3d1; }
+.l02-ver { min-width: 46%; padding: calc(16 * var(--u)) calc(40 * var(--u)); border-radius: 99px; border: 1px solid #f2d7a8c0; background: linear-gradient(180deg, #ffffff12, #ffffff04);
+  color: #f6ecdb; font: italic 400 calc(32 * var(--u)) var(--serif); cursor: pointer; box-shadow: 0 0 calc(16 * var(--u)) #f2d7a833, inset 0 1px 0 #ffffff26; }
+.l02-ver:active, .l02-acc button:active, .l02-tab:active { scale: .97; }
+.l02-acc { align-self: stretch; margin: 0 2%; display: flex; gap: calc(30 * var(--u)); }
+.l02-acc button { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: calc(16 * var(--u)); padding: calc(14 * var(--u)) 0; border-radius: 99px; border: 1px solid #f2d7a870;
+  background: #ffffff08; color: #eadfcd; font: italic 400 calc(30 * var(--u)) var(--serif); cursor: pointer; }
+.l02-acc svg { width: calc(34 * var(--u)); height: calc(34 * var(--u)); fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .l02 *, .l02 { animation: none !important; transition: none !important; } }
+.l02-acc { margin-top: calc(10 * var(--u)) !important; }
+@media (max-aspect-ratio: 10/17) { .l02-cuerpo { top: 41%; } }

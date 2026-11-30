@@ -24,6 +24,52 @@
   <div class="backdrop" aria-hidden="true"></div>
 
   <main class="stage booting" id="stage">
+    <section class="l02" id="l02" hidden aria-labelledby="l02-h">
+      <div class="l02-capa l02-cielo" aria-hidden="true"><img src="assets/l02/cielo.webp" alt="" draggable="false"></div>
+      <div class="l02-capa l02-aurora" aria-hidden="true"><img src="assets/l02/aurora.webp" alt="" draggable="false"></div>
+      <div class="l02-capa l02-nubes" aria-hidden="true"><img src="assets/l02/nubes.webp" alt="" draggable="false"></div>
+      <header class="l02-top">
+        <button class="l02-atras" id="l02-atras" type="button" data-i18n-attr="aria-label:l02Atras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <h2 class="l02-h" id="l02-h" data-i18n="l01Horoscopo">Horóscopo</h2>
+      </header>
+      <div class="l02-rueda">
+        <svg class="l02-arco" id="l02-arco" viewBox="0 0 400 230" tabindex="0" role="slider" data-i18n-attr="aria-label:l02Rueda" aria-label="Rueda del zodiaco">
+          <defs>
+            <linearGradient id="l02-sel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d79a" stop-opacity=".55"/><stop offset="1" stop-color="#f6d79a" stop-opacity=".06"/></linearGradient>
+            <radialGradient id="l02-luz"><stop offset="0" stop-color="#fff6e0"/><stop offset=".25" stop-color="#ffdca0" stop-opacity=".55"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></radialGradient>
+          </defs>
+          <path class="l02-anillo" d="M10 214 A190 190 0 0 1 390 214"/>
+          <path class="l02-anillo l02-anillo-in" d="M64 214 A136 136 0 0 1 336 214"/>
+          <g class="l02-rayos"></g>
+          <path class="l02-seleccion" d="M183.4 26.5 A190 190 0 0 1 216.6 26.5 L211.9 79.4 A136 136 0 0 0 188.1 79.4 Z"/>
+          <circle class="l02-punto" cx="200" cy="24" r="3.2"/>
+          <line class="l02-eje" x1="200" y1="80" x2="200" y2="214"/>
+          <g id="l02-signos"></g>
+          <g class="l02-estrella"><circle cx="200" cy="150" r="34" fill="url(#l02-luz)"/><path d="M200 128 L202 148 L222 150 L202 152 L200 172 L198 152 L178 150 L198 148 Z"/></g>
+        </svg>
+      </div>
+      <div class="l02-cuerpo">
+      <div class="l02-signo">
+        <h3 class="l02-nombre" id="l02-nombre">Sagitario</h3>
+        <p class="l02-rango" id="l02-rango">22 nov – 21 dic</p>
+        <p class="l02-nac" id="l02-nac" hidden></p>
+      </div>
+      <div class="l02-tabs" role="tablist">
+        <button class="l02-tab" type="button" role="tab" data-per="hoy" aria-selected="true" data-i18n="l02Hoy">Hoy</button>
+        <button class="l02-tab" type="button" role="tab" data-per="semana" aria-selected="false" data-i18n="l02Semana">Semana</button>
+        <button class="l02-tab" type="button" role="tab" data-per="mes" aria-selected="false" data-i18n="l02Mes">Mes</button>
+      </div>
+      <div class="l02-card" id="l02-card">
+        <h4 class="l02-card-t"><span id="l02-titulo-card">Hoy</span></h4>
+        <p class="l02-texto" id="l02-texto"></p>
+        <button class="l02-ver" id="l02-ver" type="button">Ver mi día</button>
+      </div>
+      <div class="l02-acc">
+        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 8.5 4.3L12 12.6 3.5 8.3 12 4Z"/><path d="m3.5 12.2 8.5 4.3 8.5-4.3M3.5 16l8.5 4.3 8.5-4.3"/></svg><span data-i18n="l02Area">Por área</span></button>
+        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6Z"/></svg><span data-i18n="l02Compat">Compatibilidad</span></button>
+      </div>
+      </div>
+    </section>
     <!-- 1–7: cielo y arquitectura, nubes, grupo, bruma y luces (se construyen en js/scene.js) -->
     <div class="scene" id="scene" aria-hidden="true"></div>
 

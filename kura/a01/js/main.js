@@ -19,6 +19,7 @@ import { mountA12 } from './a12.js';
 import { mountL01 } from './l01.js';
 import { setupHoy } from './l01-hoy.js';
 import { setupNivel } from './nivel.js';
+import { setupL02 } from './l02.js';
 import { GUIAS } from './a11-capas.js';
 import { guidePreview, guideSound } from './a11-guias.js';
 import { makeCombo } from './fecha.js';
@@ -39,9 +40,9 @@ const wind = mountWind($('scene'), motion);
 let stars = null;
 // Estado de aparición del lienzo de Three.js (estrellas y destellos), animado junto con la escena.
 const reveal = { stars: motion.reduced ? 1 : 0, flares: motion.reduced ? 1 : 0, zoom: motion.reduced ? 1 : 1.06, sky6: 0 }; // sky6: estrellas del cielo de A06
-let a06 = null, a10 = null, a11 = null, a12 = null, l01 = null;
+let a06 = null, a10 = null, a11 = null, a12 = null, l01 = null, l02 = null;
 let guiaFicha = null; // vista previa de los guías de A11 (también con paralaje)
-const tilt = parallax(stage, motion, unit, (o) => { stars?.shift(o); a06?.look(o.n); a10?.look(o.n); a11?.look(o.n); a12?.look(o.n); l01?.look(o.n); guiaFicha?.look(o.n); });
+const tilt = parallax(stage, motion, unit, (o) => { stars?.shift(o); a06?.look(o.n); a10?.look(o.n); a11?.look(o.n); a12?.look(o.n); l01?.look(o.n); l02?.look(o.n); guiaFicha?.look(o.n); });
 // A06 · Bienvenida con Alaira: su escenario se arma la primera vez que hace falta (o en segundo plano).
 a06 = mountA06({ stage, motion, onLayers: (els) => tilt.addLayers(els) });
 // A10 · ¿Qué te motiva a cambiar tu Aura?: escenario propio (Alaira en la luna creciente sobre el lago).
@@ -244,7 +245,7 @@ audio.onChange(updateSoundButton);
 updateSoundButton();
 window.__kura = { audio, view: () => view.name, tilt,
   /** Visor: idioma de la app ('es' | 'en'), o null para seguir el del teléfono. */
-  setLang: (l) => { if (l) applyLanguage(l, { manual: true }); else { try { sessionStorage.removeItem('kura.lang'); } catch {} location.reload(); } }, flares: () => stars?.rects?.(), a06: () => a06, a10: () => a10, a11: () => a11, a12: () => a12, l01: () => l01, nivel: () => nivel };
+  setLang: (l) => { if (l) applyLanguage(l, { manual: true }); else { try { sessionStorage.removeItem('kura.lang'); } catch {} location.reload(); } }, flares: () => stars?.rects?.(), a06: () => a06, a10: () => a10, a11: () => a11, a12: () => a12, l01: () => l01, nivel: () => nivel, l02: () => l02 };
 
 /* ---------- Términos y privacidad ---------- */
 const legal = legalDialog({ t, sfx: (n) => audio.sfx(n), lang: currentLang });
@@ -592,6 +593,8 @@ $('cta-a12').addEventListener('click', (e) => { audio.sfx('start'); primaryFx(VI
 if (view.name === 'l01') audio.sfx('entrarMundo'); // la app se abre directo en el mundo de Alaira
 const hoy = setupHoy({ $, t, lang: currentLang, toast, sfx: (n) => audio.sfx(n), scene: l01, motion });
 const nivel = setupNivel({ $, t, sfx: (n) => audio.sfx(n), motion });
+l02 = setupL02({ $, t, lang: currentLang, sfx: (n) => audio.sfx(n), motion, toast });
+document.addEventListener('kura:horoscopo', () => l02.abrir());
 document.querySelectorAll('[data-legal]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); legal.open(a.dataset.legal, { sound: a.closest('.prefs') ? 'effects' : 'legal' }); }));
 
 /* ---------- Preferencias ---------- */
