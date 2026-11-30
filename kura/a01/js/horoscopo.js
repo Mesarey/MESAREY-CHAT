@@ -43,6 +43,31 @@ export function limites(d, p) {
   return [new Date(x.getFullYear(), x.getMonth(), 1), new Date(x.getFullYear(), x.getMonth() + 1, 0), x.getFullYear() * 12 + x.getMonth() + 1];
 }
 
+/* ---------- rotación sin repeticiones (igual que rotacion() de generar.py) ---------- */
+const elegir = (n, excl, idx) => { const c = []; for (let x = 0; x < n; x++) if (!excl.has(x)) c.push(x); return c[((idx % c.length) + c.length) % c.length]; };
+const masDias = (x, k) => { const y = new Date(x); y.setDate(x.getDate() + k); return y; };
+// Todas las secuencias empiezan el lunes 1 de enero de 2024 y se guardan en memoria: así «ayer» siempre es lo que se mostró.
+const EPOCA = new Date(2024, 0, 1), SEM = new Map(), DIA = new Map();
+const dias = (a, b) => ordinal(b) - ordinal(a);
+/** Índice (0..n-1) para mes, semana y día: Hoy ≠ Semana ≠ Mes; el mes no repite al anterior, la semana no repite
+ *  las dos anteriores y el día no repite lo de sus últimos días (3 a 6, según el tamaño de la lista). */
+export function rotacion(n, d0, salt) {
+  let d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate()); if (d < EPOCA) d = EPOCA;
+  const M = (x) => (x.getFullYear() * 12 + x.getMonth() + 1 + salt) % n;
+  const kw = n >= 8 ? 2 : 1, kd = Math.max(1, Math.min(6, n - 5)), key = `${n}|${salt}`;
+  const excl = (base, h, k) => { const e = new Set(base); for (let q = Math.max(0, h.length - k); q < h.length; q++) e.add(h[q]); return e; };
+  if (!SEM.has(key)) { SEM.set(key, []); DIA.set(key, []); }
+  const sem = SEM.get(key), dia = DIA.get(key);
+  const W = (x) => {
+    const k = Math.floor(dias(EPOCA, masDias(x, -((x.getDay() + 6) % 7))) / 7);
+    while (sem.length <= k) { const l = masDias(EPOCA, 7 * sem.length); sem.push(elegir(n, excl([M(l), M(masDias(l, 6))], sem, kw), Math.floor(ordinal(l) / 7) + salt)); }
+    return sem[k];
+  };
+  const k = dias(EPOCA, d);
+  while (dia.length <= k) { const y = masDias(EPOCA, dia.length); dia.push(elegir(n, excl([M(y), W(y)], dia, kd), ordinal(y) + salt)); }
+  return { mes: M(d), semana: W(d), hoy: dia[k] };
+}
+
 /* ---------- signos ---------- */
 export const signos = C.signos.map((s, i) => ({ id: s.id, glifo: s.glifo, nombre: s.nombre, elemento: ELEMENTOS[i % 4], modalidad: MODOS[i % 3], opuesto: (i + 6) % 12 }));
 export const elementoTxt = (e, l) => C.elementos[e][l];
@@ -54,12 +79,12 @@ const cache = new Map();
 export function lectura(i, p, l = 'es', d = new Date()) {
   const [inicio, fin, k] = limites(d, p), s = C.signos[i], key = `alaira:${s.id}:${p}:${iso(inicio)}`;
   const ck = `${key}|${l}`; if (cache.has(ck)) return cache.get(ck);
-  const tema = s.temas[num(s.temas.length, key, 'tema')][l];
+  const tema = s.temas[rotacion(s.temas.length, d, i * 7)[p]][l];
   const ventana = C.ventanas[p][l][(k + i) % 3];
   const ind = { energia: 1 + num(5, key, 'energia'), amor: 1 + num(5, key, 'amor'), enfoque: 1 + num(5, key, 'enfoque') };
   const areas = {};
-  ORDEN_AREAS.forEach((a) => {
-    const filas = C.areas[a], [resumen, texto, consejo] = filas[num(filas.length, key, a, 'fila')][l];
+  ORDEN_AREAS.forEach((a, j) => {
+    const filas = C.areas[a], [resumen, texto, consejo] = filas[rotacion(filas.length, d, i * 3 + j * 5)[p]][l];
     areas[a] = { id: `${key}:${a}`, resumen, lectura: [texto, `${ventana} ${s.tonos[l][num(s.tonos[l].length, key, a, 'tono')]}`], consejo, nivel: a === 'amor' ? ind.amor : 1 + num(5, key, a) };
   });
   const elegida = ORDEN_AREAS[(k + i) % 4], t0 = areas[elegida].lectura[0];
@@ -76,7 +101,7 @@ export function pareja(a, b, p = 'hoy', l = 'es', d = new Date()) {
   const key = p === 'hoy' ? `alaira:par:${si}:${sj}:${f}` : `alaira:par:${si}:${sj}:${p}:${f}`;
   const [bc, be, bv] = C.base[gap];
   const ind = { comunicacion: bc + num(11, key, 'comunicacion') - 5, emocion: be + num(11, key, 'emocion') - 5, valores: bv + num(11, key, 'valores') - 5 };
-  const [resumen, texto, consejo] = C.pareja[num(C.pareja.length, key, 'reflexion')][l];
+  const [resumen, texto, consejo] = C.pareja[rotacion(C.pareja.length, d, i * 7 + j * 3 + 1)[p]][l];
   return { id: key, periodo: p, fecha: f, signos: [si, sj], mismoSigno: i === j, opuestos: gap === 6, separacion: gap,
     elementos: [ELEMENTOS[i % 4], ELEMENTOS[j % 4]], modalidades: [MODOS[i % 3], MODOS[j % 3]],
     afinidad: Math.round((ind.comunicacion + ind.emocion + ind.valores) / 3), indicadores: ind, resumen, lectura: texto, consejo,

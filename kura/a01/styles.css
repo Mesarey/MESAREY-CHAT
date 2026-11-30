@@ -2467,3 +2467,23 @@ body.en-l02 .toast { z-index: 22; }
 .l022-det-guardar { margin: 1.4cqh 0 .4cqh; min-width: 44cqw; }
 /* con el Horóscopo abierto, lo que queda debajo no se pinta */
 .stage.l02-tapa > :is(.scene, .scene-l01, .logo, .content, .fx) { visibility: hidden; }
+
+/* ---------- L02.03 · botón ciclo: mejor afinidad → mayor reto → tu signo ---------- */
+.l023-opuesto svg { width: 62%; height: 62%; stroke-width: 1.25; stroke-linejoin: round; transition: rotate .6s cubic-bezier(.2,.8,.2,1), stroke .3s, filter .3s; }
+.l023-ciclo-estrella { fill: #fbdcbc; stroke: none; transform-origin: 12px 12px; transition: fill .3s, scale .3s; }
+.l023-opuesto.on svg { rotate: 0deg; }
+/* mejor afinidad: brillo dorado y estrella encendida */
+.l023-opuesto[data-modo="mejor"] > span { background: radial-gradient(circle, #f0b88a42, #e0a47f14 70%); box-shadow: inset 0 0 0 1.4px #fff1dc, 0 0 3cqw #f0b88add, inset 0 0 2cqw #f0b88a55; }
+.l023-opuesto[data-modo="mejor"] svg { stroke: #fff4e4; rotate: 180deg; filter: drop-shadow(0 0 2.4px #ffc896); }
+.l023-opuesto[data-modo="mejor"] .l023-ciclo-estrella { fill: #fff1dc; scale: 1.25; }
+/* mayor reto: brillo lavanda frío y estrella apagada */
+.l023-opuesto[data-modo="reto"] > span { background: radial-gradient(circle, #b9a2f03a, #8a6cc014 70%); box-shadow: inset 0 0 0 1.4px #e4d8ff, 0 0 3cqw #a98cf0cc, inset 0 0 2cqw #a98cf044; }
+.l023-opuesto[data-modo="reto"] svg { stroke: #efe6ff; rotate: 360deg; filter: drop-shadow(0 0 2.4px #b9a2f0); }
+.l023-opuesto[data-modo="reto"] .l023-ciclo-estrella { fill: none; stroke: #efe6ff; stroke-width: .9; scale: 1.1; }
+/* respiración suave en reposo para invitar a tocarlo, y un pequeño latido al cambiar */
+.l023-opuesto > span { animation: l023-ciclo-respira 4.6s ease-in-out infinite; }
+@keyframes l023-ciclo-respira { 50% { box-shadow: inset 0 0 0 1px #f6cfa6, 0 0 2.4cqw #e0a47f88, inset 0 0 1.6cqw #e0a47f33; } }
+.l023-opuesto[data-modo="mejor"] > span, .l023-opuesto[data-modo="reto"] > span { animation: none; }
+.l023-opuesto.gira > span { animation: l023-ciclo-pulso .45s ease; }
+@keyframes l023-ciclo-pulso { 40% { scale: 1.14; } }
+@media (prefers-reduced-motion: reduce) { .l023-opuesto svg, .l023-opuesto > span { transition: none; animation: none !important; } }

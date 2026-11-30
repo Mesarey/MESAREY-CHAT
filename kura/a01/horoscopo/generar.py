@@ -37,17 +37,50 @@ def bounds(d, p):
     raise ValueError('periodo')
 
 
+def elegir(n, excl, idx):
+    c = [x for x in range(n) if x not in excl]
+    return c[idx % len(c)]
+
+
+EPOCA = date(2024, 1, 1)          # lunes: todas las secuencias empiezan aquí, así «ayer» es siempre lo que se mostró
+_SEM, _DIA = {}, {}
+
+
+def rotacion(n, d, salt):
+    """Índice (0..n-1) para el mes, la semana y el día de la fecha d, sin azar:
+    - Hoy, Semana y Mes siempre son distintos entre sí;
+    - el mes no repite al anterior y la semana no repite las dos anteriores;
+    - el día no repite lo que salió en sus últimos días (3 a 6, según el tamaño de la lista).
+    Las secuencias se calculan una vez desde EPOCA y se guardan en memoria."""
+    def M(x): return (x.year * 12 + x.month + salt) % n
+    kw, kd = (2 if n >= 8 else 1), max(1, min(6, n - 5))
+    d = max(d, EPOCA)
+    sem = _SEM.setdefault((n, salt), [])
+    def W(x):
+        k = ((x - timedelta(days=x.weekday())) - EPOCA).days // 7
+        while len(sem) <= k:
+            l = EPOCA + timedelta(days=7 * len(sem))
+            sem.append(elegir(n, {M(l), M(l + timedelta(days=6))} | set(sem[-kw:]), l.toordinal() // 7 + salt))
+        return sem[k]
+    dia = _DIA.setdefault((n, salt), [])
+    k = (d - EPOCA).days
+    while len(dia) <= k:
+        y = EPOCA + timedelta(days=len(dia))
+        dia.append(elegir(n, {M(y), W(y)} | set(dia[-kd:]), y.toordinal() + salt))
+    return {'mes': M(d), 'semana': W(d), 'hoy': dia[k]}
+
+
 def reading(d, p, i, lang):
     start, end, k = bounds(d, p)
     s = C['signos'][i]
     key = f"alaira:{s['id']}:{p}:{start}"
-    tema = s['temas'][num(key, 'tema') % len(s['temas'])][lang]
+    tema = s['temas'][rotacion(len(s['temas']), d, i * 7)[p]][lang]
     window = C['ventanas'][p][lang][(k + i) % 3]
     metrics = {m: 1 + num(key, m) % 5 for m in ('energia', 'amor', 'enfoque')}
     areas = {}
-    for a in ORDER:
+    for j, a in enumerate(ORDER):
         rows = C['areas'][a]
-        resumen, lectura, consejo = rows[num(key, a, 'fila') % len(rows)][lang]
+        resumen, lectura, consejo = rows[rotacion(len(rows), d, i * 3 + j * 5)[p]][lang]
         areas[a] = {'id': f'{key}:{a}', 'resumen': resumen, 'lectura': [lectura, f"{window} {s['tonos'][lang][num(key, a, 'tono') % len(s['tonos'][lang])]}"], 'consejo': consejo,
                     'nivel': metrics['amor'] if a == 'amor' else 1 + num(key, a) % 5}
     elegida = ORDER[(k + i) % 4]
@@ -66,7 +99,7 @@ def pair(d, p, a, b, lang):
     si, sj = C['signos'][i]['id'], C['signos'][j]['id']
     key = f'alaira:par:{si}:{sj}:{start}' if p == 'hoy' else f'alaira:par:{si}:{sj}:{p}:{start}'
     bars = {m: v + num(key, m) % 11 - 5 for m, v in zip(('comunicacion', 'emocion', 'valores'), C['base'][gap])}
-    resumen, lectura, consejo = C['pareja'][num(key, 'reflexion') % len(C['pareja'])][lang]
+    resumen, lectura, consejo = C['pareja'][rotacion(len(C['pareja']), d, i * 7 + j * 3 + 1)[p]][lang]
     return {'id': key, 'periodo': p, 'fecha': str(start), 'signos': [si, sj], 'mismoSigno': i == j, 'opuestos': gap == 6,
             'separacion': gap, 'elementos': [ELEMENTS[i % 4], ELEMENTS[j % 4]], 'modalidades': [MODES[i % 3], MODES[j % 3]],
             'afinidad': round(sum(bars.values()) / 3), 'indicadores': bars, 'resumen': resumen, 'lectura': lectura,
