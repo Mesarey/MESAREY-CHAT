@@ -2317,3 +2317,103 @@ body.en-l02 .toast { z-index: 22; }
 #l02 :is(.l02-rueda, .l02-estrella) { transition: opacity .38s ease, translate .38s ease, scale .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1); }
 /* Mi día: la tarjeta (desplazamiento y «Guardar lectura») sí recibe toques */
 .l02.en-dia .l021-card { pointer-events: auto; }
+
+/* =====================================================================================================
+   L02 · estrella pegada al fondo, áreas con hoja emergente, Mi día que llena la pantalla y Guardados (L02.04)
+   ===================================================================================================== */
+/* la estrella del centro se mueve exactamente como el cielo, los castillos y las nubes (parte del fondo);
+   la rueda y el HUD van por encima con su propio paralaje. Sin transición en el paralaje: sigue al teléfono al instante */
+#l02 .l02-escena .l02-estrella { translate: calc(-50% + var(--px) * -6px) calc(-50% + var(--py) * -4px); }
+#l02 :is(.l02-rueda, .l02-estrella) { transition: opacity .3s ease, scale .42s cubic-bezier(.2,.8,.2,1), top .42s cubic-bezier(.2,.8,.2,1); }
+.l023-estrella { translate: calc(-50% + var(--px) * -2px) calc(-50% + var(--py) * -2px); }
+/* el HUD con paralaje va en su propia capa de GPU (movimiento fluido) */
+.l02 :is(.l02-nombre, .l02-rango, .l02-nac, .l02-tabs, #l02-card, .l02-acc, .l022-nombre, .l022-lista, .l023-par, .l023-pct, .l023-af, .l023-abajo, .l021-sub, .l021-sello, .l021-card, .l024-lista) { will-change: transform; }
+/* Por área: las tarjetas sin desenfoque en vivo (era lo que trababa el paralaje); mismo tono de cristal */
+.l022-area { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(180deg, #4a3e62b8, #3a3052b3 55%, #43375bb8); cursor: pointer; transition: scale .15s, box-shadow .25s; }
+.l022-area:active { scale: .98; }
+.l022-area:focus-visible { outline: 1px solid #fbe9cf; outline-offset: 2px; }
+.l022-area .l022-cab::after { content: '›'; margin-left: 1.6cqw; font: 400 4.4cqw var(--serif); color: #f6cfa6aa; }
+.l022-cab { justify-content: flex-start; }
+.l022-cab h4 { margin-right: auto; }
+
+/* hoja emergente: detalle de un área o de una lectura guardada */
+.l024-det { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 1cqh; }
+.l024-det-ico { width: 15cqw; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; margin-bottom: 1.2cqh;
+  box-shadow: inset 0 0 0 1px #f6cfa6, 0 0 2.4cqw #e0a47f88, inset 0 0 2cqw #e0a47f33; }
+.l024-det-ico svg { width: 56%; height: 56%; fill: none; stroke: #fbdcbc; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px #f0a670cc); }
+.l024-det-tipo { margin: 0; font: 300 3.1cqw var(--l02-sans); letter-spacing: .06em; color: #d9c9c2; }
+.l024-det-t { margin: .6cqh 0 .4cqh; font: italic 400 6.6cqw/1.15 var(--serif); color: #f6e4d6; text-shadow: 0 0 1.6cqw #f0b88a55; text-wrap: balance; }
+.l024-det-sub { margin: 0 0 1.4cqh; font: italic 400 4.2cqw var(--serif); color: #f0dccb; }
+.l022-det-est { margin: .4cqh 0 1.2cqh; gap: 1.6cqw; }
+.l022-det-est i { width: 3.8cqw; }
+.l024-det-p { margin: 0 0 1.6cqh; font: 300 3.9cqw/1.55 var(--l02-sans); color: #eee2d8; }
+.l024-det .l023-lect-sec { width: 100%; text-align: left; }
+.l024-quitar { margin: 1.4cqh 0 .4cqh; padding: 1cqh 6cqw; border: 1px solid #f0b4b466; border-radius: 99px; background: none; color: #f3cfcf; font: italic 400 4.2cqw var(--serif); cursor: pointer; }
+.l024-quitar:active { scale: .96; }
+
+/* marcador de la tarjeta de la L02: guarda la lectura del periodo */
+.l02-marca { position: absolute; right: 3.4cqw; top: 1.2cqh; width: 9cqw; height: 9cqw; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: #f6cfa6; cursor: pointer; }
+.l02-marca svg { width: 56%; height: 56%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linejoin: round; filter: drop-shadow(0 0 2px #f0a670aa); transition: fill .25s, scale .25s; }
+.l02-marca.hecho svg { fill: #f6cfa6; scale: 1.08; }
+.l02-marca:active svg { scale: .88; }
+/* botón ya guardado */
+.l02-ver.hecho { opacity: .86; }
+
+/* tres accesos: Por área y Compatibilidad arriba, Guardados centrado debajo (con su contador) */
+.l02-acc { flex-wrap: wrap; justify-content: center; row-gap: 1.2cqh; }
+.l02-acc button { flex: 1 1 0; }
+.l02-acc .l02-acc-guardados { flex: 0 0 auto; padding-inline: 6cqw; }
+.l02-guardados-n { min-width: 4.6cqw; padding: 0 1.2cqw; border-radius: 99px; background: #f0b88a; color: #2a1d3a; font: 600 2.7cqw/4.6cqw var(--l02-sans); text-align: center; box-shadow: 0 0 1.4cqw #f0b88a99; }
+.l02-guardados-n[hidden] { display: none; }
+
+/* ---------- L02.04 · Guardados ---------- */
+.l02.en-guardados :is(.l02-rueda, .l02-signo, .l02-tabs, #l02-card, .l02-acc) { opacity: 0; pointer-events: none; }
+.l024 { position: absolute; inset: 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .4s ease .06s, visibility 0s .5s; }
+.l02.en-guardados .l024 { opacity: 1; visibility: visible; transition: opacity .4s ease .06s; }
+.l02.en-guardados .l024 > * { pointer-events: auto; }
+.l024-lista { position: absolute; left: 6cqw; right: 6cqw; top: calc(11.4cqh + var(--safe-top, 0px)); bottom: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  display: flex; flex-direction: column; gap: 1.4cqh; padding: 1cqh 0 calc(6cqh + var(--safe-bottom, 0px));
+  -webkit-mask: linear-gradient(transparent, #000 2cqh, #000 calc(100% - 6cqh), transparent); mask: linear-gradient(transparent, #000 2cqh, #000 calc(100% - 6cqh), transparent); }
+.l024-lista::-webkit-scrollbar { display: none; }
+.l024-lista[hidden] { display: none; }
+.l024-item { position: relative; flex: none; display: grid; grid-template-columns: 13cqw 1fr; align-items: center; gap: 4.4cqw; padding: 1.6cqh 4.6cqw 1.6cqh 4.4cqw; border: 0; border-radius: 5cqw;
+  background: linear-gradient(180deg, #4a3e62b8, #3a3052b3 55%, #43375bb8); box-shadow: inset 0 1px 0 #ffeee22a, inset 0 0 3.6cqw #e0a47f1a, 0 0 2.6cqw #e0a47f24;
+  color: inherit; text-align: left; cursor: pointer; transition: scale .15s; }
+.l024-item::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(120deg, #ffe7c8d9 0%, #e9b48e70 20%, #c9a3bd38 45%, #c9a3bd38 60%, #e9b48e70 82%, #ffe7c8c0 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.l024-item:active { scale: .98; }
+.l024-cuerpo { display: flex; flex-direction: column; min-width: 0; }
+.l024-cab { display: flex; justify-content: space-between; gap: 2cqw; font: 300 2.8cqw var(--l02-sans); letter-spacing: .05em; color: #d9c9c2; }
+.l024-titulo { margin: .3cqh 0 .2cqh; font: italic 400 4.9cqw/1.18 var(--serif); color: #f6e4d6; }
+.l024-extracto { font: 300 3.2cqw/1.4 var(--l02-sans); color: #e9dcd3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.l024.entra .l024-item { animation: l022-entra .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.08s + var(--k) * .05s); }
+.l024-vacio { position: absolute; left: 10cqw; right: 10cqw; top: 46cqh; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.4cqh; }
+.l024-vacio[hidden] { display: none; }
+.l024-vacio .l021-aro { width: 16cqw; }
+.l024-vacio h3 { margin: .6cqh 0 0; font: italic 400 6.6cqw var(--serif); color: #f4e5d9; }
+.l024-vacio p { margin: 0; font: 300 3.6cqw/1.55 var(--l02-sans); color: #e3d4cb; }
+.l024-vacio .l02-ver { margin-top: 1.2cqh; }
+@media (prefers-reduced-motion: reduce) { .l024.entra .l024-item { animation: none; } }
+
+/* ---------- L02.01 · Mi día: el texto crece con la altura de la pantalla y llena la tarjeta ---------- */
+.l021-scroll { padding: min(3.8cqw, 1.9cqh) 6.2cqw min(4.4cqw, 2.2cqh); }
+.l021-scroll::before { margin-bottom: min(2.8cqw, 1.4cqh); }
+.l021-titulo { font-size: min(7cqw, 3.4cqh); margin-bottom: min(3.2cqw, 1.6cqh); }
+.l021-texto p { font-size: max(11px, min(3.6cqw, 1.66cqh)); line-height: 1.38; margin-bottom: min(2.4cqw, 1.15cqh); }
+.l021-medidas { margin: min(1.8cqw, .9cqh) 6cqw min(3.2cqw, 1.6cqh); }
+.l021-medida { padding: min(1.6cqw, .8cqh) 3cqw; }
+.l021-medida > span:first-child { font-size: min(4.7cqw, 2.3cqh); }
+.l021-medida .l022-est i { width: min(4cqw, 1.95cqh); }
+.l021-consejo { padding: min(2.8cqw, 1.4cqh) 5cqw min(3.4cqw, 1.7cqh); }
+.l021-consejo h4 { font-size: min(5.1cqw, 2.5cqh); margin-bottom: min(1.6cqw, .8cqh); }
+.l021-consejo p { font-size: max(11px, min(3.5cqw, 1.62cqh)); line-height: 1.42; }
+.l02-ver.l021-guardar { margin-top: min(3.6cqw, 1.8cqh); padding: min(2.2cqw, 1.1cqh) 0; font-size: min(5.4cqw, 2.65cqh); width: 48cqw; }
+/* ajuste fino: que la lectura completa quepa justo en la pantalla */
+.l021-titulo { font-size: min(6.6cqw, 3.15cqh); }
+.l021-texto p { font-size: max(11px, min(3.4cqw, 1.55cqh)); line-height: 1.34; margin-bottom: min(2cqw, 1cqh); }
+.l021-medida { padding: min(1.3cqw, .65cqh) 3cqw; }
+.l021-medida > span:first-child { font-size: min(4.4cqw, 2.15cqh); }
+.l021-consejo p { font-size: max(11px, min(3.3cqw, 1.52cqh)); }
+/* la capa de Guardados no tapa la barra superior; solo su lista y su estado vacío reciben toques */
+.l02-hud > .l024 { pointer-events: none; }

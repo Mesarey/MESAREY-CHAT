@@ -3,6 +3,7 @@
 // Al tocar cualquiera de los dos medallones se abre un selector de los 12 signos con la misma estética
 // (el de la izquierda cambia «tu» signo solo en esta pantalla). «¿Por qué estos resultados?» abre la hoja de lectura.
 import { GLIFOS } from './signos.js';
+import { guardados, estadoGuardar, guardaLectura } from './l024.js';
 
 const ORDEN = ['aries', 'tauro', 'geminis', 'cancer', 'leo', 'virgo', 'libra', 'escorpio', 'sagitario', 'capricornio', 'acuario', 'piscis'];
 const ELEM = ['f', 't', 'a', 'w', 'f', 't', 'a', 'w', 'f', 't', 'a', 'w']; // fuego, tierra, aire, agua
@@ -43,7 +44,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
   const root = $('l02'), hoja = $('l023-hoja'), lect = $('l023-lect'), lista = $('l023-lista');
   const L = () => (lang() === 'en' ? 'en' : 'es');
   const dia = () => new Date().toISOString().slice(0, 10);
-  let yo = null, otro = null, lado = 'otro', activa = false;
+  let yo = null, otro = null, lado = 'otro', activa = false, entrada = null;
 
   lista.innerHTML = ORDEN.map((id, i) => `<button type="button" class="l023-op" data-i="${i}"><span class="l023-op-aro"><svg viewBox="0 0 24 24" aria-hidden="true">${GLIFOS[id]}</svg></span><b></b></button>`).join('');
 
@@ -59,7 +60,12 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
     $('l023-par').textContent = par; $('l023-pct').textContent = `${r.total} %`;
     [['com', r.com], ['emo', r.emo], ['val', r.val]].forEach(([c, v]) => $(`l023-b-${c}`).style.setProperty('--v', (v / 100).toFixed(2)));
     const pool = r.total >= 78 ? FRASES.alta : r.total >= 62 ? FRASES.media : FRASES.baja;
-    $('l023-frase').textContent = pool[hash(`${yo}|${otro}|${dia()}`) % pool.length][k];
+    const frase = pool[hash(`${yo}|${otro}|${dia()}`) % pool.length][k];
+    $('l023-frase').textContent = frase;
+    // lo que se guarda: pareja, afinidad, barras y frase del día
+    entrada = { clave: `c|${yo}|${otro}|${dia()}`, tipo: 'compat', titulo: par, sub: `${r.total} % · ${t('l02Afinidad')}`,
+      bloques: [{ h: `${t('l02Com')} ${r.com} % · ${t('l02Emo')} ${r.emo} % · ${t('l02Val')} ${r.val} %`, p: frase }] };
+    estadoGuardar($('l023-guardar'), guardados.existe(entrada.clave), t);
     // hoja de lectura
     $('l023-lect-par').textContent = par; $('l023-lect-pct').textContent = `${r.total} %`;
     const el = (i) => ELEM_N[ELEM[i]][k];
@@ -83,11 +89,8 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
     if (e.target === hoja || e.target.closest('.l023-x')) { sfx?.('closeLegal'); cierra(hoja); }
   });
   lect.addEventListener('click', (e) => { if (e.target === lect || e.target.closest('.l023-x')) { sfx?.('closeLegal'); cierra(lect); } });
-  $('l023-guardar').addEventListener('click', () => {
-    sfx?.('guardar');
-    try { const key = 'kura.compat.guardadas', g = JSON.parse(localStorage.getItem(key) || '[]'); g.unshift({ a: yo, b: otro, dia: dia() }); localStorage.setItem(key, JSON.stringify(g.slice(0, 50))); } catch {}
-    toast?.(t('l02Guardada'));
-  });
+  $('l023-guardar').addEventListener('click', () => guardaLectura($('l023-guardar'), entrada, { t, sfx, toast }));
+  document.addEventListener('kura:guardados', () => { if (entrada) estadoGuardar($('l023-guardar'), guardados.existe(entrada.clave), t); });
   document.addEventListener('kura:lang', () => { if (activa) pinta(); });
 
   return {

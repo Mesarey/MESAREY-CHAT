@@ -3,6 +3,7 @@
 // Energía · Amor · Enfoque en estrellas, el consejo del periodo y «Guardar lectura».
 // La lectura se arma con frases fijas elegidas por signo y periodo: siempre la misma en ese periodo.
 import { GLIFOS } from './signos.js';
+import { guardados, estadoGuardar, guardaLectura } from './l024.js';
 
 const TITULOS = [
   ['Tu impulso te acerca a una oportunidad valiosa', 'Your drive brings you closer to a valuable opportunity'],
@@ -84,15 +85,16 @@ export function setupL021({ $, t, sfx, toast }) {
     $('l021-medidas').innerHTML = r.medidas.map((m) => `<div class="l021-medida"><span>${t(m.t)}</span><span class="l022-est" role="img" aria-label="${t('l02Estrellas').replace('{n}', m.n)}">${Array.from({ length: 5 }, (_, j) => `<i class="${j < m.n ? 'on' : ''}"></i>`).join('')}</span></div>`).join('');
     $('l021-consejo-t').textContent = t(per === 'hoy' ? 'l02ConsejoDia' : per === 'semana' ? 'l02ConsejoSemana' : 'l02ConsejoMes');
     $('l021-consejo').textContent = `“${r.consejo}”`;
-    actual = { id, per, clave };
+    // lo que se guarda: el texto tal como se leyó
+    actual = { clave: `d|${id}|${clave}`, tipo: 'dia', signo: id, titulo: r.titulo, sub: `${nombre} · ${cuando}`,
+      bloques: [...r.parrafos.map((p) => ({ p })), { h: r.medidas.map((m) => t(m.t)).join(' · '), p: r.medidas.map((m) => '✦'.repeat(m.n) + '✧'.repeat(5 - m.n)).join('   ') },
+        { h: $('l021-consejo-t').textContent, p: `“${r.consejo}”` }] };
+    estadoGuardar($('l021-guardar'), guardados.existe(actual.clave), t);
     if (activa) $('l02-h').textContent = t(per === 'hoy' ? 'l02MiDia' : per === 'semana' ? 'l02MiSemana' : 'l02MiMes');
   };
 
-  $('l021-guardar').addEventListener('click', () => {
-    sfx?.('guardar');
-    try { const key = 'kura.lecturas.guardadas', g = JSON.parse(localStorage.getItem(key) || '[]'); g.unshift({ ...actual, dia: new Date().toISOString().slice(0, 10) }); localStorage.setItem(key, JSON.stringify(g.slice(0, 50))); } catch {}
-    toast?.(t('l02Guardada'));
-  });
+  $('l021-guardar').addEventListener('click', () => guardaLectura($('l021-guardar'), actual, { t, sfx, toast }));
+  document.addEventListener('kura:guardados', () => { if (actual) estadoGuardar($('l021-guardar'), guardados.existe(actual.clave), t); });
 
   return {
     activa: () => activa,

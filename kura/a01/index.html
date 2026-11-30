@@ -76,12 +76,24 @@
       </div>
       <div class="l02-card" id="l02-card">
         <h4 class="l02-card-t"><span id="l02-titulo-card">Hoy</span></h4>
+        <button class="l02-marca" id="l02-marca" type="button" aria-pressed="false" data-i18n-attr="aria-label:l02Guardar" aria-label="Guardar lectura"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.6-5 3.6Z"/></svg></button>
         <p class="l02-texto" id="l02-texto"></p>
         <button class="l02-ver" id="l02-ver" type="button">Ver mi día</button>
       </div>
       <div class="l02-acc">
         <button type="button" data-acc="area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4.5 8 4-8 4-8-4 8-4Z"/><path d="m4 12.3 8 4 8-4"/></svg><span data-i18n="l02Area">Por área</span></button>
         <button type="button" data-acc="compat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6Z"/></svg><span data-i18n="l02Compat">Compatibilidad</span></button>
+        <button type="button" data-acc="guardados" class="l02-acc-guardados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.6-5 3.6Z"/></svg><span data-i18n="l02Guardados">Guardados</span><b class="l02-guardados-n" id="l02-guardados-n" hidden>0</b></button>
+      </div>
+      <!-- L02.04 · Guardados -->
+      <div class="l024" id="l024">
+        <div class="l024-lista" id="l024-lista"></div>
+        <div class="l024-vacio" id="l024-vacio" hidden>
+          <span class="l021-aro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.6-5 3.6Z"/></svg></span>
+          <h3 data-i18n="l02VacioT">Aún no guardas lecturas</h3>
+          <p data-i18n="l02VacioP">Toca «Guardar lectura» o el marcador de una lectura y aparecerá aquí para volver a ella cuando quieras.</p>
+          <button class="l02-ver" id="l024-explorar" type="button" data-i18n="l02Explorar">Ir al Horóscopo</button>
+        </div>
       </div>
       <!-- L02.01 · Mi día (lectura completa del periodo) -->
       <div class="l021" id="l021">
@@ -138,6 +150,13 @@
         </div>
         <button class="l023-porque" id="l023-porque" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.6v.1"/></svg><span data-i18n="l02Porque">¿Por qué estos resultados?</span></button>
         <button class="l02-ver l023-guardar" id="l023-guardar" type="button" data-i18n="l02Guardar">Guardar lectura</button>
+        </div>
+      </div>
+      <!-- hoja emergente común (áreas y lecturas guardadas) -->
+      <div class="l023-hoja" id="l02-pop" hidden>
+        <div class="l023-panel l023-panel-lect" role="dialog" aria-modal="true">
+          <button class="l023-x" type="button" data-i18n-attr="aria-label:l01Cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <div id="l02-pop-c"></div>
         </div>
       </div>
       <!-- selector de signo (misma estética: cristal, filo dorado, glifos en aro cobre) -->

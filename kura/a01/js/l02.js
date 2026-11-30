@@ -5,7 +5,8 @@
 // la lectura del periodo y los accesos a Por área (L02.02, en l022.js) y Compatibilidad (L02.03, en l023.js).
 import { GLIFOS, signoDe } from './signos.js';
 import { setupL023 } from './l023.js';
-import { areasDe, montaAreas } from './l022.js';
+import { areasDe, montaAreas, detalleArea } from './l022.js';
+import { setupPop, setupL024, guardados, estadoGuardar, guardaLectura } from './l024.js';
 import { setupL021 } from './l021.js';
 
 const ORDEN = ['aries', 'tauro', 'geminis', 'cancer', 'leo', 'virgo', 'libra', 'escorpio', 'sagitario', 'capricornio', 'acuario', 'piscis'];
@@ -63,7 +64,11 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const root = $('l02'), arco = $('l02-arco'), signosG = $('l02-signos'), divs = $('l02-divs');
   const L = () => (lang() === 'en' ? 'en' : 'es');
   let sel = 8, off = 8, per = 'hoy', abierta = false, area = false;
-  const pintaArea = montaAreas($('l022-lista'));
+  const pop = setupPop({ $, sfx });
+  const perTxt = () => t(per === 'hoy' ? 'l02Hoy' : per === 'semana' ? 'l02Semana' : 'l02Mes');
+  // L02.02: al tocar un área se abre su lectura completa en la hoja emergente
+  const pintaArea = montaAreas($('l022-lista'), (d) => { if (!d) return; sfx?.('tap'); pop.abre(detalleArea(d, { t, sub: `${NOMBRE[L()][sel]} · ${perTxt()}` })); });
+  let entradaH = null;
 
   // destellos: cada estrella brillante del cielo late a su ritmo; las más fuertes con cruz de luz
   $('l02-titilan').innerHTML = TITILAN.map(([x, y, v], i) => {
@@ -109,6 +114,9 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     $('l02-titulo-card').textContent = t(per === 'hoy' ? 'l02Hoy' : per === 'semana' ? 'l02Semana' : 'l02Mes');
     $('l02-texto').textContent = lista[k][l === 'en' ? 1 : 0];
     $('l02-ver').textContent = t(per === 'hoy' ? 'l02VerDia' : per === 'semana' ? 'l02VerSemana' : 'l02VerMes');
+    // guardar la lectura del periodo (marcador en la tarjeta)
+    entradaH = { clave: `h|${ORDEN[i]}|${per}|${periodo(per)}`, tipo: 'horoscopo', titulo: `${NOMBRE[l][i]} · ${perTxt()}`, sub: RANGO[l][i], bloques: [{ p: $('l02-texto').textContent }] };
+    estadoGuardar($('l02-marca'), guardados.existe(entradaH.clave), t, { icono: true });
     // L02.02 · Por área: el nombre del signo y sus cuatro tarjetas siguen a la rueda y al periodo
     $('l022-nombre').textContent = NOMBRE[l][i];
     pintaArea(areasDe(ORDEN[i], `${per}|${periodo(per)}`, l, t), t);
@@ -164,6 +172,11 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     const a = $('l022'); a.classList.remove('cambia'); void a.offsetWidth; a.classList.add('cambia');
     pintaTexto();
   }));
+  $('l02-marca').addEventListener('click', () => { if (entradaH) guardaLectura($('l02-marca'), entradaH, { t, sfx, toast, icono: true }); });
+  // L02.04 · Guardados
+  const g24 = setupL024({ $, t, lang, sfx, toast, pop, volver: () => { g24.cerrar(); } });
+  const cuenta = () => { const n = guardados.lista().length, b = $('l02-guardados-n'); b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; if (entradaH) estadoGuardar($('l02-marca'), guardados.existe(entradaH.clave), t, { icono: true }); };
+  document.addEventListener('kura:guardados', cuenta); cuenta();
   // L02.01 · Mi día / semana / mes: la lectura completa del periodo elegido
   const dia = setupL021({ $, t, sfx, toast });
   const datosDia = () => ({ id: ORDEN[sel], nombre: NOMBRE[L()][sel], per, clave: `${per}|${periodo(per)}`, l: L() });
@@ -173,7 +186,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const compat = setupL023({ $, t, lang, sfx, toast, nombre: (i) => NOMBRE[L()][i], tuSigno });
   root.querySelectorAll('.l02-acc button').forEach((b) => b.addEventListener('click', () => {
     sfx?.('tap');
-    if (b.dataset.acc === 'compat') compat.abrir(); else abrirArea();
+    if (b.dataset.acc === 'compat') compat.abrir(); else if (b.dataset.acc === 'guardados') g24.abrir(); else abrirArea();
   }));
   // L02.02 · Por área
   const abrirArea = () => {
@@ -193,7 +206,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   };
   const abrir = () => {
     // si ya está abierto (por ejemplo desde L02.02 o L02.03), vuelve a la L02 principal sin encimar las sub-páginas
-    if (abierta) { compat.cerrar(); cerrarArea(); dia.cerrar(); if (location.hash !== '#l02') history.replaceState(null, '', '#l02'); return; }
+    if (abierta) { pop.cierra(); compat.cerrar(); cerrarArea(); dia.cerrar(); g24.cerrar(); if (location.hash !== '#l02') history.replaceState(null, '', '#l02'); return; }
     abierta = true; alSigno(); per = 'hoy';
     root.querySelectorAll('.l02-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.per === 'hoy')));
     pintaRueda(); pintaTexto(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
@@ -201,15 +214,17 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (location.hash !== '#l02') history.replaceState(null, '', '#l02');
   };
   const cerrar = () => {
-    if (!abierta) return; compat.cerrar(); cerrarArea(); dia.cerrar(); abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
+    if (!abierta) return; pop.cierra(); compat.cerrar(); cerrarArea(); dia.cerrar(); g24.cerrar(); abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) root.hidden = true; }, motion?.reduced ? 0 : 420);
   };
   // «Atrás» y Escape: primero cierran el selector de signo, luego Compatibilidad y al final el Horóscopo
   const atras = () => {
+    if (pop.abierta()) { sfx?.('closeLegal'); pop.cierra(); return; }
     if (compat.hojaAbierta()) { sfx?.('closeLegal'); compat.cerrarHoja(); return; }
     if (compat.activa()) { sfx?.('closeLegal'); compat.cerrar(); return; }
     if (area) { sfx?.('closeLegal'); cerrarArea(); return; }
     if (dia.activa()) { sfx?.('closeLegal'); dia.cerrar(); return; }
+    if (g24.activa()) { sfx?.('closeLegal'); g24.cerrar(); return; }
     cerrar();
   };
   $('l02-atras').addEventListener('click', atras);
@@ -220,6 +235,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     abrir, cerrar, abierta: () => abierta,
     /** abre L02.03 · Compatibilidad (abre antes el Horóscopo si hace falta) */
     compat() { abrir(); compat.abrir(); },
+    /** abre L02.04 · Guardados */
+    guardados() { abrir(); g24.abrir(); },
     /** abre L02.01 · Mi día (o la semana / el mes elegidos) */
     dia() { abrir(); dia.abrir(datosDia()); },
     /** abre L02.02 · Por área */
