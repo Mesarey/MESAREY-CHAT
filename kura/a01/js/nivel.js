@@ -94,7 +94,7 @@ export function setupNivel({ $, t, sfx, motion }) {
     lista.innerHTML = [1, 2, 3, 4, 5].map((s) => serie(s * 10 - 9, s * 10, t(`l01Tier${s}`))).join('') + serie(51, 51, t('l01Nivel51'));
   }
   $('l01-nivel-ver').addEventListener('click', (e) => {
-    e.stopPropagation(); abre(false); llenaLista(); sfx?.('tap'); hoja.showModal();
+    e.stopPropagation(); abre(false); llenaLista(); sfx?.('portal'); hoja.showModal();
     requestAnimationFrame(() => lista.querySelector('.is-aqui')?.scrollIntoView({ block: 'center' }));
   });
   hoja.addEventListener('click', (e) => { if (e.target === hoja) hoja.close('cancel'); });

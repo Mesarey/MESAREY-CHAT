@@ -1678,8 +1678,8 @@ html:has(.booting) { overflow: hidden; }
 /* Banner del nivel al tocar: cristal con el color de su serie (Cobre, Plata, Oro, Platino, Etéreo, Alma de KURA),
    medalla a la izquierda con divisor de luz, «Nivel N» grande, pastilla de la serie, barra y pie alineados. */
 .l01-nivel-pop { --c1: #3b2330; --c2: #24172a; --bd: #d49478; --pill: #6b3a2e; --pbd: #e0a184; --luz: #ffb38a;
-  position: absolute; z-index: 7; left: calc(22 * var(--u)); top: calc(306 * var(--u) + var(--safe-top)); width: calc(800 * var(--u)); display: flex; align-items: center;
-  padding: calc(22 * var(--u)) calc(32 * var(--u)) calc(22 * var(--u)) calc(20 * var(--u)); border-radius: calc(30 * var(--u)); color: #f7eedd;
+  position: absolute; z-index: 7; left: calc(22 * var(--u)); top: calc(306 * var(--u) + var(--safe-top)); width: calc(420 * var(--u)); display: flex; align-items: center;
+  padding: calc(12 * var(--u)) calc(18 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u)); border-radius: calc(20 * var(--u)); color: #f7eedd;
   background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--luz) 16%, transparent), transparent 55%), linear-gradient(180deg, var(--c1), var(--c2));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bd) 70%, transparent), inset 0 1px 0 #ffffff2e, inset 0 0 calc(24 * var(--u)) color-mix(in srgb, var(--luz) 14%, transparent),
     0 0 calc(18 * var(--u)) color-mix(in srgb, var(--bd) 30%, transparent), 0 calc(14 * var(--u)) calc(34 * var(--u)) #05021499;
@@ -1692,26 +1692,26 @@ html:has(.booting) { overflow: hidden; }
 .l01-nivel-pop[data-serie="6"] { --c1: #3e2470; --c2: #26164c; --bd: #f3d29a; --pill: #5a3f6e; --pbd: #f6dcae; --luz: #ffe2a8; }
 .l01-nivel-pop.open { opacity: 1; translate: 0 0; scale: 1; pointer-events: auto; }
 .l01-nivel.es-alma ~ .l01-nivel-pop { top: calc(342 * var(--u) + var(--safe-top)); }
-.l01-nivel-pop::before { content: ''; position: absolute; left: calc(89 * var(--u)); top: calc(-7 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); rotate: 45deg;
+.l01-nivel-pop::before { content: ''; position: absolute; left: calc(89 * var(--u)); width: calc(11 * var(--u)) !important; height: calc(11 * var(--u)) !important; top: calc(-5.5 * var(--u)) !important; top: calc(-7 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); rotate: 45deg;
   background: var(--c1); box-shadow: -1px -1px 0 color-mix(in srgb, var(--bd) 70%, transparent); }
-.l01-nivel-medalla { flex: none; width: calc(124 * var(--u)); height: calc(124 * var(--u)); object-fit: contain; filter: drop-shadow(0 0 calc(10 * var(--u)) color-mix(in srgb, var(--luz) 45%, transparent)); user-select: none; pointer-events: none; }
-.l01-nivel-div { flex: none; align-self: stretch; width: 1px; margin: calc(4 * var(--u)) calc(24 * var(--u)) calc(4 * var(--u)) calc(18 * var(--u));
+.l01-nivel-medalla { flex: none; width: calc(70 * var(--u)); height: calc(70 * var(--u)); object-fit: contain; filter: drop-shadow(0 0 calc(10 * var(--u)) color-mix(in srgb, var(--luz) 45%, transparent)); user-select: none; pointer-events: none; }
+.l01-nivel-div { flex: none; align-self: stretch; width: 1px; margin: calc(2 * var(--u)) calc(14 * var(--u)) calc(2 * var(--u)) calc(10 * var(--u));
   background: linear-gradient(transparent, color-mix(in srgb, var(--bd) 80%, white 20%), transparent); }
-.l01-nivel-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(14 * var(--u)); }
+.l01-nivel-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: calc(8 * var(--u)); }
 .l01-nivel-cab { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u)); }
-.l01-nivel-nombre { min-width: 0; font: 600 calc(54 * var(--u)) 'Playfair Display', Georgia, serif; line-height: 1; color: #fbf1df; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+.l01-nivel-nombre { min-width: 0; font: 600 calc(31 * var(--u)) 'Playfair Display', Georgia, serif; line-height: 1; color: #fbf1df; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   text-shadow: 0 calc(2 * var(--u)) calc(6 * var(--u)) #0006; }
-.l01-nivel-serie { flex: none; padding: calc(5 * var(--u)) calc(26 * var(--u)); border-radius: 99px; font: 500 calc(26 * var(--u)) 'Playfair Display', Georgia, serif; line-height: 1.25; color: #fbf1df;
+.l01-nivel-serie { flex: none; padding: calc(3 * var(--u)) calc(13 * var(--u)); border-radius: 99px; font: 500 calc(17 * var(--u)) 'Playfair Display', Georgia, serif; line-height: 1.25; color: #fbf1df;
   background: linear-gradient(180deg, color-mix(in srgb, var(--pill) 85%, white 15%), var(--pill)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pbd) 75%, transparent), 0 0 calc(10 * var(--u)) color-mix(in srgb, var(--pbd) 25%, transparent); }
-.l01-nivel-pie { display: flex; align-items: baseline; justify-content: space-between; gap: calc(10 * var(--u)); font: 500 calc(25 * var(--u)) 'Playfair Display', Georgia, serif; color: #efe3cf; }
+.l01-nivel-pie { display: flex; align-items: baseline; justify-content: space-between; gap: calc(10 * var(--u)); font: 500 calc(17 * var(--u)) 'Playfair Display', Georgia, serif; color: #efe3cf; }
 .l01-nivel-sig { white-space: nowrap; }
 .l01-nivel-medalla-btn::after { right: calc(-4 * var(--u)); bottom: 0; }
 /* barra fina con luz que fluye, destello y estrella en la punta (idle) */
-.l01-nivel-ranura { position: relative; height: calc(17 * var(--u)); border-radius: 99px; background: #ffffff0f; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bd) 45%, transparent), inset 0 1px 2px #0006; }
+.l01-nivel-ranura { position: relative; height: calc(9 * var(--u)); border-radius: 99px; background: #ffffff0f; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bd) 45%, transparent), inset 0 1px 2px #0006; }
 .l01-nivel-ranura > i { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); border-radius: inherit; transition: width 1s .15s cubic-bezier(.2,.8,.2,1);
   background: linear-gradient(90deg, color-mix(in srgb, var(--bd) 70%, black 10%), var(--luz) 45%, #fff3dc 75%, var(--bd)); background-size: 200% 100%; animation: l01-nivel-fluye 4s linear infinite; box-shadow: 0 0 calc(8 * var(--u)) color-mix(in srgb, var(--luz) 70%, transparent); }
 .l01-nivel-ranura > i::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, transparent 0 40%, #ffffffcc 50%, transparent 60% 100%) no-repeat; background-size: 250% 100%; animation: l01-nivel-barre 3.2s ease-in-out infinite; }
-.l01-nivel-ranura > i::after { content: ''; position: absolute; right: calc(-8 * var(--u)); top: 50%; width: calc(16 * var(--u)); height: calc(16 * var(--u)); margin-top: calc(-8 * var(--u));
+.l01-nivel-ranura > i::after { content: ''; position: absolute; right: calc(-6 * var(--u)); top: 50%; width: calc(12 * var(--u)); height: calc(12 * var(--u)); margin-top: calc(-6 * var(--u));
   background: radial-gradient(circle, #fff 0 18%, #ffe9b8cc 30%, #c9a2ff55 52%, transparent 70%); animation: l01-nivel-punta 1.8s ease-in-out infinite; }
 .l01-nivel-pop.sin-trans .l01-nivel-ranura > i { transition: none; }
 .l01-nivel-pop.tope .l01-nivel-ranura > i { background: linear-gradient(90deg, #c9a2ff, #ffe9b8 50%, #c9a2ff); animation: none; }
@@ -1723,7 +1723,7 @@ html:has(.booting) { overflow: hidden; }
 .l01-nivel-aura.es-alma { top: calc(241 * var(--u) + var(--safe-top)); width: calc(360 * var(--u)); height: calc(360 * var(--u)); margin: calc(-180 * var(--u)) 0 0 calc(-180 * var(--u)); }
 /* la medalla del panel abre la hoja de niveles */
 .l01-nivel-medalla-btn { flex: none; position: relative; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
-.l01-nivel-medalla-btn::after { content: ''; position: absolute; right: calc(-2 * var(--u)); bottom: calc(2 * var(--u)); width: calc(20 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%;
+.l01-nivel-medalla-btn::after { content: ''; position: absolute; right: calc(-2 * var(--u)); bottom: calc(2 * var(--u)); width: calc(15 * var(--u)); height: calc(15 * var(--u)); border-radius: 50%;
   background: #f3d29a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16' stroke='%232a1a52' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 60% no-repeat; box-shadow: 0 0 calc(6 * var(--u)) #f3d29a99; }
 .l01-nivel-medalla-btn:active { scale: .94; }
 /* Hoja «Niveles de Alaira» */
@@ -1781,3 +1781,4 @@ html:has(.booting) { overflow: hidden; }
 @keyframes l01-deshacer-tiempo { from { transform: scaleX(1); } to { transform: scaleX(0); opacity: .3; } }
 .l01-saludo { transition: opacity .3s; }
 .l01-saludo.cede { opacity: 0; }
+.l01-nivel-pop.tope .l01-nivel-serie { display: none; }
