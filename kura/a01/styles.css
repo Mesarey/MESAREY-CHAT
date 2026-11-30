@@ -1924,3 +1924,40 @@ body.en-l02 .toast { z-index: 22; }
 /* tintes cálidos medidos del diseño: tarjeta #443b5a, botón #554761 (sin saturar el cielo de detrás) */
 .l02-card { background: linear-gradient(180deg, #c8a8a012, #a888920e 55%, #b8949a14); backdrop-filter: blur(7px) saturate(.78); -webkit-backdrop-filter: blur(7px) saturate(.78); }
 .l02-ver { background: linear-gradient(180deg, #c49c901a, #8a6c7a16); border-color: #fde7cbe6; }
+
+/* ---------- L02 · cristal desenfocado en pestañas y accesos, y estrella que sí se nota viva ---------- */
+/* Pestañas: una cápsula de cristal (desenfoque + tinte cálido + filo dorado); la elegida brilla más dentro. */
+.l02-tabs { padding: .45cqh 1.4cqw; border-radius: 99px; gap: 3.4cqw;
+  background: linear-gradient(180deg, #c8a8a014, #a888920e); backdrop-filter: blur(8px) saturate(.8); -webkit-backdrop-filter: blur(8px) saturate(.8);
+  box-shadow: inset 0 1px 0 #ffeee222, 0 0 2.4cqw #e0a47f1f, 0 1cqw 3cqw #120c2426; }
+.l02-tabs::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(90deg, #ffe7c899, #e9b48e40 30%, #c9a3bd2e 50%, #e9b48e40 70%, #ffe7c899);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.l02-tab { padding: .5cqh 5cqw; }
+.l02-tab + .l02-tab::before { left: -1.8cqw; }
+.l02-tab[aria-selected="true"] { background: linear-gradient(180deg, #d8b4a02e, #9a7a8a1f); }
+/* Por área y Compatibilidad: cristal con el mismo filo dorado que la tarjeta */
+.l02-acc button { position: relative; border-color: transparent; background: linear-gradient(180deg, #c8a8a016, #a888920f);
+  backdrop-filter: blur(8px) saturate(.8); -webkit-backdrop-filter: blur(8px) saturate(.8); box-shadow: inset 0 1px 0 #ffeee222, 0 0 2cqw #e0a47f1c; }
+.l02-acc button::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(120deg, #ffe7c8a6, #e9b48e4d 35%, #c9a3bd33 55%, #e9b48e4d 80%, #ffe7c899);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+
+/* Estrella central: parpadeo perceptible pero elegante (ritmo irregular), núcleo que respira y un destello de rayos cada ~7 s. */
+.l02-estrella > img { animation: l02-vive2 4.3s ease-in-out infinite; }
+.l02-estrella::after { animation: l02-nucleo2 2.7s ease-in-out infinite; }
+.l02-estrella::before { content: ''; position: absolute; left: 50%; top: 50%; width: 62%; height: 62%; translate: -50% -50%; pointer-events: none; mix-blend-mode: screen; opacity: 0;
+  background: linear-gradient(90deg, transparent, #fff4e2cc 50%, transparent) center / 100% 1.5px no-repeat, linear-gradient(transparent, #fff4e2cc 50%, transparent) center / 1.5px 100% no-repeat;
+  filter: drop-shadow(0 0 3px #ffd9a8); animation: l02-destello 7.2s ease-in-out 1.5s infinite; }
+@keyframes l02-vive2 {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  12% { opacity: .68; transform: scale(.95, .965); }
+  20% { opacity: .94; transform: scale(1.025, 1.035); }
+  37% { opacity: .6; transform: scale(.935, .945); }
+  49% { opacity: .98; transform: scale(1.04, 1.055); }
+  63% { opacity: .74; transform: scale(.965, .96); }
+  78% { opacity: 1; transform: scale(1.015, 1.025); }
+  90% { opacity: .78; transform: scale(.97, .975); } }
+@keyframes l02-nucleo2 { 0%, 100% { opacity: .4; scale: .78; } 45% { opacity: 1; scale: 1.22; } 60% { opacity: .85; scale: 1.1; } }
+@keyframes l02-destello { 0%, 70%, 100% { opacity: 0; transform: scale(.55); } 78% { opacity: .9; transform: scale(1.12); } 88% { opacity: 0; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .l02-estrella::before { animation: none !important; opacity: 0; } }
