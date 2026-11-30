@@ -1822,7 +1822,7 @@ body.en-l02 .toast { z-index: 22; }
 @keyframes l02-deriva { from { transform: translateX(-1.2%); } to { transform: translateX(1.2%); } }
 
 /* media rueda (SVG con la geometría del diseño: radio .427 del ancho, anillo interior al 70 %, signos cada 14.4°) */
-.l02-rueda { position: absolute; left: 0; top: 5.74%; width: 100%; translate: calc(var(--px) * -4px) calc(var(--py) * -2px); }
+.l02-rueda { position: absolute; left: 0; top: 5.06%; width: 100%; translate: calc(var(--px) * -4px) calc(var(--py) * -2px); }
 .l02-arco { display: block; width: 100%; height: auto; overflow: visible; cursor: grab; touch-action: none; outline: none; }
 .l02-arco.girando { cursor: grabbing; }
 .l02-banda { fill: #1c1430; fill-opacity: .16; }
@@ -1839,11 +1839,11 @@ body.en-l02 .toast { z-index: 22; }
 .l02-cuna-lados { fill: none; stroke: #f6d6bb; stroke-width: .9; stroke-opacity: .85; }
 .l02-eje { stroke: url(#l02-eje); stroke-width: .7; }
 .l02-punto { fill: #fff1df; }
-.l02-punto-halo { fill: #ffcf9e; opacity: .8; animation: l02-late 3.4s ease-in-out infinite; transform-origin: 200px 57px; }
+.l02-punto-halo { fill: #ffcf9e; opacity: .8; animation: l02-late 6.5s ease-in-out infinite; transform-origin: 200px 46px; }
 .l02-g { transition: opacity .2s; }
-.l02-gi { transform: translate(-10.5px, -10.5px) scale(.88); fill: none; stroke: #f3dcc6; stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round;
+.l02-gi { transform: translate(-14.2px, -14.2px) scale(1.18); fill: none; stroke: #f3dcc6; stroke-width: 1.05; stroke-linecap: round; stroke-linejoin: round;
   filter: drop-shadow(0 0 1.4px #d9967399); }
-.l02-g.on .l02-gi { stroke: #fff4e4; stroke-width: 1.45; transform: translate(-13px, -13px) scale(1.08); filter: drop-shadow(0 0 2.2px #ffc896); }
+.l02-g.on .l02-gi { stroke: #fff4e4; stroke-width: 1.35; transform: translate(-16.8px, -16.8px) scale(1.4); filter: drop-shadow(0 0 2.2px #ffc896); }
 
 /* HUD: serif itálica crema, contornos crema con halo cobre, cristal lavanda. Medidas tomadas del diseño (fracciones del alto y del ancho). */
 .l02-top { position: absolute; left: 0; right: 0; top: calc(3.6cqh + var(--safe-top)); height: 6cqh; display: flex; align-items: center; justify-content: center; }
@@ -1961,3 +1961,25 @@ body.en-l02 .toast { z-index: 22; }
 @keyframes l02-nucleo2 { 0%, 100% { opacity: .4; scale: .78; } 45% { opacity: 1; scale: 1.22; } 60% { opacity: .85; scale: 1.1; } }
 @keyframes l02-destello { 0%, 70%, 100% { opacity: 0; transform: scale(.55); } 78% { opacity: .9; transform: scale(1.12); } 88% { opacity: 0; transform: scale(1.25); } }
 @media (prefers-reduced-motion: reduce) { .l02-estrella::before { animation: none !important; opacity: 0; } }
+
+/* ---------- L02 · pestañas libres, estrella en ritmo de contemplación y subfuente moderna para textos largos ---------- */
+/* Pestañas sin cápsula: sueltas sobre el cielo; solo la elegida lleva su pastilla de cristal con filo crema. */
+.l02-tabs { padding: 0; gap: 4.6cqw; background: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.l02-tabs::before { display: none; }
+.l02-tab { padding: .5cqh 5.4cqw; }
+.l02-tab + .l02-tab::before { left: -2.4cqw; background: #eab99859; }
+.l02-tab[aria-selected="true"] { background: linear-gradient(180deg, #d8b4a024, #9a7a8a14); backdrop-filter: blur(6px) saturate(.85); -webkit-backdrop-filter: blur(6px) saturate(.85); }
+/* Estrella: respiración lenta, como al contemplar el cielo (ciclos largos y desfasados, variación suave). */
+.l02-estrella > img { animation: l02-contempla 11s cubic-bezier(.45, 0, .55, 1) infinite; }
+.l02-estrella::after { animation: l02-nucleo-lento 8.5s ease-in-out infinite; }
+.l02-estrella::before { animation: l02-destello 19s ease-in-out 4s infinite; }
+@keyframes l02-contempla {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  30% { opacity: .78; transform: scale(.965, .975); }
+  55% { opacity: .95; transform: scale(1.02, 1.03); }
+  78% { opacity: .82; transform: scale(.98, .985); } }
+@keyframes l02-nucleo-lento { 0%, 100% { opacity: .5; scale: .88; } 50% { opacity: .95; scale: 1.12; } }
+/* Subfuente para textos largos (solo L02): Outfit, sans moderna y limpia; los títulos siguen en serif itálica. */
+.l02 { --l02-sans: 'Outfit', system-ui, sans-serif; }
+.l02-texto { font: 300 3.85cqw/1.6 var(--l02-sans); letter-spacing: .012em; color: #eee2d8; }
+.l02-nac { font: 300 2.9cqw var(--l02-sans); letter-spacing: .04em; color: #d9c9c2; }
