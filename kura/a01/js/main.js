@@ -595,6 +595,8 @@ const hoy = setupHoy({ $, t, lang: currentLang, toast, sfx: (n) => audio.sfx(n),
 const nivel = setupNivel({ $, t, sfx: (n) => audio.sfx(n), motion });
 l02 = setupL02({ $, t, lang: currentLang, sfx: (n) => audio.sfx(n), motion, toast });
 document.addEventListener('kura:horoscopo', () => l02.abrir());
+// el Horóscopo tapa toda la pantalla: la escena de la L01 y las estrellas se pausan y se ocultan mientras está abierto
+document.addEventListener('kura:l02', (e) => { const on = !!e.detail; stage.classList.toggle('l02-tapa', on); l01?.pausa?.(on); stars?.pausa?.(on); });
 if (location.hash === '#l02') setTimeout(() => l02.abrir(), 600);
 else if (location.hash === '#l02.03') setTimeout(() => l02.compat(), 600);
 else if (location.hash === '#l02.02') setTimeout(() => l02.area(), 600);

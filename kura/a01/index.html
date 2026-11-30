@@ -31,7 +31,8 @@
         <div class="l02-capa l02-titilan" id="l02-titilan" aria-hidden="true"></div>
         <div class="l02-capa l02-estrella" aria-hidden="true"><img src="assets/l02/estrella.webp" alt="" draggable="false"></div>
         <div class="l02-rueda">
-          <svg class="l02-arco" id="l02-arco" viewBox="0 0 400 250" tabindex="0" role="slider" data-i18n-attr="aria-label:l02Rueda" aria-label="Rueda del zodiaco">
+          <!-- capa fija de la rueda (bandas, halos desenfocados, cuña, eje y punto): se pinta una vez -->
+          <svg class="l02-arco-fondo" viewBox="0 0 400 250" aria-hidden="true">
             <defs>
               <filter id="l02-halo" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="2.6"/></filter>
               <filter id="l02-halo-s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
@@ -48,14 +49,17 @@
               <path class="l02-linea l02-linea-in" d="M78.7 206.2 A124 124 0 0 1 321.3 206.2"/>
               <path class="l02-linea-ext" d="M11.2 191.9 A193 193 0 0 1 388.8 191.9"/>
               <path class="l02-brillo" d="M18.1 193.3 A186 186 0 0 1 381.9 193.3" pathLength="1000"/>
-              <g id="l02-divs"></g>
               <path class="l02-cuna-in" d="M184.5 109.0 A124 124 0 0 1 215.5 109.0"/>
               <path class="l02-cuna-lados" d="M176.7 47.5 L184.5 109.0 M223.3 47.5 L215.5 109.0"/>
-              <g id="l02-signos"></g>
             </g>
             <line class="l02-eje" x1="200" y1="108" x2="200" y2="232"/>
             <circle class="l02-punto-halo" cx="200" cy="46" r="7" filter="url(#l02-halo-s)"/>
             <circle class="l02-punto" cx="200" cy="46" r="3.6"/>
+          </svg>
+          <!-- capa que gira: solo divisores y glifos (sin filtros), con desvanecido por CSS -->
+          <svg class="l02-arco" id="l02-arco" viewBox="0 0 400 250" tabindex="0" role="slider" data-i18n-attr="aria-label:l02Rueda" aria-label="Rueda del zodiaco">
+            <g id="l02-divs"></g>
+            <g id="l02-signos"></g>
           </svg>
         </div>
       </div>
@@ -133,7 +137,7 @@
           </svg>
           <div class="l023-estrella" aria-hidden="true"><img src="assets/l02/estrella-alfa.webp" alt="" draggable="false"></div>
           <button class="l023-cambiar l023-cambiar-yo" id="l023-cambiar-yo" type="button" data-lado="yo" data-i18n-attr="aria-label:l02CambiarYo" aria-label="Cambiar tu signo"></button>
-          <button class="l023-opuesto" id="l023-opuesto" type="button" aria-pressed="false" data-i18n-attr="aria-label:l02OpuestoLabel" aria-label="Ver tu signo opuesto del periodo"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.7"/><circle cx="17.5" cy="6.5" r="2.7"/><path d="m8.5 15.5 7-7"/></svg></span><b data-i18n="l02Opuesto">Opuesto</b></button>
+          <button class="l023-opuesto" id="l023-opuesto" type="button" aria-pressed="false" data-i18n-attr="aria-label:l02OpuestoLabel" aria-label="Ver tu signo opuesto"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.7"/><circle cx="17.5" cy="6.5" r="2.7"/><path d="m8.5 15.5 7-7"/></svg></span><b data-i18n="l02Opuesto">Opuesto</b></button>
           <button class="l023-cambiar" id="l023-cambiar" type="button" data-lado="otro" data-i18n-attr="aria-label:l02Cambiar" aria-label="Cambiar el otro signo"></button>
         </div>
         <h3 class="l023-par" id="l023-par">Sagitario + Libra</h3>
@@ -179,9 +183,10 @@
           <h4 class="l023-elige" id="l023-lect-t"><span data-i18n="l02PorqueT">Tu lectura</span></h4>
           <p class="l023-lect-par"><span id="l023-lect-par">Sagitario + Libra</span> · <b id="l023-lect-pct">86 %</b></p>
           <p class="l023-lect-el" id="l023-lect-el"></p>
-          <div class="l023-lect-sec"><h5 data-i18n="l02Com">Comunicación</h5><p data-i18n="l02PorqueProx">Muy pronto Alaira te explicará qué mueve esta parte de su conexión hoy.</p></div>
-          <div class="l023-lect-sec"><h5 data-i18n="l02Emo">Emoción</h5><p data-i18n="l02PorqueProx">Muy pronto Alaira te explicará qué mueve esta parte de su conexión hoy.</p></div>
-          <div class="l023-lect-sec"><h5 data-i18n="l02Val">Valores</h5><p data-i18n="l02PorqueProx">Muy pronto Alaira te explicará qué mueve esta parte de su conexión hoy.</p></div>
+          <div class="l023-lect-sec"><h5 data-i18n="l02PorqueT2">Por qué</h5><p id="l023-lect-why"></p><p class="l023-lect-bars" id="l023-lect-bars"></p></div>
+          <div class="l023-lect-sec"><h5 data-i18n="l02ParaUstedes">Para ustedes</h5><p id="l023-lect-txt"></p></div>
+          <div class="l023-lect-sec"><h5 data-i18n="l02AreaConsejo">Consejo</h5><p id="l023-lect-consejo"></p></div>
+          <p class="l023-lect-nota" id="l023-lect-nota"></p>
         </div>
       </div>
       </div>

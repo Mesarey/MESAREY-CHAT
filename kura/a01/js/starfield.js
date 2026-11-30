@@ -251,9 +251,9 @@ export async function createStarField({ canvas, stage, motion, isMobile, reveal 
   const ro = new ResizeObserver(resize); ro.observe(stage); resize();
 
   // ---------- Bucle ----------
-  let last = performance.now(), running = true, frames = 0, slowSum = 0, degraded = false;
+  let last = performance.now(), running = true, pausado = false, frames = 0, slowSum = 0, degraded = false;
   const loop = (now) => {
-    if (!running) return;
+    if (!running || pausado) return;
     const dt = Math.min((now - last) / 1000, 0.05); last = now;
     shared.uTime.value += dt;
     shared.uReveal.value = reveal.stars; shared.uZoom.value = reveal.zoom; flareU.uFlareReveal.value = reveal.flareless ? 0 : reveal.flares; sky6.uReveal6.value = reveal.sky6 ?? 0;
@@ -269,6 +269,8 @@ export async function createStarField({ canvas, stage, motion, isMobile, reveal 
   motion.onChange((r) => { shared.uStatic.value = r ? 1 : 0; });
 
   return {
+    /** Deja de dibujar mientras otra pantalla tapa todo (el Horóscopo) y retoma al destaparse. */
+    pausa(v) { if (pausado === !!v) return; pausado = !!v; if (!pausado && running) { last = performance.now(); requestAnimationFrame(loop); } },
     uniforms: shared,
     flareUniform: flareU.uFlare,
     /** Rectángulo de un elemento con destellos (hud | button), en coordenadas de referencia: { x, y, w, h, r }. */

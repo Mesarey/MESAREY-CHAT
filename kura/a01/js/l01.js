@@ -58,7 +58,7 @@ export function modoActual(d = new Date()) {
 const enLuz = (f, m) => (m === 'noche' ? f : f.replace(/\.webp(\?|$)/, `-${m}.webp$1`));
 
 export function mountL01({ stage, motion }) {
-  let root = null, built = false, active = false, raf = 0, ready = null, last = 0;
+  let root = null, built = false, active = false, raf = 0, ready = null, last = 0, pausado = false;
   let sky = null, aurora = null, zonas = null, star = null, starReady = null, modo = modoActual(), animo = 'normal';
   const lookN = [0, 0];
   const src = (o) => o[modo] || o.noche;
@@ -212,16 +212,16 @@ export function mountL01({ stage, motion }) {
 
   function frame(now) {
     raf = 0;
-    if (!active || document.hidden) return;
+    if (!active || pausado || document.hidden) return;
     const r = motion.reduced;
     setLids(held ?? (r ? 0 : blinkAt(now)));
     if (now - last >= 32) { last = now; if (modo !== 'dia') sky?.draw(r ? 0 : now); aur.draw(now); }
     if (!r) raf = requestAnimationFrame(frame);
   }
-  const run = () => { if (!raf && active && !document.hidden) raf = requestAnimationFrame(frame); };
+  const run = () => { if (!raf && active && !pausado && !document.hidden) raf = requestAnimationFrame(frame); };
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) { star?.stop(); return; }
-    setModo(modoActual()); if (active) { if (!motion.reduced) star?.start(); run(); }
+    setModo(modoActual()); if (active && !pausado) { if (!motion.reduced) star?.start(); run(); }
   });
   motion.onChange?.((r) => { if (r) { look([0, 0]); setLids(0); star?.stop(); star?.renderOnce(); sky?.draw(0); aur.draw(0); } else { if (active) star?.start(); run(); } });
 
@@ -255,6 +255,12 @@ export function mountL01({ stage, motion }) {
     enter() {
       build(); prepare().then(() => { sky?.fit(); run(); });
       active = true; root.classList.add('is-on'); schedule(performance.now()); if (!motion.reduced) star?.start(); run();
+    },
+    /** Pausa la escena mientras otra pantalla la tapa por completo (el Horóscopo): no dibuja nada que no se ve. */
+    pausa(v) {
+      if (pausado === !!v) return; pausado = !!v;
+      if (pausado) { star?.stop(); if (raf) cancelAnimationFrame(raf); raf = 0; }
+      else if (active) { if (!motion.reduced) star?.start(); run(); }
     },
     leave() { active = false; root?.classList.remove('is-on'); star?.stop(); if (raf) cancelAnimationFrame(raf); raf = 0; },
     _debug: { lids: (p) => { held = p; run(); }, star: () => star },

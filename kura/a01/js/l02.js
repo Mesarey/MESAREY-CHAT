@@ -5,7 +5,8 @@
 // la lectura del periodo y los accesos a Por área (L02.02, en l022.js) y Compatibilidad (L02.03, en l023.js).
 import { GLIFOS, signoDe } from './signos.js';
 import { setupL023 } from './l023.js';
-import { areasDe, montaAreas, detalleArea } from './l022.js';
+import { areasDeLectura, montaAreas, detalleArea } from './l022.js';
+import { lectura } from './horoscopo.js';
 import { setupPop, setupL024, guardados, estadoGuardar, guardaLectura } from './l024.js';
 import { setupL021 } from './l021.js';
 
@@ -19,55 +20,20 @@ const RANGO = {
   en: ['Mar 21 – Apr 19', 'Apr 20 – May 20', 'May 21 – Jun 20', 'Jun 21 – Jul 22', 'Jul 23 – Aug 22', 'Aug 23 – Sep 22', 'Sep 23 – Oct 22', 'Oct 23 – Nov 21', 'Nov 22 – Dec 21', 'Dec 22 – Jan 19', 'Jan 20 – Feb 18', 'Feb 19 – Mar 20'],
 };
 // Lecturas sencillas (versión inicial): se elige una por signo y por día / semana / mes, siempre la misma en ese periodo.
-const LECTURAS = {
-  hoy: [
-    ['Tu impulso te acerca a una oportunidad valiosa. Confía en tu visión y da un paso.', 'Your drive brings you closer to a valuable chance. Trust your vision and take a step.'],
-    ['Hoy, elige una cosa que merezca toda tu atención.', 'Today, choose one thing that deserves all your attention.'],
-    ['Una conversación sincera aclara lo que venías sintiendo.', 'An honest conversation clears up what you have been feeling.'],
-    ['Escucha tu calma: ahí está la respuesta que buscas.', 'Listen to your calm: the answer you seek is there.'],
-    ['Un pequeño gesto de cuidado cambia el tono de tu día.', 'A small act of care changes the tone of your day.'],
-    ['Tu creatividad está despierta; dale forma a una idea.', 'Your creativity is awake; give shape to an idea.'],
-    ['Suelta lo que no depende de ti y avanza ligero.', 'Let go of what is not up to you and move on lightly.'],
-    ['Alguien cercano valora más de lo que dice tu presencia.', 'Someone close values your presence more than they say.'],
-  ],
-  semana: [
-    ['Semana para ordenar prioridades: menos ruido, más intención.', 'A week to sort priorities: less noise, more intention.'],
-    ['Los vínculos se fortalecen cuando compartes lo que sientes.', 'Bonds grow stronger when you share what you feel.'],
-    ['Un proyecto toma fuerza a mitad de semana; mantén el ritmo.', 'A project gains strength midweek; keep the rhythm.'],
-    ['Descansa sin culpa: tu energía vuelve con más claridad.', 'Rest without guilt: your energy returns clearer.'],
-    ['Buen momento para aprender algo nuevo y salir de la rutina.', 'A good time to learn something new and break the routine.'],
-    ['Tu intuición te guía mejor que cualquier plan rígido.', 'Your intuition guides you better than any rigid plan.'],
-  ],
-  mes: [
-    ['Un mes de crecimiento tranquilo: siembra hoy lo que quieres cosechar.', 'A month of quiet growth: sow today what you want to reap.'],
-    ['Cerrar ciclos te abre espacio para algo más alineado contigo.', 'Closing cycles makes room for something more aligned with you.'],
-    ['Tu constancia se nota; el reconocimiento llega a su tiempo.', 'Your consistency shows; recognition comes in its time.'],
-    ['Mes para cuidar tu cuerpo y escuchar lo que te pide.', 'A month to care for your body and listen to what it asks.'],
-    ['Nuevas personas traen ideas frescas; ábrete a conocerlas.', 'New people bring fresh ideas; open up to meeting them.'],
-  ],
-};
 // estrellas que titilan: [x, y, brillo] en porcentaje del arte (las más brillantes del cielo)
 const TITILAN = [[4.81, 2.14, 208], [11.53, 0.39, 205], [19.12, 2.27, 208], [27.31, 2.14, 207], [46.53, 3.75, 201], [45.28, 0.86, 201], [64.49, 1.56, 207], [50.32, 3.72, 203], [78.94, 0.62, 208], [66.81, 0.36, 208], [84.21, 4.01, 208], [90.23, 2.71, 203], [5.19, 8.49, 201], [7.27, 6.48, 199], [32.59, 11.43, 198], [18.1, 9.19, 197], [43.01, 11.17, 198], [49.58, 8.23, 197], [65.42, 10.26, 201], [59.03, 6.61, 199], [76.02, 8.2, 205], [71.53, 9.11, 203], [95.32, 6.85, 202], [98.66, 7.53, 198], [7.59, 13.31, 199], [12.78, 13.2, 190], [27.36, 16.15, 198], [28.1, 16.33, 194], [37.55, 17.11, 200], [36.16, 14.95, 199], [50.93, 16.8, 198], [55.93, 16.54, 196], [70.6, 14.45, 198], [71.2, 16.17, 197], [83.7, 12.55, 198], [98.98, 18.31, 185], [3.84, 19.45, 197], [16.02, 21.64, 193], [19.31, 22.34, 193], [33.24, 22.97, 193], [34.03, 20.81, 195], [40.51, 20.65, 190], [66.06, 18.62, 183], [63.01, 21.59, 180], [75.79, 19.19, 186], [71.81, 18.78, 180], [98.7, 21.64, 195], [93.8, 19.19, 191], [10.83, 25.86, 188], [2.92, 26.33, 184], [21.62, 26.17, 188], [17.08, 25.91, 188], [37.5, 25.21, 190], [43.66, 25.44, 173], [65.46, 27.19, 168], [63.38, 26.56, 165], [76.34, 27.19, 178], [76.34, 26.85, 173], [89.12, 25.7, 189], [88.61, 26.77, 186]];
 const PASO = 14.4;    // grados entre signos en la media rueda (11 visibles, como el diseño)
 const VISIBLE = 80;  // se dibujan los signos hasta ±112° del centro (abajo los tapan las nubes)
 const CX = 200, CY = 232, R_OUT = 186, R_IN = 124, R_GLIFO = 155;
 
-const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
-const periodo = (p) => {
-  const d = new Date();
-  if (p === 'hoy') return d.toISOString().slice(0, 10);
-  if (p === 'mes') return `${d.getFullYear()}-${d.getMonth()}`;
-  const s = new Date(d); s.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return `s${s.toISOString().slice(0, 10)}`;
-};
-
 export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const root = $('l02'), arco = $('l02-arco'), signosG = $('l02-signos'), divs = $('l02-divs');
   const L = () => (lang() === 'en' ? 'en' : 'es');
-  let sel = 8, off = 8, per = 'hoy', abierta = false, area = false;
+  let sel = 8, off = 8, per = 'hoy', abierta = false, area = false, tapaT = 0;
   const pop = setupPop({ $, sfx });
   const perTxt = () => t(per === 'hoy' ? 'l02Hoy' : per === 'semana' ? 'l02Semana' : 'l02Mes');
   // L02.02: al tocar un área se abre su lectura completa en la hoja emergente
-  const pintaArea = montaAreas($('l022-lista'), (d) => { if (!d) return; sfx?.('tap'); pop.abre(detalleArea(d, { t, sub: `${NOMBRE[L()][sel]} · ${perTxt()}` })); });
+  const pintaArea = montaAreas($('l022-lista'), (d) => { if (!d) return; sfx?.('tap'); pop.abre(detalleArea(d, { t, sub: `${NOMBRE[L()][sel]} · ${perTxt()}`, sfx, toast, nombre: NOMBRE[L()][sel] })); });
   let entradaH = null;
 
   // destellos: cada estrella brillante del cielo late a su ritmo; las más fuertes con cruz de luz
@@ -80,57 +46,77 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><g class="l02-gi">${GLIFOS[id]}</g></g>`).join('');
   const glifos = [...signosG.children];
 
+  // 13 divisores creados una sola vez; en cada cuadro solo cambian sus coordenadas (antes se reconstruían con innerHTML)
+  const NS = 'http://www.w3.org/2000/svg';
+  const lineas = Array.from({ length: 13 }, () => divs.appendChild(document.createElementNS(NS, 'line')));
   const pintaRueda = () => {
     // divisores entre signos: giran con la rueda y se desvanecen hacia el horizonte
-    const fr = off - Math.round(off); let h = '';
-    for (let k = -6; k <= 6; k++) {
-      const ang = (k - fr) * PASO + PASO / 2; if (Math.abs(ang) > 80) continue;
-      const r = (ang - 90) * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), op = Math.abs(ang) < PASO ? 1 : .8;
-      h += `<line x1="${(CX + c * R_IN).toFixed(1)}" y1="${(CY + sn * R_IN).toFixed(1)}" x2="${(CX + c * R_OUT).toFixed(1)}" y2="${(CY + sn * R_OUT).toFixed(1)}" style="opacity:${op.toFixed(2)}"/>`;
-    }
-    divs.innerHTML = h;
+    const fr = off - Math.round(off);
+    lineas.forEach((ln, n) => {
+      const ang = (n - 6 - fr) * PASO + PASO / 2;
+      if (Math.abs(ang) > 80) { ln.style.display = 'none'; return; }
+      const r = (ang - 90) * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r);
+      ln.style.display = ''; ln.style.opacity = Math.abs(ang) < PASO ? 1 : .8;
+      ln.setAttribute('x1', (CX + c * R_IN).toFixed(1)); ln.setAttribute('y1', (CY + sn * R_IN).toFixed(1));
+      ln.setAttribute('x2', (CX + c * R_OUT).toFixed(1)); ln.setAttribute('y2', (CY + sn * R_OUT).toFixed(1));
+    });
     glifos.forEach((g, i) => {
       let d = ((i - off) % 12 + 18) % 12 - 6;             // distancia en signos, de -6 a 6
       const a = d * PASO, vis = Math.abs(a) <= VISIBLE;
       const rad = (a - 90) * Math.PI / 180, x = CX + Math.cos(rad) * R_GLIFO, y = CY + Math.sin(rad) * R_GLIFO;
       g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
       g.style.opacity = vis ? Math.max(0, 1 - Math.max(0, Math.abs(a) - 70) / 12) : 0;
-      g.classList.toggle('on', Math.round(off) % 12 === i || (Math.round(off) % 12 + 12) % 12 === i);
+      g.classList.toggle('on', ((Math.round(off) % 12) + 12) % 12 === i);
     });
   };
 
-  const pintaTexto = () => {
+  // nombre, fechas y nacimiento: baratos, se pintan al instante mientras giras
+  const pintaNombre = () => {
     const l = L(), i = sel;
     $('l02-nombre').textContent = NOMBRE[l][i];
     $('l02-rango').textContent = RANGO[l][i];
+    $('l022-nombre').textContent = NOMBRE[l][i];
     let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {}
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
-    const nac = $('l02-nac');
-    if (m) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso), nac = $('l02-nac');
+    // la fecha de nacimiento solo se muestra si estás viendo tu propio signo
+    const tuyo = m && signoDe(iso)?.id === ORDEN[i];
+    if (tuyo) {
       const f = new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(l === 'en' ? 'en-US' : 'es-MX', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
       nac.textContent = t('l02Nacimiento').replace('{f}', f); nac.hidden = false;
     } else nac.hidden = true;
-    const lista = LECTURAS[per], k = hash(`${ORDEN[i]}|${periodo(per)}`) % lista.length;
-    $('l02-titulo-card').textContent = t(per === 'hoy' ? 'l02Hoy' : per === 'semana' ? 'l02Semana' : 'l02Mes');
-    $('l02-texto').textContent = lista[k][l === 'en' ? 1 : 0];
-    $('l02-ver').textContent = t(per === 'hoy' ? 'l02VerDia' : per === 'semana' ? 'l02VerSemana' : 'l02VerMes');
-    // guardar la lectura del periodo (marcador en la tarjeta)
-    entradaH = { clave: `h|${ORDEN[i]}|${per}|${periodo(per)}`, tipo: 'horoscopo', titulo: `${NOMBRE[l][i]} · ${perTxt()}`, sub: RANGO[l][i], bloques: [{ p: $('l02-texto').textContent }] };
-    estadoGuardar($('l02-marca'), guardados.existe(entradaH.clave), t, { icono: true });
-    // L02.02 · Por área: el nombre del signo y sus cuatro tarjetas siguen a la rueda y al periodo
-    $('l022-nombre').textContent = NOMBRE[l][i];
-    pintaArea(areasDe(ORDEN[i], `${per}|${periodo(per)}`, l, t), t);
   };
+  // lectura del signo y periodo (horoscopo.js): tarjeta, cuatro áreas y estado del marcador
+  let lecturaActual = null;
+  const pintaLectura = () => {
+    const l = L(), i = sel, r = lectura(i, per, l); lecturaActual = r;
+    $('l02-titulo-card').textContent = perTxt();
+    $('l02-texto').textContent = r.resumen;
+    $('l02-ver').textContent = t(per === 'hoy' ? 'l02VerDia' : per === 'semana' ? 'l02VerSemana' : 'l02VerMes');
+    // guardar por id estable, con copia del texto y su revisión
+    entradaH = { clave: r.id, tipo: 'horoscopo', titulo: `${NOMBRE[l][i]} · ${perTxt()}`, sub: r.titulo, revision: r.revision, bloques: [{ p: r.resumen }] };
+    estadoGuardar($('l02-marca'), guardados.existe(entradaH.clave), t, { icono: true });
+    pintaArea(areasDeLectura(r, l, t), t);
+  };
+  const pintaTexto = () => { pintaNombre(); pintaLectura(); };
+  // mientras se arrastra, la lectura se actualiza en el siguiente respiro (no en cada signo que pasa)
+  let lecturaT = 0;
+  const lecturaLuego = () => { clearTimeout(lecturaT); lecturaT = setTimeout(pintaLectura, 140); };
 
   // arrastre: girar la media rueda con el dedo (o el cursor) y acomodarse en el signo más cercano
   let drag = null;
-  arco.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, o: off, moved: false }; arco.setPointerCapture(e.pointerId); arco.classList.add('girando'); });
+  let rafGiro = 0;
+  arco.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, o: off, moved: false, paso: arco.getBoundingClientRect().width / 9, dx: 0 }; arco.setPointerCapture(e.pointerId); arco.classList.add('girando'); });
   arco.addEventListener('pointermove', (e) => {
     if (!drag) return;
-    const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) drag.moved = true;
-    off = drag.o - dx / (arco.getBoundingClientRect().width / 9);
-    const n = ((Math.round(off) % 12) + 12) % 12; if (n !== sel) { sel = n; navigator.vibrate?.(6); sfx?.('tap'); pintaTexto(); }
-    pintaRueda();
+    drag.dx = e.clientX - drag.x; if (Math.abs(drag.dx) > 3) drag.moved = true;
+    if (rafGiro) return;
+    rafGiro = requestAnimationFrame(() => {
+      rafGiro = 0; if (!drag) return;
+      off = drag.o - drag.dx / drag.paso;
+      const n = ((Math.round(off) % 12) + 12) % 12;
+      if (n !== sel) { sel = n; navigator.vibrate?.(6); sfx?.('tap'); pintaNombre(); lecturaLuego(); }
+      pintaRueda();
+    });
   });
   const suelta = (e) => {
     if (!drag) return;
@@ -146,7 +132,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     const paso = (now) => {
       const k = Math.min(1, (now - t0) / 380), e = 1 - Math.pow(1 - k, 3);
       off = de + (meta - de) * e; pintaRueda();
-      if (k < 1 && !motion?.reduced) requestAnimationFrame(paso); else { off = meta; sel = ((meta % 12) + 12) % 12; pintaRueda(); pintaTexto(); }
+      if (k < 1 && !motion?.reduced) requestAnimationFrame(paso); else { off = meta; const n = ((meta % 12) + 12) % 12; const cambio = n !== sel || !lecturaActual || lecturaActual.signo !== ORDEN[n]; sel = n; pintaRueda(); pintaNombre(); if (cambio) { clearTimeout(lecturaT); pintaLectura(); } }
     };
     requestAnimationFrame(paso);
   };
@@ -154,7 +140,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   let giroT = 0;
   const gira = (d) => {
     const meta = Math.round(off) + d; sel = ((meta % 12) + 12) % 12;
-    navigator.vibrate?.(6); sfx?.('tap'); pintaTexto(); acomoda(meta);
+    navigator.vibrate?.(6); sfx?.('tap'); pintaNombre(); lecturaLuego(); acomoda(meta);
   };
   root.querySelectorAll('[data-gira]').forEach((b) => b.addEventListener('click', () => {
     const now = performance.now(); if (now - giroT < 120) return; giroT = now; gira(+b.dataset.gira);
@@ -179,7 +165,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   document.addEventListener('kura:guardados', cuenta); cuenta();
   // L02.01 · Mi día / semana / mes: la lectura completa del periodo elegido
   const dia = setupL021({ $, t, sfx, toast });
-  const datosDia = () => ({ id: ORDEN[sel], nombre: NOMBRE[L()][sel], per, clave: `${per}|${periodo(per)}`, l: L() });
+  const datosDia = () => ({ i: sel, id: ORDEN[sel], nombre: NOMBRE[L()][sel], per, l: L() });
   $('l02-ver').addEventListener('click', () => { sfx?.('tap'); dia.abrir(datosDia()); });
   // L02.03 · Compatibilidad: tu signo (de tu fecha de nacimiento; si no hay, el de la rueda) con otro
   const tuSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : sel; };
@@ -211,10 +197,12 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     root.querySelectorAll('.l02-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.per === 'hoy')));
     pintaRueda(); pintaTexto(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
     document.body.classList.add('en-l02');
+    // cuando el Horóscopo ya tapa todo, lo de abajo deja de dibujarse (la rueda va más fluida)
+    clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
     if (location.hash !== '#l02') history.replaceState(null, '', '#l02');
   };
   const cerrar = () => {
-    if (!abierta) return; pop.cierra(); compat.cerrar(); cerrarArea(); dia.cerrar(); g24.cerrar(); abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
+    if (!abierta) return; clearTimeout(tapaT); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false })); pop.cierra(); compat.cerrar(); cerrarArea(); dia.cerrar(); g24.cerrar(); abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) root.hidden = true; }, motion?.reduced ? 0 : 420);
   };
   // «Atrás» y Escape: primero cierran el selector de signo, luego Compatibilidad y al final el Horóscopo

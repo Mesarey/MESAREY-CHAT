@@ -20,6 +20,7 @@ export const guardados = {
   /** Guarda una lectura; devuelve false si ya estaba. */
   guarda(e) { const l = lee(); if (l.some((g) => g.clave === e.clave)) return false; l.unshift({ ...e, id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, fecha: new Date().toISOString() }); escribe(l); return true; },
   borra(id) { escribe(lee().filter((g) => g.id !== id)); },
+  borraClave(clave) { escribe(lee().filter((g) => g.clave !== clave)); },
 };
 
 /* ---------- hoja emergente común ---------- */
@@ -42,13 +43,19 @@ export function setupPop({ $, sfx }) {
 /** Crea un elemento con clase y texto (todo el texto entra con textContent). */
 const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
 const svg = (inner, cls = '') => { const s = document.createElement('span'); s.className = cls; s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${inner}</svg>`; return s; };
-const icono = (g) => g.tipo === 'compat' ? ICONOS.compat : g.tipo === 'dia' ? (GLIFOS[g.signo] || ICONOS.marca) : ICONOS.horoscopo;
+const AREA_ICO = {
+  dinero: '<ellipse cx="12" cy="6.5" rx="6.5" ry="2.5"/><path d="M5.5 6.5v3.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V6.5M5.5 10v3.5c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5V10M5.5 13.5V17c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-3.5"/>',
+  amor: ICONOS.compat,
+  proyectos: '<circle cx="11" cy="13" r="7.5"/><circle cx="11" cy="13" r="4.2"/><circle cx="11" cy="13" r="1.1"/><path d="m11 13 8-8M16.2 4.6 19 5l.4 2.8"/>',
+  personal: '<path d="M12 18.5c-2.6-1.6-3.6-4.2-3.6-6.8 0-2.6 1.5-4.9 3.6-6.2 2.1 1.3 3.6 3.6 3.6 6.2 0 2.6-1 5.2-3.6 6.8Z"/><path d="M12 18.5c-3.4.3-6.7-1.3-8-4.8 1.6-.9 3.3-1.1 4.9-.7M12 18.5c3.4.3 6.7-1.3 8-4.8-1.6-.9-3.3-1.1-4.9-.7"/>',
+};
+const icono = (g) => g.tipo === 'compat' ? ICONOS.compat : g.tipo === 'area' ? (AREA_ICO[g.area] || ICONOS.marca) : g.tipo === 'dia' ? (GLIFOS[g.signo] || ICONOS.marca) : ICONOS.horoscopo;
 
 export function setupL024({ $, t, lang, sfx, toast, pop, volver }) {
   const root = $('l02'), lista = $('l024-lista'), vacio = $('l024-vacio');
   let activa = false;
   const fecha = (iso) => new Date(iso).toLocaleDateString(lang() === 'en' ? 'en-US' : 'es-MX', { day: 'numeric', month: 'short', year: 'numeric' }).replace('.', '');
-  const tipoTxt = (g) => t(g.tipo === 'compat' ? 'l02Compat' : g.tipo === 'dia' ? 'l02LecturaCompleta' : 'l01Horoscopo');
+  const tipoTxt = (g) => t(g.tipo === 'compat' ? 'l02Compat' : g.tipo === 'dia' ? 'l02LecturaCompleta' : g.tipo === 'area' ? 'l02Area' : 'l01Horoscopo');
 
   const detalle = (g) => {
     const n = el('div', 'l024-det');
@@ -99,9 +106,9 @@ export function estadoGuardar(btn, hecho, t, { icono = false } = {}) {
   if (icono) btn.setAttribute('aria-label', t(hecho ? 'l02GuardadaBtn' : 'l02Guardar'));
   else btn.textContent = t(hecho ? 'l02GuardadaBtn' : 'l02Guardar');
 }
-/** Guarda (o avisa que ya estaba) y actualiza el botón. */
+/** Guarda la lectura; si ya estaba guardada, al volver a tocar la quita. Actualiza el botón. */
 export function guardaLectura(btn, entrada, { t, sfx, toast, icono = false }) {
-  const nueva = guardados.guarda(entrada);
-  if (nueva) { sfx?.('guardar'); toast?.(t('l02Guardada')); } else { sfx?.('tap'); toast?.(t('l02YaGuardada')); }
+  if (guardados.existe(entrada.clave)) { guardados.borraClave(entrada.clave); sfx?.('desguardar'); toast?.(t('l02Quitada')); estadoGuardar(btn, false, t, { icono }); return; }
+  guardados.guarda(entrada); sfx?.('guardar'); toast?.(t('l02Guardada'));
   estadoGuardar(btn, true, t, { icono });
 }
