@@ -42,9 +42,11 @@ const LECTURAS = {
     ['Nuevas personas traen ideas frescas; ábrete a conocerlas.', 'New people bring fresh ideas; open up to meeting them.'],
   ],
 };
-const PASO = 18;      // grados entre signos en la media rueda
-const VISIBLE = 96;  // se dibujan los signos hasta ±112° del centro (abajo los tapan las nubes)
-const CX = 200, CY = 214, R_OUT = 190, R_IN = 136, R_GLIFO = 163;
+// estrellas que titilan: [x, y, brillo] en porcentaje del arte (las más brillantes del cielo)
+const TITILAN = [[4.81, 2.14, 208], [11.53, 0.39, 205], [19.12, 2.27, 208], [27.31, 2.14, 207], [46.53, 3.75, 201], [45.28, 0.86, 201], [64.49, 1.56, 207], [50.32, 3.72, 203], [78.94, 0.62, 208], [66.81, 0.36, 208], [84.21, 4.01, 208], [90.23, 2.71, 203], [5.19, 8.49, 201], [7.27, 6.48, 199], [32.59, 11.43, 198], [18.1, 9.19, 197], [43.01, 11.17, 198], [49.58, 8.23, 197], [65.42, 10.26, 201], [59.03, 6.61, 199], [76.02, 8.2, 205], [71.53, 9.11, 203], [95.32, 6.85, 202], [98.66, 7.53, 198], [7.59, 13.31, 199], [12.78, 13.2, 190], [27.36, 16.15, 198], [28.1, 16.33, 194], [37.55, 17.11, 200], [36.16, 14.95, 199], [50.93, 16.8, 198], [55.93, 16.54, 196], [70.6, 14.45, 198], [71.2, 16.17, 197], [83.7, 12.55, 198], [98.98, 18.31, 185], [3.84, 19.45, 197], [16.02, 21.64, 193], [19.31, 22.34, 193], [33.24, 22.97, 193], [34.03, 20.81, 195], [40.51, 20.65, 190], [66.06, 18.62, 183], [63.01, 21.59, 180], [75.79, 19.19, 186], [71.81, 18.78, 180], [98.7, 21.64, 195], [93.8, 19.19, 191], [10.83, 25.86, 188], [2.92, 26.33, 184], [21.62, 26.17, 188], [17.08, 25.91, 188], [37.5, 25.21, 190], [43.66, 25.44, 173], [65.46, 27.19, 168], [63.38, 26.56, 165], [76.34, 27.19, 178], [76.34, 26.85, 173], [89.12, 25.7, 189], [88.61, 26.77, 186]];
+const PASO = 14.4;    // grados entre signos en la media rueda (11 visibles, como el diseño)
+const VISIBLE = 80;  // se dibujan los signos hasta ±112° del centro (abajo los tapan las nubes)
+const CX = 200, CY = 228, R_OUT = 171, R_IN = 120, R_GLIFO = 146;
 
 const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const periodo = (p) => {
@@ -59,6 +61,12 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const L = () => (lang() === 'en' ? 'en' : 'es');
   let sel = 8, off = 8, per = 'hoy', abierta = false;
 
+  // destellos: cada estrella brillante del cielo late a su ritmo; las más fuertes con cruz de luz
+  $('l02-titilan').innerHTML = TITILAN.map(([x, y, v], i) => {
+    const t = (3 + (v - 35) / 45).toFixed(1), d = (2.4 + ((i * 37) % 23) / 10).toFixed(1), de = (-((i * 53) % 40) / 10).toFixed(1);
+    return `<i class="${v > 170 && i % 4 === 0 ? 'c' : ''}" style="left:${x}%;top:${y}%;--t:${t}px;--d:${d}s;--de:${de}s"></i>`;
+  }).join('');
+
   // glifos de la rueda (uno por signo; su posición se recalcula al girar)
   signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><g class="l02-gi">${GLIFOS[id]}</g></g>`).join('');
   const glifos = [...signosG.children];
@@ -67,8 +75,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     // divisores entre signos: giran con la rueda y se desvanecen hacia el horizonte
     const fr = off - Math.round(off); let h = '';
     for (let k = -6; k <= 6; k++) {
-      const ang = (k - fr) * PASO + PASO / 2; if (Math.abs(ang) > 100) continue;
-      const r = (ang - 90) * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), op = Math.max(0, 1 - Math.max(0, Math.abs(ang) - 70) / 30);
+      const ang = (k - fr) * PASO + PASO / 2; if (Math.abs(ang) > 80) continue;
+      const r = (ang - 90) * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), op = Math.abs(ang) < PASO ? 1 : .8;
       h += `<line x1="${(CX + c * R_IN).toFixed(1)}" y1="${(CY + sn * R_IN).toFixed(1)}" x2="${(CX + c * R_OUT).toFixed(1)}" y2="${(CY + sn * R_OUT).toFixed(1)}" style="opacity:${op.toFixed(2)}"/>`;
     }
     divs.innerHTML = h;
@@ -77,7 +85,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
       const a = d * PASO, vis = Math.abs(a) <= VISIBLE;
       const rad = (a - 90) * Math.PI / 180, x = CX + Math.cos(rad) * R_GLIFO, y = CY + Math.sin(rad) * R_GLIFO;
       g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
-      g.style.opacity = vis ? Math.max(0, 1 - Math.max(0, Math.abs(a) - 72) / 24) : 0;
+      g.style.opacity = vis ? Math.max(0, 1 - Math.max(0, Math.abs(a) - 70) / 12) : 0;
       g.classList.toggle('on', Math.round(off) % 12 === i || (Math.round(off) % 12 + 12) % 12 === i);
     });
   };
@@ -105,7 +113,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   arco.addEventListener('pointermove', (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) drag.moved = true;
-    off = drag.o - dx / (arco.getBoundingClientRect().width / 7.5);
+    off = drag.o - dx / (arco.getBoundingClientRect().width / 9);
     const n = ((Math.round(off) % 12) + 12) % 12; if (n !== sel) { sel = n; navigator.vibrate?.(6); sfx?.('tap'); pintaTexto(); }
     pintaRueda();
   });
