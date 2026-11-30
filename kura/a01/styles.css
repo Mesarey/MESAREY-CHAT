@@ -2133,3 +2133,43 @@ body.en-l02 .toast { z-index: 22; }
   filter: drop-shadow(0 0 1.2cqw #f3a86e) drop-shadow(0 0 .4cqw #ffd8ac); animation: l023-nucleo 11s cubic-bezier(.45, 0, .55, 1) infinite; }
 @keyframes l023-nucleo { 0%, 100% { opacity: 1; scale: 1; } 30% { opacity: .82; scale: .92; } 55% { opacity: 1; scale: 1.06; } 78% { opacity: .88; scale: .96; } }
 @media (prefers-reduced-motion: reduce) { .l023-estrella > i { animation: none; } }
+
+/* ---------- L02.02 · Por área (sub-página del Horóscopo) ---------- */
+/* la rueda se queda, más compacta, para seguir cambiando de signo; Hoy · Semana · Mes suben bajo el título */
+.l02 :is(.l02-rueda, .l02-estrella) { transition: opacity .38s ease, scale .55s cubic-bezier(.2,.8,.2,1), top .55s cubic-bezier(.2,.8,.2,1); }
+.l02-rueda { transform-origin: 50% 92.8%; }
+.l02.en-area .l02-rueda { scale: .74; top: 3.4%; }
+.l02.en-area .l02-estrella { scale: .82; }
+.l02-tabs { transition: top .55s cubic-bezier(.2,.8,.2,1), opacity .38s ease; }
+.l02.en-area .l02-tabs { top: calc(10.4cqh + var(--safe-top, 0px)); }
+.l02.en-area :is(.l02-signo, #l02-card, .l02-acc) { opacity: 0; pointer-events: none; }
+.l022 { position: absolute; inset: 0; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .45s ease .1s, visibility 0s .55s; }
+.l02.en-area .l022 { opacity: 1; visibility: visible; transition: opacity .45s ease .1s; }
+.l022-nombre { position: absolute; left: 0; right: 0; top: 35.4cqh; margin: 0; display: flex; align-items: center; justify-content: center; gap: 4.4cqw;
+  font: italic 400 8.6cqw var(--serif); line-height: 1.1; color: #f2e2d6; text-shadow: 0 0 2cqw #e8b49440, 0 .4cqw 1cqw #1a123070; }
+.l022-nombre::before, .l022-nombre::after { content: ''; width: 17cqw; height: 1px; background: linear-gradient(90deg, transparent, #eab998b3); }
+.l022-nombre::after { background: linear-gradient(90deg, #eab998b3, transparent); }
+.l022-lista { position: absolute; left: 7cqw; right: 7cqw; top: 42.2cqh; bottom: calc(7cqh + var(--safe-bottom, 0px)); display: flex; flex-direction: column; justify-content: flex-start; gap: max(1.3cqh, 2.2cqw); }
+/* tarjeta: cristal cálido y filo dorado (como la tarjeta de la L02), icono en aro cobre, divisor, título, estrellas y lectura */
+.l022-area { position: relative; display: grid; grid-template-columns: 13cqw 1fr; align-items: center; gap: 6.4cqw; min-height: min(10.6cqh, 22cqw); padding: 1.3cqh 4.6cqw 1.3cqh 4.4cqw; border-radius: 5cqw;
+  background: linear-gradient(180deg, #c8a8a014, #a888920e 55%, #b8949a12); backdrop-filter: blur(7px) saturate(.78); -webkit-backdrop-filter: blur(7px) saturate(.78);
+  box-shadow: inset 0 1px 0 #ffeee22a, inset 0 0 3.6cqw #e0a47f1a, 0 0 2.6cqw #e0a47f24, 0 1.6cqw 4cqw #120c242e; pointer-events: auto; }
+.l022-area::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(120deg, #ffe7c8d9 0%, #e9b48e70 20%, #c9a3bd38 45%, #c9a3bd38 60%, #e9b48e70 82%, #ffe7c8c0 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.l022-area::after { content: ''; position: absolute; left: calc(4.4cqw + 13cqw + 3.2cqw); top: 22%; bottom: 22%; width: 1px; background: linear-gradient(transparent, #eab998b3, transparent); }
+.l022-ico { width: 13cqw; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #f6cfa6cc, 0 0 1.6cqw #e0a47f66, inset 0 0 2cqw #e0a47f2e; }
+.l022-ico svg { width: 56%; height: 56%; fill: none; stroke: #f8dcc0; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 1.6px #f0a670aa); }
+.l022-cab { display: flex; align-items: center; justify-content: space-between; gap: 2cqw; }
+.l022-cab h4 { margin: 0; font: italic 400 5.4cqw var(--serif); line-height: 1.15; color: #f6e4d6; text-shadow: 0 0 1.4cqw #f0b88a44; }
+.l022-est { display: inline-flex; gap: .9cqw; }
+.l022-est i { width: 2.7cqw; aspect-ratio: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 7 5 12 6 7 7 6 12 5 7 0 6 5 5Z' fill='%23ffe6c6'/%3E%3C/svg%3E") center / contain no-repeat; opacity: .3; }
+.l022-est i.on { opacity: 1; filter: drop-shadow(0 0 1.6px #f0a670); }
+.l022-cuerpo p { margin: .35cqh 0 0; font: 300 3.35cqw/1.42 var(--l02-sans); letter-spacing: .01em; color: #e9dcd3; }
+/* entrada escalonada y cambio suave al girar la rueda o cambiar de periodo */
+.l022.entra .l022-area { animation: l022-entra .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.12s + var(--k) * .07s); }
+@keyframes l022-entra { from { opacity: 0; translate: 0 2.4cqh; } }
+.l022.cambia .l022-cuerpo { animation: l02-cambia .45s ease; }
+@media (prefers-reduced-motion: reduce) { .l022.entra .l022-area, .l022.cambia .l022-cuerpo { animation: none; } }
+.l022-ico svg { width: 62%; height: 62%; }
