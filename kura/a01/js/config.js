@@ -80,7 +80,7 @@ export const config = {
     // (pico de corto plazo ≈ −24 dBFS medido dentro de la app). Medido con audio._measure(nombre).
     sfxLevels: { tap: 14, focus: 20.5, toggle: 17, error: 18, granted: -10, legal: -7, effects: 2.5, createAccount: -9.3, soundIcon: 4, closeLegal: -6.8, start: 14, starFloat: -1, decline: 3, fireworks: -29, greet: -15.4,
       guiaAmaya: -2.1, guiaAzara: -11.5, guiaNova: -21.1, guiaOrion: -1.6, transicion: 1.5, entrarMundo: -9.6,
-      frase: 14.3, guardar: -2.3, desguardar: -14.2, borrar: 0.2, portal: -3.4 },  // L01 afirmación: sutiles, todos a la misma sonoridad (≈ −27 dB, un poco bajo el resto de la interfaz)
+      frase: 15.3, guardar: -2.3, desguardar: -14.2, borrar: 0.2, portal: -3.4 },  // L01 afirmación: sutiles, todos a la misma sonoridad (≈ −27 dB, un poco bajo el resto de la interfaz)
     // los cuatro sonidos de guía de A11 quedan iguales entre sí y 5 dB por debajo del resto de los efectos
     // fireworks: más bajo que la estrella (≈ −49 dB), como un eco lejano
     // starFloat es un fondo muy sutil (≈ 23 dB por debajo de los demás sonidos), en bucle mientras se ve A06
