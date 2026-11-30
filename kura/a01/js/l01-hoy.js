@@ -104,6 +104,10 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     void undo.offsetWidth; undo.classList.add('is-on'); $('l01-saludo').classList.add('cede');
     clearTimeout(undoTimer); undoTimer = setTimeout(() => { undo.hidden = true; lastHidden = null; $('l01-saludo').classList.remove('cede'); }, 6000);
   });
+  // tocar «Afirmación borrada» cierra el aviso al instante (sin esperar el tiempo)
+  undo.querySelector('span').addEventListener('click', () => {
+    clearTimeout(undoTimer); undo.hidden = true; lastHidden = null; $('l01-saludo').classList.remove('cede');
+  });
   $('l01-deshacer-btn').addEventListener('click', () => {
     if (!lastHidden) return;
     hidden.delete(lastHidden); write(K.ocultas, [...hidden]); sfx('borrar');
