@@ -55,7 +55,7 @@ const periodo = (p) => {
 };
 
 export function setupL02({ $, t, lang, sfx, motion, toast }) {
-  const root = $('l02'), arco = $('l02-arco'), signosG = $('l02-signos');
+  const root = $('l02'), arco = $('l02-arco'), signosG = $('l02-signos'), divs = $('l02-divs');
   const L = () => (lang() === 'en' ? 'en' : 'es');
   let sel = 8, off = 8, per = 'hoy', abierta = false;
 
@@ -64,6 +64,14 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const glifos = [...signosG.children];
 
   const pintaRueda = () => {
+    // divisores entre signos: giran con la rueda y se desvanecen hacia el horizonte
+    const fr = off - Math.round(off); let h = '';
+    for (let k = -6; k <= 6; k++) {
+      const ang = (k - fr) * PASO + PASO / 2; if (Math.abs(ang) > 100) continue;
+      const r = (ang - 90) * Math.PI / 180, c = Math.cos(r), sn = Math.sin(r), op = Math.max(0, 1 - Math.max(0, Math.abs(ang) - 70) / 30);
+      h += `<line x1="${(CX + c * R_IN).toFixed(1)}" y1="${(CY + sn * R_IN).toFixed(1)}" x2="${(CX + c * R_OUT).toFixed(1)}" y2="${(CY + sn * R_OUT).toFixed(1)}" style="opacity:${op.toFixed(2)}"/>`;
+    }
+    divs.innerHTML = h;
     glifos.forEach((g, i) => {
       let d = ((i - off) % 12 + 18) % 12 - 6;             // distancia en signos, de -6 a 6
       const a = d * PASO, vis = Math.abs(a) <= VISIBLE;
@@ -144,9 +152,10 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     root.querySelectorAll('.l02-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.per === 'hoy')));
     pintaRueda(); pintaTexto(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
     document.body.classList.add('en-l02');
+    if (location.hash !== '#l02') history.replaceState(null, '', '#l02');
   };
   const cerrar = () => {
-    if (!abierta) return; abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02');
+    if (!abierta) return; abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) root.hidden = true; }, motion?.reduced ? 0 : 420);
   };
   $('l02-atras').addEventListener('click', cerrar);

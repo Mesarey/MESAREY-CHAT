@@ -27,6 +27,7 @@
     <section class="l02" id="l02" hidden aria-labelledby="l02-h">
       <div class="l02-capa l02-cielo" aria-hidden="true"><img src="assets/l02/cielo.webp" alt="" draggable="false"></div>
       <div class="l02-capa l02-aurora" aria-hidden="true"><img src="assets/l02/aurora.webp" alt="" draggable="false"></div>
+      <div class="l02-neblina" aria-hidden="true"></div>
       <div class="l02-capa l02-nubes" aria-hidden="true"><img src="assets/l02/nubes.webp" alt="" draggable="false"></div>
       <header class="l02-top">
         <button class="l02-atras" id="l02-atras" type="button" data-i18n-attr="aria-label:l02Atras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -35,17 +36,26 @@
       <div class="l02-rueda">
         <svg class="l02-arco" id="l02-arco" viewBox="0 0 400 230" tabindex="0" role="slider" data-i18n-attr="aria-label:l02Rueda" aria-label="Rueda del zodiaco">
           <defs>
-            <linearGradient id="l02-sel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d79a" stop-opacity=".55"/><stop offset="1" stop-color="#f6d79a" stop-opacity=".06"/></linearGradient>
-            <radialGradient id="l02-luz"><stop offset="0" stop-color="#fff6e0"/><stop offset=".25" stop-color="#ffdca0" stop-opacity=".55"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></radialGradient>
+            <linearGradient id="l02-oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2d2"/><stop offset=".45" stop-color="#efcf92"/><stop offset="1" stop-color="#b98f5a" stop-opacity=".5"/></linearGradient>
+            <linearGradient id="l02-sel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".62"/><stop offset="1" stop-color="#f6d79a" stop-opacity=".08"/></linearGradient>
+            <radialGradient id="l02-banda" cx="200" cy="214" r="190" gradientUnits="userSpaceOnUse"><stop offset=".7" stop-color="#e9c98f" stop-opacity="0"/><stop offset=".86" stop-color="#e9c98f" stop-opacity=".07"/><stop offset="1" stop-color="#e9c98f" stop-opacity=".02"/></radialGradient>
+            <radialGradient id="l02-luz"><stop offset="0" stop-color="#fff6e0"/><stop offset=".22" stop-color="#ffdca0" stop-opacity=".6"/><stop offset="1" stop-color="#ffdca0" stop-opacity="0"/></radialGradient>
+            <filter id="l02-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="l02-glow2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
           </defs>
-          <path class="l02-anillo" d="M10 214 A190 190 0 0 1 390 214"/>
-          <path class="l02-anillo l02-anillo-in" d="M64 214 A136 136 0 0 1 336 214"/>
-          <g class="l02-rayos"></g>
-          <path class="l02-seleccion" d="M183.4 26.5 A190 190 0 0 1 216.6 26.5 L211.9 79.4 A136 136 0 0 0 188.1 79.4 Z"/>
-          <circle class="l02-punto" cx="200" cy="24" r="3.2"/>
+          <path class="l02-banda" d="M10 214 A190 190 0 0 1 390 214 L336 214 A136 136 0 0 0 64 214 Z"/>
+          <g filter="url(#l02-glow)">
+            <path class="l02-anillo" d="M10 214 A190 190 0 0 1 390 214"/>
+            <path class="l02-anillo l02-anillo-in" d="M64 214 A136 136 0 0 1 336 214"/>
+          </g>
+          <path class="l02-anillo-ext" d="M3 214 A197 197 0 0 1 397 214"/>
+          <path class="l02-brillo" d="M10 214 A190 190 0 0 1 390 214" pathLength="1000"/>
+          <g class="l02-divs" id="l02-divs" filter="url(#l02-glow2)"></g>
+          <path class="l02-seleccion" filter="url(#l02-glow2)" d="M170.3 26.3 A190 190 0 0 1 229.7 26.3 L221.3 79.7 A136 136 0 0 0 178.7 79.7 Z"/>
+          <circle class="l02-punto" cx="200" cy="22" r="3.4" filter="url(#l02-glow)"/>
           <line class="l02-eje" x1="200" y1="80" x2="200" y2="214"/>
-          <g id="l02-signos"></g>
-          <g class="l02-estrella"><circle cx="200" cy="150" r="34" fill="url(#l02-luz)"/><path d="M200 128 L202 148 L222 150 L202 152 L200 172 L198 152 L178 150 L198 148 Z"/></g>
+          <g id="l02-signos" filter="url(#l02-glow2)"></g>
+          <g class="l02-estrella"><circle cx="200" cy="150" r="38" fill="url(#l02-luz)"/><path d="M200 126 L202.2 147.8 L224 150 L202.2 152.2 L200 174 L197.8 152.2 L176 150 L197.8 147.8 Z" filter="url(#l02-glow)"/></g>
         </svg>
       </div>
       <div class="l02-cuerpo">
