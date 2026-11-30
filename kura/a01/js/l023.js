@@ -1,6 +1,7 @@
 // L02.03 · Compatibilidad: sub-página del Horóscopo (misma escena de fondo que la L02).
 // Dos medallones (tú y otro signo) unidos por un arco de luz, la afinidad del día y sus barras.
-// Al tocar el segundo signo se abre un selector de los 12 signos con la misma estética.
+// Al tocar cualquiera de los dos medallones se abre un selector de los 12 signos con la misma estética
+// (el de la izquierda cambia «tu» signo solo en esta pantalla). «¿Por qué estos resultados?» abre la hoja de lectura.
 import { GLIFOS } from './signos.js';
 
 const ORDEN = ['aries', 'tauro', 'geminis', 'cancer', 'leo', 'virgo', 'libra', 'escorpio', 'sagitario', 'capricornio', 'acuario', 'piscis'];
@@ -16,6 +17,14 @@ const FRASES = {
     ['Las diferencias enseñan; busquen un punto en común pequeño.', 'Differences teach; look for one small common ground.'],
     ['Den espacio a lo que cada uno necesita antes de decidir.', 'Give room to what each needs before deciding.']],
 };
+const ELEM_N = { f: ['Fuego', 'Fire'], t: ['Tierra', 'Earth'], a: ['Aire', 'Air'], w: ['Agua', 'Water'] };
+const RELACION = {
+  igual: ['Comparten elemento: se entienden con facilidad.', 'You share an element: you understand each other easily.'],
+  suma: ['Sus elementos se complementan: uno impulsa al otro.', 'Your elements complement each other: one lifts the other.'],
+  reto: ['Sus elementos son distintos: piden paciencia y escucha.', 'Your elements differ: they ask for patience and listening.'],
+  contraste: ['Sus elementos contrastan: aprenden mucho uno del otro.', 'Your elements contrast: you learn a lot from each other.'],
+};
+const relacion = (a, b) => { const p = [ELEM[a], ELEM[b]].sort().join(''); return ELEM[a] === ELEM[b] ? 'igual' : (p === 'af' || p === 'tw') ? 'suma' : (p === 'ft' || p === 'aw') ? 'reto' : 'contraste'; };
 const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const clamp = (v) => Math.max(38, Math.min(98, Math.round(v)));
 
@@ -31,53 +40,64 @@ export function afinidad(a, b, dia = new Date().toISOString().slice(0, 10)) {
 }
 
 export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
-  const root = $('l02'), hoja = $('l023-hoja'), lista = $('l023-lista');
+  const root = $('l02'), hoja = $('l023-hoja'), lect = $('l023-lect'), lista = $('l023-lista');
   const L = () => (lang() === 'en' ? 'en' : 'es');
-  let otro = null, activa = false;
+  const dia = () => new Date().toISOString().slice(0, 10);
+  let yo = null, otro = null, lado = 'otro', activa = false;
 
   lista.innerHTML = ORDEN.map((id, i) => `<button type="button" class="l023-op" data-i="${i}"><span class="l023-op-aro"><svg viewBox="0 0 24 24" aria-hidden="true">${GLIFOS[id]}</svg></span><b></b></button>`).join('');
 
   const pinta = () => {
-    const yo = tuSigno(), l = L();
-    if (activa) $('l02-h').textContent = t('l02Compat');
+    const l = L(), k = l === 'en' ? 1 : 0;
+    if (yo == null) yo = tuSigno();
     if (otro == null) otro = (yo + 10) % 12;
+    if (activa) $('l02-h').textContent = t('l02Compat');
     $('l023-g1').innerHTML = GLIFOS[ORDEN[yo]]; $('l023-g2').innerHTML = GLIFOS[ORDEN[otro]];
     $('l023-n1').textContent = t('l02Tu').replace('{s}', nombre(yo));
     $('l023-n2').textContent = nombre(otro);
-    $('l023-par').textContent = `${nombre(yo)} + ${nombre(otro)}`;
-    const r = afinidad(yo, otro);
-    $('l023-pct').textContent = `${r.total} %`;
-    [['com', r.com], ['emo', r.emo], ['val', r.val]].forEach(([k, v]) => $(`l023-b-${k}`).style.setProperty('--v', (v / 100).toFixed(2)));
+    const par = `${nombre(yo)} + ${nombre(otro)}`, r = afinidad(yo, otro);
+    $('l023-par').textContent = par; $('l023-pct').textContent = `${r.total} %`;
+    [['com', r.com], ['emo', r.emo], ['val', r.val]].forEach(([c, v]) => $(`l023-b-${c}`).style.setProperty('--v', (v / 100).toFixed(2)));
     const pool = r.total >= 78 ? FRASES.alta : r.total >= 62 ? FRASES.media : FRASES.baja;
-    $('l023-frase').textContent = pool[hash(`${yo}|${otro}|${new Date().toISOString().slice(0, 10)}`) % pool.length][l === 'en' ? 1 : 0];
-    lista.querySelectorAll('.l023-op').forEach((b) => { const i = +b.dataset.i; b.querySelector('b').textContent = nombre(i); b.classList.toggle('on', i === otro); b.classList.toggle('yo', i === yo); });
+    $('l023-frase').textContent = pool[hash(`${yo}|${otro}|${dia()}`) % pool.length][k];
+    // hoja de lectura
+    $('l023-lect-par').textContent = par; $('l023-lect-pct').textContent = `${r.total} %`;
+    const el = (i) => ELEM_N[ELEM[i]][k];
+    $('l023-lect-el').textContent = (l === 'en' ? `${nombre(yo)} is ${el(yo)} and ${nombre(otro)} is ${el(otro)}. ` : `${nombre(yo)} es de ${el(yo)} y ${nombre(otro)} de ${el(otro)}. `) + RELACION[relacion(yo, otro)][k];
+    // selector: marca el signo del lado que se está cambiando
+    $('l023-elige').querySelector('span').textContent = t(lado === 'yo' ? 'l02EligeTu' : 'l02Elige');
+    const actual = lado === 'yo' ? yo : otro, fijo = lado === 'yo' ? otro : yo;
+    lista.querySelectorAll('.l023-op').forEach((b) => { const i = +b.dataset.i; b.querySelector('b').textContent = nombre(i); b.classList.toggle('on', i === actual); b.classList.toggle('yo', i === fijo && lado === 'otro'); });
   };
   // las barras se llenan al entrar o al cambiar de signo
   const llena = () => { root.classList.remove('l023-llena'); void root.offsetWidth; requestAnimationFrame(() => root.classList.add('l023-llena')); };
 
-  const abrirHoja = () => { sfx?.('tap'); pinta(); hoja.hidden = false; void hoja.offsetWidth; hoja.classList.add('abierta'); };
-  const cerrarHoja = () => { hoja.classList.remove('abierta'); setTimeout(() => { if (!hoja.classList.contains('abierta')) hoja.hidden = true; }, 380); };
-  $('l023-cambiar').addEventListener('click', abrirHoja);
+  const abre = (h) => { h.hidden = false; void h.offsetWidth; h.classList.add('abierta'); };
+  const cierra = (h) => { h.classList.remove('abierta'); setTimeout(() => { if (!h.classList.contains('abierta')) h.hidden = true; }, 380); };
+  const abierta = () => [hoja, lect].find((h) => !h.hidden && h.classList.contains('abierta'));
+  root.querySelectorAll('.l023-cambiar').forEach((b) => b.addEventListener('click', () => { lado = b.dataset.lado; sfx?.('tap'); pinta(); abre(hoja); }));
+  $('l023-porque').addEventListener('click', () => { sfx?.('tap'); pinta(); lect.querySelector('.l023-panel').scrollTop = 0; abre(lect); });
   hoja.addEventListener('click', (e) => {
     const op = e.target.closest('.l023-op');
-    if (op) { otro = +op.dataset.i; sfx?.('tap'); pinta(); llena(); cerrarHoja(); return; }
-    if (e.target === hoja || e.target.closest('.l023-x')) { sfx?.('closeLegal'); cerrarHoja(); }
+    if (op) { const i = +op.dataset.i; if (lado === 'yo') yo = i; else otro = i; sfx?.('tap'); pinta(); llena(); cierra(hoja); return; }
+    if (e.target === hoja || e.target.closest('.l023-x')) { sfx?.('closeLegal'); cierra(hoja); }
   });
+  lect.addEventListener('click', (e) => { if (e.target === lect || e.target.closest('.l023-x')) { sfx?.('closeLegal'); cierra(lect); } });
   $('l023-guardar').addEventListener('click', () => {
     sfx?.('guardar');
-    try { const k = 'kura.compat.guardadas', g = JSON.parse(localStorage.getItem(k) || '[]'); g.unshift({ a: tuSigno(), b: otro, dia: new Date().toISOString().slice(0, 10) }); localStorage.setItem(k, JSON.stringify(g.slice(0, 50))); } catch {}
+    try { const key = 'kura.compat.guardadas', g = JSON.parse(localStorage.getItem(key) || '[]'); g.unshift({ a: yo, b: otro, dia: dia() }); localStorage.setItem(key, JSON.stringify(g.slice(0, 50))); } catch {}
     toast?.(t('l02Guardada'));
   });
   document.addEventListener('kura:lang', () => { if (activa) pinta(); });
 
   return {
     activa: () => activa,
-    abrir() { activa = true; pinta(); root.classList.add('en-compat'); llena(); if (location.hash !== '#l02.03') history.replaceState(null, '', '#l02.03'); },
+    abrir() { activa = true; yo = tuSigno(); pinta(); root.classList.add('en-compat'); llena(); if (location.hash !== '#l02.03') history.replaceState(null, '', '#l02.03'); },
     cerrar() {
-      if (!activa) return; activa = false; cerrarHoja(); root.classList.remove('en-compat', 'l023-llena'); $('l02-h').textContent = t('l01Horoscopo');
+      if (!activa) return; activa = false; [hoja, lect].forEach(cierra); root.classList.remove('en-compat', 'l023-llena'); $('l02-h').textContent = t('l01Horoscopo');
       if (location.hash === '#l02.03') history.replaceState(null, '', '#l02');
     },
-    hojaAbierta: () => !hoja.hidden,
-    cerrarHoja,
+    hojaAbierta: () => !!abierta(),
+    cerrarHoja: () => { const h = abierta(); if (h) cierra(h); },
   };
 }

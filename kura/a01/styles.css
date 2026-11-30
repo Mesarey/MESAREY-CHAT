@@ -2082,3 +2082,54 @@ body.en-l02 .toast { z-index: 22; }
 .l023-filas { display: grid; grid-template-columns: minmax(24cqw, max-content) 1fr; column-gap: 3.4cqw; row-gap: 0; align-items: center; }
 .l023-fila { display: contents; }
 .l023-fila span { font-size: 3.95cqw; line-height: 3.7cqh; }
+
+/* ---------- L02.03 · v2: estrella viva en el arco, trazos cobre-dorado, tu signo también se cambia, «¿Por qué?» y su lectura ---------- */
+/* trazos con el dorado cobrizo del concepto (antes, crema casi blanco) */
+.l023-aro, .l023-lazo { stroke: #f6cfa6; }
+.l023-halo circle, .l023-halo path { stroke: #d98f63; stroke-opacity: .85; stroke-width: 3.6; }
+.l023-chispa { fill: #ffe0bd; filter: drop-shadow(0 0 1.8px #f0a670); }
+.l023-glifo { stroke: #fbdcbc; filter: drop-shadow(0 0 2px #f0a670cc); }
+.l023-n { fill: #f4dcc8; }
+.l023-flecha { fill: #f6cfa6; }
+/* la estrella del arco: la misma de la L02, en pequeño, con su latido de contemplación y sus destellos */
+.l023-estrella { position: absolute; left: 50%; top: 18.1%; width: 34cqw; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; mix-blend-mode: screen; }
+.l023-estrella > img { position: absolute; inset: 0; width: 100%; height: 100%; filter: sepia(.45) saturate(1.5) hue-rotate(-10deg) brightness(1.08); animation: l02-contempla 11s cubic-bezier(.45, 0, .55, 1) infinite; }
+.l023-estrella::after { content: ''; position: absolute; left: 50%; top: 50%; width: 16%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, #fff6e8 0, #ffd8a899 28%, #f0a67033 55%, transparent 72%); animation: l02-nucleo-lento 8.5s ease-in-out infinite; }
+.l023-estrella::before { content: ''; position: absolute; left: 50%; top: 50%; width: 62%; height: 62%; translate: -50% -50%; opacity: 0;
+  background: linear-gradient(90deg, transparent, #ffefd8cc 50%, transparent) center / 100% 1.5px no-repeat, linear-gradient(transparent, #ffefd8cc 50%, transparent) center / 1.5px 100% no-repeat;
+  filter: drop-shadow(0 0 3px #ffc890); animation: l02-destello 19s ease-in-out 4s infinite; }
+@media (prefers-reduced-motion: reduce) { .l023-estrella > img, .l023-estrella::after, .l023-estrella::before { animation: none !important; } }
+/* los dos medallones se pueden tocar */
+.l023-cambiar-yo { left: 18.45%; }
+.l02.en-compat :is(.l023-cambiar, .l023-guardar, .l023-porque) { pointer-events: auto; }
+.l023-aro:not(.l023-aro-2) { animation: l023-invita 4.2s ease-in-out 2.1s infinite; }
+.l023-medallas:has(.l023-cambiar-yo:active) .l023-aro:not(.l023-aro-2) { stroke-width: 1.6; }
+/* «¿Por qué estos resultados?»: enlace discreto bajo la tarjeta; «Guardar lectura» baja un poco */
+.l023-porque { position: absolute; left: 50%; top: calc(54.6cqh + 26.6cqh); translate: -50% 0; display: inline-flex; align-items: center; gap: 1.8cqw; padding: .6cqh 3cqw; border: 0; background: none;
+  color: #f3d9c4; font: italic 400 3.8cqw var(--serif); cursor: pointer; white-space: nowrap; text-shadow: 0 0 1.2cqw #f0a67066; }
+.l023-porque span { border-bottom: 1px solid #f6cfa666; padding-bottom: .15em; }
+.l023-porque svg { width: 4.4cqw; height: 4.4cqw; fill: none; stroke: #f6cfa6; stroke-width: 1.3; stroke-linecap: round; filter: drop-shadow(0 0 2px #f0a670aa); }
+.l023-porque:active { scale: .97; }
+.l02-ver.l023-guardar { top: 87.4cqh; }
+/* hoja de lectura */
+.l023-panel-lect { max-height: 78cqh; overflow-y: auto; scrollbar-width: none; }
+.l023-panel-lect::-webkit-scrollbar { display: none; }
+.l023-lect-par { margin: -1cqh 0 1.4cqh; text-align: center; font: italic 400 4.6cqw var(--serif); color: #f2e2d6; }
+.l023-lect-par b { font-weight: 500; color: #ffe2c4; text-shadow: 0 0 1.4cqw #f0a67099; }
+.l023-lect-el { margin: 0 0 2.2cqh; text-align: center; font: 300 3.7cqw/1.6 var(--l02-sans); color: #eee2d8; }
+.l023-lect-sec { position: relative; margin: 0 0 1.4cqh; padding: 1.4cqh 5cqw 1.6cqh; border-radius: 4.4cqw; background: linear-gradient(180deg, #c8a8a012, #a888920c); }
+.l023-lect-sec::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(120deg, #ffe7c880, #e9b48e33 35%, #c9a3bd26 60%, #ffe7c866);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.l023-lect-sec h5 { margin: 0 0 .5cqh; font: italic 400 4.6cqw var(--serif); color: #f6dcc4; }
+.l023-lect-sec p { margin: 0; font: 300 3.5cqw/1.55 var(--l02-sans); color: #d9c9c2; }
+/* la estrella del arco usa su versión con transparencia (dentro de esta capa no hay mezcla «screen») y algo más grande, como en el concepto */
+.l023-estrella { mix-blend-mode: normal; width: 40cqw; }
+.l023-estrella::after, .l023-estrella::before { mix-blend-mode: normal; }
+/* núcleo de cuatro puntas en dorado cobre (la forma del concepto) que late con la estrella */
+.l023-estrella > i { position: absolute; left: 50%; top: 50%; width: 17%; aspect-ratio: 1; translate: -50% -50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 0 21.6 18.4 40 20 21.6 21.6 20 40 18.4 21.6 0 20 18.4 18.4Z' fill='%23ffe6c8'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 1.2cqw #f3a86e) drop-shadow(0 0 .4cqw #ffd8ac); animation: l023-nucleo 11s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes l023-nucleo { 0%, 100% { opacity: 1; scale: 1; } 30% { opacity: .82; scale: .92; } 55% { opacity: 1; scale: 1.06; } 78% { opacity: .88; scale: .96; } }
+@media (prefers-reduced-motion: reduce) { .l023-estrella > i { animation: none; } }
