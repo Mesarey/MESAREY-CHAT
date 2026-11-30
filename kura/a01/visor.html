@@ -27,6 +27,13 @@
     select, button, .file { width: 100%; min-height: 38px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .06); color: inherit; font: 14px var(--ui); padding: 0 12px; cursor: pointer; }
     select option { color: #111; }
     button:hover, .file:hover { border-color: rgba(240, 218, 255, .5); background: rgba(255, 255, 255, .1); }
+    .seccion { margin: 6px 0 10px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .seccion > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; padding: 9px 12px; font-size: 13px; user-select: none; }
+    .seccion > summary::-webkit-details-marker { display: none; }
+    .seccion > summary::after { content: '▾'; margin-left: auto; opacity: .6; transition: transform .2s; }
+    .seccion:not([open]) > summary::after { transform: rotate(-90deg); }
+    .seccion > summary small { opacity: .55; }
+    .seccion > .grid { padding: 0 8px 8px; }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .grid button { padding: 0; font-weight: 600; }
     [data-animo].is-on, [data-levo].is-on { outline: 2px solid #f3d29a; }
@@ -116,22 +123,28 @@
     <p class="note">Automático sigue al teléfono: en español si está en español; en cualquier otro idioma, en inglés.</p>
 
     <h2>Pantalla</h2>
-    <div class="grid">
-      <button type="button" data-screen="a05" title="Restaurando sesión">A05</button>
-      <button type="button" data-screen="a01" title="Iniciar sesión">A01</button>
-      <button type="button" data-screen="a02" title="Crear cuenta">A02</button>
-      <button type="button" data-screen="a03" title="Recuperar contraseña">A03</button>
-      <button type="button" data-screen="a04" title="Enlace enviado">A04</button>
-      <button type="button" data-screen="a06" title="Bienvenida con Alaira">A06</button>
-      <button type="button" data-screen="a07" title="¿Cómo te llamo?">A07</button>
-      <button type="button" data-screen="a08" title="Fecha de nacimiento">A08</button>
-      <button type="button" data-screen="a09" title="¿Cómo te identificas?">A09</button>
-      <button type="button" data-screen="a10" title="¿Qué te motiva a cambiar tu Aura?">A10</button>
-      <button type="button" data-screen="a11" title="¿Listo para KURA?">A11</button>
-      <button type="button" data-screen="a12" title="Alaira, tu guía principal">A12</button>
+    <details class="seccion" open><summary><b>A</b> · Registro y bienvenida <small>12</small></summary>
+      <div class="grid">
+        <button type="button" data-screen="a05" title="Restaurando sesión">A05</button>
+        <button type="button" data-screen="a01" title="Iniciar sesión">A01</button>
+        <button type="button" data-screen="a02" title="Crear cuenta">A02</button>
+        <button type="button" data-screen="a03" title="Recuperar contraseña">A03</button>
+        <button type="button" data-screen="a04" title="Enlace enviado">A04</button>
+        <button type="button" data-screen="a06" title="Bienvenida con Alaira">A06</button>
+        <button type="button" data-screen="a07" title="¿Cómo te llamo?">A07</button>
+        <button type="button" data-screen="a08" title="Fecha de nacimiento">A08</button>
+        <button type="button" data-screen="a09" title="¿Cómo te identificas?">A09</button>
+        <button type="button" data-screen="a10" title="¿Qué te motiva a cambiar tu Aura?">A10</button>
+        <button type="button" data-screen="a11" title="¿Listo para KURA?">A11</button>
+        <button type="button" data-screen="a12" title="Alaira, tu guía principal">A12</button>
+      </div>
+    </details>
+    <details class="seccion" open><summary><b>L</b> · Mundo de Alaira <small>2</small></summary>
+      <div class="grid">
         <button type="button" data-screen="l01" title="Hoy con Alaira (portada de su mundo)">L01</button>
         <button type="button" data-screen="l02" title="Horóscopo">L02</button>
-    </div>
+      </div>
+    </details>
     <h2>Hora del día (L01)</h2>
     <div class="grid">
       <button type="button" data-levo="auto" title="Según la hora del teléfono">Real</button>
