@@ -2497,3 +2497,32 @@ body.en-l02 .toast { z-index: 22; }
 .l02 .l022-fecha { transform: translate(calc(var(--px) * -8px), calc(var(--py) * -5px)); }
 /* con la línea de fecha la tarjeta crece un poco: en pantallas cortas los accesos bajan lo justo */
 .l02-acc { top: max(82.6cqh, calc(59cqh + 47cqw)); }
+
+/* ---------- L02.03 · ilustración más grande, nombres centrados y modo «mayor reto» en morado ---------- */
+/* la caja crece a lo ancho, pero en pantallas bajas se limita para no tocar «Sagitario + Libra» */
+.l023-medallas { left: 50%; width: min(100cqw, calc((37cqh - 9.9cqh) * 2)); aspect-ratio: 400 / 200; translate: calc(-50% + var(--px) * -4px) calc(var(--py) * -2px); }
+.l023-estrella { top: 11.25%; width: 42%; }
+.l023-cambiar-yo { left: 9%; top: 25%; width: 35%; }
+.l023-cambiar:not(.l023-cambiar-yo) { left: 56%; top: 25%; width: 35%; }
+.l023-opuesto { top: 60%; width: 10.6cqw; height: 10.6cqw; }
+.l023-n { font-size: 13.5px; }
+.l023-glifo { stroke-width: .85; }
+/* colores de la ilustración en variables: dorado normal y morado cuando muestra tu mayor reto */
+.l023-medallas { --l023-linea: #f6cfa6; --l023-halo: #d98f63; --l023-chispa: #ffe0bd; --l023-sombra: #f0a670; --l023-glifo: #fbdcbc; --l023-dentro: #e0a47f; --l023-texto: #f4dcc8; }
+.l023-medallas[data-modo="reto"] { --l023-linea: #d9c6ff; --l023-halo: #9a72e0; --l023-chispa: #efe4ff; --l023-sombra: #a786f0; --l023-glifo: #ece2ff; --l023-dentro: #8f6cd8; --l023-texto: #e6dcff; }
+.l023-aro, .l023-lazo { stroke: var(--l023-linea); transition: stroke .6s ease; }
+.l023-halo circle, .l023-halo path { stroke: var(--l023-halo); transition: stroke .6s ease; }
+.l023-chispa { fill: var(--l023-chispa); filter: drop-shadow(0 0 1.8px var(--l023-sombra)); transition: fill .6s ease; }
+.l023-glifo { stroke: var(--l023-glifo); filter: drop-shadow(0 0 2px var(--l023-sombra)); transition: stroke .6s ease; }
+.l023-dentro-c { stop-color: var(--l023-dentro); transition: stop-color .6s ease; }
+.l023-n { fill: var(--l023-texto); transition: fill .6s ease; }
+.l023-flecha { fill: var(--l023-linea); }
+.l023-estrella > img { transition: filter .6s ease; }
+.l023-medallas[data-modo="reto"] .l023-estrella > img { filter: hue-rotate(205deg) saturate(1.5) brightness(1.05); }
+.l023-medallas[data-modo="reto"] .l023-estrella::after { background: radial-gradient(circle, #f6f0ff 0, #cbb4ff99 28%, #9a72e033 55%, transparent 72%); }
+.l023-medallas[data-modo="reto"] .l023-estrella::before { background: linear-gradient(90deg, transparent, #efe6ffcc 50%, transparent) center / 100% 1.5px no-repeat, linear-gradient(transparent, #efe6ffcc 50%, transparent) center / 1.5px 100% no-repeat; filter: drop-shadow(0 0 3px #b9a2f0); }
+.l023-medallas[data-modo="reto"] .l023-aro-2, .l023-medallas[data-modo="reto"] .l023-aro { animation-name: l023-invita-reto; }
+@keyframes l023-invita-reto { 0%, 100% { stroke-opacity: .85; } 50% { stroke-opacity: 1; filter: drop-shadow(0 0 2.4px #b9a2f0); } }
+/* mejor afinidad: el dorado se enciende un poco más */
+.l023-medallas[data-modo="mejor"] { --l023-linea: #ffd9ad; --l023-halo: #f0a670; }
+.l023-medallas[data-modo="reto"] .l023-estrella > img { filter: hue-rotate(238deg) saturate(1.35) brightness(1.04); }

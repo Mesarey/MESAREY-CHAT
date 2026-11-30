@@ -26,6 +26,12 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
 
   lista.innerHTML = ORDEN.map((id, i) => `<button type="button" class="l023-op" data-i="${i}"><span class="l023-op-aro"><svg viewBox="0 0 24 24" aria-hidden="true">${GLIFOS[id]}</svg></span><b></b></button>`).join('');
 
+  // los nombres van centrados dentro del aro; si un nombre es largo (You · Sagittarius) se achica para no tocarlo
+  const ajustaNombres = () => ['l023-t1', 'l023-t2'].forEach((id) => {
+    const tx = $(id); tx.style.fontSize = '';
+    const w = tx.getComputedTextLength?.() || 0, max = +tx.dataset.max;
+    if (w > max) tx.style.fontSize = `${(parseFloat(getComputedStyle(tx).fontSize) * max / w).toFixed(2)}px`;
+  });
   const pinta = () => {
     const l = L(), k = l === 'en' ? 1 : 0;
     if (yo == null) yo = tuSigno();
@@ -34,6 +40,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
     $('l023-g1').innerHTML = GLIFOS[ORDEN[yo]]; $('l023-g2').innerHTML = GLIFOS[ORDEN[otro]];
     $('l023-n1').textContent = t('l02Tu').replace('{s}', nombre(yo));
     $('l023-n2').textContent = nombre(otro);
+    ajustaNombres();
     const par = `${nombre(yo)} + ${nombre(otro)}`, r = pareja(yo, otro, per, l), ind = r.indicadores;
     $('l023-par').textContent = par; $('l023-pct').textContent = `${r.afinidad} %`;
     [['com', ind.comunicacion], ['emo', ind.emocion], ['val', ind.valores]].forEach(([c, v]) => $(`l023-b-${c}`).style.setProperty('--v', (v / 100).toFixed(2)));
@@ -46,7 +53,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
     estadoGuardar($('l023-guardar'), guardados.existe(entrada.clave), t);
     // botón del ciclo: muestra en qué extremo está (mejor afinidad o mayor reto)
     const bo = $('l023-opuesto');
-    bo.dataset.modo = ['', 'mejor', 'reto'][modo]; bo.setAttribute('aria-label', t(['l02CicloLabel', 'l02CicloMejor', 'l02CicloReto'][modo]));
+    bo.dataset.modo = $('l023-medallas').dataset.modo = ['', 'mejor', 'reto'][modo]; bo.setAttribute('aria-label', t(['l02CicloLabel', 'l02CicloMejor', 'l02CicloReto'][modo]));
     root.querySelectorAll('.l023-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.per === per)));
     // hoja «¿Por qué estos resultados?»: separación zodiacal (elemento y modalidad), reflexión, consejo y nota
     $('l023-lect-par').textContent = par; $('l023-lect-pct').textContent = `${r.afinidad} %`;
