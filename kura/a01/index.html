@@ -79,8 +79,50 @@
         <button class="l02-ver" id="l02-ver" type="button">Ver mi día</button>
       </div>
       <div class="l02-acc">
-        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4.5 8 4-8 4-8-4 8-4Z"/><path d="m4 12.3 8 4 8-4"/></svg><span data-i18n="l02Area">Por área</span></button>
-        <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6Z"/></svg><span data-i18n="l02Compat">Compatibilidad</span></button>
+        <button type="button" data-acc="area"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4.5 8 4-8 4-8-4 8-4Z"/><path d="m4 12.3 8 4 8-4"/></svg><span data-i18n="l02Area">Por área</span></button>
+        <button type="button" data-acc="compat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5s-7.5-4.4-7.5-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6Z"/></svg><span data-i18n="l02Compat">Compatibilidad</span></button>
+      </div>
+      <!-- L02.03 · Compatibilidad -->
+      <div class="l023" id="l023">
+        <div class="l023-medallas">
+          <svg viewBox="0 70 400 160" aria-hidden="true">
+            <defs><filter id="l023-halo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter>
+              <radialGradient id="l023-dentro"><stop offset=".55" stop-color="#2a1f3c" stop-opacity="0"/><stop offset="1" stop-color="#e0a47f" stop-opacity=".16"/></radialGradient></defs>
+            <circle class="l023-fondo" cx="124.5" cy="170.5" r="50.6"/><circle class="l023-fondo" cx="275.5" cy="170.5" r="50.6"/>
+            <g class="l023-halo" filter="url(#l023-halo)"><circle cx="124.5" cy="170.5" r="50.6"/><circle cx="275.5" cy="170.5" r="50.6"/><path d="M124.5 119.9 Q200 78 275.5 119.9"/></g>
+            <circle class="l023-aro" cx="124.5" cy="170.5" r="50.6"/><circle class="l023-aro l023-aro-2" cx="275.5" cy="170.5" r="50.6"/>
+            <path class="l023-lazo" d="M124.5 119.9 Q200 78 275.5 119.9"/>
+            <path class="l023-lazo-brillo" d="M124.5 119.9 Q200 78 275.5 119.9" pathLength="1000"/>
+            <path class="l023-chispa" d="M124.5 114.7 125.54 118.86 129.7 119.9 125.54 120.94 124.5 125.10000000000001 123.46 120.94 119.3 119.9 123.46 118.86Z"/><path class="l023-chispa" d="M175.1 165.3 176.14 169.46 180.29999999999998 170.5 176.14 171.54 175.1 175.7 174.06 171.54 169.9 170.5 174.06 169.46Z"/><path class="l023-chispa" d="M124.5 215.9 125.54 220.06 129.7 221.1 125.54 222.14 124.5 226.29999999999998 123.46 222.14 119.3 221.1 123.46 220.06Z"/><path class="l023-chispa" d="M73.9 165.3 74.94 169.46 79.10000000000001 170.5 74.94 171.54 73.9 175.7 72.86 171.54 68.7 170.5 72.86 169.46Z"/><path class="l023-chispa" d="M275.5 114.7 276.54 118.86 280.7 119.9 276.54 120.94 275.5 125.10000000000001 274.46 120.94 270.3 119.9 274.46 118.86Z"/><path class="l023-chispa" d="M326.1 165.3 327.14 169.46 331.3 170.5 327.14 171.54 326.1 175.7 325.06 171.54 320.90000000000003 170.5 325.06 169.46Z"/><path class="l023-chispa" d="M275.5 215.9 276.54 220.06 280.7 221.1 276.54 222.14 275.5 226.29999999999998 274.46 222.14 270.3 221.1 274.46 220.06Z"/><path class="l023-chispa" d="M224.9 165.3 225.94 169.46 230.1 170.5 225.94 171.54 224.9 175.7 223.86 171.54 219.70000000000002 170.5 223.86 169.46Z"/>
+            <g class="l023-astro"><circle class="l023-astro-halo" cx="200" cy="99" r="9"/><path class="l023-chispa" d="M200 86 202.60 96.40 213 99 202.60 101.60 200 112 197.40 101.60 187 99 197.40 96.40Z"/></g>
+            <g class="l023-glifo" transform="translate(104.1 136.6) scale(1.7)"><g id="l023-g1"></g></g>
+            <g class="l023-glifo l023-glifo-2" transform="translate(255.1 136.6) scale(1.7)"><g id="l023-g2"></g></g>
+            <text class="l023-n" x="124.5" y="196" text-anchor="middle" id="l023-n1">Tú · Sagitario</text>
+            <text class="l023-n" x="272" y="196" text-anchor="middle"><tspan id="l023-n2">Libra</tspan><tspan class="l023-flecha" dx="5">›</tspan></text>
+          </svg>
+          <button class="l023-cambiar" id="l023-cambiar" type="button" data-i18n-attr="aria-label:l02Cambiar" aria-label="Cambiar el otro signo"></button>
+        </div>
+        <h3 class="l023-par" id="l023-par">Sagitario + Libra</h3>
+        <p class="l023-pct"><span id="l023-pct">86 %</span></p>
+        <p class="l023-af" data-i18n="l02Afinidad">Afinidad del día</p>
+        <div class="l02-card l023-card">
+          <div class="l023-filas">
+          <div class="l023-fila"><span data-i18n="l02Com">Comunicación</span><i class="l023-barra" id="l023-b-com"></i></div>
+          <div class="l023-fila"><span data-i18n="l02Emo">Emoción</span><i class="l023-barra" id="l023-b-emo"></i></div>
+          <div class="l023-fila"><span data-i18n="l02Val">Valores</span><i class="l023-barra" id="l023-b-val"></i></div>
+          </div>
+          <div class="l023-sep" aria-hidden="true"></div>
+          <p class="l023-frase" id="l023-frase"></p>
+        </div>
+        <button class="l02-ver l023-guardar" id="l023-guardar" type="button" data-i18n="l02Guardar">Guardar lectura</button>
+      </div>
+      <!-- selector de signo (misma estética: cristal, filo dorado, glifos en aro cobre) -->
+      <div class="l023-hoja" id="l023-hoja" hidden>
+        <div class="l023-panel" role="dialog" aria-modal="true" aria-labelledby="l023-elige">
+          <button class="l023-x" type="button" data-i18n-attr="aria-label:l01Cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+          <h4 class="l023-elige" id="l023-elige"><span data-i18n="l02Elige">Elige un signo</span></h4>
+          <div class="l023-lista" id="l023-lista"></div>
+        </div>
       </div>
     </section>
     <!-- 1–7: cielo y arquitectura, nubes, grupo, bruma y luces (se construyen en js/scene.js) -->

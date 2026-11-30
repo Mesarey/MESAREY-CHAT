@@ -2,8 +2,9 @@
 // Capas con paralaje: cielo (lejos), aurora (aparte, para animarla), nubes del frente (cerca).
 // Media rueda zodiacal interactiva: se arrastra con el dedo y se acomoda en el signo más cercano; empieza en el
 // signo de la persona (fecha de nacimiento de A08). Debajo: signo, fechas, tu fecha de nacimiento, Hoy · Semana · Mes,
-// la lectura del periodo y los accesos a Por área y Compatibilidad (próximamente).
+// la lectura del periodo y los accesos a Por área (próximamente) y Compatibilidad (L02.03, en l023.js).
 import { GLIFOS, signoDe } from './signos.js';
+import { setupL023 } from './l023.js';
 
 const ORDEN = ['aries', 'tauro', 'geminis', 'cancer', 'leo', 'virgo', 'libra', 'escorpio', 'sagitario', 'capricornio', 'acuario', 'piscis'];
 const NOMBRE = {
@@ -148,7 +149,13 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     pintaTexto();
   }));
   $('l02-ver').addEventListener('click', () => { sfx?.('tap'); toast?.(t('l02Pronto')); });
-  root.querySelectorAll('.l02-acc button').forEach((b) => b.addEventListener('click', () => { sfx?.('tap'); toast?.(`${b.textContent.trim()}: ${t('l01Pronto')}`); }));
+  // L02.03 · Compatibilidad: tu signo (de tu fecha de nacimiento; si no hay, el de la rueda) con otro
+  const tuSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : sel; };
+  const compat = setupL023({ $, t, lang, sfx, toast, nombre: (i) => NOMBRE[L()][i], tuSigno });
+  root.querySelectorAll('.l02-acc button').forEach((b) => b.addEventListener('click', () => {
+    sfx?.('tap');
+    if (b.dataset.acc === 'compat') compat.abrir(); else toast?.(`${b.textContent.trim()}: ${t('l01Pronto')}`);
+  }));
 
   // abrir / cerrar
   const alSigno = () => {
@@ -163,15 +170,23 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (location.hash !== '#l02') history.replaceState(null, '', '#l02');
   };
   const cerrar = () => {
-    if (!abierta) return; abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
+    if (!abierta) return; compat.cerrar(); abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) root.hidden = true; }, motion?.reduced ? 0 : 420);
   };
-  $('l02-atras').addEventListener('click', cerrar);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierta && !document.querySelector('dialog[open]')) cerrar(); });
+  // «Atrás» y Escape: primero cierran el selector de signo, luego Compatibilidad y al final el Horóscopo
+  const atras = () => {
+    if (compat.hojaAbierta()) { sfx?.('closeLegal'); compat.cerrarHoja(); return; }
+    if (compat.activa()) { sfx?.('closeLegal'); compat.cerrar(); return; }
+    cerrar();
+  };
+  $('l02-atras').addEventListener('click', atras);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierta && !document.querySelector('dialog[open]')) atras(); });
   document.addEventListener('kura:lang', () => { if (abierta) pintaTexto(); });
 
   return {
     abrir, cerrar, abierta: () => abierta,
+    /** abre L02.03 · Compatibilidad (abre antes el Horóscopo si hace falta) */
+    compat() { abrir(); compat.abrir(); },
     /** paralaje: n = [-1..1, -1..1] (cursor o giroscopio) */
     look([x, y]) { root.style.setProperty('--px', x.toFixed(3)); root.style.setProperty('--py', y.toFixed(3)); },
   };
