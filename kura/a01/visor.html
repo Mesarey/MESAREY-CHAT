@@ -237,7 +237,9 @@
       const s = b.dataset.screen;
       if (s === 'a05') { openApp('a05'); return; }
       if (onStar()) { openApp(s); return; } // venía de la vista de la estrella: se carga la app
-      app.contentWindow.location.hash = s;
+      // si la app ya está en esa misma ruta (p. ej. #l02 tras volver de una sub-página), se vuelve a aplicar
+      const w = app.contentWindow;
+      if (w.location.hash === '#' + s) w.dispatchEvent(new w.HashChangeEvent('hashchange')); else w.location.hash = s;
     }));
     // Levolution: fija día o noche en la app (o vuelve a la hora real) sin recargar
     document.querySelectorAll('[data-levo]').forEach((b) => b.addEventListener('click', () => {

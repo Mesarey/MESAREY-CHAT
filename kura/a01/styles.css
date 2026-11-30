@@ -2173,3 +2173,34 @@ body.en-l02 .toast { z-index: 22; }
 .l022.cambia .l022-cuerpo { animation: l02-cambia .45s ease; }
 @media (prefers-reduced-motion: reduce) { .l022.entra .l022-area, .l022.cambia .l022-cuerpo { animation: none; } }
 .l022-ico svg { width: 62%; height: 62%; }
+
+/* ---------- L02 · flechas para cambiar de signo, estrella fija (sin paralaje) y más viva ---------- */
+.l02-nombre-fila, .l022-nombre-fila { display: flex; align-items: center; justify-content: center; gap: 2.6cqw; }
+.l022-nombre-fila { position: absolute; left: 0; right: 0; top: 35.4cqh; pointer-events: auto; }
+.l022-nombre-fila .l022-nombre { position: static; }
+.l02-flecha { flex: none; width: 9cqw; height: 9cqw; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: #f6cfa6; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: scale .15s, background .25s; }
+.l02-flecha svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px #f0a670aa); }
+.l02-flecha:active { scale: .88; background: radial-gradient(circle, #f0b88a33, transparent 70%); }
+.l02-flecha.izq svg { animation: l02-flecha-izq 3.6s ease-in-out infinite; }
+.l02-flecha.der svg { animation: l02-flecha-der 3.6s ease-in-out infinite; }
+@keyframes l02-flecha-izq { 0%, 100% { translate: 0 0; opacity: .75; } 50% { translate: -.6cqw 0; opacity: 1; } }
+@keyframes l02-flecha-der { 0%, 100% { translate: 0 0; opacity: .75; } 50% { translate: .6cqw 0; opacity: 1; } }
+.l022-nombre-fila .l02-flecha { width: 8cqw; height: 8cqw; }
+/* la estrella del centro se queda fija en su eje: el resto del cielo sí tiene paralaje */
+.l02 .l02-escena .l02-estrella { translate: -50% -50%; }
+/* estrella más viva: respiración irregular más marcada, núcleo que late y destello de rayos más frecuente (sin volverse rápida) */
+.l02 .l02-estrella > img { animation: l02-viva 7.4s cubic-bezier(.45, 0, .55, 1) infinite; }
+.l02 .l02-estrella::after { animation: l02-nucleo-vivo 4.6s ease-in-out infinite; }
+.l02 .l02-estrella::before { animation: l02-destello 10.5s ease-in-out 2.5s infinite; }
+@keyframes l02-viva {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  18% { opacity: .66; transform: scale(.95, .96); }
+  31% { opacity: .92; transform: scale(1.02, 1.03); }
+  47% { opacity: .62; transform: scale(.94, .95); }
+  63% { opacity: 1; transform: scale(1.05, 1.06); }
+  80% { opacity: .74; transform: scale(.97, .975); } }
+@keyframes l02-nucleo-vivo { 0%, 100% { opacity: .42; scale: .82; } 40% { opacity: 1; scale: 1.2; } 58% { opacity: .78; scale: 1.06; } }
+@media (prefers-reduced-motion: reduce) { .l02-flecha svg, .l02 .l02-estrella > img, .l02 .l02-estrella::after, .l02 .l02-estrella::before { animation: none !important; } }
+/* Compatibilidad: glifos del tamaño del concepto */
+.l023-glifo { stroke-width: 1; }

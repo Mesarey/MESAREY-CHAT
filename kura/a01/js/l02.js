@@ -94,7 +94,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   };
 
   const pintaTexto = () => {
-    const l = L(), i = ((Math.round(off) % 12) + 12) % 12;
+    const l = L(), i = sel;
     $('l02-nombre').textContent = NOMBRE[l][i];
     $('l02-rango').textContent = RANGO[l][i];
     let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {}
@@ -132,8 +132,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     drag = null; arco.classList.remove('girando'); acomoda();
   };
   arco.addEventListener('pointerup', suelta); arco.addEventListener('pointercancel', suelta);
-  const acomoda = () => {
-    const meta = Math.round(off), de = off, t0 = performance.now();
+  const acomoda = (meta = Math.round(off)) => {
+    const de = off, t0 = performance.now();
     const paso = (now) => {
       const k = Math.min(1, (now - t0) / 380), e = 1 - Math.pow(1 - k, 3);
       off = de + (meta - de) * e; pintaRueda();
@@ -141,6 +141,15 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     };
     requestAnimationFrame(paso);
   };
+  // flechas a los lados del nombre: un signo a la izquierda o a la derecha, con el mismo giro suave
+  let giroT = 0;
+  const gira = (d) => {
+    const meta = Math.round(off) + d; sel = ((meta % 12) + 12) % 12;
+    navigator.vibrate?.(6); sfx?.('tap'); pintaTexto(); acomoda(meta);
+  };
+  root.querySelectorAll('[data-gira]').forEach((b) => b.addEventListener('click', () => {
+    const now = performance.now(); if (now - giroT < 120) return; giroT = now; gira(+b.dataset.gira);
+  }));
   arco.addEventListener('keydown', (e) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
     e.preventDefault(); off = Math.round(off) + d; sel = ((off % 12) + 12) % 12; sfx?.('tap'); pintaRueda(); pintaTexto();
@@ -179,7 +188,9 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     const s = signoDe(iso); sel = s ? ORDEN.indexOf(s.id) : 8; off = sel;
   };
   const abrir = () => {
-    if (abierta) return; abierta = true; alSigno(); per = 'hoy';
+    // si ya está abierto (por ejemplo desde L02.02 o L02.03), vuelve a la L02 principal sin encimar las sub-páginas
+    if (abierta) { compat.cerrar(); cerrarArea(); if (location.hash !== '#l02') history.replaceState(null, '', '#l02'); return; }
+    abierta = true; alSigno(); per = 'hoy';
     root.querySelectorAll('.l02-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.per === 'hoy')));
     pintaRueda(); pintaTexto(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
     document.body.classList.add('en-l02');
