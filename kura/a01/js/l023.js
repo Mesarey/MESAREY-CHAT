@@ -43,8 +43,18 @@ export function afinidad(a, b, dia = new Date().toISOString().slice(0, 10)) {
 export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
   const root = $('l02'), hoja = $('l023-hoja'), lect = $('l023-lect'), lista = $('l023-lista');
   const L = () => (lang() === 'en' ? 'en' : 'es');
-  const dia = () => new Date().toISOString().slice(0, 10);
-  let yo = null, otro = null, lado = 'otro', activa = false, entrada = null;
+  // periodo de la afinidad: Hoy · Semana · Mes (cada uno con su propia clave, estable en todo el periodo)
+  let per = 'hoy';
+  const dia = () => {
+    const d = new Date();
+    if (per === 'mes') return `m${d.getFullYear()}-${d.getMonth() + 1}`;
+    if (per === 'semana') { const s = new Date(d); s.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return `s${s.toISOString().slice(0, 10)}`; }
+    return d.toISOString().slice(0, 10);
+  };
+  const afTxt = () => t(per === 'hoy' ? 'l02Afinidad' : per === 'semana' ? 'l02AfinidadSemana' : 'l02AfinidadMes');
+  /** El opuesto del periodo: el signo con menor afinidad contigo en este día, semana o mes. */
+  const opuesto = () => { let m = null, v = 999; for (let i = 0; i < 12; i++) { if (i === yo) continue; const a = afinidad(yo, i, dia()).total; if (a < v) { v = a; m = i; } } return m; };
+  let yo = null, otro = null, lado = 'otro', activa = false, entrada = null, antes = null, modoOp = false;
 
   lista.innerHTML = ORDEN.map((id, i) => `<button type="button" class="l023-op" data-i="${i}"><span class="l023-op-aro"><svg viewBox="0 0 24 24" aria-hidden="true">${GLIFOS[id]}</svg></span><b></b></button>`).join('');
 
@@ -56,16 +66,20 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
     $('l023-g1').innerHTML = GLIFOS[ORDEN[yo]]; $('l023-g2').innerHTML = GLIFOS[ORDEN[otro]];
     $('l023-n1').textContent = t('l02Tu').replace('{s}', nombre(yo));
     $('l023-n2').textContent = nombre(otro);
-    const par = `${nombre(yo)} + ${nombre(otro)}`, r = afinidad(yo, otro);
+    const par = `${nombre(yo)} + ${nombre(otro)}`, r = afinidad(yo, otro, dia());
     $('l023-par').textContent = par; $('l023-pct').textContent = `${r.total} %`;
     [['com', r.com], ['emo', r.emo], ['val', r.val]].forEach(([c, v]) => $(`l023-b-${c}`).style.setProperty('--v', (v / 100).toFixed(2)));
     const pool = r.total >= 78 ? FRASES.alta : r.total >= 62 ? FRASES.media : FRASES.baja;
     const frase = pool[hash(`${yo}|${otro}|${dia()}`) % pool.length][k];
     $('l023-frase').textContent = frase;
     // lo que se guarda: pareja, afinidad, barras y frase del día
-    entrada = { clave: `c|${yo}|${otro}|${dia()}`, tipo: 'compat', titulo: par, sub: `${r.total} % · ${t('l02Afinidad')}`,
+    entrada = { clave: `c|${yo}|${otro}|${dia()}`, tipo: 'compat', titulo: par, sub: `${r.total} % · ${afTxt()}`,
       bloques: [{ h: `${t('l02Com')} ${r.com} % · ${t('l02Emo')} ${r.emo} % · ${t('l02Val')} ${r.val} %`, p: frase }] };
     estadoGuardar($('l023-guardar'), guardados.existe(entrada.clave), t);
+    // botón «Opuesto»: encendido cuando el otro signo es tu opuesto del periodo
+    const bo = $('l023-opuesto');
+    bo.classList.toggle('on', modoOp); bo.setAttribute('aria-pressed', String(modoOp));
+    root.querySelectorAll('.l023-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.per === per)));
     // hoja de lectura
     $('l023-lect-par').textContent = par; $('l023-lect-pct').textContent = `${r.total} %`;
     const el = (i) => ELEM_N[ELEM[i]][k];
@@ -82,10 +96,26 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
   const cierra = (h) => { h.classList.remove('abierta'); setTimeout(() => { if (!h.classList.contains('abierta')) h.hidden = true; }, 380); };
   const abierta = () => [hoja, lect].find((h) => !h.hidden && h.classList.contains('abierta'));
   root.querySelectorAll('.l023-cambiar').forEach((b) => b.addEventListener('click', () => { lado = b.dataset.lado; sfx?.('tap'); pinta(); abre(hoja); }));
+  const ponOpuesto = () => {
+    otro = opuesto();
+    const p = t(per === 'hoy' ? 'l02DeHoy' : per === 'semana' ? 'l02DeSemana' : 'l02DeMes');
+    toast?.(t('l02OpuestoToast').replace('{p}', p).replace('{s}', nombre(otro)).replace('{n}', afinidad(yo, otro, dia()).total));
+  };
+  // Opuesto: pone a tu opuesto del periodo (y lo sigue al cambiar de periodo); al tocarlo otra vez vuelve al signo que tenías
+  $('l023-opuesto').addEventListener('click', () => {
+    if (modoOp) { modoOp = false; if (antes != null) otro = antes; antes = null; sfx?.('tap'); }
+    else { modoOp = true; antes = otro; ponOpuesto(); sfx?.('portal'); }
+    pinta(); llena();
+  });
+  // Hoy · Semana · Mes
+  root.querySelectorAll('.l023-tab').forEach((b) => b.addEventListener('click', () => {
+    if (per === b.dataset.per) return; per = b.dataset.per; sfx?.('tap'); if (modoOp) ponOpuesto(); pinta(); llena();
+    const c = root.querySelector('.l023-abajo'); c.classList.remove('cambia'); void c.offsetWidth; c.classList.add('cambia');
+  }));
   $('l023-porque').addEventListener('click', () => { sfx?.('tap'); pinta(); lect.querySelector('.l023-panel').scrollTop = 0; abre(lect); });
   hoja.addEventListener('click', (e) => {
     const op = e.target.closest('.l023-op');
-    if (op) { const i = +op.dataset.i; if (lado === 'yo') yo = i; else otro = i; sfx?.('tap'); pinta(); llena(); cierra(hoja); return; }
+    if (op) { const i = +op.dataset.i; if (lado === 'yo') { yo = i; if (modoOp) otro = opuesto(); } else { otro = i; modoOp = false; antes = null; } sfx?.('tap'); pinta(); llena(); cierra(hoja); return; }
     if (e.target === hoja || e.target.closest('.l023-x')) { sfx?.('closeLegal'); cierra(hoja); }
   });
   lect.addEventListener('click', (e) => { if (e.target === lect || e.target.closest('.l023-x')) { sfx?.('closeLegal'); cierra(lect); } });
@@ -95,7 +125,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
 
   return {
     activa: () => activa,
-    abrir() { activa = true; yo = tuSigno(); pinta(); root.classList.add('en-compat'); llena(); if (location.hash !== '#l02.03') history.replaceState(null, '', '#l02.03'); },
+    abrir() { activa = true; yo = tuSigno(); per = 'hoy'; antes = null; modoOp = false; pinta(); root.classList.add('en-compat'); llena(); if (location.hash !== '#l02.03') history.replaceState(null, '', '#l02.03'); },
     cerrar() {
       if (!activa) return; activa = false; [hoja, lect].forEach(cierra); root.classList.remove('en-compat', 'l023-llena'); $('l02-h').textContent = t('l01Horoscopo');
       if (location.hash === '#l02.03') history.replaceState(null, '', '#l02');
