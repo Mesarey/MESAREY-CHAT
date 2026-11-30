@@ -66,11 +66,11 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   const cajaTexto = () => { const r = document.createRange(); r.selectNodeContents(phrase); return r.getBoundingClientRect(); };
   function ajustaFilete() {
     if (!filete) return;
-    filete.style.removeProperty('top');
+    phrase.style.removeProperty('margin-top');
     const tb = cajaTexto(), fr = filete.getBoundingClientRect();
     if (!tb.height || !fr.height) return;
-    const falta = tb.bottom + 12 - (fr.top + fr.height / 2);
-    if (falta > 0) filete.style.setProperty('top', `${filete.offsetTop + falta}px`, 'important');
+    const falta = tb.bottom + 14 - (fr.top + fr.height / 2);
+    if (falta > 0) phrase.style.setProperty('margin-top', `${-falta}px`);   // el texto largo sube; la línea se queda en su lugar
   }
   addEventListener('resize', () => requestAnimationFrame(ajustaFilete));
   function show(next, animate = true) {
@@ -162,7 +162,7 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     if (which === 'mundos') { sfx('decline'); toast(t('l01PassPronto')); return; }
     sfx('start'); scene.glow(); toast(t('l01RitualPronto'));
   });
-  $('cta-l01').addEventListener('click', () => { sfx('tap'); scene.glow(); paintSub(); rd.showModal(); });
+  $('cta-l01').addEventListener('click', () => { sfx('ritual'); scene.glow(); paintSub(); rd.showModal(); });
 
   /* ---------- Carrusel de funciones: se desliza con el dedo, con el mouse (arrastrar) o con la rueda ---------- */
   const rail = document.querySelector('.l01-atajos');
@@ -238,7 +238,7 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     prev = m.id; pintaDial(m.a, false); scene.setModo?.(m.id);
   }
   function openHora() {
-    hd.showModal();
+    sfx('hora'); hd.showModal();
     const f = horaFija();
     // en automático la perilla muestra la hora real del teléfono
     try { localStorage.removeItem('kura.levolution'); } catch {}
@@ -268,7 +268,7 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     }
     const v = sel === 'auto' ? 'auto' : nearest(ang).id;
     try { if (v === 'auto') localStorage.removeItem('kura.levolution'); else localStorage.setItem('kura.levolution', v); } catch {}
-    sfx('closeLegal'); scene.setModo?.(scene.modoReal?.());
+    sfx('horaListo'); scene.setModo?.(scene.modoReal?.());
     toast(v === 'auto' ? t('l01HoraAutoToast') : t('l01HoraFija').replace('{m}', t(MOM.find((m) => m.id === v).k)));
   });
 
