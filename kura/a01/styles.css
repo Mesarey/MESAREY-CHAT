@@ -1877,3 +1877,50 @@ body.en-l02 .toast { z-index: 22; }
   background: #ffffff08; color: #efdfd2; font: italic 400 3.9cqw var(--serif); cursor: pointer; box-shadow: inset 0 1px 0 #ffffff14; }
 .l02-acc svg { width: 5cqw; height: 5cqw; fill: none; stroke: #f3dcc6; stroke-width: 1.2; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .l02 *, .l02 { animation: none !important; transition: none !important; } }
+
+/* ---------- L02 · acabado dorado del diseño, idle de «Ver mi día» y estrella con vida ---------- */
+/* Tarjeta: borde de luz dorada (más intenso en las esquinas opuestas) con resplandor cobre hacia dentro y hacia fuera. */
+.l02-card { border-color: transparent; box-shadow: inset 0 1px 0 #ffeee230, inset 0 0 4.6cqw #e0a47f1f, 0 0 3.2cqw #e0a47f2b, 0 2cqw 5cqw #120c2433; }
+.l02-card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, #ffe7c8e6 0%, #e9b48e80 18%, #c9a3bd40 42%, #c9a3bd40 58%, #e9b48e80 82%, #ffe7c8d9 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.l02-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(80% 60% at 0% 0%, #f2c49a14, transparent 60%), radial-gradient(70% 60% at 100% 100%, #f2c49a12, transparent 60%); }
+/* destellos de cuatro puntas a los lados de «Hoy» */
+.l02-card-t::before, .l02-card-t::after { width: 17cqw; height: 12px; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 7 5 12 6 7 7 6 12 5 7 0 6 5 5Z' fill='%23ffe6c6'/%3E%3C/svg%3E") right center / 9px 9px no-repeat,
+  linear-gradient(90deg, transparent, #eab998cc) center / 100% 1px no-repeat; filter: drop-shadow(0 0 3px #f0b88a); }
+.l02-card-t::after { background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 0 7 5 12 6 7 7 6 12 5 7 0 6 5 5Z' fill='%23ffe6c6'/%3E%3C/svg%3E") left center / 9px 9px no-repeat,
+  linear-gradient(90deg, #eab998cc, transparent) center / 100% 1px no-repeat; }
+.l02-card-t span { text-shadow: 0 0 1.6cqw #f0b88a55; }
+
+/* «Ver mi día»: idle elegante — el halo cobre respira y una veta de luz dorada cruza el botón cada pocos segundos */
+.l02-ver { position: relative; overflow: hidden; isolation: isolate; animation: l02-ver-respira 3.8s ease-in-out infinite; }
+.l02-ver::before { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, #ffe7c822 42%, #fff4e055 50%, #ffe7c822 58%, transparent 70%) no-repeat; background-size: 260% 100%;
+  animation: l02-ver-veta 5.6s cubic-bezier(.45,.05,.35,1) 1.2s infinite; }
+.l02-ver::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px #fff1dc00; animation: l02-ver-borde 5.6s ease-in-out 1.2s infinite; }
+@keyframes l02-ver-respira { 0%, 100% { box-shadow: 0 0 1.3cqw #e0a47f70, inset 0 0 1.4cqw #e0a47f38, inset 0 1px 0 #fff3e433; }
+  50% { box-shadow: 0 0 2.6cqw #f0b88aa8, inset 0 0 2cqw #f0b88a55, inset 0 1px 0 #fff3e455; } }
+@keyframes l02-ver-veta { 0% { background-position: 150% 0; } 45%, 100% { background-position: -60% 0; } }
+@keyframes l02-ver-borde { 0%, 100% { box-shadow: inset 0 0 0 1px #fff1dc00; } 22% { box-shadow: inset 0 0 0 1px #fff1dc66; } 45% { box-shadow: inset 0 0 0 1px #fff1dc00; } }
+
+/* estrella con vida: parpadeo orgánico y muy sutil (dos ritmos que no coinciden), y un núcleo que respira */
+.l02-estrella > img { animation: l02-vive 6.4s ease-in-out infinite; }
+.l02-estrella::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff8ec 0, #ffe2bd99 28%, #f0b88a33 55%, transparent 72%); mix-blend-mode: screen; animation: l02-nucleo 3.9s ease-in-out infinite; }
+@keyframes l02-vive {
+  0%, 100% { opacity: 1; transform: scale(1, 1); }
+  14% { opacity: .9; transform: scale(.985, 1.015); }
+  23% { opacity: 1; transform: scale(1.01, .99); }
+  41% { opacity: .86; transform: scale(.975, .985); }
+  58% { opacity: .97; transform: scale(1.015, 1.02); }
+  72% { opacity: .9; transform: scale(.99, 1); }
+  86% { opacity: 1; transform: scale(1.005, 1.01); } }
+@keyframes l02-nucleo { 0%, 100% { opacity: .55; scale: .9; } 50% { opacity: .95; scale: 1.08; } }
+@media (prefers-reduced-motion: reduce) { .l02-ver, .l02-ver::before, .l02-ver::after, .l02-estrella::after { animation: none !important; } }
+/* tintes cálidos medidos del diseño: tarjeta #443b5a, botón #554761 (sin saturar el cielo de detrás) */
+.l02-card { background: linear-gradient(180deg, #c8a8a012, #a888920e 55%, #b8949a14); backdrop-filter: blur(7px) saturate(.78); -webkit-backdrop-filter: blur(7px) saturate(.78); }
+.l02-ver { background: linear-gradient(180deg, #c49c901a, #8a6c7a16); border-color: #fde7cbe6; }
