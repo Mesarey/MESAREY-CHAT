@@ -6,7 +6,7 @@
 import { GLIFOS, signoDe } from './signos.js';
 import { setupL023 } from './l023.js';
 import { areasDeLectura, montaAreas, detalleArea } from './l022.js';
-import { lectura } from './horoscopo.js';
+import { lectura, etiquetaPeriodo } from './horoscopo.js';
 import { setupPop, setupL024, guardados, estadoGuardar, guardaLectura } from './l024.js';
 import { setupL021 } from './l021.js';
 
@@ -33,7 +33,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const pop = setupPop({ $, sfx });
   const perTxt = () => t(per === 'hoy' ? 'l02Hoy' : per === 'semana' ? 'l02Semana' : 'l02Mes');
   // L02.02: al tocar un área se abre su lectura completa en la hoja emergente
-  const pintaArea = montaAreas($('l022-lista'), (d) => { if (!d) return; sfx?.('tap'); pop.abre(detalleArea(d, { t, sub: `${NOMBRE[L()][sel]} · ${perTxt()}`, sfx, toast, nombre: NOMBRE[L()][sel] })); });
+  const pintaArea = montaAreas($('l022-lista'), (d) => { if (!d) return; sfx?.('tap'); pop.abre(detalleArea(d, { t, sub: `${NOMBRE[L()][sel]} · ${etiquetaPeriodo(per, L())}`, sfx, toast, nombre: NOMBRE[L()][sel] })); });
   let entradaH = null;
 
   // destellos: cada estrella brillante del cielo late a su ritmo; las más fuertes con cruz de luz
@@ -91,9 +91,11 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     const l = L(), i = sel, r = lectura(i, per, l); lecturaActual = r;
     $('l02-titulo-card').textContent = perTxt();
     $('l02-texto').textContent = r.resumen;
+    // la fecha del periodo, para no perder la noción del tiempo
+    const cuando = etiquetaPeriodo(per, l); $('l02-fecha').textContent = cuando; $('l022-fecha').textContent = cuando;
     $('l02-ver').textContent = t(per === 'hoy' ? 'l02VerDia' : per === 'semana' ? 'l02VerSemana' : 'l02VerMes');
     // guardar por id estable, con copia del texto y su revisión
-    entradaH = { clave: r.id, tipo: 'horoscopo', titulo: `${NOMBRE[l][i]} · ${perTxt()}`, sub: r.titulo, revision: r.revision, bloques: [{ p: r.resumen }] };
+    entradaH = { clave: r.id, tipo: 'horoscopo', titulo: `${NOMBRE[l][i]} · ${perTxt()}`, sub: `${r.titulo} · ${cuando}`, revision: r.revision, bloques: [{ p: r.resumen }] };
     estadoGuardar($('l02-marca'), guardados.existe(entradaH.clave), t, { icono: true });
     pintaArea(areasDeLectura(r, l, t), t);
   };
@@ -217,6 +219,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   };
   $('l02-atras').addEventListener('click', atras);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierta && !document.querySelector('dialog[open]')) atras(); });
+  // el KURA Visor puede mover la fecha: se repinta todo lo abierto con la lectura de ese día
+  document.addEventListener('kura:fecha', () => { pop.cierra(); pintaTexto(); if (dia.activa()) dia.pinta(datosDia()); compat.repinta?.(); });
   document.addEventListener('kura:lang', () => { if (abierta) pintaTexto(); if (area) $('l02-h').textContent = t('l02Area'); if (dia.activa()) dia.pinta(datosDia()); });
 
   return {

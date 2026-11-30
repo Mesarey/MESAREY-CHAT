@@ -175,6 +175,15 @@
     </div>
     <p class="note">51 niveles: Cobre (1–10), Plata (11–20), Oro (21–30), Platino (31–40), Etéreo (41–50) y Alma de KURA (51). Bajo el logo se ve la medalla con su número; al tocarla se abre el panel con la barra y la XP. Por ahora la XP solo se mueve desde aquí.</p>
     <div class="row"><button type="button" id="ver-l02" title="Abre la página de Horóscopo">☉ Horóscopo (L02)</button></div>
+    <h2>Horóscopo · viaje en el tiempo</h2>
+    <div class="grid">
+      <button type="button" data-fecha="-1" title="Un día antes">◀ −1 día</button>
+      <button type="button" data-fecha="1" title="Un día después">+1 día ▶</button>
+      <button type="button" data-fecha="7" title="Una semana después">+1 semana</button>
+      <button type="button" data-fecha="mes" title="Un mes después">+1 mes</button>
+      <button type="button" data-fecha="hoy" title="Vuelve a la fecha real">Hoy real</button>
+    </div>
+    <p class="note" id="fecha-sim">Fecha del horóscopo: la real.</p>
     <div class="row"><button type="button" id="star3d" title="La estrella de la mano de Alaira, de cerca">★ Estrella 3D de cerca</button></div>
     <div class="row"><button type="button" id="reload">↻ Ver la entrada de nuevo</button></div>
 
@@ -274,6 +283,25 @@
       if (onStar()) openApp('l01'); else w.location.hash = 'l01';
       setTimeout(() => app.contentWindow.__kura?.l02?.()?.abrir(), 4500);
     });
+    // Horóscopo: simula otra fecha para ver cómo cambian las lecturas al pasar los días
+    const isoDe = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const fechaSim = () => { try { return app.contentWindow.localStorage.getItem('kura.fecha.sim') || ''; } catch { return ''; } };
+    const pintaFecha = () => {
+      const s = fechaSim(), d = s ? new Date(s + 'T12:00:00') : new Date();
+      $('fecha-sim').textContent = `Fecha del horóscopo: ${d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${s ? ' (simulada)' : ' (la real)'}.`;
+    };
+    document.querySelectorAll('[data-fecha]').forEach((b) => b.addEventListener('click', () => {
+      const w = app.contentWindow, a = b.dataset.fecha, s = fechaSim(), d = s ? new Date(s + 'T12:00:00') : new Date();
+      if (a === 'hoy') d.setTime(Date.now()); else if (a === 'mes') d.setMonth(d.getMonth() + 1); else d.setDate(d.getDate() + +a);
+      const iso = a === 'hoy' ? '' : isoDe(d);
+      const k = w.__kura;
+      if (k?.fecha) k.fecha(iso); else { try { if (iso) w.localStorage.setItem('kura.fecha.sim', iso); else w.localStorage.removeItem('kura.fecha.sim'); } catch {} }
+      pintaFecha();
+      // si el Horóscopo no está abierto, se abre para ver el cambio
+      if (k?.l02?.()?.abierta?.()) return;
+      if (k?.view?.() === 'l01') k.l02()?.abrir(); else if (onStar()) openApp('l02'); else w.location.hash = 'l02';
+    }));
+    app.addEventListener('load', pintaFecha); pintaFecha();
     $('reload').addEventListener('click', () => openApp('a01'));
     $('star3d').addEventListener('click', () => { app.src = 'estrella.html'; });
 

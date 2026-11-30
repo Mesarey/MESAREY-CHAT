@@ -3,7 +3,7 @@
 // Energía · Amor · Enfoque en estrellas, el consejo del periodo y «Guardar lectura».
 // La lectura viene de js/horoscopo.js (paquete Horóscopo de Alaira): la misma para el signo durante todo el periodo.
 import { GLIFOS } from './signos.js';
-import { lectura } from './horoscopo.js';
+import { lectura, etiquetaPeriodo } from './horoscopo.js';
 import { guardados, estadoGuardar, guardaLectura } from './l024.js';
 
 const MEDIDAS = [['energia', 'l02Energia'], ['amor', 'l02Amor'], ['enfoque', 'l02Enfoque']];
@@ -14,12 +14,8 @@ export function setupL021({ $, t, sfx, toast }) {
 
   /** Pinta la lectura: i = signo (0–11), id del signo, nombre visible, periodo ('hoy' | 'semana' | 'mes'), idioma. */
   const pinta = ({ i, id, nombre, per, l }) => {
-    const d = new Date(), loc = l === 'en' ? 'en-US' : 'es-MX';
-    const f = (x, o) => x.toLocaleDateString(loc, o).replace('.', '');
-    let cuando;
-    if (per === 'hoy') cuando = `${t('l02Hoy')}, ${f(d, { day: 'numeric', month: 'short' })}`;
-    else if (per === 'semana') { const a = new Date(d); a.setDate(d.getDate() - ((d.getDay() + 6) % 7)); const b = new Date(a); b.setDate(a.getDate() + 6); cuando = `${t('l02Semana')}, ${f(a, { day: 'numeric', month: 'short' })} – ${f(b, { day: 'numeric', month: 'short' })}`; }
-    else { const m = f(d, { month: 'long' }); cuando = m.charAt(0).toUpperCase() + m.slice(1); }
+    // el periodo con su fecha completa: «Lunes 30 de noviembre de 2026», «30 nov – 6 dic 2026», «Noviembre de 2026»
+    const cuando = etiquetaPeriodo(per, l);
     $('l021-sub').textContent = `${nombre} · ${cuando}`;
     $('l021-glifo').innerHTML = GLIFOS[id];
     const r = lectura(i, per, l), medidas = MEDIDAS.map(([k, tt]) => ({ t: tt, n: r.indicadores[k] }));

@@ -6,7 +6,7 @@
 // Al tocar cualquiera de los dos medallones se abre un selector de los 12 signos con la misma estética
 // (el de la izquierda cambia «tu» signo solo en esta pantalla). «¿Por qué estos resultados?» abre la hoja de lectura.
 import { GLIFOS } from './signos.js';
-import { pareja, signos as SIG, elementoTxt, modalidadTxt, nota } from './horoscopo.js';
+import { etiquetaPeriodo, pareja, signos as SIG, elementoTxt, modalidadTxt, nota } from './horoscopo.js';
 import { guardados, estadoGuardar, guardaLectura } from './l024.js';
 
 const ORDEN = ['aries', 'tauro', 'geminis', 'cancer', 'leo', 'virgo', 'libra', 'escorpio', 'sagitario', 'capricornio', 'acuario', 'piscis'];
@@ -15,8 +15,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
   const L = () => (lang() === 'en' ? 'en' : 'es');
   // periodo de la afinidad: Hoy · Semana · Mes (cada uno con su propia clave, estable en todo el periodo)
   let per = 'hoy';
-  const dia = () => new Date().toISOString().slice(0, 10);
-  const afTxt = () => t(per === 'hoy' ? 'l02Afinidad' : per === 'semana' ? 'l02AfinidadSemana' : 'l02AfinidadMes');
+    const afTxt = () => t(per === 'hoy' ? 'l02Afinidad' : per === 'semana' ? 'l02AfinidadSemana' : 'l02AfinidadMes');
   /** Extremos del periodo: el signo con mayor y con menor afinidad contigo (puede ser tu propio signo). */
   const extremo = (cual) => {
     let mejor = 0, peor = 0, vMax = -1, vMin = 999;
@@ -39,8 +38,9 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
     $('l023-par').textContent = par; $('l023-pct').textContent = `${r.afinidad} %`;
     [['com', ind.comunicacion], ['emo', ind.emocion], ['val', ind.valores]].forEach(([c, v]) => $(`l023-b-${c}`).style.setProperty('--v', (v / 100).toFixed(2)));
     $('l023-frase').textContent = r.resumen;
+    $('l023-fecha').textContent = etiquetaPeriodo(per, l);
     // lo que se guarda: copia por id de par y periodo, con su revisión
-    entrada = { clave: r.id, tipo: 'compat', titulo: par, sub: `${r.afinidad} % · ${afTxt()}`, revision: r.revision,
+    entrada = { clave: r.id, tipo: 'compat', titulo: par, sub: `${r.afinidad} % · ${afTxt()} · ${etiquetaPeriodo(per, l)}`, revision: r.revision,
       bloques: [{ h: `${t('l02Com')} ${ind.comunicacion} % · ${t('l02Emo')} ${ind.emocion} % · ${t('l02Val')} ${ind.valores} %`, p: r.resumen },
         { p: r.lectura }, { h: t('l02PorqueT2'), p: r.explicacion }, { h: t('l02AreaConsejo'), p: r.consejo }] };
     estadoGuardar($('l023-guardar'), guardados.existe(entrada.clave), t);
@@ -100,6 +100,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
 
   return {
     activa: () => activa,
+    repinta() { if (activa) { pinta(); llena(); } },
     abrir() { activa = true; yo = tuSigno(); per = 'hoy'; antes = null; modo = 0; pinta(); root.classList.add('en-compat'); llena(); if (location.hash !== '#l02.03') history.replaceState(null, '', '#l02.03'); },
     cerrar() {
       if (!activa) return; activa = false; [hoja, lect].forEach(cierra); root.classList.remove('en-compat', 'l023-llena'); $('l02-h').textContent = t('l01Horoscopo');

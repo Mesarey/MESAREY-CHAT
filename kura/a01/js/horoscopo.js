@@ -68,6 +68,26 @@ export function rotacion(n, d0, salt) {
   return { mes: M(d), semana: W(d), hoy: dia[k] };
 }
 
+/* ---------- fecha que usa el horóscopo (la real, o la simulada desde el KURA Visor) ---------- */
+const SIM = 'kura.fecha.sim';
+/** Fecha de hoy para el horóscopo. El KURA Visor puede fijar otra (kura.fecha.sim = AAAA-MM-DD) para probar el paso de los días. */
+export function fechaActual() {
+  try { const s = localStorage.getItem(SIM); if (/^\d{4}-\d{2}-\d{2}$/.test(s || '')) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); } } catch {}
+  return new Date();
+}
+export const fechaSimulada = () => { try { return localStorage.getItem(SIM) || ''; } catch { return ''; } };
+/** Etiqueta clara del periodo: «lunes 30 de noviembre de 2026», «30 nov – 6 dic 2026», «noviembre de 2026». */
+export function etiquetaPeriodo(p, l = 'es', d = fechaActual()) {
+  const loc = l === 'en' ? 'en-US' : 'es-MX', [a, b] = limites(d, p);
+  const f = (x, o) => x.toLocaleDateString(loc, o).replace(/\./g, '');
+  const may = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  if (p === 'hoy') return may(f(a, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+  if (p === 'mes') return may(f(a, { month: 'long', year: 'numeric' }));
+  const mismoAnio = a.getFullYear() === b.getFullYear();
+  if (l === 'en') return `${f(a, { month: 'short', day: 'numeric', ...(mismoAnio ? {} : { year: 'numeric' }) })} – ${f(b, { month: 'short', day: 'numeric', year: 'numeric' })}`;
+  return `${f(a, { day: 'numeric', month: 'short', ...(mismoAnio ? {} : { year: 'numeric' }) })} – ${f(b, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+}
+
 /* ---------- signos ---------- */
 export const signos = C.signos.map((s, i) => ({ id: s.id, glifo: s.glifo, nombre: s.nombre, elemento: ELEMENTOS[i % 4], modalidad: MODOS[i % 3], opuesto: (i + 6) % 12 }));
 export const elementoTxt = (e, l) => C.elementos[e][l];
@@ -76,7 +96,7 @@ export const nota = (l) => C.nota[l];
 
 const cache = new Map();
 /** Lectura de un signo (0–11) en un periodo ('hoy' | 'semana' | 'mes') para la fecha d, en 'es' o 'en'. */
-export function lectura(i, p, l = 'es', d = new Date()) {
+export function lectura(i, p, l = 'es', d = fechaActual()) {
   const [inicio, fin, k] = limites(d, p), s = C.signos[i], key = `alaira:${s.id}:${p}:${iso(inicio)}`;
   const ck = `${key}|${l}`; if (cache.has(ck)) return cache.get(ck);
   const tema = s.temas[rotacion(s.temas.length, d, i * 7)[p]][l];
@@ -95,7 +115,7 @@ export function lectura(i, p, l = 'es', d = new Date()) {
 }
 
 /** Compatibilidad del par (a, b) en el periodo: igual sin importar el orden; barras 0–100 y afinidad = promedio. */
-export function pareja(a, b, p = 'hoy', l = 'es', d = new Date()) {
+export function pareja(a, b, p = 'hoy', l = 'es', d = fechaActual()) {
   const [inicio] = limites(d, p), [i, j] = a <= b ? [a, b] : [b, a], gap = Math.min(j - i, 12 - j + i);
   const si = C.signos[i].id, sj = C.signos[j].id, f = iso(inicio);
   const key = p === 'hoy' ? `alaira:par:${si}:${sj}:${f}` : `alaira:par:${si}:${sj}:${p}:${f}`;

@@ -245,7 +245,7 @@ audio.onChange(updateSoundButton);
 updateSoundButton();
 window.__kura = { audio, view: () => view.name, tilt,
   /** Visor: idioma de la app ('es' | 'en'), o null para seguir el del teléfono. */
-  setLang: (l) => { if (l) applyLanguage(l, { manual: true }); else { try { sessionStorage.removeItem('kura.lang'); } catch {} location.reload(); } }, flares: () => stars?.rects?.(), a06: () => a06, a10: () => a10, a11: () => a11, a12: () => a12, l01: () => l01, nivel: () => nivel, l02: () => l02 };
+  setLang: (l) => { if (l) applyLanguage(l, { manual: true }); else { try { sessionStorage.removeItem('kura.lang'); } catch {} location.reload(); } }, flares: () => stars?.rects?.(), a06: () => a06, a10: () => a10, a11: () => a11, a12: () => a12, l01: () => l01, nivel: () => nivel, l02: () => l02, fecha: fijaFecha };
 
 /* ---------- Términos y privacidad ---------- */
 const legal = legalDialog({ t, sfx: (n) => audio.sfx(n), lang: currentLang });
@@ -595,6 +595,8 @@ const hoy = setupHoy({ $, t, lang: currentLang, toast, sfx: (n) => audio.sfx(n),
 const nivel = setupNivel({ $, t, sfx: (n) => audio.sfx(n), motion });
 l02 = setupL02({ $, t, lang: currentLang, sfx: (n) => audio.sfx(n), motion, toast });
 document.addEventListener('kura:horoscopo', () => l02.abrir());
+/** KURA Visor: simula la fecha del horóscopo (AAAA-MM-DD) o vuelve a la real (''), y avisa para repintar. */
+function fijaFecha(iso) { try { if (iso) localStorage.setItem('kura.fecha.sim', iso); else localStorage.removeItem('kura.fecha.sim'); } catch {} document.dispatchEvent(new CustomEvent('kura:fecha')); }
 // el Horóscopo tapa toda la pantalla: la escena de la L01 y las estrellas se pausan y se ocultan mientras está abierto
 document.addEventListener('kura:l02', (e) => { const on = !!e.detail; stage.classList.toggle('l02-tapa', on); l01?.pausa?.(on); stars?.pausa?.(on); });
 if (location.hash === '#l02') setTimeout(() => l02.abrir(), 600);
