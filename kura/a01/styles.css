@@ -1798,6 +1798,7 @@ html:has(.booting) { overflow: hidden; }
 .l02.abierta { opacity: 1; }
 .l02[hidden] { display: none; }
 body.en-l02 .sound { z-index: 21; }
+body.en-l02 .sound-menu { z-index: 23; }
 body.en-l02 .toast { z-index: 22; }
 .l02-escena { position: absolute; left: 50%; top: 50%; width: max(100cqw, 56.25cqh); aspect-ratio: 9 / 16; translate: -50% -50%; }
 .l02-capa { position: absolute; pointer-events: none; will-change: translate; }
