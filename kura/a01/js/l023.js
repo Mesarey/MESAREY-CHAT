@@ -86,7 +86,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
     if (modo === 0) antes = otro;
     modo = (modo + 1) % 3;
     if (modo) otro = extremo(modo); else { if (antes != null) otro = antes; antes = null; }
-    sfx?.(modo === 1 ? 'portal' : 'tap'); avisa(); pinta(); llena();
+    sfx?.('l023Ciclo'); avisa(); pinta(); llena();
     const bo = $('l023-opuesto'); bo.classList.remove('gira'); void bo.offsetWidth; bo.classList.add('gira');
   });
   // Hoy · Semana · Mes

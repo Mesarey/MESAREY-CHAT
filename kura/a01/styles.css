@@ -2558,3 +2558,6 @@ body.en-l02 .toast { z-index: 22; }
 /* la L02 nunca se desplaza: «clip» recorta igual que «hidden» pero no deja que el foco o el navegador la muevan
    (antes, al entrar varias veces a Compatibilidad, todo el HUD quedaba corrido hacia un lado) */
 .l02 { overflow: clip; }
+/* L02.03: más aire entre el porcentaje y Hoy · Semana · Mes */
+.l023-tabs { top: max(51.6cqh, calc(44.2cqh + 15cqw), calc(37.6cqh + 26cqw)); }
+.l023-abajo { top: max(56.8cqh, calc(51.6cqh + 8.4cqw), calc(44.2cqh + 23.4cqw), calc(37.6cqh + 34.4cqw)); }

@@ -186,7 +186,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const tuSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : sel; };
   const compat = setupL023({ $, t, lang, sfx, toast, nombre: (i) => NOMBRE[L()][i], tuSigno });
   root.querySelectorAll('.l02-acc button').forEach((b) => b.addEventListener('click', () => {
-    sfx?.(b.dataset.acc === 'area' ? 'l02Area' : 'tap');
+    sfx?.({ area: 'l02Area', compat: 'l023Entrar' }[b.dataset.acc] || 'tap');
     if (b.dataset.acc === 'compat') compat.abrir(); else if (b.dataset.acc === 'guardados') g24.abrir(); else abrirArea();
   }));
   // L02.02 · Por área
@@ -226,7 +226,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (pop.abierta()) { sfx?.('closeLegal'); pop.cierra(); return; }
     if (compat.hojaAbierta()) { sfx?.('closeLegal'); compat.cerrarHoja(); return; }
     if (compat.activa()) { sfx?.('closeLegal'); compat.cerrar(); return; }
-    if (area) { sfx?.('closeLegal'); cerrarArea(); return; }
+    if (area) { sfx?.('l02Volver'); cerrarArea(); return; }
     if (dia.activa()) { sfx?.('closeLegal'); dia.cerrar(); return; }
     if (g24.activa()) { sfx?.('closeLegal'); g24.cerrar(); return; }
     cerrar();
