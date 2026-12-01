@@ -9,6 +9,7 @@ import { areasDeLectura, montaAreas, detalleArea } from './l022.js';
 import { lectura, etiquetaPeriodo } from './horoscopo.js';
 import { setupPop, setupL024, guardados, estadoGuardar, guardaLectura } from './l024.js';
 import { setupL021 } from './l021.js';
+import { fundido } from './fundido.js';
 
 const ORDEN = ['aries', 'tauro', 'geminis', 'cancer', 'leo', 'virgo', 'libra', 'escorpio', 'sagitario', 'capricornio', 'acuario', 'piscis'];
 const NOMBRE = {
@@ -253,6 +254,19 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     cerrar();
   };
   // mientras el Horóscopo se desvanece al cerrar, ningún toque llega a sus botones (antes podía abrir una sub-página «fantasma»)
+  // fundido parejo: el Horóscopo y cada sub-página aparecen y se van con el cristal desenfocado desde el primer cuadro
+  const ESTADOS = { abierta: root, 'en-dia': $('l021'), 'en-area': $('l022'), 'en-compat': $('l023'), 'en-guardados': $('l024') };
+  let previo = new Set(Object.keys(ESTADOS).filter((k) => root.classList.contains(k)));
+  new MutationObserver(() => {
+    const ahora = new Set(Object.keys(ESTADOS).filter((k) => root.classList.contains(k)));
+    for (const k of Object.keys(ESTADOS)) {
+      if (ahora.has(k) === previo.has(k)) continue;
+      const on = ahora.has(k);
+      if (k !== 'abierta' && !ahora.has('abierta')) continue; // al cerrar el Horóscopo entero basta con su propio fundido
+      fundido(ESTADOS[k], on, { dur: on ? 450 : 380, reducido: motion?.reduced });
+    }
+    previo = ahora;
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
   root.addEventListener('click', (e) => { if (!abierta) { e.stopPropagation(); e.preventDefault(); } }, true);
   $('l02-atras').addEventListener('click', atras);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierta && !document.querySelector('dialog[open]')) atras(); });
