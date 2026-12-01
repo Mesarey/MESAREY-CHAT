@@ -249,7 +249,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (compat.activa()) { sfx?.('l02Volver'); compat.cerrar(); return; }
     if (area) { sfx?.('l02Volver'); cerrarArea(); return; }
     if (dia.activa()) { sfx?.('closeLegal'); dia.cerrar(); return; }
-    if (g24.activa()) { sfx?.('closeLegal'); g24.cerrar(); return; }
+    if (g24.activa()) { sfx?.('l02Volver'); g24.cerrar(); return; }
     cerrar();
   };
   $('l02-atras').addEventListener('click', atras);

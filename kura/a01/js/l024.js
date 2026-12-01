@@ -81,7 +81,7 @@ export function setupL024({ $, t, lang, sfx, toast, pop, volver }) {
       return b;
     }));
   };
-  $('l024-explorar').addEventListener('click', () => { sfx?.('tap'); volver(); });
+  $('l024-explorar').addEventListener('click', () => { sfx?.('l02Volver'); volver(); });
   document.addEventListener('kura:guardados', () => { if (activa) pinta(); });
   document.addEventListener('kura:lang', () => { if (activa) { pinta(); $('l02-h').textContent = t('l02Guardados'); } });
 
