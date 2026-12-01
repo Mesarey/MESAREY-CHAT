@@ -2529,7 +2529,7 @@ body.en-l02 .toast { z-index: 22; }
 .l023-medallas[data-modo="reto"] .l023-estrella > img { filter: hue-rotate(238deg) saturate(1.35) brightness(1.04); }
 
 /* ---------- L02 · el cielo real, fechas especiales, afirmación y «Me resonó» ---------- */
-.l02-cielo { margin: .3cqh 0 -.4cqh; font: italic 400 max(10.5px, 3cqw)/1.3 var(--serif); color: #f3d6bd; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 1.2cqw #f0a67055; }
+.l02-cielo-txt { margin: .3cqh 0 -.4cqh; font: italic 400 max(10.5px, 3cqw)/1.3 var(--serif); color: #f3d6bd; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 1.2cqw #f0a67055; }
 .l021-especial { margin: 0 0 min(2cqw, 1cqh); padding: .6cqh 3cqw; align-self: center; border-radius: 99px; background: #f0b88a26; box-shadow: inset 0 0 0 1px #f6cfa680; font: italic 400 min(3.8cqw, 1.8cqh) var(--serif); color: #ffe7cf; text-align: center; }
 .l021-especial[hidden] { display: none; }
 .l021-cielo { margin: 0 0 min(3cqw, 1.5cqh); }
