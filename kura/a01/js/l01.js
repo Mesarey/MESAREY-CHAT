@@ -15,6 +15,8 @@ import { animoAlaira } from './animo.js';
 
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
 const V = '?v=42';
+// caja de Alaira de cumpleaños (proporción del fondo 2160×3840): sus ojos caen donde los de la Alaira normal
+const RECT_CUMPLE = [0.133, 0.04347, 0.74306, 0.51901];
 const ESC = {
   camara: [26, 16],
   // Levolution: el mundo cambia con la hora (amanecer, día, hora dorada, noche); cada momento tiene su cielo y su luz sobre Alaira
@@ -37,10 +39,9 @@ const ESC = {
   animos: {
     enojada: { src: 'assets/l01/alaira-enojada.webp' + V, rect: [0.14583, 0.07943, 0.71667, 0.43984], estrella: { at: [0.6565, 0.2224], ancho: 0.17 } },
     furiosa: { src: 'assets/l01/alaira-furiosa.webp' + V, rect: [0.1412, 0.08125, 0.73889, 0.43802], estrella: { at: [0.6727, 0.1961], ancho: 0.26, roja: true } },
-    // cumpleaños del usuario: gorro de fiesta y pastel con vela de estrella; en vez de parpadear, guiña (ojo derecho de la imagen).
+    // cumpleaños del usuario: gorro de fiesta y pastel con vela de estrella; estática, guiñando el ojo (sin parpadeo ni estrella 3D).
     // Por ahora solo existe con la luz de noche (se usa en todas las luces).
-    cumple: { src: 'assets/l01/alaira-cumple.webp' + V, rect: [0.12848, 0.04204, 0.75509, 0.52708], soloNoche: true,
-      guino: { medio: 'assets/l01/guino-medio.webp' + V, cerrado: 'assets/l01/guino-cerrado.webp' + V, rect: [0.523, 0.15529, 0.07118, 0.02631] } },
+    cumple: { src: 'assets/l01/alaira-cumple.webp' + V, rect: RECT_CUMPLE, soloNoche: true },
   },
 };
 const ROJA = [1, .2, .18]; // tinte de la estrella de Alaira furiosa
@@ -104,12 +105,20 @@ export function mountL01({ stage, motion }) {
     const sw = E.ancho, sh = sw * (9 / 16) * (vh / vw);
     return { left: pct(E.at[0] - sw * ((cx - vx) / vw)), top: pct(E.at[1] - sh * ((cy - vy) / vh)), width: pct(sw), height: pct(sh) };
   }
+  // cambia de ánimo sin parpadeos: la imagen nueva se descarga y decodifica antes; hasta entonces sigue la anterior,
+  // y luego cambian juntas la imagen, su caja, los párpados y la estrella (antes se veía un hueco mientras cargaba)
+  let animoPide = 0;
   function setAnimo(m) {
     if (!root) return;
-    animo = ESC.animos[m] ? m : 'normal';
-    const a = ESC.animos[animo] || { src: ESC.alaira.src, rect: ESC.alaira.rect, estrella: ESC.estrella };
+    const sig = ESC.animos[m] ? m : 'normal', a = ESC.animos[sig] || { src: ESC.alaira.src, rect: ESC.alaira.rect, estrella: ESC.estrella };
+    const f = luzDe(a, modo), pide = ++animoPide;
+    const img = new Image(); img.decoding = 'async'; img.src = f;
+    (img.decode ? img.decode() : load(f)).catch(() => {}).then(() => { if (pide === animoPide) aplicaAnimo(sig, a, f); });
+  }
+  function aplicaAnimo(sig, a, f) {
+    animo = sig;
     const img = root.querySelector('.l01-alaira-img'), [x, y, w, h] = a.rect;
-    const f = luzDe(a, modo); if (!img.src.endsWith(f)) img.src = f;
+    if (!img.src.endsWith(f)) img.src = f;
     Object.assign(img.style, { left: pct(x), top: pct(y), width: pct(w), height: pct(h) });
     // párpados: los de Alaira normal (con su luz) o, en cumpleaños, los del guiño
     const G = ESC.animos[animo]?.guino, P = ESC.parpados, [l1, l2] = root.querySelectorAll('.l01-parpado'), [gx, gy, gw, gh] = (G || P).rect;
@@ -254,7 +263,7 @@ export function mountL01({ stage, motion }) {
   stage.addEventListener('pointerdown', (e) => {
     if (!active || e.target.closest('button, a, dialog')) return;
     const r = root.querySelector('.l01-caja').getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-    if ((animo === 'normal' || animo === 'cumple') && fx > .4 && fx < .64 && fy > .1 && fy < .22) { blinkNext = performance.now(); run(); }
+    if (animo === 'normal' && fx > .4 && fx < .64 && fy > .1 && fy < .22) { blinkNext = performance.now(); run(); }
     else { const E = animo === 'normal' ? ESC.estrella : ESC.animos[animo]?.estrella; if (E && Math.hypot(fx - E.at[0], (fy - E.at[1]) * 1.78) < .06) star?.shine(); }
   });
 
