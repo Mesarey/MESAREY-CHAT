@@ -181,7 +181,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   // L02.01 · Mi día / semana / mes: la lectura completa del periodo elegido
   const dia = setupL021({ $, t, sfx, toast });
   const datosDia = () => ({ i: sel, id: ORDEN[sel], nombre: NOMBRE[L()][sel], per, l: L() });
-  $('l02-ver').addEventListener('click', () => { sfx?.('tap'); dia.abrir(datosDia()); });
+  $('l02-ver').addEventListener('click', () => { sfx?.('l02Ver'); dia.abrir(datosDia()); });
   // L02.03 · Compatibilidad: tu signo (de tu fecha de nacimiento; si no hay, el de la rueda) con otro
   const tuSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : sel; };
   const compat = setupL023({ $, t, lang, sfx, toast, nombre: (i) => NOMBRE[L()][i], tuSigno });
@@ -208,7 +208,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const abrir = () => {
     // si ya está abierto (por ejemplo desde L02.02 o L02.03), vuelve a la L02 principal sin encimar las sub-páginas
     if (abierta) { pop.cierra(); compat.cerrar(); cerrarArea(); dia.cerrar(); g24.cerrar(); if (location.hash !== '#l02') history.replaceState(null, '', '#l02'); return; }
-    abierta = true; alSigno(); per = 'hoy';
+    abierta = true; alSigno(); per = 'hoy'; sfx?.('l02Entrar');
     root.querySelectorAll('.l02-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.per === 'hoy')));
     pintaRueda(); pintaTexto(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
     document.body.classList.add('en-l02');

@@ -2549,3 +2549,5 @@ body.en-l02 .toast { z-index: 22; }
 /* Mi día: Guardar y «Me resonó» caben en una fila */
 .l021-acciones .l02-ver.l021-guardar { font-size: min(4.6cqw, 2.25cqh); padding-inline: 4.4cqw; white-space: nowrap; }
 .l021-resono { font-size: min(3.7cqw, 1.8cqh); padding-inline: 3cqw; white-space: nowrap; }
+/* «Quitar de Guardados» con la subfuente de la L02 (Outfit), como los textos largos */
+.l024-quitar { font: 400 3.8cqw var(--l02-sans); letter-spacing: .02em; }
