@@ -64,14 +64,15 @@ export const config = {
   },
   audio: {
     // Canciones de toda la sección inicial (A01–A05 y el test), en orden; al acabar una
-    // empieza la siguiente y al terminar la 4 vuelve a la 1. Se desvanecen al entrar al mundo de Alaira.
+    // empieza la siguiente y al terminar la última vuelve a la 1. Se desvanecen al entrar al mundo de Alaira.
     playlist: [
       'audio/ambiente.mp3',                          // 1
-      'audio/musica-2-shadow-protocol-inicio.mp3',   // 2 · Start Shadow Protocol
-      'audio/musica-3-shadow-protocol-segunda.mp3',  // 3 · Second Shadow Protocol
-      'audio/musica-4-shadows-of-the-void.mp3',      // 4 · Shadows of the Void
+      'audio/musica-kuras-new-world.mp3',            // 2 · Kura's New World
+      'audio/musica-2-shadow-protocol-inicio.mp3',   // 3 · Start Shadow Protocol
+      'audio/musica-3-shadow-protocol-segunda.mp3',  // 4 · Second Shadow Protocol
+      'audio/musica-4-shadows-of-the-void.mp3',      // 5 · Shadows of the Void
     ],
-    musicVolume: 0.5,        // las cuatro canciones miden ≈ −13.5 LUFS (diferencia < 1 dB): mismo volumen para todas
+    musicVolume: 0.5,        // las cinco canciones miden ≈ −13.5 LUFS (diferencia < 1 dB): mismo volumen para todas
     sfxVolume: 1.0,          // efectos un poco por encima de la música, todos al mismo nivel (ver sfxLevels)
     fadeOut: 2.6,            // segundos al silenciar
     fadeIn: 2.0,
