@@ -186,7 +186,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const tuSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : sel; };
   const compat = setupL023({ $, t, lang, sfx, toast, nombre: (i) => NOMBRE[L()][i], tuSigno });
   root.querySelectorAll('.l02-acc button').forEach((b) => b.addEventListener('click', () => {
-    sfx?.('tap');
+    sfx?.(b.dataset.acc === 'area' ? 'l02Area' : 'tap');
     if (b.dataset.acc === 'compat') compat.abrir(); else if (b.dataset.acc === 'guardados') g24.abrir(); else abrirArea();
   }));
   // L02.02 · Por área
