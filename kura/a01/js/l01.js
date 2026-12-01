@@ -41,7 +41,7 @@ const ESC = {
     furiosa: { src: 'assets/l01/alaira-furiosa.webp' + V, rect: [0.1412, 0.08125, 0.73889, 0.43802], estrella: { at: [0.6727, 0.1961], ancho: 0.26, roja: true } },
     // cumpleaños del usuario: gorro de fiesta y pastel con vela de estrella; estática, guiñando el ojo (sin parpadeo ni estrella 3D).
     // Por ahora solo existe con la luz de noche (se usa en todas las luces).
-    cumple: { src: 'assets/l01/alaira-cumple.webp' + V, rect: RECT_CUMPLE, soloNoche: true },
+    cumple: { src: 'assets/l01/alaira-cumple.webp' + V, rect: RECT_CUMPLE },
   },
 };
 const ROJA = [1, .2, .18]; // tinte de la estrella de Alaira furiosa
@@ -83,6 +83,7 @@ export function mountL01({ stage, motion }) {
       </div>
       <div class="a6-layer l01-capa l01-planetas" style="${depth(ESC.planetas.d)}"><div class="l01-planetas-caja">${ESC.planetas.items.map(([f, x, y, d]) => `<img class="l01-planeta" src="${f}" alt="" decoding="sync" draggable="false" style="left:${pct((x - d / 2) / 2160)};top:${pct((y - d / 2) / 3840)};width:${pct(d / 2160)};height:${pct(d / 3840)}">`).join('')}</div></div>
       <div class="a6-layer l01-capa l01-aurora-capa" style="${depth(C.d)}"><canvas class="l01-aurora-cv"></canvas></div>
+      <div class="a6-layer l01-capa l01-fuegos-capa" style="${depth(C.d)}"><canvas class="l01-fuegos-cv"></canvas></div>
       <div class="a6-layer l01-capa l01-alaira" style="${depth(A.d)}"><div class="l01-caja">
         <img class="l01-alaira-img" src="${A.src}" alt="" decoding="async" draggable="false" style="left:${pct(A.rect[0])};top:${pct(A.rect[1])};width:${pct(A.rect[2])};height:${pct(A.rect[3])}">
         <img class="l01-parpado" src="${enLuz(P.medio, modo)}" alt="" style="${lid}"><img class="l01-parpado" src="${enLuz(P.cerrado, modo)}" alt="" style="${lid}">
@@ -94,7 +95,7 @@ export function mountL01({ stage, motion }) {
     stage.querySelector('#scene').after(root);
     sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas, { cometas: true });
     // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
-    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placeLayers(); sky.fit(); confeti?.fit(); }).observe(root);
+    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placeLayers(); sky.fit(); confeti?.fit(); fuegos?.fit(); }).observe(root);
     stage.classList.toggle('l01-dia', modo === 'dia'); stage.dataset.luz = modo; nubesOrbe(modo);
     setAnimo(animoAlaira());
   }
@@ -128,7 +129,9 @@ export function mountL01({ stage, motion }) {
     guina = !!G; blinkT0 = 0; schedule(performance.now());
     // confeti: solo el día del cumpleaños (se carga la primera vez que hace falta)
     if (animo === 'cumple' && !confeti) import('./confeti.js').then(({ makeConfeti }) => { confeti ||= makeConfeti(root.querySelector('.l01-confeti')); confeti.fit(); run(); });
-    if (animo !== 'cumple') confeti?.clear();
+    if (animo === 'cumple' && !fuegos) import('./fuegos-cielo.js').then(({ makeFuegosCielo }) => { fuegos ||= makeFuegosCielo(root.querySelector('.l01-fuegos-cv')); fuegos.setLuz(modo); fuegos.fit(); run(); });
+    fuegos?.setLuz(modo);
+    if (animo !== 'cumple') { confeti?.clear(); fuegos?.clear(); }
     if (a.estrella) Object.assign(root.querySelector('.l01-estrella3d').style, starBox(a.estrella));
     root.classList.remove('animo-normal', 'animo-enojada', 'animo-furiosa', 'animo-cumple'); root.classList.add('animo-' + animo);
     root.classList.toggle('sin-estrella', !a.estrella);
@@ -226,7 +229,7 @@ export function mountL01({ stage, motion }) {
     lids.forEach((el, i) => { el.style.opacity = Math.max(0, Math.min(1, (v - i - .5) / .45 + .5)).toFixed(3); });
   }
   const schedule = (now) => { blinkNext = now + (guina ? 3200 + Math.random() * 3000 : 2600 + Math.random() * 3800); };
-  let guina = false, confeti = null, confetiT = 0; // cumpleaños: guiño juguetón (cierra un poco más lento, se queda cerrado un instante y abre suave)
+  let guina = false, confeti = null, confetiT = 0, fuegos = null; // cumpleaños: guiño juguetón (cierra un poco más lento, se queda cerrado un instante y abre suave)
   function blinkAt(now) {
     if (!blinkT0) { if (now < blinkNext) return 0; blinkT0 = now; ms = guina ? [130, 380, 240] : Math.random() < .25 ? [150, 60, 260] : [95, 30, 170]; }
     const t = now - blinkT0, [c, s, a] = ms;
@@ -239,7 +242,7 @@ export function mountL01({ stage, motion }) {
     if (!active || pausado || document.hidden) return;
     const r = motion.reduced;
     setLids(held ?? (r ? 0 : blinkAt(now)));
-    if (now - last >= 32) { const dt = last ? now - last : 32; last = now; if (modo !== 'dia') sky?.draw(r ? 0 : now); aur.draw(now); if (animo === 'cumple' && !r) confeti?.step(dt, now); }
+    if (now - last >= 32) { const dt = last ? now - last : 32; last = now; if (modo !== 'dia') sky?.draw(r ? 0 : now); aur.draw(now); if (animo === 'cumple' && !r) { confeti?.step(dt, now); fuegos?.step(dt); } }
     if (!r) raf = requestAnimationFrame(frame);
   }
   const run = () => { if (!raf && active && !pausado && !document.hidden) raf = requestAnimationFrame(frame); };
