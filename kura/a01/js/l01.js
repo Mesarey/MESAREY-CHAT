@@ -16,7 +16,7 @@ import { animoAlaira } from './animo.js';
 // versión de los archivos del mundo de Alaira: súbela al cambiar una imagen para que ningún teléfono use la vieja en caché
 const V = '?v=42';
 // caja de Alaira de cumpleaños (proporción del fondo 2160×3840): sus ojos caen donde los de la Alaira normal
-const RECT_CUMPLE = [0.133, 0.04347, 0.74306, 0.51901];
+const RECT_CUMPLE = [0.14259, 0.03125, 0.69398, 0.58958];
 const ESC = {
   camara: [26, 16],
   // Levolution: el mundo cambia con la hora (amanecer, día, hora dorada, noche); cada momento tiene su cielo y su luz sobre Alaira
