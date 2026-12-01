@@ -13,13 +13,8 @@ export function setupL021({ $, t, sfx, toast }) {
   let activa = false, actual = null;
 
   /** Pinta la lectura: i = signo (0–11), id del signo, nombre visible, periodo ('hoy' | 'semana' | 'mes'), idioma. */
-  // barra de desplazamiento al lado (estilo HUD): su tamaño y posición siguen al texto; solo aparece si hay más que leer
-  const desliza = () => {
-    const b = $('l021-barra'), sh = caja.scrollHeight, ch = caja.clientHeight, sobra = sh - ch;
-    b.classList.toggle('ver', sobra > 4); if (sobra <= 4) return;
-    const alto = Math.max(.14, ch / sh);
-    b.style.setProperty('--alto', alto.toFixed(3)); b.style.setProperty('--pos', (caja.scrollTop / sobra * (1 - alto)).toFixed(3));
-  };
+  // flechita abajo: indica que hay más por leer; se va al llegar al final
+  const desliza = () => $('l021-flecha').classList.toggle('ver', caja.scrollHeight - caja.clientHeight - caja.scrollTop > 24);
   caja.addEventListener('scroll', desliza, { passive: true });
   const pinta = ({ i, id, nombre, per, l }) => {
     // el periodo con su fecha completa: «Lunes 30 de noviembre de 2026», «30 nov – 6 dic 2026», «Noviembre de 2026»

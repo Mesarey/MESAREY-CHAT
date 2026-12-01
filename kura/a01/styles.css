@@ -2602,14 +2602,12 @@ body.en-l02 .toast { z-index: 22; }
 .l02-acc button::before { content: none; }
 /* Mi día: tarjeta más larga (llega cerca del borde de abajo; se desplaza) */
 .l021-scroll { max-height: calc(100cqh - 26.6cqh - 2.6cqh - var(--safe-bottom, 0px)); padding-bottom: 2.8cqh; }
-/* barra de desplazamiento al lado de la tarjeta de Mi día: riel fino y guía dorada que brilla */
-.l021-barra { position: absolute; right: 1.9cqw; top: 3.4cqh; bottom: 3.4cqh; width: 2px; z-index: 2; border-radius: 2px; pointer-events: none;
-  background: linear-gradient(180deg, transparent, #eab99838 12%, #eab99838 88%, transparent); opacity: 0; transition: opacity .35s ease; }
-.l021-barra.ver { opacity: 1; }
-.l021-barra i { position: absolute; left: -1px; width: 4px; top: calc(var(--pos, 0) * 100%); height: calc(var(--alto, .3) * 100%); border-radius: 4px;
-  background: linear-gradient(180deg, #fff0dc, #f0c49a 55%, #d99e78); box-shadow: 0 0 6px #ffc48acc, 0 0 2px #fff0dc; }
-.l021-barra i::before, .l021-barra i::after { content: ''; position: absolute; left: 50%; width: 5px; height: 5px; translate: -50% 0; rotate: 45deg; background: #ffe6c6; box-shadow: 0 0 5px #ffbf80; }
-.l021-barra i::before { top: -3px; } .l021-barra i::after { bottom: -3px; }
+/* Mi día: flechita dorada abajo que indica que hay más por leer */
+.l021-flecha { position: absolute; left: 50%; bottom: 1.2cqh; z-index: 2; translate: -50% 0; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.l021-flecha.ver { opacity: 1; }
+.l021-flecha svg { display: block; width: 7cqw; height: 4.4cqw; fill: none; stroke: #fff0dc; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 3px #ffbf80) drop-shadow(0 1px 4px #1a1030); animation: l021-baja 1.6s ease-in-out infinite; }
+@keyframes l021-baja { 50% { translate: 0 4px; opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .l021-flecha svg { animation: none; } }
 
 /* L02.02: más aire entre la fecha y las categorías (aprovecha el espacio de abajo) */
 .l022-lista { top: max(44.2cqh, calc(35.4cqh + 19cqw)); bottom: calc(4.4cqh + var(--safe-bottom, 0px)); }
