@@ -43,7 +43,10 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   }).join('');
 
   // glifos de la rueda (uno por signo; su posición se recalcula al girar)
-  signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><g class="l02-gi">${GLIFOS[id]}</g></g>`).join('');
+  signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><g class="l02-gi">${GLIFOS[id]}</g><g class="l02-tuyo"><path d="M0 -5.4 Q.8 -.8 5.4 0 Q.8 .8 0 5.4 Q-.8 .8 -5.4 0 Q-.8 -.8 0 -5.4Z"/></g></g>`).join('');
+  // tu signo (el de tu perfil): lleva una estrellita debajo, del lado de adentro de la rueda
+  const miSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : -1; };
+  let mio = miSigno();
   const glifos = [...signosG.children];
 
   // 13 divisores creados una sola vez; en cada cuadro solo cambian sus coordenadas (antes se reconstruían con innerHTML)
@@ -67,6 +70,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
       g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
       g.style.opacity = vis ? Math.max(0, 1 - Math.max(0, Math.abs(a) - 70) / 12) : 0;
       g.classList.toggle('on', ((Math.round(off) % 12) + 12) % 12 === i);
+      if (i === mio) { g.classList.add('mio'); g.lastChild.setAttribute('transform', `translate(${(-Math.cos(rad) * 24).toFixed(2)} ${(-Math.sin(rad) * 24).toFixed(2)})`); } else g.classList.remove('mio');
     });
   };
 
@@ -203,7 +207,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   // abrir / cerrar
   const alSigno = () => {
     let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {}
-    const s = signoDe(iso); sel = s ? ORDEN.indexOf(s.id) : 8; off = sel;
+    const s = signoDe(iso); mio = s ? ORDEN.indexOf(s.id) : -1; sel = s ? ORDEN.indexOf(s.id) : 8; off = sel;
   };
   const abrir = () => {
     // si ya está abierto (por ejemplo desde L02.02 o L02.03), vuelve a la L02 principal sin encimar las sub-páginas
@@ -225,7 +229,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const atras = () => {
     if (pop.abierta()) { sfx?.('closeLegal'); pop.cierra(); return; }
     if (compat.hojaAbierta()) { sfx?.('closeLegal'); compat.cerrarHoja(); return; }
-    if (compat.activa()) { sfx?.('closeLegal'); compat.cerrar(); return; }
+    if (compat.activa()) { sfx?.('l02Volver'); compat.cerrar(); return; }
     if (area) { sfx?.('l02Volver'); cerrarArea(); return; }
     if (dia.activa()) { sfx?.('closeLegal'); dia.cerrar(); return; }
     if (g24.activa()) { sfx?.('closeLegal'); g24.cerrar(); return; }

@@ -54,7 +54,11 @@
             </g>
             <line class="l02-eje" x1="200" y1="108" x2="200" y2="232"/>
             <circle class="l02-punto-halo" cx="200" cy="46" r="7" filter="url(#l02-halo-s)"/>
-            <circle class="l02-punto" cx="200" cy="46" r="3.6"/>
+            <g transform="translate(200 46)"><g class="l02-punto-giro">
+              <path class="l02-punto-rayo" d="M0 -6.4 Q.9 -.9 4.6 0 Q.9 .9 0 6.4 Q-.9 .9 -4.6 0 Q-.9 -.9 0 -6.4Z" transform="rotate(45) scale(.62)"/>
+              <path class="l02-punto" d="M0 -9 Q1.1 -1.1 9 0 Q1.1 1.1 0 9 Q-1.1 1.1 -9 0 Q-1.1 -1.1 0 -9Z"/>
+              <circle class="l02-punto-nucleo" r="1.5"/>
+            </g></g>
           </svg>
           <!-- capa que gira: solo divisores y glifos (sin filtros), con desvanecido por CSS -->
           <svg class="l02-arco" id="l02-arco" viewBox="0 0 400 250" tabindex="0" role="slider" data-i18n-attr="aria-label:l02Rueda" aria-label="Rueda del zodiaco">

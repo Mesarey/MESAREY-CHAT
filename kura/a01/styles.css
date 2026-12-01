@@ -2561,3 +2561,16 @@ body.en-l02 .toast { z-index: 22; }
 /* L02.03: más aire entre el porcentaje y Hoy · Semana · Mes */
 .l023-tabs { top: max(51.6cqh, calc(44.2cqh + 15cqw), calc(37.6cqh + 26cqw)); }
 .l023-abajo { top: max(56.8cqh, calc(51.6cqh + 8.4cqw), calc(44.2cqh + 23.4cqw), calc(37.6cqh + 34.4cqw)); }
+/* L02: la bolita del eje es una estrella que gira despacio */
+.l02-punto-giro { animation: l02-punto-gira 9s linear infinite; }
+@keyframes l02-punto-gira { to { transform: rotate(360deg); } }
+.l02-punto { fill: #fff3e2; filter: drop-shadow(0 0 1.6px #ffd2a0); animation: l02-punto-late 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.l02-punto-rayo { fill: #ffd9ae; opacity: .75; }
+.l02-punto-nucleo { fill: #fff; }
+@keyframes l02-punto-late { 50% { scale: .82; } }
+/* L02: estrellita bajo tu signo (el de tu perfil) */
+.l02-tuyo { display: none; }
+.l02-g.mio .l02-tuyo { display: inline; }
+.l02-tuyo path { fill: #ffe6c4; filter: drop-shadow(0 0 1.8px #ffbf80); transform-box: fill-box; transform-origin: center; animation: l02-tuyo 2.8s ease-in-out infinite; }
+@keyframes l02-tuyo { 50% { scale: .7; opacity: .7; rotate: 45deg; } }
+@media (prefers-reduced-motion: reduce) { .l02-punto-giro, .l02-punto, .l02-tuyo path { animation: none; } }
