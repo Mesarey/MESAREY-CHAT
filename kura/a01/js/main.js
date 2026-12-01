@@ -528,7 +528,7 @@ function resetMotives() { for (const b of motBoxes) b.checked = false; motError(
 motOpts.addEventListener('change', (e) => {
   const box = e.target; if (!box.matches('input[type=checkbox]')) return;
   if (box.checked) { if (box === motNone) motBoxes.forEach((b) => { if (b !== motNone) b.checked = false; }); else motNone.checked = false; }
-  audio.sfx(box.checked ? 'tap' : 'toggle'); motError(false);
+  audio.sfx(box.checked ? 'tap' : 'desguardar'); motError(false);
   if (box.checked && !motion.reduced) {
     const r = box.closest('.a10-opt').querySelector('.a10-ico').getBoundingClientRect();
     stars?.burst(r.left + r.width / 2, r.top + r.height / 2, .8);
