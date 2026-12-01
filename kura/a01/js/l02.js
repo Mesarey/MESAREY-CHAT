@@ -129,7 +129,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
       rafGiro = 0; if (!drag) return;
       off = drag.o - drag.dx / drag.paso;
       const n = ((Math.round(off) % 12) + 12) % 12;
-      if (n !== sel) { sel = n; navigator.vibrate?.(6); sfx?.('tap'); pintaNombre(); lecturaLuego(); }
+      if (n !== sel) { sel = n; navigator.vibrate?.(6); sfx?.('l02Ruleta'); pintaNombre(); lecturaLuego(); }
       pintaRueda();
     });
   });
@@ -137,7 +137,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (!drag) return;
     // un toque sin arrastre sobre un signo lo lleva al centro
     if (!drag.moved) {
-      const g = e.target.closest?.('.l02-g'); if (g) { const i = +g.dataset.i; let d = ((i - off) % 12 + 18) % 12 - 6; off += d; }
+      const g = e.target.closest?.('.l02-g'); if (g) { const i = +g.dataset.i; let d = ((i - off) % 12 + 18) % 12 - 6; off += d; if (Math.round(d)) { navigator.vibrate?.(6); sfx?.('l02Ruleta'); } }
     }
     drag = null; arco.classList.remove('girando'); acomoda();
   };
@@ -155,14 +155,14 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   let giroT = 0;
   const gira = (d) => {
     const meta = Math.round(off) + d; sel = ((meta % 12) + 12) % 12;
-    navigator.vibrate?.(6); sfx?.('tap'); pintaNombre(); lecturaLuego(); acomoda(meta);
+    navigator.vibrate?.(6); sfx?.('l02Ruleta'); pintaNombre(); lecturaLuego(); acomoda(meta);
   };
   root.querySelectorAll('[data-gira]').forEach((b) => b.addEventListener('click', () => {
     const now = performance.now(); if (now - giroT < 120) return; giroT = now; gira(+b.dataset.gira);
   }));
   arco.addEventListener('keydown', (e) => {
     const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
-    e.preventDefault(); off = Math.round(off) + d; sel = ((off % 12) + 12) % 12; sfx?.('tap'); pintaRueda(); pintaTexto();
+    e.preventDefault(); off = Math.round(off) + d; sel = ((off % 12) + 12) % 12; sfx?.('l02Ruleta'); pintaRueda(); pintaTexto();
   });
 
   // Hoy · Semana · Mes

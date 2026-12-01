@@ -81,7 +81,7 @@ export const config = {
     sfxLevels: { tap: 14, focus: 20.5, toggle: 17, error: 18, granted: -10, legal: -7, effects: 2.5, createAccount: -9.3, soundIcon: 4, closeLegal: -6.8, start: 14, starFloat: -1, decline: 3, fireworks: -29, greet: -15.4,
       guiaAmaya: -2.1, guiaAzara: -11.5, guiaNova: -21.1, guiaOrion: -1.6, transicion: 1.5, entrarMundo: -9.6,
       frase: 8.4, guardar: -2.3, desguardar: -14.2, borrar: 0.2, portal: -3.4, hora: 9.4, horaListo: -1.3, ritual: 7.6,
-      l02Entrar: -4.1, l02Ver: 5 },
+      l02Entrar: -4.1, l02Ver: 5, l02Ruleta: 21.6 },  // l02Ruleta: un poco bajo el resto porque se repite al girar
     // L01 afirmación: sutiles, todos a la misma sonoridad (≈ −27 dB, un poco bajo el resto de la interfaz)
     // L02: entrar al Horóscopo y «Ver mi día / semana / mes», a la sonoridad media de la interfaz (≈ −28 dB efectivos)
     // los cuatro sonidos de guía de A11 quedan iguales entre sí y 5 dB por debajo del resto de los efectos
@@ -89,7 +89,8 @@ export const config = {
     // starFloat es un fondo muy sutil (≈ 23 dB por debajo de los demás sonidos), en bucle mientras se ve A06
     sfxFiles: {
       l02Entrar: 'audio/sfx/l02-entrar.wav',       // L02: entrar al Horóscopo desde la L01
-      l02Ver: 'audio/sfx/l02-ver.wav',             // L02: «Ver mi día / semana / mes»
+      l02Ver: 'audio/sfx/l02-ver.wav',
+      l02Ruleta: 'audio/sfx/l02-ruleta.wav',       // L02: la rueda cambia de signo (arrastre, flechas, teclado o tocar un glifo)             // L02: «Ver mi día / semana / mes»
       error: 'audio/sfx/acceso-fallido.mp3',       // inicio de sesión incorrecto
       granted: 'audio/sfx/acceso-concedido.wav',   // acceso concedido: entra a A06 (correo, Google, otro proveedor o cuenta nueva)
       legal: 'audio/sfx/abrir-aviso.wav',          // abrir Términos o Privacidad
