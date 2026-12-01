@@ -77,9 +77,17 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
   const abierta = () => [hoja, lect].find((h) => !h.hidden && h.classList.contains('abierta'));
   root.querySelectorAll('.l023-cambiar').forEach((b) => b.addEventListener('click', () => { lado = b.dataset.lado; sfx?.('tap'); pinta(); abre(hoja); }));
   const perDe = () => t(per === 'hoy' ? 'l02DeHoy' : per === 'semana' ? 'l02DeSemana' : 'l02DeMes');
+  // aviso del ciclo: banner difuminado justo debajo de los dos signos (aparece y se va solo)
+  let avisoT = 0;
   const avisa = () => {
-    if (!modo) { toast?.(t('l02CicloVuelve').replace('{s}', nombre(otro))); return; }
-    toast?.(t(modo === 1 ? 'l02CicloMejorToast' : 'l02CicloRetoToast').replace('{p}', perDe()).replace('{s}', nombre(otro)).replace('{n}', pareja(yo, otro, per, L()).afinidad));
+    const txt = !modo ? t('l02CicloVuelve').replace('{s}', nombre(otro))
+      : t(modo === 1 ? 'l02CicloMejorToast' : 'l02CicloRetoToast').replace('{p}', perDe()).replace('{s}', nombre(otro)).replace('{n}', pareja(yo, otro, per, L()).afinidad);
+    const k = txt.lastIndexOf(': '), av = $('l023-aviso');
+    av.querySelector('.l023-aviso-t').textContent = k > 0 ? txt.slice(0, k) : txt;
+    av.querySelector('.l023-aviso-s').textContent = k > 0 ? txt.slice(k + 2) : '';
+    av.dataset.modo = ['vuelve', 'mejor', 'reto'][modo];
+    av.classList.remove('on'); void av.offsetWidth; av.classList.add('on'); root.classList.add('l023-avisando');
+    clearTimeout(avisoT); avisoT = setTimeout(() => { av.classList.remove('on'); root.classList.remove('l023-avisando'); }, 2600);
   };
   // ciclo: mejor afinidad → mayor reto → tu signo elegido (y los extremos siguen al periodo y a tu signo)
   $('l023-opuesto').addEventListener('click', () => {
@@ -110,7 +118,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
     repinta() { if (activa) { pinta(); llena(); } },
     abrir() { root.scrollLeft = root.scrollTop = 0; activa = true; yo = tuSigno(); per = 'hoy'; antes = null; modo = 0; pinta(); root.classList.add('en-compat'); llena(); if (location.hash !== '#l02.03') history.replaceState(null, '', '#l02.03'); },
     cerrar() {
-      if (!activa) return; activa = false; [hoja, lect].forEach(cierra); root.classList.remove('en-compat', 'l023-llena'); $('l02-h').textContent = t('l01Horoscopo');
+      if (!activa) return; activa = false; [hoja, lect].forEach(cierra); clearTimeout(avisoT); $('l023-aviso').classList.remove('on'); root.classList.remove('en-compat', 'l023-llena', 'l023-avisando'); $('l02-h').textContent = t('l01Horoscopo');
       if (location.hash === '#l02.03') history.replaceState(null, '', '#l02');
     },
     hojaAbierta: () => !!abierta(),

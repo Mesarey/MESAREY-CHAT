@@ -2573,3 +2573,16 @@ body.en-l02 .toast { z-index: 22; }
 .l02:not(.es-mio) .l02-punto-giro { opacity: 0; }
 .l02.es-mio .l02-punto-bola { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .l02-punto-giro, .l02-punto { animation: none; } }
+/* L02.03: aviso del ciclo (mejor afinidad · mayor reto · tu elección), banner difuminado bajo los dos signos */
+.l023-aviso { position: absolute; left: 50%; top: calc(9.9cqh + min(50cqw, 37cqh - 9.9cqh) - 1cqh); z-index: 6; translate: -50% -6px; min-width: 58cqw; max-width: 92cqw; padding: 1.5cqw 7cqw 1.7cqw; border-radius: 99px; display: flex; flex-direction: column; align-items: center; gap: .3cqw; text-align: center;
+  background: linear-gradient(180deg, #3a2a5e8c, #23183f9e); border: 1px solid #f0c49a73; box-shadow: 0 0 0 1px #ffffff0d inset, 0 .5cqw 4cqw #0d071e80, 0 0 4cqw #e2a77233;
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); opacity: 0; scale: .94; pointer-events: none; transition: opacity .35s ease, translate .45s cubic-bezier(.2,.8,.2,1), scale .45s cubic-bezier(.2,.8,.2,1); }
+.l023-aviso::before, .l023-aviso::after { content: ''; position: absolute; top: 50%; width: 1.4cqw; height: 1.4cqw; translate: 0 -50%; rotate: 45deg; background: #ffdcb4; box-shadow: 0 0 1.6cqw #ffc48a; }
+.l023-aviso::before { left: 2.4cqw; } .l023-aviso::after { right: 2.4cqw; }
+.l023-aviso.on { opacity: 1; translate: -50% 0; scale: 1; }
+.l023-aviso-t { white-space: nowrap; font: 400 3.2cqw 'Outfit', sans-serif; letter-spacing: .06em; color: #ead8ca; }
+.l023-aviso-s { font: 500 4.1cqw 'Outfit', sans-serif; letter-spacing: .03em; color: #fff2e2; text-shadow: 0 0 1.6cqw #f0b88a80; }
+.l023-aviso[data-modo="reto"] { border-color: #c9a0ff80; box-shadow: 0 0 0 1px #ffffff0d inset, 0 .5cqw 4cqw #0d071e80, 0 0 4cqw #a879ff40; }
+.l023-aviso[data-modo="reto"]::before, .l023-aviso[data-modo="reto"]::after { background: #e2ccff; box-shadow: 0 0 1.6cqw #b78cff; }
+.l023-par { transition: opacity .35s ease; }
+.l02.l023-avisando .l023-par { opacity: .25; }
