@@ -208,6 +208,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const abrir = () => {
     // si ya está abierto (por ejemplo desde L02.02 o L02.03), vuelve a la L02 principal sin encimar las sub-páginas
     if (abierta) { pop.cierra(); compat.cerrar(); cerrarArea(); dia.cerrar(); g24.cerrar(); if (location.hash !== '#l02') history.replaceState(null, '', '#l02'); return; }
+    root.scrollLeft = root.scrollTop = 0;
     abierta = true; alSigno(); per = 'hoy'; sfx?.('l02Entrar');
     root.querySelectorAll('.l02-tab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.per === 'hoy')));
     pintaRueda(); pintaTexto(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');

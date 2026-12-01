@@ -2552,3 +2552,9 @@ body.en-l02 .toast { z-index: 22; }
 .l021-resono { font-size: min(3.7cqw, 1.8cqh); padding-inline: 3cqw; white-space: nowrap; }
 /* «Quitar de Guardados» con la subfuente de la L02 (Outfit), como los textos largos */
 .l024-quitar { font: 400 3.8cqw var(--l02-sans); letter-spacing: .02em; }
+/* L02.03: la ilustración siempre centrada; entra solo con fundido (el deslizamiento chocaba con el centrado y el paralaje
+   y a veces se quedaba a medio camino) */
+.l023 > .l023-medallas, .l02:not(.en-compat) .l023 > .l023-medallas { translate: calc(-50% + var(--px) * -4px) calc(var(--py) * -2px); transition: none; }
+/* la L02 nunca se desplaza: «clip» recorta igual que «hidden» pero no deja que el foco o el navegador la muevan
+   (antes, al entrar varias veces a Compatibilidad, todo el HUD quedaba corrido hacia un lado) */
+.l02 { overflow: clip; }

@@ -108,7 +108,7 @@ export function setupL023({ $, t, lang, sfx, toast, nombre, tuSigno }) {
   return {
     activa: () => activa,
     repinta() { if (activa) { pinta(); llena(); } },
-    abrir() { activa = true; yo = tuSigno(); per = 'hoy'; antes = null; modo = 0; pinta(); root.classList.add('en-compat'); llena(); if (location.hash !== '#l02.03') history.replaceState(null, '', '#l02.03'); },
+    abrir() { root.scrollLeft = root.scrollTop = 0; activa = true; yo = tuSigno(); per = 'hoy'; antes = null; modo = 0; pinta(); root.classList.add('en-compat'); llena(); if (location.hash !== '#l02.03') history.replaceState(null, '', '#l02.03'); },
     cerrar() {
       if (!activa) return; activa = false; [hoja, lect].forEach(cierra); root.classList.remove('en-compat', 'l023-llena'); $('l02-h').textContent = t('l01Horoscopo');
       if (location.hash === '#l02.03') history.replaceState(null, '', '#l02');
