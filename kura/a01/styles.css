@@ -2609,3 +2609,8 @@ body.en-l02 .toast { z-index: 22; }
 .l022-lista { top: max(44.2cqh, calc(35.4cqh + 19cqw)); bottom: calc(4.4cqh + var(--safe-bottom, 0px)); }
 /* L02 cerrándose: no recibe toques durante el desvanecido (el toque pasa a la L01) */
 .l02:not(.abierta), .l02:not(.abierta) * { pointer-events: none !important; }
+/* Mi día: el contenedor ya no se desvanece (un ancestro con opacidad < 1 apaga el desenfoque de la tarjeta hasta el final
+   del fundido y se veía «aparecer» el blur). Cada hijo hace su propio fundido: el desenfoque aparece junto con todo. */
+.l021, .l02.en-dia .l021 { opacity: 1; }
+.l021 > * { opacity: 0; transition: opacity .45s ease .08s; }
+.l02.en-dia .l021 > * { opacity: 1; }
