@@ -1580,7 +1580,7 @@ html:has(.booting) { overflow: hidden; }
 /* L01 v28 · luna llena lavanda: brillo frío y suave */
 .l01-planeta { filter: drop-shadow(0 0 calc(var(--sh, 874px) * .012) rgba(190, 170, 255, .35)) !important; }
 /* L01 · ánimo de Alaira: enojada o furiosa no parpadean (sus ojos son otros); furiosa no lleva la estrella 3D */
-.scene-l01:not(.animo-normal) .l01-parpado { display: none; }
+.scene-l01:not(.animo-normal):not(.animo-cumple) .l01-parpado { display: none; }
 .scene-l01.sin-estrella .l01-estrella3d, .scene-l01.sin-estrella .l01-estrella2d { display: none; }
 /* saludo: se achica si no cabe entre el logo y el botón de sonido */
 .l01-saludo { font-size: calc(38 * var(--v) * var(--fit, 1)) !important; }
@@ -2612,3 +2612,6 @@ body.en-l02 .toast { z-index: 22; }
 /* Fundido parejo (js/fundido.js): el Horóscopo y sus sub-páginas ya no se desvanecen como bloque (eso apagaba el
    desenfoque hasta el final); los contenedores quedan en opacidad 1 y JS desvanece cada pieza con su cristal. */
 .l02, .l02.abierta, .l021, .l022, .l023, .l024, .l02.en-dia .l021, .l02.en-area .l022, .l02.en-compat .l023, .l02.en-guardados .l024 { opacity: 1; }
+/* L01 · cumpleaños: confeti que cae del cielo, delante de la escena (no recibe toques) */
+.l01-confeti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; display: none; }
+.scene-l01.animo-cumple .l01-confeti { display: block; }

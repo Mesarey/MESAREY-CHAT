@@ -37,6 +37,10 @@ const ESC = {
   animos: {
     enojada: { src: 'assets/l01/alaira-enojada.webp' + V, rect: [0.14583, 0.07943, 0.71667, 0.43984], estrella: { at: [0.6565, 0.2224], ancho: 0.17 } },
     furiosa: { src: 'assets/l01/alaira-furiosa.webp' + V, rect: [0.1412, 0.08125, 0.73889, 0.43802], estrella: { at: [0.6727, 0.1961], ancho: 0.26, roja: true } },
+    // cumpleaños del usuario: gorro de fiesta y pastel con vela de estrella; en vez de parpadear, guiña (ojo derecho de la imagen).
+    // Por ahora solo existe con la luz de noche (se usa en todas las luces).
+    cumple: { src: 'assets/l01/alaira-cumple.webp' + V, rect: [0.12848, 0.04204, 0.75509, 0.52708], soloNoche: true,
+      guino: { medio: 'assets/l01/guino-medio.webp' + V, cerrado: 'assets/l01/guino-cerrado.webp' + V, rect: [0.523, 0.15529, 0.07118, 0.02631] } },
   },
 };
 const ROJA = [1, .2, .18]; // tinte de la estrella de Alaira furiosa
@@ -56,6 +60,7 @@ export function modoActual(d = new Date()) {
 }
 // cada imagen de Alaira (y sus párpados) existe en las cuatro luces: «x.webp» de noche, «x-amanecer.webp», etc.
 const enLuz = (f, m) => (m === 'noche' ? f : f.replace(/\.webp(\?|$)/, `-${m}.webp$1`));
+const luzDe = (a, m) => (a.soloNoche ? a.src : enLuz(a.src, m));
 
 export function mountL01({ stage, motion }) {
   let root = null, built = false, active = false, raf = 0, ready = null, last = 0, pausado = false;
@@ -83,11 +88,12 @@ export function mountL01({ stage, motion }) {
         <i class="l01-estrella2d" style="left:${pct(E.at[0])};top:${pct(E.at[1])}"></i>
         <canvas class="l01-estrella3d" style="left:${pct(sl)};top:${pct(st)};width:${pct(sw)};height:${pct(sh)}"></canvas>
       </div></div>
-      <div class="a6-layer l01-capa l01-frente" style="${depth(F.d)}"><img src="${src(F)}" alt="" decoding="async" draggable="false"></div>`;
+      <div class="a6-layer l01-capa l01-frente" style="${depth(F.d)}"><img src="${src(F)}" alt="" decoding="async" draggable="false"></div>
+      <canvas class="l01-confeti" aria-hidden="true"></canvas>`;
     stage.querySelector('#scene').after(root);
     sky = makeSky(root.querySelector('.l01-estrellas'), ESC.estrellas, { cometas: true });
     // altura de la pantalla en px: Alaira y el HUD se miden con ella, como en el diseño (9:16)
-    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placeLayers(); sky.fit(); }).observe(root);
+    new ResizeObserver(() => { stage.style.setProperty('--sh', root.clientHeight + 'px'); placeLayers(); sky.fit(); confeti?.fit(); }).observe(root);
     stage.classList.toggle('l01-dia', modo === 'dia'); stage.dataset.luz = modo; nubesOrbe(modo);
     setAnimo(animoAlaira());
   }
@@ -103,10 +109,19 @@ export function mountL01({ stage, motion }) {
     animo = ESC.animos[m] ? m : 'normal';
     const a = ESC.animos[animo] || { src: ESC.alaira.src, rect: ESC.alaira.rect, estrella: ESC.estrella };
     const img = root.querySelector('.l01-alaira-img'), [x, y, w, h] = a.rect;
-    const f = enLuz(a.src, modo); if (!img.src.endsWith(f)) img.src = f;
+    const f = luzDe(a, modo); if (!img.src.endsWith(f)) img.src = f;
     Object.assign(img.style, { left: pct(x), top: pct(y), width: pct(w), height: pct(h) });
+    // párpados: los de Alaira normal (con su luz) o, en cumpleaños, los del guiño
+    const G = ESC.animos[animo]?.guino, P = ESC.parpados, [l1, l2] = root.querySelectorAll('.l01-parpado'), [gx, gy, gw, gh] = (G || P).rect;
+    const s1 = G ? G.medio : enLuz(P.medio, modo), s2 = G ? G.cerrado : enLuz(P.cerrado, modo);
+    if (!l1.src.endsWith(s1)) l1.src = s1; if (!l2.src.endsWith(s2)) l2.src = s2;
+    [l1, l2].forEach((el) => Object.assign(el.style, { left: pct(gx), top: pct(gy), width: pct(gw), height: pct(gh) }));
+    guina = !!G; blinkT0 = 0; schedule(performance.now());
+    // confeti: solo el día del cumpleaños (se carga la primera vez que hace falta)
+    if (animo === 'cumple' && !confeti) import('./confeti.js').then(({ makeConfeti }) => { confeti ||= makeConfeti(root.querySelector('.l01-confeti')); confeti.fit(); run(); });
+    if (animo !== 'cumple') confeti?.clear();
     if (a.estrella) Object.assign(root.querySelector('.l01-estrella3d').style, starBox(a.estrella));
-    root.classList.remove('animo-normal', 'animo-enojada', 'animo-furiosa'); root.classList.add('animo-' + animo);
+    root.classList.remove('animo-normal', 'animo-enojada', 'animo-furiosa', 'animo-cumple'); root.classList.add('animo-' + animo);
     root.classList.toggle('sin-estrella', !a.estrella);
     root.classList.toggle('estrella-roja', !!a.estrella?.roja);
     star?.setPalma?.(!a.estrella?.roja); // flotando sin mano: sin el reflejo de la palma
@@ -160,7 +175,7 @@ export function mountL01({ stage, motion }) {
   function prefetch() { const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)); idle(() => build(), { timeout: 9000 }); }
   function prepare() {
     build();
-    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load(enLuz((ESC.animos[animo] || ESC.alaira).src, modo)), ...ESC.planetas.items.map(([f]) => load(f))]).catch(() => {});
+    ready ??= Promise.all([load(src(ESC.cielo)), load(ESC.aurora).then((img) => aur.set(img)), load(luzDe(ESC.animos[animo] || ESC.alaira, modo)), ...ESC.planetas.items.map(([f]) => load(f))]).catch(() => {});
     starReady ??= import('./estrella3d.js')
       .then(({ createStar3D }) => createStar3D({ canvas: root.querySelector('.l01-estrella3d'), motion, ...STAR }))
       .then((s) => { star = s; root.classList.add('star-3d'); s.setPalma?.(!ESC.animos[animo]?.estrella?.roja); s.setTinte?.(ESC.animos[animo]?.estrella?.roja ? ROJA : null); if (active && !motion.reduced) s.start(); else s.renderOnce(); return s; })
@@ -179,13 +194,12 @@ export function mountL01({ stage, motion }) {
     if (!root || !MODOS.includes(m) || m === modo) return;
     modo = m;
     const a = ESC.animos[animo] || ESC.alaira, P = ESC.parpados;
-    Promise.all([load(src(ESC.cielo)), load(src(ESC.frente)), load(enLuz(a.src, m))]).then(() => {
+    Promise.all([load(src(ESC.cielo)), load(src(ESC.frente)), load(luzDe(a, m))]).then(() => {
       if (modo !== m) return;
       MODOS.forEach((x) => root.classList.toggle('luz-' + x, x === m));
       stage.classList.toggle('l01-dia', m === 'dia'); stage.dataset.luz = m;
       root.querySelector('.l01-cielo-img').src = src(ESC.cielo);
       root.querySelector('.l01-frente img').src = src(ESC.frente);
-      const [l1, l2] = root.querySelectorAll('.l01-parpado'); l1.src = enLuz(P.medio, m); l2.src = enLuz(P.cerrado, m);
       setAnimo(animo);
       nubesOrbe(m);
       document.dispatchEvent(new CustomEvent('kura:luz', { detail: m }));
@@ -202,11 +216,12 @@ export function mountL01({ stage, motion }) {
     if (k === lastP) return; lastP = k;
     lids.forEach((el, i) => { el.style.opacity = Math.max(0, Math.min(1, (v - i - .5) / .45 + .5)).toFixed(3); });
   }
-  const schedule = (now) => { blinkNext = now + 2600 + Math.random() * 3800; };
+  const schedule = (now) => { blinkNext = now + (guina ? 3200 + Math.random() * 3000 : 2600 + Math.random() * 3800); };
+  let guina = false, confeti = null, confetiT = 0; // cumpleaños: guiño juguetón (cierra un poco más lento, se queda cerrado un instante y abre suave)
   function blinkAt(now) {
-    if (!blinkT0) { if (now < blinkNext) return 0; blinkT0 = now; ms = Math.random() < .25 ? [150, 60, 260] : [95, 30, 170]; }
+    if (!blinkT0) { if (now < blinkNext) return 0; blinkT0 = now; ms = guina ? [130, 380, 240] : Math.random() < .25 ? [150, 60, 260] : [95, 30, 170]; }
     const t = now - blinkT0, [c, s, a] = ms;
-    if (t >= c + s + a) { blinkT0 = 0; schedule(now); if (Math.random() < .14) blinkNext = now + 240; return 0; }
+    if (t >= c + s + a) { blinkT0 = 0; schedule(now); if (!guina && Math.random() < .14) blinkNext = now + 240; return 0; }
     return t < c ? ease(t / c) : t < c + s ? 1 : 1 - ease((t - c - s) / a);
   }
 
@@ -215,7 +230,7 @@ export function mountL01({ stage, motion }) {
     if (!active || pausado || document.hidden) return;
     const r = motion.reduced;
     setLids(held ?? (r ? 0 : blinkAt(now)));
-    if (now - last >= 32) { last = now; if (modo !== 'dia') sky?.draw(r ? 0 : now); aur.draw(now); }
+    if (now - last >= 32) { const dt = last ? now - last : 32; last = now; if (modo !== 'dia') sky?.draw(r ? 0 : now); aur.draw(now); if (animo === 'cumple' && !r) confeti?.step(dt, now); }
     if (!r) raf = requestAnimationFrame(frame);
   }
   const run = () => { if (!raf && active && !pausado && !document.hidden) raf = requestAnimationFrame(frame); };
@@ -239,7 +254,7 @@ export function mountL01({ stage, motion }) {
   stage.addEventListener('pointerdown', (e) => {
     if (!active || e.target.closest('button, a, dialog')) return;
     const r = root.querySelector('.l01-caja').getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-    if (animo === 'normal' && fx > .4 && fx < .64 && fy > .1 && fy < .22) { blinkNext = performance.now(); run(); }
+    if ((animo === 'normal' || animo === 'cumple') && fx > .4 && fx < .64 && fy > .1 && fy < .22) { blinkNext = performance.now(); run(); }
     else { const E = animo === 'normal' ? ESC.estrella : ESC.animos[animo]?.estrella; if (E && Math.hypot(fx - E.at[0], (fy - E.at[1]) * 1.78) < .06) star?.shine(); }
   });
 

@@ -119,8 +119,8 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
   const saludo = $('l01-saludo-texto');
   const paintSaludo = () => {
     let n = ''; try { n = (localStorage.getItem('kura.nombre') || '').trim(); } catch {}
-    // el saludo cambia con el ánimo de Alaira (js/animo.js): normal, enojada o furiosa
-    const a = document.documentElement.dataset.alairaAnimo, k = a === 'enojada' ? 'l01HolaEnojada' : a === 'furiosa' ? 'l01HolaFuriosa' : 'l01Hola';
+    // el saludo cambia con el ánimo de Alaira (js/animo.js): normal, enojada, furiosa o cumpleaños
+    const a = document.documentElement.dataset.alairaAnimo, k = a === 'enojada' ? 'l01HolaEnojada' : a === 'furiosa' ? 'l01HolaFuriosa' : a === 'cumple' ? 'l01HolaCumple' : 'l01Hola';
     saludo.textContent = n ? t(k).replace('{n}', n) : t(k === 'l01Hola' ? 'l01HolaSolo' : k + 'Solo');
     fitSaludo();
   };
