@@ -2593,13 +2593,9 @@ body.en-l02 .toast { z-index: 22; }
 .l02-mio-in { fill: none; stroke: #ffe6c8; stroke-width: 1.2; stroke-opacity: .75; filter: drop-shadow(0 0 2px #ffbe8a); }
 .l02-mio-l { fill: none; stroke: #f6d6bb; stroke-width: .8; stroke-opacity: .55; }
 .l02-g.mio:not(.on) .l02-gi { stroke: #fff0dc; }
-/* L02: Por área / Compatibilidad sin parpadeo: el desenfoque de fondo y el filo con máscara se redibujaban
-   en cada cuadro del paralaje (parpadeaban en el teléfono). Mismo look con un filo pintado con background-clip,
-   sin backdrop-filter ni máscara. */
-.l02-acc button { -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid transparent;
-  background: linear-gradient(180deg, #4a3866d9, #3a2b58d9) padding-box,
-              linear-gradient(120deg, #ffe7c8a6, #e9b48e4d 35%, #c9a3bd33 55%, #e9b48e4d 80%, #ffe7c899) border-box; }
-.l02-acc button::before { content: none; }
+/* L02: Por área / Compatibilidad / Guardados: mismo look; cada botón va en su propia capa para que el cristal
+   y el filo no se redibujen (ni parpadeen) con el paralaje */
+.l02-acc button { transform: translateZ(0); backface-visibility: hidden; isolation: isolate; }
 /* Mi día: tarjeta más larga (llega cerca del borde de abajo; se desplaza) */
 .l021-scroll { max-height: calc(100cqh - 26.6cqh - 2.6cqh - var(--safe-bottom, 0px)); padding-bottom: 2.8cqh; }
 /* Mi día: flechita dorada abajo que indica que hay más por leer */
