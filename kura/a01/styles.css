@@ -2586,7 +2586,10 @@ body.en-l02 .toast { z-index: 22; }
 .l023-aviso[data-modo="reto"]::before, .l023-aviso[data-modo="reto"]::after { background: #e2ccff; box-shadow: 0 0 1.6cqw #b78cff; }
 .l023-par { transition: opacity .35s ease; }
 .l02.l023-avisando .l023-par { opacity: .25; }
-/* L02: tu signo cuando no está enfrente: resplandor difuminado detrás del glifo y glifo más cálido */
-.l02-tuyo { fill: #ffbf86; opacity: 0; filter: blur(6px); transition: opacity .3s ease; }
-.l02-g.mio:not(.on) .l02-tuyo { opacity: .5; }
-.l02-g.mio:not(.on) .l02-gi { stroke: #ffe2bf; filter: drop-shadow(0 0 1.8px #ffb877); }
+/* L02: tu signo cuando no está enfrente: su casilla se marca como la elegida, más tenue */
+.l02-mio { opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.l02-mio.ver { opacity: 1; }
+.l02-mio-f { fill: #c98f73; fill-opacity: .16; }
+.l02-mio-in { fill: none; stroke: #ffe6c8; stroke-width: 1.2; stroke-opacity: .75; filter: drop-shadow(0 0 2px #ffbe8a); }
+.l02-mio-l { fill: none; stroke: #f6d6bb; stroke-width: .8; stroke-opacity: .55; }
+.l02-g.mio:not(.on) .l02-gi { stroke: #fff0dc; }

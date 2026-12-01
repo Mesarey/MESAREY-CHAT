@@ -43,7 +43,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   }).join('');
 
   // glifos de la rueda (uno por signo; su posición se recalcula al girar)
-  signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><circle class="l02-tuyo" r="19"/><g class="l02-gi">${GLIFOS[id]}</g></g>`).join('');
+  signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><g class="l02-gi">${GLIFOS[id]}</g></g>`).join('');
   // tu signo (el de tu perfil)
   const miSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : -1; };
   let mio = miSigno();
@@ -52,6 +52,19 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   // 13 divisores creados una sola vez; en cada cuadro solo cambian sus coordenadas (antes se reconstruían con innerHTML)
   const NS = 'http://www.w3.org/2000/svg';
   const lineas = Array.from({ length: 13 }, () => divs.appendChild(document.createElementNS(NS, 'line')));
+  // tu signo, cuando no está enfrente: su casilla se marca como la elegida pero más tenue (relleno, borde interior y lados)
+  const mioG = divs.parentNode.insertBefore(document.createElementNS(NS, 'g'), divs);
+  mioG.setAttribute('class', 'l02-mio');
+  mioG.innerHTML = '<path class="l02-mio-f"/><path class="l02-mio-in"/><path class="l02-mio-l"/>';
+  const [mioF, mioIn, mioL] = mioG.children;
+  const pt = (ang, r) => { const t = (ang - 90) * Math.PI / 180; return `${(CX + Math.cos(t) * r).toFixed(1)} ${(CY + Math.sin(t) * r).toFixed(1)}`; };
+  const pintaMio = (a, ver) => {
+    mioG.classList.toggle('ver', ver); if (!ver) return;
+    const a0 = a - PASO / 2, a1 = a + PASO / 2;
+    mioF.setAttribute('d', `M${pt(a0, R_OUT)} A${R_OUT} ${R_OUT} 0 0 1 ${pt(a1, R_OUT)} L${pt(a1, R_IN)} A${R_IN} ${R_IN} 0 0 0 ${pt(a0, R_IN)}Z`);
+    mioIn.setAttribute('d', `M${pt(a0, R_IN)} A${R_IN} ${R_IN} 0 0 1 ${pt(a1, R_IN)}`);
+    mioL.setAttribute('d', `M${pt(a0, R_OUT)} L${pt(a0, R_IN)} M${pt(a1, R_OUT)} L${pt(a1, R_IN)}`);
+  };
   const pintaRueda = () => {
     // divisores entre signos: giran con la rueda y se desvanecen hacia el horizonte
     const fr = off - Math.round(off);
@@ -65,6 +78,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     });
     // en el eje: estrella que gira si el signo de enfrente es el tuyo; si no, la bolita de siempre
     root.classList.toggle('es-mio', ((Math.round(off) % 12) + 12) % 12 === mio);
+    if (mio < 0) mioG.classList.remove('ver');
     glifos.forEach((g, i) => {
       let d = ((i - off) % 12 + 18) % 12 - 6;             // distancia en signos, de -6 a 6
       const a = d * PASO, vis = Math.abs(a) <= VISIBLE;
@@ -72,8 +86,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
       g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
       g.style.opacity = vis ? Math.max(0, 1 - Math.max(0, Math.abs(a) - 70) / 12) : 0;
       g.classList.toggle('on', ((Math.round(off) % 12) + 12) % 12 === i);
-      // tu signo, cuando no está enfrente: un resplandor difuminado detrás del glifo para reconocerlo
       g.classList.toggle('mio', i === mio);
+      if (i === mio) pintaMio(a, vis && !g.classList.contains('on'));
     });
   };
 
