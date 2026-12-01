@@ -10,7 +10,7 @@ Revisa, para los 12 signos y las 78 parejas:
 Sale con código 1 si encuentra repeticiones."""
 import argparse
 from datetime import date, timedelta
-import json, re
+import json, re, collections
 from pathlib import Path
 from generar import reading, pair, ORDER
 
@@ -42,6 +42,31 @@ for k, rows in C['parElementos'].items():
 resumenes = [t['es']['r'] for s in C['signos'] for t in s['temas']] + [t['es']['r'] for b in ('semana', 'mes') for v in C[b].values() for t in v] + [r['es'][0] for v in C['areas'].values() for r in v]
 dup = {x for x in resumenes if resumenes.count(x) > 1}
 if dup: errores.append(f'resúmenes repetidos: {sorted(dup)[:5]}')
+# ---------- 1b. contenido escrito con plantilla (relleno que se nota) ----------
+def frases(x): return [f.strip() for f in re.split(r'(?<=[.!?])\s+', x) if len(f.split()) >= 4]
+def ngramas(x, n=5):
+    w = re.findall(r'\w+', x.lower()); return {' '.join(w[i:i + n]) for i in range(len(w) - n + 1)}
+bloques = {}
+for s in C['signos']: bloques[f"temas.{s['id']}"] = [' '.join(t['es'][c] for c in 'rca') for t in s['temas']]
+bloques['temas.todos'] = [' '.join(t['es'][c] for c in 'rca') for s in C['signos'] for t in s['temas']]
+for b in ('semana', 'mes'):
+    bloques[b] = [' '.join(t['es'][c] for c in 'rca') for v in C[b].values() for t in v]
+for a, rows in C['areas'].items(): bloques[f'areas.{a}'] = [' '.join(r['es']) for r in rows]
+bloques['parElementos'] = [' '.join(r['es']) for v in C['parElementos'].values() for r in v]
+for nombre, textos in bloques.items():
+    cuenta = collections.Counter(f for x in textos for f in set(frases(x)))
+    rep = [f for f, k in cuenta.items() if k > 2]
+    if rep: errores.append(f'{nombre}: frase repetida en {cuenta[rep[0]]} textos (plantilla) «{rep[0]}»')
+    ng = collections.Counter(g for x in textos for g in ngramas(x))
+    lim = max(3, len(textos) // 8)
+    plant = [g for g, k in ng.items() if k > lim]
+    if plant: errores.append(f'{nombre}: «{plant[0]}…» aparece en {ng[plant[0]]} de {len(textos)} textos (plantilla)')
+titulos = collections.Counter(t['es']['t'] for s in C['signos'] for t in s['temas'])
+dup_t = [x for x, k in titulos.items() if k > 2]
+if dup_t: errores.append(f'títulos de tema repetidos en varios signos: {dup_t[:4]}')
+for a, rows in C['areas'].items():
+    cons = collections.Counter(r['es'][2] for r in rows)
+    if cons.most_common(1)[0][1] > 1: errores.append(f'areas.{a}: consejo repetido «{cons.most_common(1)[0][0]}»')
 minimos = {'temas por signo': min(len(s['temas']) for s in C['signos']), 'semana por elemento': min(len(v) for v in C['semana'].values()), 'mes por elemento': min(len(v) for v in C['mes'].values()), 'lecturas por área': min(len(v) for v in C['areas'].values())}
 for k, v, m in [('temas por signo', minimos['temas por signo'], 8), ('semana por elemento', minimos['semana por elemento'], 4), ('mes por elemento', minimos['mes por elemento'], 3), ('lecturas por área', minimos['lecturas por área'], 8)]:
     if v < m: errores.append(f'{k}: {v} (mínimo {m})')

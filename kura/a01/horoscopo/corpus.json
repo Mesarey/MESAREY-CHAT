@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "nota": {
     "es": "Resultado calculado con el modelo astrológico de KURA, basado en la astrología tradicional: el elemento, la modalidad y la distancia entre los signos. Úsalo como una guía para conocerse mejor.",
     "en": "Result calculated with KURA's astrological model, based on traditional astrology: each sign's element, modality and the distance between signs. Use it as a guide to get to know each other better."
@@ -5039,6 +5039,46 @@
             "New moon",
             "A new cycle: choose what you want to plant in the coming weeks."
           ]
+        },
+        {
+          "es": [
+            "Luna nueva",
+            "Pon por escrito una intención sencilla."
+          ],
+          "en": [
+            "New moon",
+            "Write down one simple intention."
+          ]
+        },
+        {
+          "es": [
+            "Luna nueva",
+            "Prueba algo en pequeño antes de comprometerte."
+          ],
+          "en": [
+            "New moon",
+            "Try something on a small scale before committing."
+          ]
+        },
+        {
+          "es": [
+            "Luna nueva",
+            "Haz espacio para un hábito que te interesa."
+          ],
+          "en": [
+            "New moon",
+            "Make room for one habit you are curious about."
+          ]
+        },
+        {
+          "es": [
+            "Luna nueva",
+            "Elige una pregunta que quieras explorar."
+          ],
+          "en": [
+            "New moon",
+            "Choose a question you want to explore."
+          ]
         }
       ],
       "creciente": [
@@ -5060,6 +5100,46 @@
           "en": [
             "First quarter moon",
             "If something gets stuck, adjust the plan and keep going."
+          ]
+        },
+        {
+          "es": [
+            "Luna creciente",
+            "Revisa qué ajuste facilita el siguiente paso."
+          ],
+          "en": [
+            "First quarter moon",
+            "Notice which adjustment would make the next step easier."
+          ]
+        },
+        {
+          "es": [
+            "Luna creciente",
+            "Pide una opinión sobre un avance concreto."
+          ],
+          "en": [
+            "First quarter moon",
+            "Ask for feedback on one piece of progress."
+          ]
+        },
+        {
+          "es": [
+            "Luna creciente",
+            "Reúne lo que necesitas antes de continuar."
+          ],
+          "en": [
+            "First quarter moon",
+            "Gather what you need before you continue."
+          ]
+        },
+        {
+          "es": [
+            "Luna creciente",
+            "Prueba el paso que puedes repetir con calma."
+          ],
+          "en": [
+            "First quarter moon",
+            "Try the step you could repeat at an easy pace."
           ]
         }
       ],
@@ -5083,6 +5163,46 @@
             "Full moon",
             "Everything looks clearer: notice what you no longer want to carry."
           ]
+        },
+        {
+          "es": [
+            "Luna llena",
+            "Agradece un apoyo que no quieres pasar por alto."
+          ],
+          "en": [
+            "Full moon",
+            "Thank someone for support you do not want to overlook."
+          ]
+        },
+        {
+          "es": [
+            "Luna llena",
+            "Mira qué avance puedes reconocer con hechos."
+          ],
+          "en": [
+            "Full moon",
+            "Notice one piece of progress you can point to."
+          ]
+        },
+        {
+          "es": [
+            "Luna llena",
+            "Escribe una frase sobre lo que aprendiste."
+          ],
+          "en": [
+            "Full moon",
+            "Write one line about what you learned."
+          ]
+        },
+        {
+          "es": [
+            "Luna llena",
+            "Comparte algo que te dio gusto completar."
+          ],
+          "en": [
+            "Full moon",
+            "Share something you enjoyed finishing."
+          ]
         }
       ],
       "menguante": [
@@ -5104,6 +5224,46 @@
           "en": [
             "Last quarter moon",
             "A good moment to finish tasks and clear spaces."
+          ]
+        },
+        {
+          "es": [
+            "Luna menguante",
+            "Retira una tarea que ya no hace falta."
+          ],
+          "en": [
+            "Last quarter moon",
+            "Remove one task that is no longer needed."
+          ]
+        },
+        {
+          "es": [
+            "Luna menguante",
+            "Deja un espacio libre antes del siguiente compromiso."
+          ],
+          "en": [
+            "Last quarter moon",
+            "Leave some space before your next commitment."
+          ]
+        },
+        {
+          "es": [
+            "Luna menguante",
+            "Toma nota de qué te gustaría hacer con menos prisa."
+          ],
+          "en": [
+            "Last quarter moon",
+            "Note what you would like to do with less haste."
+          ]
+        },
+        {
+          "es": [
+            "Luna menguante",
+            "Guarda lo útil y cierra lo que ya cumplió su propósito."
+          ],
+          "en": [
+            "Last quarter moon",
+            "Keep what is useful and close what has served its purpose."
           ]
         }
       ]
@@ -5250,6 +5410,46 @@
           "Mercury retrograde",
           "A good time to revisit pending things, not to sign in a hurry."
         ]
+      },
+      {
+        "es": [
+          "Mercurio retrógrado",
+          "Relee el mensaje que contiene un acuerdo."
+        ],
+        "en": [
+          "Mercury retrograde",
+          "Reread the message that contains an agreement."
+        ]
+      },
+      {
+        "es": [
+          "Mercurio retrógrado",
+          "Anota qué detalle necesitas confirmar."
+        ],
+        "en": [
+          "Mercury retrograde",
+          "Write down what you still need to confirm."
+        ]
+      },
+      {
+        "es": [
+          "Mercurio retrógrado",
+          "Revisa un plan que cambió de manos."
+        ],
+        "en": [
+          "Mercury retrograde",
+          "Review a plan that has changed hands."
+        ]
+      },
+      {
+        "es": [
+          "Mercurio retrógrado",
+          "Retoma una pregunta que se quedó sin respuesta."
+        ],
+        "en": [
+          "Mercury retrograde",
+          "Return to a question that went unanswered."
+        ]
       }
     ]
   },
@@ -5332,6 +5532,76 @@
       "en": [
         "New Year's Eve",
         "Be grateful for what you lived and let go of what you don't want to take into the new year."
+      ]
+    },
+    "03-20": {
+      "es": [
+        "Inicio de la primavera",
+        "Abre la ventana un momento y nota qué cambia afuera."
+      ],
+      "en": [
+        "Start of spring",
+        "Open a window for a moment and notice what is changing outside."
+      ]
+    },
+    "04-22": {
+      "es": [
+        "Día de la Tierra",
+        "Cuida un espacio cercano con una acción que puedas repetir."
+      ],
+      "en": [
+        "Earth Day",
+        "Care for a place near you in one way you can repeat."
+      ]
+    },
+    "04-30": {
+      "es": [
+        "Día del Niño",
+        "Recupera un juego sencillo que te daba gusto."
+      ],
+      "en": [
+        "Children’s Day",
+        "Revisit a simple game you used to enjoy."
+      ]
+    },
+    "05-10": {
+      "es": [
+        "Día de las Madres",
+        "Si celebras, agradece un gesto concreto. Si extrañas a alguien, date espacio para recordarlo a tu manera."
+      ],
+      "en": [
+        "Mother’s Day in Mexico",
+        "If you celebrate, thank someone for a specific act of care. If you are missing someone, make room to remember them in your own way."
+      ]
+    },
+    "06-21": {
+      "es": [
+        "Inicio del verano",
+        "Busca un rato de sombra y regálate una pausa."
+      ],
+      "en": [
+        "Start of summer",
+        "Find a little shade and pause for a while."
+      ]
+    },
+    "09-22": {
+      "es": [
+        "Inicio del otoño",
+        "Observa qué cambia en tu entorno y elige algo que quieras conservar."
+      ],
+      "en": [
+        "Start of autumn",
+        "Notice what is changing around you and choose something you want to keep."
+      ]
+    },
+    "12-21": {
+      "es": [
+        "Inicio del invierno",
+        "Prepara un rincón cómodo para bajar el ritmo."
+      ],
+      "en": [
+        "Start of winter",
+        "Set up a comfortable spot to slow down."
       ]
     }
   },

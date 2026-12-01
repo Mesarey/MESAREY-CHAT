@@ -1,4 +1,32 @@
-# Tarea para Codex: ampliar el contenido del Horóscopo de Alaira (KURA)
+# Tarea para Codex: ampliar el contenido del Horóscopo de Alaira (KURA) · intento 2
+
+## ⚠️ Por qué se rechazó el primer intento
+El primer intento pasó las metas de cantidad, pero se escribió con plantillas. No se puede usar:
+- Los 144 temas nuevos tenían el MISMO resumen con una palabra cambiada: «Cuando aparezca ___, puedes ensayar una respuesta distinta sin complicarte».
+- Todos los cuerpos terminaban con la misma frase: «…sin esperar a que alguien más tome la iniciativa».
+- Solo había 12 títulos distintos, copiados en los 12 signos y en Semana y Mes, sin la personalidad de cada signo.
+- Las 48 lecturas de área tenían el mismo consejo: «Anota un ajuste concreto que puedas hacer».
+- Las reflexiones de compatibilidad repetían «Pueden mirar el ejercicio desde ___».
+
+Sí se aceptaron, y ya están en `corpus.json`: los textos de las fases de la Luna, los de Mercurio retrógrado y las 7 fechas especiales.
+
+**`auditar.py` ahora rechaza plantillas.** Marca error si pasa cualquiera de estas cosas:
+- Una misma frase aparece en más de 2 textos de un bloque.
+- Un grupo de 5 palabras se repite en muchos textos.
+- Un título de tema se repite en más de 2 signos.
+- Dos lecturas de un área tienen el mismo consejo.
+
+## Cómo escribir para que NO parezca plantilla
+- **Uno por uno:** escribe cada texto como si fuera el único. No uses moldes con huecos.
+- **Mismo signo:** ningún par de temas comparte estructura de frase, ni el inicio ni el final.
+- **Signos distintos, temas distintos:**
+  - Un tema de dinero de Aries (impulso: esperar antes de comprar) no se parece a uno de Virgo (orden: un presupuesto que funcione) ni a uno de Piscis (claridad: poner los números en papel).
+  - Usa los rasgos de la sección 5 de INSTRUCCIONES_CONTENIDO.md.
+- **Consejos concretos y únicos:** cada uno dice exactamente qué hacer (por ejemplo, «Revisa una suscripción antes de que se renueve»), nunca una frase genérica.
+- **Semana y Mes:** escribe para el periodo («esta semana», «este mes»), no copies temas del día.
+- **Compatibilidad:** cada reflexión habla de ESE par de elementos con palabras propias.
+- **Por lotes:** trabaja un signo o un bloque a la vez, relee lo ya escrito para no repetirte y corre `auditar.py` al terminar cada lote.
+
 
 ## Contexto
 KURA es una app de bienestar con una guía llamada **Alaira**. Su Horóscopo calcula lecturas diarias, semanales y mensuales por signo, por área (Dinero, Amor, Proyectos, Personal) y de compatibilidad.
@@ -17,9 +45,7 @@ El mismo `corpus.json`, con filas NUEVAS agregadas al final de cada lista, hasta
 | `mes.{fuego,tierra,aire,agua}` | 3 | 12 | +9 por elemento (36) |
 | `areas.dinero` / `amor` / `proyectos` / `personal` | 12 / 13 / 11 / 12 | 24 c/u | +12 / +11 / +13 / +12 |
 | `parElementos.{10 pares}` | 2 | 6 | +4 por par (40) |
-| `cielo.luna.{nueva,creciente,llena,menguante}` | 2 | 6 | +4 por fase (16) |
-| `cielo.mercurio` | 2 | 6 | +4 |
-| `especiales` | 8 fechas | 15 fechas | +7: 03-20 inicio de la primavera, 04-22 Día de la Tierra, 04-30 Día del Niño, 05-10 Día de las Madres (tono incluyente: también para quien la extraña), 06-21 inicio del verano, 09-22 inicio del otoño, 12-21 inicio del invierno |
+| `cielo.luna`, `cielo.mercurio`, `especiales` | ya completos | — | nada (ya están aceptados) |
 
 En `especiales`, la clave es la fecha `MM-DD`.
 
