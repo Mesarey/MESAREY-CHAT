@@ -2586,11 +2586,7 @@ body.en-l02 .toast { z-index: 22; }
 .l023-aviso[data-modo="reto"]::before, .l023-aviso[data-modo="reto"]::after { background: #e2ccff; box-shadow: 0 0 1.6cqw #b78cff; }
 .l023-par { transition: opacity .35s ease; }
 .l02.l023-avisando .l023-par { opacity: .25; }
-/* L02: tu signo cuando no está enfrente: estrellita con halo y glifo un poco más cálido */
-.l02-tuyo { display: none; }
-.l02-g.mio:not(.on) .l02-tuyo { display: inline; }
-.l02-g.mio:not(.on) .l02-gi { stroke: #ffd7a8; filter: drop-shadow(0 0 1.8px #ffb877); }
-.l02-tuyo circle { fill: #ffc98f; opacity: .18; }
-.l02-tuyo path { fill: #ffe6c4; filter: drop-shadow(0 0 1.8px #ffbf80); transform-box: fill-box; transform-origin: center; animation: l02-tuyo 3.4s ease-in-out infinite; }
-@keyframes l02-tuyo { 50% { scale: .72; rotate: 45deg; opacity: .8; } }
-@media (prefers-reduced-motion: reduce) { .l02-tuyo path { animation: none; } }
+/* L02: tu signo cuando no está enfrente: resplandor difuminado detrás del glifo y glifo más cálido */
+.l02-tuyo { fill: #ffbf86; opacity: 0; filter: blur(6px); transition: opacity .3s ease; }
+.l02-g.mio:not(.on) .l02-tuyo { opacity: .5; }
+.l02-g.mio:not(.on) .l02-gi { stroke: #ffe2bf; filter: drop-shadow(0 0 1.8px #ffb877); }

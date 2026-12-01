@@ -43,7 +43,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   }).join('');
 
   // glifos de la rueda (uno por signo; su posición se recalcula al girar)
-  signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><g class="l02-gi">${GLIFOS[id]}</g><g class="l02-tuyo"><circle r="7.5"/><path d="M0 -5.4 Q.8 -.8 5.4 0 Q.8 .8 0 5.4 Q-.8 .8 -5.4 0 Q-.8 -.8 0 -5.4Z"/></g></g>`).join('');
+  signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><circle class="l02-tuyo" r="19"/><g class="l02-gi">${GLIFOS[id]}</g></g>`).join('');
   // tu signo (el de tu perfil)
   const miSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : -1; };
   let mio = miSigno();
@@ -72,8 +72,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
       g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
       g.style.opacity = vis ? Math.max(0, 1 - Math.max(0, Math.abs(a) - 70) / 12) : 0;
       g.classList.toggle('on', ((Math.round(off) % 12) + 12) % 12 === i);
-      // tu signo, cuando no está enfrente: estrellita del lado de adentro de la rueda para reconocerlo
-      if (i === mio) { g.classList.add('mio'); g.lastChild.setAttribute('transform', `translate(${(-Math.cos(rad) * 24).toFixed(2)} ${(-Math.sin(rad) * 24).toFixed(2)})`); } else g.classList.remove('mio');
+      // tu signo, cuando no está enfrente: un resplandor difuminado detrás del glifo para reconocerlo
+      g.classList.toggle('mio', i === mio);
     });
   };
 
