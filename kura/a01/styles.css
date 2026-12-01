@@ -2601,15 +2601,15 @@ body.en-l02 .toast { z-index: 22; }
               linear-gradient(120deg, #ffe7c8a6, #e9b48e4d 35%, #c9a3bd33 55%, #e9b48e4d 80%, #ffe7c899) border-box; }
 .l02-acc button::before { content: none; }
 /* Mi día: tarjeta más larga (llega cerca del borde de abajo; se desplaza) */
-.l021-scroll { max-height: calc(100cqh - 26.6cqh - 2.6cqh - var(--safe-bottom, 0px)); padding-bottom: 7cqh; }
-/* barra «Desliza para seguir leyendo»: cristal con filo dorado, como el HUD; se va al llegar al final */
-.l021-desliza { position: absolute; left: 50%; bottom: 1.6cqh; z-index: 2; translate: -50% 6px; display: inline-flex; align-items: center; gap: 2cqw; padding: .8cqh 4.6cqw; border-radius: 99px; border: 1px solid transparent; white-space: nowrap; pointer-events: none;
-  background: linear-gradient(180deg, #4a3866e6, #33264ee6) padding-box, linear-gradient(120deg, #ffe7c8a6, #e9b48e4d 35%, #c9a3bd33 55%, #e9b48e4d 80%, #ffe7c899) border-box;
-  box-shadow: 0 .4cqh 2.4cqw #120a2480, 0 0 2.4cqw #e0a47f2a; opacity: 0; transition: opacity .35s ease, translate .35s ease; }
-.l021-desliza.ver { opacity: 1; translate: -50% 0; }
-.l021-desliza span { font: 400 max(10px, 2.7cqw) var(--l02-sans); letter-spacing: .05em; color: #eedccd; }
-.l021-desliza svg { width: 2.8cqw; height: 1.9cqw; fill: none; stroke: #ffe2c2; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; animation: l021-baja 1.6s ease-in-out infinite; }
-@keyframes l021-baja { 50% { translate: 0 2px; opacity: .6; } }
-@media (prefers-reduced-motion: reduce) { .l021-desliza svg { animation: none; } }
+.l021-scroll { max-height: calc(100cqh - 26.6cqh - 2.6cqh - var(--safe-bottom, 0px)); padding-bottom: 2.8cqh; }
+/* barra de desplazamiento al lado de la tarjeta de Mi día: riel fino y guía dorada que brilla */
+.l021-barra { position: absolute; right: 1.9cqw; top: 3.4cqh; bottom: 3.4cqh; width: 2px; z-index: 2; border-radius: 2px; pointer-events: none;
+  background: linear-gradient(180deg, transparent, #eab99838 12%, #eab99838 88%, transparent); opacity: 0; transition: opacity .35s ease; }
+.l021-barra.ver { opacity: 1; }
+.l021-barra i { position: absolute; left: -1px; width: 4px; top: calc(var(--pos, 0) * 100%); height: calc(var(--alto, .3) * 100%); border-radius: 4px;
+  background: linear-gradient(180deg, #fff0dc, #f0c49a 55%, #d99e78); box-shadow: 0 0 6px #ffc48acc, 0 0 2px #fff0dc; }
+.l021-barra i::before, .l021-barra i::after { content: ''; position: absolute; left: 50%; width: 5px; height: 5px; translate: -50% 0; rotate: 45deg; background: #ffe6c6; box-shadow: 0 0 5px #ffbf80; }
+.l021-barra i::before { top: -3px; } .l021-barra i::after { bottom: -3px; }
+
 /* L02.02: más aire entre la fecha y las categorías (aprovecha el espacio de abajo) */
 .l022-lista { top: max(44.2cqh, calc(35.4cqh + 19cqw)); bottom: calc(4.4cqh + var(--safe-bottom, 0px)); }
