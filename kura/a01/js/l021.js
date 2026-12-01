@@ -55,7 +55,7 @@ export function setupL021({ $, t, sfx, toast }) {
     let l = resonos(); const on = l.includes(resonoId);
     l = on ? l.filter((x) => x !== resonoId) : [resonoId, ...l].slice(0, 500);
     try { localStorage.setItem(RES, JSON.stringify(l)); } catch {}
-    sfx?.(on ? 'tap' : 'guardar'); if (!on) toast?.(t('l02ResonoGracias')); pintaResono();
+    sfx?.(on ? 'desguardar' : 'guardar'); if (!on) toast?.(t('l02ResonoGracias')); pintaResono();
   });
   $('l021-guardar').addEventListener('click', () => guardaLectura($('l021-guardar'), actual, { t, sfx, toast }));
   document.addEventListener('kura:guardados', () => { if (actual) estadoGuardar($('l021-guardar'), guardados.existe(actual.clave), t); });

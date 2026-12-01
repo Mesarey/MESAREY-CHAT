@@ -33,7 +33,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   const pop = setupPop({ $, sfx });
   const perTxt = () => t(per === 'hoy' ? 'l02Hoy' : per === 'semana' ? 'l02Semana' : 'l02Mes');
   // L02.02: al tocar un área se abre su lectura completa en la hoja emergente
-  const pintaArea = montaAreas($('l022-lista'), (d) => { if (!d) return; sfx?.('tap'); pop.abre(detalleArea(d, { t, sub: `${NOMBRE[L()][sel]} · ${etiquetaPeriodo(per, L())}`, sfx, toast, nombre: NOMBRE[L()][sel] })); });
+  const pintaArea = montaAreas($('l022-lista'), (d) => { if (!d) return; sfx?.('l02Categoria'); pop.abre(detalleArea(d, { t, sub: `${NOMBRE[L()][sel]} · ${etiquetaPeriodo(per, L())}`, sfx, toast, nombre: NOMBRE[L()][sel] })); });
   let entradaH = null;
 
   // destellos: cada estrella brillante del cielo late a su ritmo; las más fuertes con cruz de luz
@@ -218,7 +218,7 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (location.hash !== '#l02') history.replaceState(null, '', '#l02');
   };
   const cerrar = () => {
-    if (!abierta) return; clearTimeout(tapaT); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false })); pop.cierra(); compat.cerrar(); cerrarArea(); dia.cerrar(); g24.cerrar(); abierta = false; sfx?.('closeLegal'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
+    if (!abierta) return; clearTimeout(tapaT); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false })); pop.cierra(); compat.cerrar(); cerrarArea(); dia.cerrar(); g24.cerrar(); abierta = false; sfx?.('entrarMundo'); root.classList.remove('abierta'); document.body.classList.remove('en-l02'); if (location.hash === '#l02') history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) root.hidden = true; }, motion?.reduced ? 0 : 420);
   };
   // «Atrás» y Escape: primero cierran el selector de signo, luego Compatibilidad y al final el Horóscopo
