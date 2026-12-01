@@ -20,9 +20,18 @@ let started = false;        // ya hubo un gesto que permitió iniciar el audio
 const samples = {};
 const listeners = new Set();
 
-function makeReverb(seconds = 2.8, decay = 3) {
+// Reverberación suave: el ruido del eco se filtra (cada vez más oscuro hacia el final) para que la cola sea un aire
+// cálido y no un siseo; antes era ruido blanco puro y en los efectos sintetizados se oía como estática.
+function makeReverb(seconds = 2.2, decay = 3.2) {
   const len = Math.floor(ctx.sampleRate * seconds), buf = ctx.createBuffer(2, len, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c); let lp = 0;
+    for (let i = 0; i < len; i++) {
+      const k = i / len, a = .18 - .14 * k;                 // filtro paso bajo de un polo que se cierra con el tiempo
+      lp += a * ((Math.random() * 2 - 1) - lp);
+      d[i] = lp * 2.4 * Math.pow(1 - k, decay) * Math.min(1, i / (ctx.sampleRate * .004)); // entrada suave, sin clic
+    }
+  }
   const conv = ctx.createConvolver(); conv.buffer = buf; return conv;
 }
 
@@ -34,7 +43,10 @@ function ensureContext() {
   master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
   musicGain = ctx.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
   sfxGain = ctx.createGain(); sfxGain.gain.value = config.audio.sfxVolume; sfxGain.connect(master);
-  reverb = makeReverb(); const wet = ctx.createGain(); wet.gain.value = .35; reverb.connect(wet); wet.connect(sfxGain);
+  // la cola del eco pasa además por un filtro de 4.5 kHz: nada de agudos ásperos
+  reverb = makeReverb(); const wet = ctx.createGain(); wet.gain.value = .35;
+  const suave = ctx.createBiquadFilter(); suave.type = 'lowpass'; suave.frequency.value = 4500; suave.Q.value = .5;
+  reverb.connect(suave); suave.connect(wet); wet.connect(sfxGain);
   // Música
   el = new Audio();
   el.preload = 'auto'; el.crossOrigin = 'anonymous';
