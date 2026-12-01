@@ -43,8 +43,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
   }).join('');
 
   // glifos de la rueda (uno por signo; su posición se recalcula al girar)
-  signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><g class="l02-gi">${GLIFOS[id]}</g><g class="l02-tuyo"><path d="M0 -5.4 Q.8 -.8 5.4 0 Q.8 .8 0 5.4 Q-.8 .8 -5.4 0 Q-.8 -.8 0 -5.4Z"/></g></g>`).join('');
-  // tu signo (el de tu perfil): lleva una estrellita debajo, del lado de adentro de la rueda
+  signosG.innerHTML = ORDEN.map((id, i) => `<g class="l02-g" data-i="${i}"><g class="l02-gi">${GLIFOS[id]}</g></g>`).join('');
+  // tu signo (el de tu perfil)
   const miSigno = () => { let iso = ''; try { iso = localStorage.getItem('kura.nacimiento') || ''; } catch {} const s = signoDe(iso); return s ? ORDEN.indexOf(s.id) : -1; };
   let mio = miSigno();
   const glifos = [...signosG.children];
@@ -63,6 +63,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
       ln.setAttribute('x1', (CX + c * R_IN).toFixed(1)); ln.setAttribute('y1', (CY + sn * R_IN).toFixed(1));
       ln.setAttribute('x2', (CX + c * R_OUT).toFixed(1)); ln.setAttribute('y2', (CY + sn * R_OUT).toFixed(1));
     });
+    // en el eje: estrella que gira si el signo de enfrente es el tuyo; si no, la bolita de siempre
+    root.classList.toggle('es-mio', ((Math.round(off) % 12) + 12) % 12 === mio);
     glifos.forEach((g, i) => {
       let d = ((i - off) % 12 + 18) % 12 - 6;             // distancia en signos, de -6 a 6
       const a = d * PASO, vis = Math.abs(a) <= VISIBLE;
@@ -70,7 +72,6 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
       g.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
       g.style.opacity = vis ? Math.max(0, 1 - Math.max(0, Math.abs(a) - 70) / 12) : 0;
       g.classList.toggle('on', ((Math.round(off) % 12) + 12) % 12 === i);
-      if (i === mio) { g.classList.add('mio'); g.lastChild.setAttribute('transform', `translate(${(-Math.cos(rad) * 24).toFixed(2)} ${(-Math.sin(rad) * 24).toFixed(2)})`); } else g.classList.remove('mio');
     });
   };
 

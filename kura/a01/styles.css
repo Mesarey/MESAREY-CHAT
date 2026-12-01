@@ -2568,9 +2568,8 @@ body.en-l02 .toast { z-index: 22; }
 .l02-punto-rayo { fill: #ffd9ae; opacity: .75; }
 .l02-punto-nucleo { fill: #fff; }
 @keyframes l02-punto-late { 50% { scale: .82; } }
-/* L02: estrellita bajo tu signo (el de tu perfil) */
-.l02-tuyo { display: none; }
-.l02-g.mio .l02-tuyo { display: inline; }
-.l02-tuyo path { fill: #ffe6c4; filter: drop-shadow(0 0 1.8px #ffbf80); transform-box: fill-box; transform-origin: center; animation: l02-tuyo 2.8s ease-in-out infinite; }
-@keyframes l02-tuyo { 50% { scale: .7; opacity: .7; rotate: 45deg; } }
-@media (prefers-reduced-motion: reduce) { .l02-punto-giro, .l02-punto, .l02-tuyo path { animation: none; } }
+.l02-punto-bola { fill: #fff1df; }
+.l02-punto-giro, .l02-punto-bola { transition: opacity .3s ease; }
+.l02:not(.es-mio) .l02-punto-giro { opacity: 0; }
+.l02.es-mio .l02-punto-bola { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .l02-punto-giro, .l02-punto { animation: none; } }
