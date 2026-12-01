@@ -2526,3 +2526,26 @@ body.en-l02 .toast { z-index: 22; }
 /* mejor afinidad: el dorado se enciende un poco más */
 .l023-medallas[data-modo="mejor"] { --l023-linea: #ffd9ad; --l023-halo: #f0a670; }
 .l023-medallas[data-modo="reto"] .l023-estrella > img { filter: hue-rotate(238deg) saturate(1.35) brightness(1.04); }
+
+/* ---------- L02 · el cielo real, fechas especiales, afirmación y «Me resonó» ---------- */
+.l02-cielo { margin: .3cqh 0 -.4cqh; font: italic 400 max(10.5px, 3cqw)/1.3 var(--serif); color: #f3d6bd; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 0 1.2cqw #f0a67055; }
+.l021-especial { margin: 0 0 min(2cqw, 1cqh); padding: .6cqh 3cqw; align-self: center; border-radius: 99px; background: #f0b88a26; box-shadow: inset 0 0 0 1px #f6cfa680; font: italic 400 min(3.8cqw, 1.8cqh) var(--serif); color: #ffe7cf; text-align: center; }
+.l021-especial[hidden] { display: none; }
+.l021-cielo { margin: 0 0 min(3cqw, 1.5cqh); }
+.l021-cielo h4 { display: flex; align-items: center; justify-content: center; gap: 2.4cqw; margin: 0 0 min(1.4cqw, .7cqh); font: italic 400 min(4.6cqw, 2.25cqh) var(--serif); color: #f4e5d9; }
+.l021-cielo h4::before, .l021-cielo h4::after { content: ''; width: 10cqw; height: 1px; background: linear-gradient(90deg, transparent, #eab998b3); }
+.l021-cielo h4::after { background: linear-gradient(90deg, #eab998b3, transparent); }
+.l021-cielo p { margin: 0 0 min(1.4cqw, .7cqh); font: 300 max(11px, min(3.2cqw, 1.5cqh))/1.4 var(--l02-sans); color: #e6d8cf; }
+.l021-cielo p b { font: italic 500 1.08em var(--serif); color: #f8dcc0; }
+.l021-afirmacion { margin: min(1.6cqw, .8cqh) 0 0 !important; font: italic 400 min(3.6cqw, 1.7cqh)/1.35 var(--serif) !important; color: #f6dcc4 !important; }
+.l021-acciones { display: flex; align-items: center; justify-content: center; gap: 3cqw; margin-top: min(3.6cqw, 1.8cqh); }
+.l021-acciones .l02-ver.l021-guardar { margin-top: 0; }
+.l021-resono { display: inline-flex; align-items: center; gap: 1.4cqw; padding: min(2cqw, 1cqh) 3.6cqw; border: 0; border-radius: 99px; background: none; color: #f3d9c4; font: italic 400 min(4cqw, 1.9cqh) var(--serif); cursor: pointer; box-shadow: inset 0 0 0 1px #f6cfa666; }
+.l021-resono svg { width: 4.6cqw; height: 4.6cqw; fill: none; stroke: currentColor; stroke-width: 1.4; transition: fill .25s, scale .25s; }
+.l021-resono.on { color: #ffe7cf; box-shadow: inset 0 0 0 1px #ffe7cf, 0 0 2cqw #f0b88a88; }
+.l021-resono.on svg { fill: #f6cfa6; scale: 1.1; }
+.l021-resono:active { scale: .95; }
+.l021-acciones .l02-ver.l021-guardar { width: auto; min-width: 0; padding-inline: 5cqw; }
+/* Mi día: Guardar y «Me resonó» caben en una fila */
+.l021-acciones .l02-ver.l021-guardar { font-size: min(4.6cqw, 2.25cqh); padding-inline: 4.4cqw; white-space: nowrap; }
+.l021-resono { font-size: min(3.7cqw, 1.8cqh); padding-inline: 3cqw; white-space: nowrap; }

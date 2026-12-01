@@ -93,6 +93,11 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     $('l02-texto').textContent = r.resumen;
     // la fecha del periodo, para no perder la noción del tiempo
     const cuando = etiquetaPeriodo(per, l); $('l02-fecha').textContent = cuando; $('l022-fecha').textContent = cuando;
+    // el cielo en una línea: fecha especial, Luna y temporada (Hoy) o lunas del periodo; el detalle está en Mi día
+    const fc = (x) => new Date(x + 'T12:00:00').toLocaleDateString(l === 'en' ? 'en-US' : 'es-MX', { day: 'numeric', month: 'short' }).replace('.', '');
+    const cielo = r.cielo.filter((c) => per === 'hoy' || c.tipo !== 'temporada').map((c) => c.titulo + (c.tipo === 'luna' && per !== 'hoy' ? ` ${fc(c.fecha)}` : ''));
+    if (r.especial) cielo.unshift(r.especial.titulo);
+    $('l02-cielo').textContent = cielo.join(' · ');
     $('l02-ver').textContent = t(per === 'hoy' ? 'l02VerDia' : per === 'semana' ? 'l02VerSemana' : 'l02VerMes');
     // guardar por id estable, con copia del texto y su revisión
     entradaH = { clave: r.id, tipo: 'horoscopo', titulo: `${NOMBRE[l][i]} · ${perTxt()}`, sub: `${r.titulo} · ${cuando}`, revision: r.revision, bloques: [{ p: r.resumen }] };
@@ -100,6 +105,14 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     pintaArea(areasDeLectura(r, l, t), t);
   };
   const pintaTexto = () => { pintaNombre(); pintaLectura(); };
+  // los accesos (Por área, Compatibilidad, Guardados) van siempre debajo de la tarjeta, mida lo que mida su texto
+  const acc = root.querySelector('.l02-acc'), card = $('l02-card');
+  const acomodaAcc = () => {
+    const hud = root.querySelector('.l02-hud'), h = hud.clientHeight; if (!h) return;
+    const fin = card.offsetTop + card.offsetHeight, gap = Math.max(8, h * .012);
+    acc.style.top = `${Math.max(h * .826, fin + gap)}px`;
+  };
+  new ResizeObserver(acomodaAcc).observe(card);
   // mientras se arrastra, la lectura se actualiza en el siguiente respiro (no en cada signo que pasa)
   let lecturaT = 0;
   const lecturaLuego = () => { clearTimeout(lecturaT); lecturaT = setTimeout(pintaLectura, 140); };

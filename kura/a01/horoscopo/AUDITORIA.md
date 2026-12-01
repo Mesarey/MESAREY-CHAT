@@ -1,5 +1,18 @@
 # Auditoría del Horóscopo de Alaira (30 nov 2026)
 
+> **Actualización del 1 de diciembre de 2026: las recomendaciones de la sección 4 ya se aplicaron.**
+> - **Temas:** 12 por signo (antes 8), con temas de dinero, cuerpo, límites y descanso en cada signo.
+> - **Semana y Mes:** tienen sus propios textos por elemento: 16 de semana y 12 de mes.
+> - **Compatibilidad:** 20 reflexiones por par de elementos, sumadas a las 10 generales.
+> - **Calendario astrológico real (2024–2035):** fases lunares con su signo, temporada del Sol y Mercurio retrógrado (`cielo.py`).
+> - **Estrellas:** Energía, Amor y Enfoque siguen etiquetas del texto.
+> - **Afirmación** visible en Mi día.
+> - **8 fechas especiales** de México.
+> - **Botón «Me resonó»** en Mi día.
+> - **Auditoría de un año:** 0 errores en el corpus y 0 repeticiones. Un tema vuelve como mínimo a los 7 días (11.8 en promedio).
+> - **Cómo seguir ampliando:** ver `INSTRUCCIONES_CONTENIDO.md`.
+
+
 Revisión de todo el contenido en `corpus.json` y de cómo lo usan las pantallas L02, L02.01 (Mi día), L02.02 (Por área), L02.03 (Compatibilidad) y L02.04 (Guardados).
 
 ## 1. Inventario actual

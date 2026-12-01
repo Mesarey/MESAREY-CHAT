@@ -38,7 +38,7 @@ def bounds(d, p):
 
 
 def elegir(n, excl, idx):
-    c = [x for x in range(n) if x not in excl]
+    c = [x for x in range(n) if x not in excl] or list(range(n))
     return c[idx % len(c)]
 
 
@@ -46,12 +46,13 @@ EPOCA = date(2024, 1, 1)          # lunes: todas las secuencias empiezan aquí, 
 _SEM, _DIA = {}, {}
 
 
-def rotacion(n, d, salt):
+def rotacion(n, d, salt, solo=None):
     """Índice (0..n-1) para el mes, la semana y el día de la fecha d, sin azar:
     - Hoy, Semana y Mes siempre son distintos entre sí;
     - el mes no repite al anterior y la semana no repite las dos anteriores;
     - el día no repite lo que salió en sus últimos días (3 a 6, según el tamaño de la lista).
-    Las secuencias se calculan una vez desde EPOCA y se guardan en memoria."""
+    Las secuencias se calculan una vez desde EPOCA y se guardan en memoria.
+    Con `solo` se calcula únicamente ese periodo (los bancos de Semana y Mes son pequeños y no tienen secuencia diaria)."""
     def M(x): return (x.year * 12 + x.month + salt) % n
     kw, kd = (2 if n >= 8 else 1), max(1, min(6, n - 5))
     d = max(d, EPOCA)
@@ -62,6 +63,8 @@ def rotacion(n, d, salt):
             l = EPOCA + timedelta(days=7 * len(sem))
             sem.append(elegir(n, {M(l), M(l + timedelta(days=6))} | set(sem[-kw:]), l.toordinal() // 7 + salt))
         return sem[k]
+    if solo == 'mes': return {'mes': M(d)}
+    if solo == 'semana': return {'semana': W(d)}
     dia = _DIA.setdefault((n, salt), [])
     k = (d - EPOCA).days
     while len(dia) <= k:
@@ -70,29 +73,78 @@ def rotacion(n, d, salt):
     return {'mes': M(d), 'semana': W(d), 'hoy': dia[k]}
 
 
+CORTES = [(1, 20, 10), (2, 19, 11), (3, 21, 0), (4, 20, 1), (5, 21, 2), (6, 21, 3), (7, 23, 4), (8, 23, 5), (9, 23, 6), (10, 23, 7), (11, 22, 8), (12, 22, 9)]
+
+
+def signo_sol(d):
+    """Signo en el que está el Sol (temporada) para la fecha d: fechas de entrada habituales."""
+    s = 9                                   # Capricornio hasta el 19 de enero
+    for m, dia, i in CORTES:
+        if (d.month, d.day) >= (m, dia): s = i
+    return s
+
+
+def estrellas(key, m, nivel, alto=(4, 2), bajo=(2, 2), medio=(2, 4)):
+    base, n = {'alta': alto, 'alto': alto, 'baja': bajo, 'bajo': bajo}.get(nivel, medio)
+    return base + num(key, m) % n
+
+
+def cielo(d, p, lang, key):
+    """El cielo del periodo: temporada del Sol, fase de la Luna (o lunas nueva/llena del periodo) y Mercurio retrógrado."""
+    start, end, _ = bounds(d, p)
+    cal, nom = C['calendario'], lambda i: C['signos'][i]['nombre'][lang]
+    sid = [x['id'] for x in C['signos']]
+    out = []
+    t = C['cielo']['temporada'][sid[signo_sol(d)]][lang]
+    out.append({'tipo': 'temporada', 'titulo': t[0], 'texto': t[1]})
+    if p == 'hoy':
+        previas = [x for x in cal['lunas'] if x['fecha'] <= str(d)]
+        if previas:
+            f = previas[-1]
+            txt = C['cielo']['luna'][f['fase']][num(key, 'luna') % len(C['cielo']['luna'][f['fase']])][lang]
+            tit = txt[0] + (f" {'en' if lang == 'es' else 'in'} {nom(sid.index(f['signo']))}" if f['fase'] in ('nueva', 'llena') else '')
+            out.append({'tipo': 'luna', 'fase': f['fase'], 'fecha': f['fecha'], 'hoy': f['fecha'] == str(d), 'titulo': tit, 'texto': txt[1]})
+    else:
+        for f in cal['lunas']:
+            if str(start) <= f['fecha'] <= str(end) and f['fase'] in ('nueva', 'llena'):
+                txt = C['cielo']['luna'][f['fase']][num(key, 'luna', f['fecha']) % len(C['cielo']['luna'][f['fase']])][lang]
+                out.append({'tipo': 'luna', 'fase': f['fase'], 'fecha': f['fecha'], 'titulo': f"{txt[0]} {'en' if lang == 'es' else 'in'} {nom(sid.index(f['signo']))}", 'texto': txt[1]})
+    for r in cal['mercurioRetrogrado']:
+        if r['inicio'] <= str(end) and r['fin'] >= str(start):
+            txt = C['cielo']['mercurio'][num(key, 'mercurio') % len(C['cielo']['mercurio'])][lang]
+            out.append({'tipo': 'mercurio', 'inicio': r['inicio'], 'fin': r['fin'], 'titulo': txt[0], 'texto': txt[1]})
+    return out
+
+
 def reading(d, p, i, lang):
     start, end, k = bounds(d, p)
     s = C['signos'][i]
     key = f"alaira:{s['id']}:{p}:{start}"
-    tema = s['temas'][rotacion(len(s['temas']), d, i * 7)[p]][lang]
+    # Hoy usa los temas del signo; Semana y Mes, sus propios textos según el elemento del signo (nunca coinciden con Hoy)
+    if p == 'hoy': banco, sal = s['temas'], i * 7
+    else: banco, sal = C[p][ELEMENTS[i % 4]], i * 5
+    T = banco[rotacion(len(banco), d, sal, p)[p]]
+    tema = T[lang]
     window = C['ventanas'][p][lang][(k + i) % 3]
-    metrics = {m: 1 + num(key, m) % 5 for m in ('energia', 'amor', 'enfoque')}
-    # la Energía no contradice al texto: temas de impulso 4–5 estrellas, temas de pausa 2–3, el resto 2–5
-    rango = {'alta': (4, 2), 'baja': (2, 2), 'media': (2, 4)}[s['temas'][rotacion(len(s['temas']), d, i * 7)[p]].get('energia', 'media')]
-    metrics['energia'] = rango[0] + num(key, 'energia') % rango[1]
+    # las estrellas siguen al texto: Energía, Amor y Enfoque según las etiquetas del tema
+    metrics = {'energia': estrellas(key, 'energia', T.get('energia')),
+               'amor': estrellas(key, 'amor', T.get('amor'), medio=(1, 5)),
+               'enfoque': estrellas(key, 'enfoque', T.get('enfoque'))}
     areas = {}
     for j, a in enumerate(ORDER):
         rows = C['areas'][a]
-        resumen, lectura, consejo = rows[rotacion(len(rows), d, i * 3 + j * 5)[p]][lang]
+        resumen, lectura, consejo = rows[rotacion(len(rows), d, i * 3 + j * 5, p)[p]][lang]
         areas[a] = {'id': f'{key}:{a}', 'resumen': resumen, 'lectura': [lectura, f"{window} {s['tonos'][lang][num(key, a, 'tono') % len(s['tonos'][lang])]}"], 'consejo': consejo,
                     'nivel': metrics['amor'] if a == 'amor' else 1 + num(key, a) % 5}
     elegida = ORDER[(k + i) % 4]
     puente = areas[elegida]['lectura'][0]
     puente = f"{C['enlaces'][elegida][lang]} {puente[0].lower()}{puente[1:]}"
+    esp = C['especiales'].get(f'{d.month:02d}-{d.day:02d}') if p == 'hoy' else None
     return {'id': key, 'signo': s['id'], 'periodo': p, 'inicio': str(start), 'fin': str(end),
             'titulo': tema['t'], 'resumen': tema['r'], 'lectura': [tema['c'], puente, C['continuacion'][p][lang]],
             'indicadores': metrics, 'consejo': tema['a'], 'pregunta': tema['p'], 'afirmacion': tema['f'],
-            'areas': areas, 'revision': VERSION}
+            'areas': areas, 'cielo': cielo(d, p, lang, key),
+            'especial': {'titulo': esp[lang][0], 'texto': esp[lang][1]} if esp else None, 'revision': VERSION}
 
 
 def pair(d, p, a, b, lang):
@@ -102,7 +154,9 @@ def pair(d, p, a, b, lang):
     si, sj = C['signos'][i]['id'], C['signos'][j]['id']
     key = f'alaira:par:{si}:{sj}:{start}' if p == 'hoy' else f'alaira:par:{si}:{sj}:{p}:{start}'
     bars = {m: v + num(key, m) % 11 - 5 for m, v in zip(('comunicacion', 'emocion', 'valores'), C['base'][gap])}
-    resumen, lectura, consejo = C['pareja'][rotacion(len(C['pareja']), d, i * 7 + j * 3 + 1)[p]][lang]
+    # reflexiones: primero las de su par de elementos (Fuego + Agua…), luego las generales
+    pool = C['parElementos']['-'.join(sorted((ELEMENTS[i % 4], ELEMENTS[j % 4])))] + C['pareja']
+    resumen, lectura, consejo = pool[rotacion(len(pool), d, i * 7 + j * 3 + 1, p)[p]][lang]
     return {'id': key, 'periodo': p, 'fecha': str(start), 'signos': [si, sj], 'mismoSigno': i == j, 'opuestos': gap == 6,
             'separacion': gap, 'elementos': [ELEMENTS[i % 4], ELEMENTS[j % 4]], 'modalidades': [MODES[i % 3], MODES[j % 3]],
             'afinidad': round(sum(bars.values()) / 3), 'indicadores': bars, 'resumen': resumen, 'lectura': lectura,

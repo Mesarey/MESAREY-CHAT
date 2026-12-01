@@ -1,0 +1,3174 @@
+{
+ "desde": 2024,
+ "hasta": 2035,
+ "zona": "America/Mexico_City",
+ "lunas": [
+  {
+   "fecha": "2024-01-03",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2024-01-11",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2024-01-17",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2024-01-25",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2024-02-02",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2024-02-09",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2024-02-16",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2024-02-24",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2024-03-03",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2024-03-10",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2024-03-16",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2024-03-25",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2024-04-01",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2024-04-08",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2024-04-15",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2024-04-23",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2024-05-01",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2024-05-07",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2024-05-15",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2024-05-23",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2024-05-30",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2024-06-06",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2024-06-13",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2024-06-21",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2024-06-28",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2024-07-05",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2024-07-13",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2024-07-21",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2024-07-27",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2024-08-04",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2024-08-12",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2024-08-19",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2024-08-26",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2024-09-02",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2024-09-11",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2024-09-17",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2024-09-24",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2024-10-02",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2024-10-10",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2024-10-17",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2024-10-24",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2024-11-01",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2024-11-08",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2024-11-15",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2024-11-22",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2024-12-01",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2024-12-08",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2024-12-15",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2024-12-22",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2024-12-30",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2025-01-06",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2025-01-13",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2025-01-21",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2025-01-29",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2025-02-05",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2025-02-12",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2025-02-20",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2025-02-27",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2025-03-06",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2025-03-14",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2025-03-22",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2025-03-29",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2025-04-04",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2025-04-12",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2025-04-20",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2025-04-27",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2025-05-04",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2025-05-12",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2025-05-20",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2025-05-26",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2025-06-02",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2025-06-11",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2025-06-18",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2025-06-25",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2025-07-02",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2025-07-10",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2025-07-17",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2025-07-24",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2025-08-01",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2025-08-09",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2025-08-15",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2025-08-23",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2025-08-31",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2025-09-07",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2025-09-14",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2025-09-21",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2025-09-29",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2025-10-06",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2025-10-13",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2025-10-21",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2025-10-29",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2025-11-05",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2025-11-11",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2025-11-20",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2025-11-28",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2025-12-04",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2025-12-11",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2025-12-19",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2025-12-27",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2026-01-03",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2026-01-10",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2026-01-18",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2026-01-25",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2026-02-01",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2026-02-09",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2026-02-17",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2026-02-24",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2026-03-03",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2026-03-11",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2026-03-18",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2026-03-25",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2026-04-01",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2026-04-09",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2026-04-17",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2026-04-23",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2026-05-01",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2026-05-09",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2026-05-16",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2026-05-23",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2026-05-31",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2026-06-08",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2026-06-14",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2026-06-21",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2026-06-29",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2026-07-07",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2026-07-14",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2026-07-21",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2026-07-29",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2026-08-05",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2026-08-12",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2026-08-19",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2026-08-27",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2026-09-04",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2026-09-10",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2026-09-18",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2026-09-26",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2026-10-03",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2026-10-10",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2026-10-18",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2026-10-25",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2026-11-01",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2026-11-09",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2026-11-17",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2026-11-24",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2026-12-01",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2026-12-08",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2026-12-16",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2026-12-23",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2026-12-30",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2027-01-07",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2027-01-15",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2027-01-22",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2027-01-29",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2027-02-06",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2027-02-14",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2027-02-20",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2027-02-27",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2027-03-08",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2027-03-15",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2027-03-22",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2027-03-29",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2027-04-06",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2027-04-13",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2027-04-20",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2027-04-28",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2027-05-06",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2027-05-12",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2027-05-20",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2027-05-28",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2027-06-04",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2027-06-11",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2027-06-18",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2027-06-26",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2027-07-03",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2027-07-10",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2027-07-18",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2027-07-26",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2027-08-02",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2027-08-08",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2027-08-17",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2027-08-24",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2027-08-31",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2027-09-07",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2027-09-15",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2027-09-23",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2027-09-29",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2027-10-07",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2027-10-15",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2027-10-22",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2027-10-29",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2027-11-06",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2027-11-13",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2027-11-20",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2027-11-27",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2027-12-05",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2027-12-13",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2027-12-20",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2027-12-27",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2028-01-04",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2028-01-11",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2028-01-18",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2028-01-26",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2028-02-03",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2028-02-10",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2028-02-17",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2028-02-25",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2028-03-04",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2028-03-10",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2028-03-17",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2028-03-25",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2028-04-02",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2028-04-09",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2028-04-16",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2028-04-24",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2028-05-01",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2028-05-08",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2028-05-16",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2028-05-24",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2028-05-31",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2028-06-07",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2028-06-14",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2028-06-22",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2028-06-29",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2028-07-06",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2028-07-14",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2028-07-21",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2028-07-28",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2028-08-05",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2028-08-13",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2028-08-20",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2028-08-26",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2028-09-03",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2028-09-11",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2028-09-18",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2028-09-25",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2028-10-03",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2028-10-11",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2028-10-17",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2028-10-24",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2028-11-02",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2028-11-09",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2028-11-16",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2028-11-23",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2028-12-01",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2028-12-08",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2028-12-15",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2028-12-23",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2028-12-31",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2029-01-07",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2029-01-14",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2029-01-22",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2029-01-30",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2029-02-05",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2029-02-13",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2029-02-21",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2029-02-28",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2029-03-07",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2029-03-14",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2029-03-23",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2029-03-29",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2029-04-05",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2029-04-13",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2029-04-21",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2029-04-28",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2029-05-05",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2029-05-13",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2029-05-20",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2029-05-27",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2029-06-03",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2029-06-11",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2029-06-19",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2029-06-25",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2029-07-03",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2029-07-11",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2029-07-18",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2029-07-25",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2029-08-02",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2029-08-09",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2029-08-16",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2029-08-23",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2029-08-31",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2029-09-08",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2029-09-14",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2029-09-22",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2029-09-30",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2029-10-07",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2029-10-14",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2029-10-22",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2029-10-30",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2029-11-05",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2029-11-12",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2029-11-20",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2029-11-28",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2029-12-05",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2029-12-12",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2029-12-20",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2029-12-28",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2030-01-03",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2030-01-11",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2030-01-19",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2030-01-26",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2030-02-02",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2030-02-10",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2030-02-18",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2030-02-24",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2030-03-04",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2030-03-12",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2030-03-19",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2030-03-26",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2030-04-02",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2030-04-10",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2030-04-17",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2030-04-24",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2030-05-02",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2030-05-10",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2030-05-17",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2030-05-23",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2030-06-01",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2030-06-08",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2030-06-15",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2030-06-22",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2030-06-30",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2030-07-08",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2030-07-14",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2030-07-22",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2030-07-30",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2030-08-06",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2030-08-13",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2030-08-20",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2030-08-28",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2030-09-04",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2030-09-11",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2030-09-19",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2030-09-27",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2030-10-03",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2030-10-11",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2030-10-19",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2030-10-26",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2030-11-02",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2030-11-09",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2030-11-18",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2030-11-25",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2030-12-01",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2030-12-09",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2030-12-17",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2030-12-24",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2030-12-31",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2031-01-08",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2031-01-16",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2031-01-22",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2031-01-30",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2031-02-07",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2031-02-14",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2031-02-21",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2031-02-28",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2031-03-08",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2031-03-16",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2031-03-22",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2031-03-30",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2031-04-07",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2031-04-14",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2031-04-21",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2031-04-29",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2031-05-06",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2031-05-13",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2031-05-21",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2031-05-29",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2031-06-05",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2031-06-11",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2031-06-19",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2031-06-27",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2031-07-04",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2031-07-11",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2031-07-19",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2031-07-27",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2031-08-02",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2031-08-09",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2031-08-17",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2031-08-25",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2031-09-01",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2031-09-08",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2031-09-16",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2031-09-23",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2031-09-30",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2031-10-08",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2031-10-16",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2031-10-23",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2031-10-30",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2031-11-07",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2031-11-14",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2031-11-21",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2031-11-28",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2031-12-06",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2031-12-14",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2031-12-20",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2031-12-28",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2032-01-05",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2032-01-12",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2032-01-19",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2032-01-27",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2032-02-04",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2032-02-11",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2032-02-17",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2032-02-26",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2032-03-04",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2032-03-11",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2032-03-18",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2032-03-26",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2032-04-03",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2032-04-09",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2032-04-17",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2032-04-25",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2032-05-02",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2032-05-09",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2032-05-17",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2032-05-24",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2032-05-31",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2032-06-07",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2032-06-15",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2032-06-23",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2032-06-29",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2032-07-07",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2032-07-15",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2032-07-22",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2032-07-29",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2032-08-05",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2032-08-14",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2032-08-20",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2032-08-27",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2032-09-04",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2032-09-12",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2032-09-19",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2032-09-26",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2032-10-04",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2032-10-11",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2032-10-18",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2032-10-25",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2032-11-02",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2032-11-10",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2032-11-17",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2032-11-24",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2032-12-02",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2032-12-09",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2032-12-16",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2032-12-24",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2033-01-01",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2033-01-07",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2033-01-15",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2033-01-23",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2033-01-30",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2033-02-06",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2033-02-14",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2033-02-22",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2033-03-01",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2033-03-07",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2033-03-15",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2033-03-23",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2033-03-30",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2033-04-06",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2033-04-14",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2033-04-22",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2033-04-28",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2033-05-06",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2033-05-14",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2033-05-21",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2033-05-28",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2033-06-04",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2033-06-12",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2033-06-19",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2033-06-26",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2033-07-04",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2033-07-12",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2033-07-18",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2033-07-26",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2033-08-03",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2033-08-10",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2033-08-17",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2033-08-24",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2033-09-01",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2033-09-08",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2033-09-15",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2033-09-23",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2033-10-01",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2033-10-08",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2033-10-14",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2033-10-23",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2033-10-30",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2033-11-06",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2033-11-13",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2033-11-21",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2033-11-29",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2033-12-06",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2033-12-13",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2033-12-21",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2033-12-28",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2034-01-04",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2034-01-12",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2034-01-20",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2034-01-27",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2034-02-03",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2034-02-11",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2034-02-18",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2034-02-25",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2034-03-04",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2034-03-13",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2034-03-20",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2034-03-26",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2034-04-03",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2034-04-11",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2034-04-18",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2034-04-25",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2034-05-03",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2034-05-11",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2034-05-17",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2034-05-24",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2034-06-01",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2034-06-09",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2034-06-16",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2034-06-23",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2034-07-01",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2034-07-08",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2034-07-15",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2034-07-23",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2034-07-30",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2034-08-07",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2034-08-13",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2034-08-21",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2034-08-29",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2034-09-05",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2034-09-12",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2034-09-20",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2034-09-27",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2034-10-04",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2034-10-12",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2034-10-20",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2034-10-27",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2034-11-02",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2034-11-10",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2034-11-18",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2034-11-25",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2034-12-02",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2034-12-10",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2034-12-18",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2034-12-25",
+   "fase": "llena",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2035-01-01",
+   "fase": "menguante",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2035-01-09",
+   "fase": "nueva",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2035-01-16",
+   "fase": "creciente",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2035-01-23",
+   "fase": "llena",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2035-01-31",
+   "fase": "menguante",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2035-02-08",
+   "fase": "nueva",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2035-02-15",
+   "fase": "creciente",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2035-02-22",
+   "fase": "llena",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2035-03-01",
+   "fase": "menguante",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2035-03-09",
+   "fase": "nueva",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2035-03-16",
+   "fase": "creciente",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2035-03-23",
+   "fase": "llena",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2035-03-31",
+   "fase": "menguante",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2035-04-08",
+   "fase": "nueva",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2035-04-14",
+   "fase": "creciente",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2035-04-22",
+   "fase": "llena",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2035-04-30",
+   "fase": "menguante",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2035-05-07",
+   "fase": "nueva",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2035-05-14",
+   "fase": "creciente",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2035-05-21",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2035-05-30",
+   "fase": "menguante",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2035-06-05",
+   "fase": "nueva",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2035-06-12",
+   "fase": "creciente",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2035-06-20",
+   "fase": "llena",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2035-06-28",
+   "fase": "menguante",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2035-07-05",
+   "fase": "nueva",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2035-07-12",
+   "fase": "creciente",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2035-07-20",
+   "fase": "llena",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2035-07-27",
+   "fase": "menguante",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2035-08-03",
+   "fase": "nueva",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2035-08-10",
+   "fase": "creciente",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2035-08-18",
+   "fase": "llena",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2035-08-26",
+   "fase": "menguante",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2035-09-01",
+   "fase": "nueva",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2035-09-09",
+   "fase": "creciente",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2035-09-17",
+   "fase": "llena",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2035-09-24",
+   "fase": "menguante",
+   "signo": "cancer"
+  },
+  {
+   "fecha": "2035-10-01",
+   "fase": "nueva",
+   "signo": "libra"
+  },
+  {
+   "fecha": "2035-10-09",
+   "fase": "creciente",
+   "signo": "capricornio"
+  },
+  {
+   "fecha": "2035-10-16",
+   "fase": "llena",
+   "signo": "aries"
+  },
+  {
+   "fecha": "2035-10-23",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2035-10-30",
+   "fase": "nueva",
+   "signo": "escorpio"
+  },
+  {
+   "fecha": "2035-11-07",
+   "fase": "creciente",
+   "signo": "acuario"
+  },
+  {
+   "fecha": "2035-11-15",
+   "fase": "llena",
+   "signo": "tauro"
+  },
+  {
+   "fecha": "2035-11-21",
+   "fase": "menguante",
+   "signo": "leo"
+  },
+  {
+   "fecha": "2035-11-29",
+   "fase": "nueva",
+   "signo": "sagitario"
+  },
+  {
+   "fecha": "2035-12-07",
+   "fase": "creciente",
+   "signo": "piscis"
+  },
+  {
+   "fecha": "2035-12-14",
+   "fase": "llena",
+   "signo": "geminis"
+  },
+  {
+   "fecha": "2035-12-21",
+   "fase": "menguante",
+   "signo": "virgo"
+  },
+  {
+   "fecha": "2035-12-29",
+   "fase": "nueva",
+   "signo": "capricornio"
+  }
+ ],
+ "mercurioRetrogrado": [
+  {
+   "inicio": "2023-12-13",
+   "fin": "2024-01-01",
+   "signo": "capricornio"
+  },
+  {
+   "inicio": "2024-04-01",
+   "fin": "2024-04-25",
+   "signo": "aries"
+  },
+  {
+   "inicio": "2024-08-04",
+   "fin": "2024-08-28",
+   "signo": "virgo"
+  },
+  {
+   "inicio": "2024-11-25",
+   "fin": "2024-12-15",
+   "signo": "sagitario"
+  },
+  {
+   "inicio": "2025-03-15",
+   "fin": "2025-04-07",
+   "signo": "aries"
+  },
+  {
+   "inicio": "2025-07-17",
+   "fin": "2025-08-11",
+   "signo": "leo"
+  },
+  {
+   "inicio": "2025-11-09",
+   "fin": "2025-11-29",
+   "signo": "sagitario"
+  },
+  {
+   "inicio": "2026-02-26",
+   "fin": "2026-03-20",
+   "signo": "piscis"
+  },
+  {
+   "inicio": "2026-06-29",
+   "fin": "2026-07-23",
+   "signo": "cancer"
+  },
+  {
+   "inicio": "2026-10-24",
+   "fin": "2026-11-13",
+   "signo": "escorpio"
+  },
+  {
+   "inicio": "2027-02-09",
+   "fin": "2027-03-03",
+   "signo": "piscis"
+  },
+  {
+   "inicio": "2027-06-10",
+   "fin": "2027-07-04",
+   "signo": "cancer"
+  },
+  {
+   "inicio": "2027-10-07",
+   "fin": "2027-10-28",
+   "signo": "escorpio"
+  },
+  {
+   "inicio": "2028-01-24",
+   "fin": "2028-02-14",
+   "signo": "acuario"
+  },
+  {
+   "inicio": "2028-05-21",
+   "fin": "2028-06-14",
+   "signo": "geminis"
+  },
+  {
+   "inicio": "2028-09-19",
+   "fin": "2028-10-11",
+   "signo": "libra"
+  },
+  {
+   "inicio": "2029-01-07",
+   "fin": "2029-01-27",
+   "signo": "acuario"
+  },
+  {
+   "inicio": "2029-05-01",
+   "fin": "2029-05-25",
+   "signo": "tauro"
+  },
+  {
+   "inicio": "2029-09-02",
+   "fin": "2029-09-24",
+   "signo": "libra"
+  },
+  {
+   "inicio": "2029-12-21",
+   "fin": "2030-01-10",
+   "signo": "capricornio"
+  },
+  {
+   "inicio": "2030-04-12",
+   "fin": "2030-05-06",
+   "signo": "tauro"
+  },
+  {
+   "inicio": "2030-08-15",
+   "fin": "2030-09-08",
+   "signo": "virgo"
+  },
+  {
+   "inicio": "2030-12-05",
+   "fin": "2030-12-25",
+   "signo": "capricornio"
+  },
+  {
+   "inicio": "2031-03-25",
+   "fin": "2031-04-18",
+   "signo": "aries"
+  },
+  {
+   "inicio": "2031-07-29",
+   "fin": "2031-08-21",
+   "signo": "leo"
+  },
+  {
+   "inicio": "2031-11-19",
+   "fin": "2031-12-09",
+   "signo": "sagitario"
+  },
+  {
+   "inicio": "2032-03-07",
+   "fin": "2032-03-30",
+   "signo": "aries"
+  },
+  {
+   "inicio": "2032-07-09",
+   "fin": "2032-08-03",
+   "signo": "leo"
+  },
+  {
+   "inicio": "2032-11-02",
+   "fin": "2032-11-22",
+   "signo": "escorpio"
+  },
+  {
+   "inicio": "2033-02-18",
+   "fin": "2033-03-12",
+   "signo": "piscis"
+  },
+  {
+   "inicio": "2033-06-21",
+   "fin": "2033-07-15",
+   "signo": "cancer"
+  },
+  {
+   "inicio": "2033-10-16",
+   "fin": "2033-11-06",
+   "signo": "escorpio"
+  },
+  {
+   "inicio": "2034-02-02",
+   "fin": "2034-02-23",
+   "signo": "acuario"
+  },
+  {
+   "inicio": "2034-06-01",
+   "fin": "2034-06-25",
+   "signo": "geminis"
+  },
+  {
+   "inicio": "2034-09-29",
+   "fin": "2034-10-21",
+   "signo": "libra"
+  },
+  {
+   "inicio": "2035-01-17",
+   "fin": "2035-02-06",
+   "signo": "acuario"
+  },
+  {
+   "inicio": "2035-05-13",
+   "fin": "2035-06-06",
+   "signo": "geminis"
+  },
+  {
+   "inicio": "2035-09-12",
+   "fin": "2035-10-04",
+   "signo": "libra"
+  },
+  {
+   "inicio": "2035-12-31",
+   "fin": "2036-01-21",
+   "signo": "capricornio"
+  }
+ ]
+}

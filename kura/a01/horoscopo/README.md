@@ -9,7 +9,10 @@ Versión bilingüe (es-MX / en) del paquete **KURA_Horoscopo_MVP**. Mantiene su 
   - Compatibilidad: 10 reflexiones de pareja y la explicación de cada separación zodiacal.
   - Base de las barras de compatibilidad.
 - `generar.py`: genera el feed JSON. Es el mismo algoritmo que usa la app.
-- `auditar.py`: comprueba que el contenido no se repita durante un año (ver «Rotación sin repeticiones»).
+- `auditar.py`: valida el corpus (estructura, idiomas, reglas de voz) y comprueba que nada se repita durante un año.
+- `cielo.py` y `calendario.json`: el cielo real 2024–2035 (fases lunares con su signo y Mercurio retrógrado), calculado con Meeus y JPL.
+- `INSTRUCCIONES_CONTENIDO.md`: **cómo alimentar el horóscopo** (reglas de voz, estructura, prompts para Codex, metas de contenido).
+- `AUDITORIA.md`: hallazgos y estado del contenido.
 - `../js/horoscopo-corpus.js`: el corpus exportado para la app. Se genera, no se edita a mano.
 - `../js/horoscopo.js`: el mismo cálculo en el teléfono. Usa la misma rotación y el mismo SHA-256 para los indicadores; da resultados idénticos a `generar.py`.
 

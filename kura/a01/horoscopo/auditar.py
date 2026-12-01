@@ -10,7 +10,42 @@ Revisa, para los 12 signos y las 78 parejas:
 Sale con código 1 si encuentra repeticiones."""
 import argparse
 from datetime import date, timedelta
+import json, re
+from pathlib import Path
 from generar import reading, pair, ORDER
+
+# ---------- 1. validación del corpus (estructura, idiomas, reglas de voz) ----------
+C = json.loads((Path(__file__).resolve().parent / 'corpus.json').read_text(encoding='utf8'))
+TIEMPO = re.compile(r'\b(hoy|mañana|esta semana|este mes|esta noche|today|tomorrow|tonight|this week|this month)\b', re.I)
+RAROS = re.compile(r'\b(vibraci[oó]n|manifestar|energ[ií]a c[oó]smica|portal|chakra|karma|universo te|destino)\b', re.I)
+errores = []
+def revisa(donde, obj, campos, etiquetas=True, permite=None):
+    for l in ('es', 'en'):
+        if l not in obj: errores.append(f'{donde}: falta {l}'); continue
+        for c in campos:
+            v = obj[l][c] if isinstance(obj[l], dict) else obj[l][c]
+            if not str(v).strip(): errores.append(f'{donde}.{l}.{c}: vacío')
+            if TIEMPO.search(permite.sub('', str(v)) if permite else str(v)): errores.append(f'{donde}.{l}.{c}: fecha fija «{v}»')
+            if RAROS.search(str(v)): errores.append(f'{donde}.{l}.{c}: palabra rebuscada «{v}»')
+    if etiquetas:
+        if obj.get('energia', 'media') not in ('alta', 'media', 'baja'): errores.append(f'{donde}: energia inválida')
+K = ['t', 'r', 'c', 'a', 'p', 'f']
+for s in C['signos']:
+    for n, t in enumerate(s['temas']): revisa(f"{s['id']}.tema{n}", t, K)
+for b in ('semana', 'mes'):
+    for el, rows in C[b].items():
+        for n, t in enumerate(rows): revisa(f'{b}.{el}{n}', t, K, permite=re.compile(r'\b(esta semana|this week)\b' if b == 'semana' else r'\b(este mes|this month)\b', re.I))
+for a, rows in C['areas'].items():
+    for n, r in enumerate(rows): revisa(f'{a}{n}', r, [0, 1, 2], False)
+for k, rows in C['parElementos'].items():
+    for n, r in enumerate(rows): revisa(f'par.{k}{n}', r, [0, 1, 2], False)
+resumenes = [t['es']['r'] for s in C['signos'] for t in s['temas']] + [t['es']['r'] for b in ('semana', 'mes') for v in C[b].values() for t in v] + [r['es'][0] for v in C['areas'].values() for r in v]
+dup = {x for x in resumenes if resumenes.count(x) > 1}
+if dup: errores.append(f'resúmenes repetidos: {sorted(dup)[:5]}')
+minimos = {'temas por signo': min(len(s['temas']) for s in C['signos']), 'semana por elemento': min(len(v) for v in C['semana'].values()), 'mes por elemento': min(len(v) for v in C['mes'].values()), 'lecturas por área': min(len(v) for v in C['areas'].values())}
+for k, v, m in [('temas por signo', minimos['temas por signo'], 8), ('semana por elemento', minimos['semana por elemento'], 4), ('mes por elemento', minimos['mes por elemento'], 3), ('lecturas por área', minimos['lecturas por área'], 8)]:
+    if v < m: errores.append(f'{k}: {v} (mínimo {m})')
+print('corpus:', minimos, '· errores:', errores[:12] or 'ninguno')
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--desde', type=date.fromisoformat, default=date.today())
@@ -51,4 +86,4 @@ print('lecturas diarias distintas por signo:', min(unicas), 'a', max(unicas))
 print('días hasta repetir el tema de un signo: mínimo', min(gap_tema), '· promedio', round(sum(gap_tema) / len(gap_tema), 1))
 print('días hasta repetir una frase de área: mínimo', min(gap_area), '· promedio', round(sum(gap_area) / len(gap_area), 1))
 print('repeticiones:', fallas or 'ninguna')
-raise SystemExit(1 if fallas else 0)
+raise SystemExit(1 if fallas or errores else 0)

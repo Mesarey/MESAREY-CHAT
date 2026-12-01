@@ -44,14 +44,14 @@ export function limites(d, p) {
 }
 
 /* ---------- rotación sin repeticiones (igual que rotacion() de generar.py) ---------- */
-const elegir = (n, excl, idx) => { const c = []; for (let x = 0; x < n; x++) if (!excl.has(x)) c.push(x); return c[((idx % c.length) + c.length) % c.length]; };
+const elegir = (n, excl, idx) => { let c = []; for (let x = 0; x < n; x++) if (!excl.has(x)) c.push(x); if (!c.length) c = [...Array(n).keys()]; return c[((idx % c.length) + c.length) % c.length]; };
 const masDias = (x, k) => { const y = new Date(x); y.setDate(x.getDate() + k); return y; };
 // Todas las secuencias empiezan el lunes 1 de enero de 2024 y se guardan en memoria: así «ayer» siempre es lo que se mostró.
 const EPOCA = new Date(2024, 0, 1), SEM = new Map(), DIA = new Map();
 const dias = (a, b) => ordinal(b) - ordinal(a);
 /** Índice (0..n-1) para mes, semana y día: Hoy ≠ Semana ≠ Mes; el mes no repite al anterior, la semana no repite
  *  las dos anteriores y el día no repite lo de sus últimos días (3 a 6, según el tamaño de la lista). */
-export function rotacion(n, d0, salt) {
+export function rotacion(n, d0, salt, solo) {
   let d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate()); if (d < EPOCA) d = EPOCA;
   const M = (x) => (x.getFullYear() * 12 + x.getMonth() + 1 + salt) % n;
   const kw = n >= 8 ? 2 : 1, kd = Math.max(1, Math.min(6, n - 5)), key = `${n}|${salt}`;
@@ -63,6 +63,8 @@ export function rotacion(n, d0, salt) {
     while (sem.length <= k) { const l = masDias(EPOCA, 7 * sem.length); sem.push(elegir(n, excl([M(l), M(masDias(l, 6))], sem, kw), Math.floor(ordinal(l) / 7) + salt)); }
     return sem[k];
   };
+  if (solo === 'mes') return { mes: M(d) };
+  if (solo === 'semana') return { semana: W(d) };
   const k = dias(EPOCA, d);
   while (dia.length <= k) { const y = masDias(EPOCA, dia.length); dia.push(elegir(n, excl([M(y), W(y)], dia, kd), ordinal(y) + salt)); }
   return { mes: M(d), semana: W(d), hoy: dia[k] };
@@ -94,25 +96,59 @@ export const elementoTxt = (e, l) => C.elementos[e][l];
 export const modalidadTxt = (m, l) => C.modalidades[m][l];
 export const nota = (l) => C.nota[l];
 
+/** Lectura de un signo (0–11) en un periodo ('hoy' | 'semana' | 'mes') para la fecha d, en 'es' o 'en'. */
+const CORTES = [[1, 20, 10], [2, 19, 11], [3, 21, 0], [4, 20, 1], [5, 21, 2], [6, 21, 3], [7, 23, 4], [8, 23, 5], [9, 23, 6], [10, 23, 7], [11, 22, 8], [12, 22, 9]];
+/** Signo en el que está el Sol (temporada) en la fecha d. */
+export function signoSol(d) { let s = 9; for (const [m, dd, i] of CORTES) if (d.getMonth() + 1 > m || (d.getMonth() + 1 === m && d.getDate() >= dd)) s = i; return s; }
+const estrellas = (key, m, nivel, alto = [4, 2], bajo = [2, 2], medio = [2, 4]) => {
+  const [base, n] = (nivel === 'alta' || nivel === 'alto') ? alto : (nivel === 'baja' || nivel === 'bajo') ? bajo : medio;
+  return base + num(n, key, m);
+};
+/** El cielo del periodo (igual que cielo() de generar.py): temporada del Sol, Luna y Mercurio retrógrado. */
+function cieloDe(d, p, l, key) {
+  const [ini, fin] = limites(d, p), a = iso(ini), b = iso(fin), hoy = iso(d), cal = C.calendario, sid = C.signos.map((x) => x.id);
+  const nom = (id) => C.signos[sid.indexOf(id)].nombre[l], en = l === 'es' ? 'en' : 'in', out = [];
+  const t = C.cielo.temporada[sid[signoSol(d)]][l];
+  out.push({ tipo: 'temporada', titulo: t[0], texto: t[1] });
+  if (p === 'hoy') {
+    let f = null; for (const x of cal.lunas) { if (x.fecha <= hoy) f = x; else break; }
+    if (f) { const vs = C.cielo.luna[f.fase], txt = vs[num(vs.length, key, 'luna')][l];
+      out.push({ tipo: 'luna', fase: f.fase, fecha: f.fecha, hoy: f.fecha === hoy, titulo: txt[0] + (f.fase === 'nueva' || f.fase === 'llena' ? ` ${en} ${nom(f.signo)}` : ''), texto: txt[1] }); }
+  } else {
+    for (const f of cal.lunas) if (f.fecha >= a && f.fecha <= b && (f.fase === 'nueva' || f.fase === 'llena')) {
+      const vs = C.cielo.luna[f.fase], txt = vs[num(vs.length, key, 'luna', f.fecha)][l];
+      out.push({ tipo: 'luna', fase: f.fase, fecha: f.fecha, titulo: `${txt[0]} ${en} ${nom(f.signo)}`, texto: txt[1] });
+    }
+  }
+  for (const r of cal.mercurioRetrogrado) if (r.inicio <= b && r.fin >= a) {
+    const txt = C.cielo.mercurio[num(C.cielo.mercurio.length, key, 'mercurio')][l];
+    out.push({ tipo: 'mercurio', inicio: r.inicio, fin: r.fin, titulo: txt[0], texto: txt[1] });
+  }
+  return out;
+}
+
 const cache = new Map();
 /** Lectura de un signo (0–11) en un periodo ('hoy' | 'semana' | 'mes') para la fecha d, en 'es' o 'en'. */
 export function lectura(i, p, l = 'es', d = fechaActual()) {
   const [inicio, fin, k] = limites(d, p), s = C.signos[i], key = `alaira:${s.id}:${p}:${iso(inicio)}`;
-  const ck = `${key}|${l}`; if (cache.has(ck)) return cache.get(ck);
-  const tema = s.temas[rotacion(s.temas.length, d, i * 7)[p]][l];
+  const ck = `${key}|${l}|${iso(d)}`; if (cache.has(ck)) return cache.get(ck);
+  // Hoy usa los temas del signo; Semana y Mes, sus propios textos según el elemento del signo (nunca coinciden con Hoy)
+  const [banco, sal] = p === 'hoy' ? [s.temas, i * 7] : [C[p][ELEMENTOS[i % 4]], i * 5];
+  const T = banco[rotacion(banco.length, d, sal, p)[p]], tema = T[l];
   const ventana = C.ventanas[p][l][(k + i) % 3];
-  // la Energía no contradice al texto: temas de impulso 4–5 estrellas, temas de pausa 2–3, el resto 2–5
-  const [e0, eN] = { alta: [4, 2], baja: [2, 2], media: [2, 4] }[s.temas[rotacion(s.temas.length, d, i * 7)[p]].energia || 'media'];
-  const ind = { energia: e0 + num(eN, key, 'energia'), amor: 1 + num(5, key, 'amor'), enfoque: 1 + num(5, key, 'enfoque') };
+  // las estrellas siguen al texto: Energía, Amor y Enfoque según las etiquetas del tema
+  const ind = { energia: estrellas(key, 'energia', T.energia), amor: estrellas(key, 'amor', T.amor, undefined, undefined, [1, 5]), enfoque: estrellas(key, 'enfoque', T.enfoque) };
   const areas = {};
   ORDEN_AREAS.forEach((a, j) => {
-    const filas = C.areas[a], [resumen, texto, consejo] = filas[rotacion(filas.length, d, i * 3 + j * 5)[p]][l];
+    const filas = C.areas[a], [resumen, texto, consejo] = filas[rotacion(filas.length, d, i * 3 + j * 5, p)[p]][l];
     areas[a] = { id: `${key}:${a}`, resumen, lectura: [texto, `${ventana} ${s.tonos[l][num(s.tonos[l].length, key, a, 'tono')]}`], consejo, nivel: a === 'amor' ? ind.amor : 1 + num(5, key, a) };
   });
   const elegida = ORDEN_AREAS[(k + i) % 4], t0 = areas[elegida].lectura[0];
+  const esp = p === 'hoy' ? C.especiales[`${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`] : null;
   const r = { id: key, signo: s.id, periodo: p, inicio: iso(inicio), fin: iso(fin), titulo: tema.t, resumen: tema.r,
     lectura: [tema.c, `${C.enlaces[elegida][l]} ${t0[0].toLowerCase()}${t0.slice(1)}`, C.continuacion[p][l]],
-    indicadores: ind, consejo: tema.a, pregunta: tema.p, afirmacion: tema.f, areas, revision: REVISION };
+    indicadores: ind, consejo: tema.a, pregunta: tema.p, afirmacion: tema.f, areas, cielo: cieloDe(d, p, l, key),
+    especial: esp ? { titulo: esp[l][0], texto: esp[l][1] } : null, revision: REVISION };
   cache.set(ck, r); return r;
 }
 
@@ -123,7 +159,9 @@ export function pareja(a, b, p = 'hoy', l = 'es', d = fechaActual()) {
   const key = p === 'hoy' ? `alaira:par:${si}:${sj}:${f}` : `alaira:par:${si}:${sj}:${p}:${f}`;
   const [bc, be, bv] = C.base[gap];
   const ind = { comunicacion: bc + num(11, key, 'comunicacion') - 5, emocion: be + num(11, key, 'emocion') - 5, valores: bv + num(11, key, 'valores') - 5 };
-  const [resumen, texto, consejo] = C.pareja[rotacion(C.pareja.length, d, i * 7 + j * 3 + 1)[p]][l];
+  // reflexiones: primero las de su par de elementos (Fuego + Agua…), luego las generales
+  const pool = [...C.parElementos[[ELEMENTOS[i % 4], ELEMENTOS[j % 4]].sort().join('-')], ...C.pareja];
+  const [resumen, texto, consejo] = pool[rotacion(pool.length, d, i * 7 + j * 3 + 1, p)[p]][l];
   return { id: key, periodo: p, fecha: f, signos: [si, sj], mismoSigno: i === j, opuestos: gap === 6, separacion: gap,
     elementos: [ELEMENTOS[i % 4], ELEMENTOS[j % 4]], modalidades: [MODOS[i % 3], MODOS[j % 3]],
     afinidad: Math.round((ind.comunicacion + ind.emocion + ind.valores) / 3), indicadores: ind, resumen, lectura: texto, consejo,
