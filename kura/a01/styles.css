@@ -2607,3 +2607,5 @@ body.en-l02 .toast { z-index: 22; }
 
 /* L02.02: más aire entre la fecha y las categorías (aprovecha el espacio de abajo) */
 .l022-lista { top: max(44.2cqh, calc(35.4cqh + 19cqw)); bottom: calc(4.4cqh + var(--safe-bottom, 0px)); }
+/* L02 cerrándose: no recibe toques durante el desvanecido (el toque pasa a la L01) */
+.l02:not(.abierta), .l02:not(.abierta) * { pointer-events: none !important; }

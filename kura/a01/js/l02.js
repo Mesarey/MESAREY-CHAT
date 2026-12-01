@@ -252,6 +252,8 @@ export function setupL02({ $, t, lang, sfx, motion, toast }) {
     if (g24.activa()) { sfx?.('l02Volver'); g24.cerrar(); return; }
     cerrar();
   };
+  // mientras el Horóscopo se desvanece al cerrar, ningún toque llega a sus botones (antes podía abrir una sub-página «fantasma»)
+  root.addEventListener('click', (e) => { if (!abierta) { e.stopPropagation(); e.preventDefault(); } }, true);
   $('l02-atras').addEventListener('click', atras);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierta && !document.querySelector('dialog[open]')) atras(); });
   // el KURA Visor puede mover la fecha: se repinta todo lo abierto con la lectura de ese día
