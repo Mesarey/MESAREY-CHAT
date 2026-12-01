@@ -22,6 +22,16 @@ const listeners = new Set();
 
 // Reverberación suave: el ruido del eco se filtra (cada vez más oscuro hacia el final) para que la cola sea un aire
 // cálido y no un siseo; antes era ruido blanco puro y en los efectos sintetizados se oía como estática.
+// Estéreo centrado: muchos efectos traen un «estéreo ancho» con partes en contrafase entre izquierda y derecha, que en
+// audífonos se oye como estática flotando dentro de la cabeza. Se conserva el centro y la parte lateral baja al 35 %.
+const ANCHO = .35;
+function centra(buf) {
+  if (buf.numberOfChannels < 2) return buf;
+  const L = buf.getChannelData(0), R = buf.getChannelData(1);
+  for (let i = 0; i < L.length; i++) { const m = (L[i] + R[i]) * .5, s = (L[i] - R[i]) * .5 * ANCHO; L[i] = m + s; R[i] = m - s; }
+  return buf;
+}
+
 function makeReverb(seconds = 2.2, decay = 3.2) {
   const len = Math.floor(ctx.sampleRate * seconds), buf = ctx.createBuffer(2, len, ctx.sampleRate);
   for (let c = 0; c < 2; c++) {
@@ -63,7 +73,7 @@ function ensureContext() {
   try { ctx.createMediaElementSource(el).connect(musicGain); } catch { musicOk = false; }
   // Sonidos: ya se descargaron al abrir la página; aquí solo se decodifican.
   for (const [name, pending] of Object.entries(rawSfx)) {
-    pending.then((b) => b && ctx.decodeAudioData(b.slice(0))).then((buf) => { if (buf) { samples[name] = buf; syncLoops(); } }).catch(() => {});
+    pending.then((b) => b && ctx.decodeAudioData(b.slice(0))).then((buf) => { if (buf) { samples[name] = centra(buf); syncLoops(); } }).catch(() => {});
   }
   return true;
 }
