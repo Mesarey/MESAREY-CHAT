@@ -13,6 +13,9 @@ export function setupL021({ $, t, sfx, toast }) {
   let activa = false, actual = null;
 
   /** Pinta la lectura: i = signo (0–11), id del signo, nombre visible, periodo ('hoy' | 'semana' | 'mes'), idioma. */
+  // barra «desliza para seguir leyendo»: visible mientras quede texto abajo
+  const desliza = () => $('l021-desliza').classList.toggle('ver', caja.scrollHeight - caja.clientHeight - caja.scrollTop > 24);
+  caja.addEventListener('scroll', desliza, { passive: true });
   const pinta = ({ i, id, nombre, per, l }) => {
     // el periodo con su fecha completa: «Lunes 30 de noviembre de 2026», «30 nov – 6 dic 2026», «Noviembre de 2026»
     const cuando = etiquetaPeriodo(per, l);
@@ -64,7 +67,7 @@ export function setupL021({ $, t, sfx, toast }) {
     activa: () => activa,
     pinta,
     abrir(datos) {
-      activa = true; pinta(datos); caja.scrollTop = 0;
+      activa = true; pinta(datos); caja.scrollTop = 0; requestAnimationFrame(desliza);
       root.classList.add('en-dia');
       const a = $('l021'); a.classList.remove('entra'); void a.offsetWidth; a.classList.add('entra');
       if (location.hash !== '#l02.01') history.replaceState(null, '', '#l02.01');

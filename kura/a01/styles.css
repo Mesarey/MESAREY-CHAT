@@ -2593,3 +2593,23 @@ body.en-l02 .toast { z-index: 22; }
 .l02-mio-in { fill: none; stroke: #ffe6c8; stroke-width: 1.2; stroke-opacity: .75; filter: drop-shadow(0 0 2px #ffbe8a); }
 .l02-mio-l { fill: none; stroke: #f6d6bb; stroke-width: .8; stroke-opacity: .55; }
 .l02-g.mio:not(.on) .l02-gi { stroke: #fff0dc; }
+/* L02: Por área / Compatibilidad sin parpadeo: el desenfoque de fondo y el filo con máscara se redibujaban
+   en cada cuadro del paralaje (parpadeaban en el teléfono). Mismo look con un filo pintado con background-clip,
+   sin backdrop-filter ni máscara. */
+.l02-acc button { -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid transparent;
+  background: linear-gradient(180deg, #4a3866d9, #3a2b58d9) padding-box,
+              linear-gradient(120deg, #ffe7c8a6, #e9b48e4d 35%, #c9a3bd33 55%, #e9b48e4d 80%, #ffe7c899) border-box; }
+.l02-acc button::before { content: none; }
+/* Mi día: tarjeta más larga (llega cerca del borde de abajo; se desplaza) */
+.l021-scroll { max-height: calc(100cqh - 26.6cqh - 2.6cqh - var(--safe-bottom, 0px)); padding-bottom: 7cqh; }
+/* barra «Desliza para seguir leyendo»: cristal con filo dorado, como el HUD; se va al llegar al final */
+.l021-desliza { position: absolute; left: 50%; bottom: 1.6cqh; z-index: 2; translate: -50% 6px; display: inline-flex; align-items: center; gap: 2cqw; padding: .8cqh 4.6cqw; border-radius: 99px; border: 1px solid transparent; white-space: nowrap; pointer-events: none;
+  background: linear-gradient(180deg, #4a3866e6, #33264ee6) padding-box, linear-gradient(120deg, #ffe7c8a6, #e9b48e4d 35%, #c9a3bd33 55%, #e9b48e4d 80%, #ffe7c899) border-box;
+  box-shadow: 0 .4cqh 2.4cqw #120a2480, 0 0 2.4cqw #e0a47f2a; opacity: 0; transition: opacity .35s ease, translate .35s ease; }
+.l021-desliza.ver { opacity: 1; translate: -50% 0; }
+.l021-desliza span { font: 400 max(10px, 2.7cqw) var(--l02-sans); letter-spacing: .05em; color: #eedccd; }
+.l021-desliza svg { width: 2.8cqw; height: 1.9cqw; fill: none; stroke: #ffe2c2; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; animation: l021-baja 1.6s ease-in-out infinite; }
+@keyframes l021-baja { 50% { translate: 0 2px; opacity: .6; } }
+@media (prefers-reduced-motion: reduce) { .l021-desliza svg { animation: none; } }
+/* L02.02: más aire entre la fecha y las categorías (aprovecha el espacio de abajo) */
+.l022-lista { top: max(44.2cqh, calc(35.4cqh + 19cqw)); bottom: calc(4.4cqh + var(--safe-bottom, 0px)); }
