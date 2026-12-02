@@ -26,7 +26,7 @@
 ## Estado actual del corpus (versión 5)
 | Bloque | Hoy |
 |---|---|
-| Temas por signo | Aries 72, Tauro 42, Géminis 36, Cáncer 30, Sagitario 36; los demás 18 |
+| Temas por signo | Aries 72, Tauro 54, Géminis 36, Cáncer 30, Sagitario 36; los demás 18 |
 | Tonos por signo | 8 |
 | Semana por elemento | 12 |
 | Mes por elemento | 9 (fuego: 27) |

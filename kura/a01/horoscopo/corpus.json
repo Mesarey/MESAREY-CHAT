@@ -2492,6 +2492,258 @@
             "p": "Which unexpected color did I find in the brown?",
             "f": "I find shades where I thought there was just one."
           }
+        },
+        {
+          "es": {
+            "t": "El retazo alcanza",
+            "r": "Un pedazo de tela puede salir caro si solo puedes usar una parte.",
+            "c": "En la mercería ves un retazo del color que buscabas para el remiendo. Extiéndelo y toma la medida por dentro de los orillos antes de preguntar cuánto cuesta.",
+            "a": "Mide la parte útil sin contar los orillos.",
+            "p": "¿Cuánta de esa tela terminaría en mi arreglo?",
+            "f": "Elijo por lo que sí puedo usar."
+          },
+          "en": {
+            "t": "Enough cloth to use",
+            "r": "A cheap remnant is only useful if it covers the whole patch.",
+            "c": "At the fabric shop a remnant catches your eye in just the right color. Spread it flat and measure inside the finished edges before asking the price.",
+            "a": "Measure the usable cloth inside the edges.",
+            "p": "How much material would actually go into my repair?",
+            "f": "I shop for the part I can use."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Platos sin sorpresa",
+            "r": "La renta de una vajilla puede costar más si la devuelves sin lavar.",
+            "c": "El precio por plato te parece razonable y ya elegiste el juego. Pregunta si cobran la limpieza y compara ese total con las piezas que ya tienes en casa.",
+            "a": "Pregunta por la limpieza antes de apartar los platos.",
+            "p": "¿Cuántos platos me faltan de verdad para servir?",
+            "f": "Conozco el costo antes de escoger."
+          },
+          "en": {
+            "t": "What washing costs",
+            "r": "Renting dishes may cost more if you bring them back unwashed.",
+            "c": "The rate per plate seems fair and you've picked out a set. Ask about cleaning charges and compare the full cost with using the dishes you already have.",
+            "a": "Ask about washing before reserving the dishes.",
+            "p": "How many plates am I really short?",
+            "f": "I find out the full cost first."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El delantal de vuelta",
+            "r": "Devolver un delantal puede ser la ocasión de agradecer un aprendizaje que perdura.",
+            "c": "Dobla el delantal que te prestaron al enseñarte a cocinar y piensa en un detalle que aún aplicas. Escribe ese detalle en un papel y déjalo en el bolsillo.",
+            "a": "Guarda tu agradecimiento en el bolsillo del delantal.",
+            "p": "¿Qué aprendí que todavía hago con mis manos?",
+            "f": "Sé agradecer con un recuerdo concreto."
+          },
+          "en": {
+            "t": "The apron goes back",
+            "r": "Returning an apron is a chance to thank someone for a skill that stayed.",
+            "c": "Fold the apron you borrowed while learning to cook and recall one trick you still use. Write it on a slip of paper and tuck it into the pocket.",
+            "a": "Slip your thank you into the apron pocket.",
+            "p": "What did I learn that my hands still do?",
+            "f": "I can thank people with a specific memory."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Un paseo sin relleno",
+            "r": "Con una amistad cercana puedes disfrutar el mismo camino sin llenar cada silencio.",
+            "c": "Van a la par por una cuadra conocida y se acaba la conversación. Deja que pasen juntos frente a una casa o un árbol sin buscar otro tema enseguida.",
+            "a": "Recorre media cuadra sin estrenar tema de conversación.",
+            "p": "¿Qué noto de mi compañía cuando no digo nada?",
+            "f": "Disfruto la presencia sin tener que hablar."
+          },
+          "en": {
+            "t": "Room for quiet company",
+            "r": "A familiar walk with a friend doesn't need conversation to fill every gap.",
+            "c": "You're side by side on a street you know and the talk runs out. Pass a house or tree together without reaching straight for something else to say.",
+            "a": "Walk half a block without introducing another topic.",
+            "p": "What do I notice about company without words?",
+            "f": "I enjoy being together without speaking."
+          },
+          "energia": "baja",
+          "amor": "alto",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Suelta el mango",
+            "r": "Tu muñeca no necesita seguir sosteniendo el sartén mientras se enfría su contenido.",
+            "c": "Acabas de cocinar y todavía tienes una mano cerrada sobre el mango. Deja el sartén en un quemador apagado y apoya la mano abierta en la barra.",
+            "a": "Apoya el sartén antes de soltar el mango.",
+            "p": "¿Qué sigo sosteniendo sin que ya haga falta?",
+            "f": "Puedo dejar que una superficie cargue el peso."
+          },
+          "en": {
+            "t": "Let go of the handle",
+            "r": "Your wrist can stop holding the pan while the food cools.",
+            "c": "You've finished cooking but one hand is still wrapped around the handle. Set the pan firmly on an unlit burner and rest your open hand on the counter.",
+            "a": "Set the pan down before releasing its handle.",
+            "p": "What am I still holding without needing to?",
+            "f": "I can set the weight somewhere else."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "El libro en las piernas",
+            "r": "Una historia que disfrutas también puede leerse sin cargar el libro en el aire.",
+            "c": "El volumen se siente cada vez más pesado aunque quieras seguir leyendo. Ponlo sobre tus piernas y busca una posición donde las manos solo tengan que pasar páginas.",
+            "a": "Deja el peso del libro sobre tus piernas.",
+            "p": "¿Cómo cambia mi lectura cuando me acomodo mejor?",
+            "f": "Mi comodidad también tiene lugar en la historia."
+          },
+          "en": {
+            "t": "Let your lap hold it",
+            "r": "You can stay with a good story without holding the whole book up.",
+            "c": "The book feels heavier by the page, but you aren't done reading. Set it on your lap and find an angle where your hands only need to turn pages.",
+            "a": "Rest the book's weight on your lap.",
+            "p": "What changes when I read more comfortably?",
+            "f": "My comfort has a place in the story."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "La junta del piso",
+            "r": "Una rueda que corre en la mesa puede atorarse justo donde la necesitas.",
+            "c": "El carrito de trabajo se desliza bien en superficie lisa y falta probar el desnivel. Empújalo vacío por la junta que cruzará seguido y mira cuál rueda pega primero.",
+            "a": "Pasa el carrito vacío por la junta real.",
+            "p": "¿Qué detalle no se veía en la superficie de prueba?",
+            "f": "Prefiero comprobar en el lugar de uso."
+          },
+          "en": {
+            "t": "Across the seam",
+            "r": "A wheel that rolls on a countertop may snag exactly where you'll use it.",
+            "c": "The work cart rolls smoothly on level ground, but the real route has a seam. Push it across empty and see which wheel catches first.",
+            "a": "Roll the empty cart over the actual seam.",
+            "p": "Which detail was invisible on the test surface?",
+            "f": "I test things where they'll be used."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Un contorno guardado",
+            "r": "Una pieza que quedó a la medida puede ahorrarte empezar desde cero la próxima vez.",
+            "c": "Antes de montar una pieza que por fin encajó, ponla sobre un cartón limpio. Traza el borde y anota qué lado queda arriba cuando la instalas.",
+            "a": "Marca la cara superior en el molde de cartón.",
+            "p": "¿Qué detalle me costó más encontrar al ajustar la pieza?",
+            "f": "Puedo guardar el aprendizaje junto con la forma."
+          },
+          "en": {
+            "t": "Keep the outline",
+            "r": "A part that finally fits can save you starting from scratch another time.",
+            "c": "Before installing the piece you adjusted, lay it on clean cardboard. Trace the edge and mark which side faces up once it's in place.",
+            "a": "Mark the top face on the cardboard pattern.",
+            "p": "Which detail took longest to get right?",
+            "f": "I can keep the lesson alongside the shape."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Seguimos en esta mesa",
+            "r": "Puedes decir por qué estás a gusto sin pedir que toda la gente prefiera lo mismo.",
+            "c": "Ya encontraste una mesa con respaldo cómodo y alguien propone cambiarse a la barra. Explica qué te acomoda de ese lugar y escucha qué busca la otra persona.",
+            "a": "Di qué te sirve de la mesa elegida.",
+            "p": "¿Qué comodidad me cuesta nombrar cuando cambia el plan?",
+            "f": "Puedo defender una preferencia sin dictar la de nadie."
+          },
+          "en": {
+            "t": "Staying at this table",
+            "r": "You can say why you're comfortable without asking everyone to agree with you.",
+            "c": "You've found a table with supportive chairs and someone suggests moving to the counter. Say what works for you there and listen to what they're looking for.",
+            "a": "Name what works for you at this table.",
+            "p": "Which comfort is hard to name when plans change?",
+            "f": "I can keep a preference without imposing it."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La herramienta vuelve a ti",
+            "r": "Prestar una herramienta no implica autorizar que circule de mano en mano.",
+            "c": "Al entregar tus pinzas de siempre, aclara quién puede usarlas y dónde quieres recibirlas. Si alguien más las necesita, pide que te consulte en vez de pasarlas sin avisar.",
+            "a": "Avisa que las pinzas no se prestan de nuevo.",
+            "p": "¿Qué acuerdo me hace prestar sin quedarme pendiente?",
+            "f": "Puedo compartir una herramienta sin perder el control de su préstamo."
+          },
+          "en": {
+            "t": "Bring the tool back to me",
+            "r": "Lending out one tool doesn't give it permission to change hands again.",
+            "c": "When handing over your favorite pliers, say who can use them and where you'd like them returned. Ask to be consulted if anyone else wants to borrow them.",
+            "a": "Say the pliers aren't available for onward lending.",
+            "p": "What would let me lend without worrying about it?",
+            "f": "I can share a tool on clear terms."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Piedras que cambian",
+            "r": "Una piedra discreta puede mostrar otro dibujo con unas gotas de agua.",
+            "c": "Reúne tres piedras sueltas y deja caer agua sobre cada una con la punta de un dedo. Acomódalas juntas según el contraste que descubras al mojarlas.",
+            "a": "Ordena tres piedras por el color que revelan.",
+            "p": "¿Qué dibujo solo se dejó ver con agua?",
+            "f": "Puedo descubrir un paisaje en lo pequeño."
+          },
+          "en": {
+            "t": "Stones after rain",
+            "r": "A plain stone can show another pattern with just a little water.",
+            "c": "Gather three loose stones and drip water onto each with a fingertip. Set them together according to the contrast you notice once their surfaces are wet.",
+            "a": "Arrange three stones by the colors water reveals.",
+            "p": "Which pattern only appeared when wet?",
+            "f": "I can find a landscape in small things."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Orillas de papel",
+            "r": "Dibujar con las manos cambia la forma en que escoges cada borde.",
+            "c": "Arranca un pedazo de papel despacio y otro con un tirón rápido. Pon las orillas frente a frente y úsalas como dos lados distintos de una montaña.",
+            "a": "Junta los bordes sin recortarlos con tijeras.",
+            "p": "¿Cuál de los bordes me dio una idea inesperada?",
+            "f": "Me gusta crear con lo que deja el material."
+          },
+          "en": {
+            "t": "Edges made by hand",
+            "r": "Drawing with your hands gives the edges a say in what you make.",
+            "c": "Tear one piece of paper slowly and another with a quick tug. Put the torn edges opposite each other and use them as two different sides of a mountain.",
+            "a": "Bring the edges together without trimming them.",
+            "p": "Which edge suggested something I hadn't planned?",
+            "f": "I like creating with the marks materials leave."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
         }
       ]
     },
