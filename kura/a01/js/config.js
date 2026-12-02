@@ -68,11 +68,12 @@ export const config = {
     playlist: [
       'audio/ambiente.mp3',                          // 1
       'audio/musica-kuras-new-world.mp3',            // 2 · Kura's New World
-      'audio/musica-2-shadow-protocol-inicio.mp3',   // 3 · Start Shadow Protocol
-      'audio/musica-3-shadow-protocol-segunda.mp3',  // 4 · Second Shadow Protocol
-      'audio/musica-4-shadows-of-the-void.mp3',      // 5 · Shadows of the Void
+      'audio/musica-kuras-modal-ascent.mp3',         // 3 · Kura's Modal Ascent
+      'audio/musica-2-shadow-protocol-inicio.mp3',   // 4 · Start Shadow Protocol
+      'audio/musica-3-shadow-protocol-segunda.mp3',  // 5 · Second Shadow Protocol
+      'audio/musica-4-shadows-of-the-void.mp3',      // 6 · Shadows of the Void
     ],
-    musicVolume: 0.5,        // las cinco canciones miden ≈ −13.5 LUFS (diferencia < 1 dB): mismo volumen para todas
+    musicVolume: 0.5,        // las seis canciones miden ≈ −13.5 LUFS (diferencia < 1 dB): mismo volumen para todas
     sfxVolume: 1.0,          // efectos un poco por encima de la música, todos al mismo nivel (ver sfxLevels)
     fadeOut: 2.6,            // segundos al silenciar
     fadeIn: 2.0,
