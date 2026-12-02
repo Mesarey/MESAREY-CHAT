@@ -2625,3 +2625,8 @@ body.en-l02 .toast { z-index: 22; }
 .l01-saludo.l01-globo { display: block !important; left: auto !important; right: calc(22 * var(--v)) !important; width: 38% !important; max-width: 38% !important; top: calc(13% + var(--safe-top)) !important; margin: 0; white-space: normal; text-align: center; line-height: 1.05; text-wrap: balance; font-size: calc(50 * var(--v)) !important; }
 .l01-saludo.l01-globo::before, .l01-saludo.l01-globo::after { display: none; }
 .l01-saludo.l01-globo span { white-space: normal !important; display: block; }
+/* L01 · cumpleaños: HUD más abajo y Ritual más chico, para que se vean sus piernas */
+:root[data-alaira-animo="cumple"] .panel-l01 > :is(.l01-afirmacion, .l01-lado, .l01-filete, .l01-deshacer, .l01-flecha),
+:root[data-alaira-animo="cumple"] :is(.l01-atajos, .l01-filete-2) { translate: 0 calc(130 * var(--v)); }
+:root[data-alaira-animo="cumple"] .l01-ritual { scale: .7; translate: 0 calc(72 * var(--v)); }
+:root[data-alaira-animo="cumple"] .l01-ritual:active { scale: .66; }
