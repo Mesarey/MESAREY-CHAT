@@ -394,7 +394,7 @@ const nameInput = $('nombre'), nameField = $('field-name'), nameMsg = $('msg-a07
 const nameError = (on) => { nameField.classList.toggle('is-error', on); nameMsg.textContent = on ? t('a07Empty') : ''; nameMsg.classList.toggle('is-on', on); nameInput.setAttribute('aria-invalid', String(on)); };
 let quietFocus = false; // al volver al campo tras «falta un dato» no suena el enfoque encima
 nameInput.addEventListener('focus', () => { if (!quietFocus) audio.sfx('focus'); quietFocus = false; });
-nameInput.addEventListener('input', () => { const c = [...nameInput.value]; if (c.length > 10) nameInput.value = c.slice(0, 10).join(''); if (nameInput.value.trim()) nameError(false); });
+nameInput.addEventListener('input', () => { const c = [...nameInput.value]; if (c.length > 12) nameInput.value = c.slice(0, 12).join(''); if (nameInput.value.trim()) nameError(false); });
 document.addEventListener('kura:lang', () => { if (nameMsg.classList.contains('is-on')) nameMsg.textContent = t('a07Empty'); });
 $('form-a07').addEventListener('submit', (e) => {
   e.preventDefault();
