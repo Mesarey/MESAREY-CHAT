@@ -1,6 +1,9 @@
 # Tarea para Codex · Horóscopo de Alaira (KURA) · ampliación por rondas
 
-> Haz SOLO la ronda que te indiquen en el mensaje. Si no te indican ninguna, **termina la Ronda 1** (Tauro, Géminis y Cáncer hasta 72; Aries ya está completo).
+> **MODO COMPLETO:** haz TODAS las rondas pendientes, una tras otra, en este orden: termina la Ronda 1 (Tauro, Géminis y Cáncer hasta 72) y luego las Rondas 2, 3, 4, 5 y 6.
+> Trabaja en lotes de 12 filas y corre las tres auditorías después de CADA lote; si falla, corrige antes de seguir.
+> Si se te acaba el tiempo, entrega lo que tengas terminado y auditado (nunca filas a medias) y di en RESUMEN.md en qué ronda y signo te quedaste.
+> El entregable es un .zip listo para reemplazar: misma estructura de carpetas (horoscopo/… y js/horoscopo-corpus.js regenerado).
 
 ## Lee esto primero
 - **Base:**
