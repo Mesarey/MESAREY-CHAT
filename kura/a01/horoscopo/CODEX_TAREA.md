@@ -1,6 +1,6 @@
 # Tarea para Codex · Horóscopo de Alaira (KURA) · ampliación por rondas
 
-> Haz SOLO la ronda que te indiquen en el mensaje. Si no te indican ninguna, haz la **Ronda 1**.
+> Haz SOLO la ronda que te indiquen en el mensaje. Si no te indican ninguna, **termina la Ronda 1** (Tauro, Géminis y Cáncer hasta 72; Aries ya está completo).
 
 ## Lee esto primero
 - **Base:**
@@ -23,7 +23,7 @@
 ## Estado actual del corpus (versión 5)
 | Bloque | Hoy |
 |---|---|
-| Temas por signo | 18 (Aries y Sagitario: 36) |
+| Temas por signo | Aries 72, Tauro 42, Géminis 36, Cáncer 30, Sagitario 36; los demás 18 |
 | Tonos por signo | 8 |
 | Semana por elemento | 12 |
 | Mes por elemento | 9 (fuego: 27) |
