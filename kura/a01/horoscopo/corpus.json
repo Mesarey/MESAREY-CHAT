@@ -2744,6 +2744,384 @@
           "energia": "media",
           "amor": "medio",
           "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La visita y la maceta",
+            "r": "Mirar plantas con calma cuesta distinto que llevarte una nueva a casa.",
+            "c": "El vivero anuncia una visita guiada y al lado muestra macetas en venta. Separa el costo de recorrerlo del precio de la planta que te gustó.",
+            "a": "Pregunta qué incluye la visita antes de pagar.",
+            "p": "¿Seguiría queriendo hacer el recorrido sin comprar nada?",
+            "f": "Sé disfrutar un lugar sin llevarme una parte."
+          },
+          "en": {
+            "t": "The tour and the plant",
+            "r": "Browsing a nursery and bringing something home are two different choices.",
+            "c": "The nursery advertises a guided visit beside rows of plants for sale. Keep the tour price separate from the cost of the plant that caught your eye.",
+            "a": "Ask what the visit includes before paying.",
+            "p": "Would I still enjoy the tour without buying anything?",
+            "f": "I can enjoy a place without taking part of it home."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Medio manojo basta",
+            "r": "Ese manojo tan fresco puede ser más grande de lo que realmente vas a usar.",
+            "c": "En el tianguis te ofrecen hierbas atadas con un cordón ancho. Pregunta si venden media porción y cuánto cuesta antes de aceptar la cantidad de costumbre.",
+            "a": "Consulta cuánto cuesta la mitad del manojo.",
+            "p": "¿Qué parte acabaría en mi comida y cuál se secaría?",
+            "f": "Compro la cantidad que quiero disfrutar."
+          },
+          "en": {
+            "t": "Half a bunch",
+            "r": "Those fresh herbs might come in a bigger bunch than you'll use.",
+            "c": "At the market the herbs are bundled with broad string. See if the seller offers half a bunch and ask the price before taking your usual amount.",
+            "a": "Ask the price of half a bunch.",
+            "p": "How much would I cook with before it dries out?",
+            "f": "I choose an amount I can enjoy."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El banco del tren",
+            "r": "Mostrar dónde te gusta detenerte es otra forma de dejar que alguien te conozca.",
+            "c": "Hay un banco desde el que te gusta ver pasar el tren. Invita a una amistad a sentarse contigo y cuéntale qué detalle esperas ver desde ahí.",
+            "a": "Invita a compartir tu banco junto a las vías.",
+            "p": "¿Qué parte tranquila de mi vida quisiera compartir?",
+            "f": "También me doy a conocer en mis pausas."
+          },
+          "en": {
+            "t": "The bench by the tracks",
+            "r": "Showing someone where you like to linger lets them know you a little better.",
+            "c": "There's a bench you return to when you want to watch the train. Invite a friend to sit with you and point out the detail you always look for.",
+            "a": "Invite a friend to your train watching spot.",
+            "p": "What quiet part of my life would I share?",
+            "f": "My pauses tell people something about me."
+          },
+          "energia": "baja",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Por la página que quieras",
+            "r": "Un álbum compartido no tiene que comenzar por la foto de siempre.",
+            "c": "Pones un álbum sobre la mesa y buscas la imagen que más cuentas. Cede el primer turno a tu compañía y deja que abra por la página que le dé curiosidad.",
+            "a": "Acerca el álbum cerrado a quien te acompaña.",
+            "p": "¿Qué historia aparece cuando no escojo la primera página?",
+            "f": "Mis recuerdos admiten otras entradas."
+          },
+          "en": {
+            "t": "Open wherever you like",
+            "r": "An album you share doesn't have to start with the usual picture.",
+            "c": "You put an album on the table and reach for the photo you most often talk about. Let your companion open it wherever their curiosity leads instead.",
+            "a": "Slide the closed album toward your companion.",
+            "p": "Which story appears when I don't choose the opening page?",
+            "f": "My memories have more than one doorway."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Dedos bajo la cobija",
+            "r": "El abrigo que te gusta puede quedarse sin apretar las puntas de tus pies.",
+            "c": "Una cobija pesada mantiene los pies calientes, pero notas los dedos encogidos. Levanta el borde con la mano y acomódalo dejando espacio para extenderlos sin destaparte por completo.",
+            "a": "Afloja la cobija a la altura de tus dedos.",
+            "p": "¿Cómo se siente el mismo abrigo con más espacio?",
+            "f": "Puedo conservar el calor y moverme a gusto."
+          },
+          "en": {
+            "t": "Toes under the blanket",
+            "r": "The warmth you like can stay without pressing down on your toes.",
+            "c": "A heavy blanket keeps your feet warm, but your toes have curled under it. Lift the edge and settle it where they can stretch without losing their cover.",
+            "a": "Loosen the cover around your toes.",
+            "p": "What does the same warmth feel like with room to move?",
+            "f": "I can keep warm without feeling pinned down."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Dos talones al piso",
+            "r": "El viaje termina y tu cuerpo todavía puede estar haciendo equilibrio como en el camión.",
+            "c": "Encuentras un asiento después de viajar de pie y dejas los talones levantados por costumbre. Apóyalos en el piso y nota cómo descansa el peso al dejar de balancearte.",
+            "a": "Apoya los talones cuando encuentres dónde sentarte.",
+            "p": "¿En qué momento dejo de sostener el equilibrio del viaje?",
+            "f": "Puedo sentir que ya llegué."
+          },
+          "en": {
+            "t": "Both heels down",
+            "r": "The ride can end before your body stops balancing for the bus.",
+            "c": "You find a seat after standing on the bus and your heels stay raised out of habit. Bring them to the floor and feel how your weight settles.",
+            "a": "Rest your heels when you find a seat.",
+            "p": "When do I stop balancing for the ride?",
+            "f": "I can let myself feel that I've arrived."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "El revés del bordado",
+            "r": "El hilo que se atora puede tener una explicación que no se ve por delante.",
+            "c": "En el frente todas las puntadas se ven parejas, pero la hebra ya no corre. Voltea la tela y sigue el tramo suelto hasta localizar el cruce que la detiene.",
+            "a": "Busca el cruce por detrás antes de jalar.",
+            "p": "¿Qué me muestra el revés que el frente esconde?",
+            "f": "Puedo ajustar mi trabajo desde otro lado."
+          },
+          "en": {
+            "t": "Turn the stitching over",
+            "r": "A stuck thread may have an explanation you can't see from the front.",
+            "c": "The stitches look even on top, but the thread won't move. Flip the cloth and follow the loose length until you see where it crossed and caught.",
+            "a": "Find the crossed thread before tugging on it.",
+            "p": "What does the back show that the front hides?",
+            "f": "I can adjust my work from another side."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Lee desde la regadera",
+            "r": "Una etiqueta clara en la mano puede quedar escondida desde donde realmente riegas.",
+            "c": "Marcas cada semillero con su nombre y te apartas a llenar la regadera. Antes de mover otra planta, vuelve a tu sitio de riego y ubica qué letrero quedó tapado.",
+            "a": "Gira el letrero que no ves al regar.",
+            "p": "¿Qué señal funciona mejor en el lugar donde la necesito?",
+            "f": "Dejo indicaciones que me sirven en la práctica."
+          },
+          "en": {
+            "t": "Read it from the watering spot",
+            "r": "A label can look clear in your hand and vanish where you water.",
+            "c": "You label every seed tray and step away to fill the watering can. Before moving another plant, look from your usual watering spot and find which label has disappeared.",
+            "a": "Turn the label you can't see while watering.",
+            "p": "Which sign works best from where I need it?",
+            "f": "I leave instructions I can actually use."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El mechón se queda",
+            "r": "Puedes aceptar un corte de pelo sin cambiar el detalle que más reconoces como tuyo.",
+            "c": "Te muestran por dónde cortarían ese mechón que acostumbras acomodar con los dedos. Señala cuánto quieres dejar antes de que lo emparejen con el resto del pelo.",
+            "a": "Indica con dos dedos el largo que quieres.",
+            "p": "¿Qué parte de mi apariencia disfruto conservar?",
+            "f": "Puedo probar un cambio sin soltarlo todo."
+          },
+          "en": {
+            "t": "Keep that lock",
+            "r": "You can get a haircut and keep the detail that feels most like you.",
+            "c": "Someone shows you where they'd trim the lock you always smooth with your fingers. Indicate how much you want to keep before they even it with the rest.",
+            "a": "Show how much length you want to keep.",
+            "p": "Which detail of my appearance do I enjoy preserving?",
+            "f": "I can change something without letting everything go."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "El plato que no eliges",
+            "r": "Tener platos de una colección no te obliga a seguir guardándolos todos.",
+            "c": "Abres la alacena y reconoces uno que llevas años apartando para una ocasión especial. Comprueba si te nace usarlo o si prefieres ofrecerlo a alguien que lo pondría en su mesa.",
+            "a": "Decide si sirves en ese plato o lo regalas.",
+            "p": "¿Qué objeto sigo guardando sin disfrutar su compañía?",
+            "f": "Puedo cambiar de gusto sin negar mi historia."
+          },
+          "en": {
+            "t": "The plate you never choose",
+            "r": "Owning a set of plates doesn't oblige you to keep every one.",
+            "c": "You open the cupboard and spot a plate you've saved for a special occasion for years. See if you'd enjoy using it or prefer offering it to someone else.",
+            "a": "Choose whether to use or give that plate away.",
+            "p": "What have I kept long after enjoying it?",
+            "f": "My taste can change without erasing my history."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Maceta de sombras",
+            "r": "Una maceta sencilla puede cambiar de dibujo sin tocar una sola gota de pintura.",
+            "c": "Pon la maceta donde una rama le proyecte sombra y gírala de a poco. Detente cuando el perfil de las hojas te guste sobre una de sus caras.",
+            "a": "Gira la maceta hasta encontrar tu dibujo favorito.",
+            "p": "¿Qué parte de la sombra parece hecha para esa curva?",
+            "f": "Disfruto decorar con lo que ya cambia a mi alrededor."
+          },
+          "en": {
+            "t": "A pot patterned by shade",
+            "r": "A plain flowerpot can wear a new pattern without a drop of paint.",
+            "c": "Set a pot where a branch casts its shadow and turn it slowly. Stop when the outline of the leaves lands on a side you like.",
+            "a": "Turn the pot until the shadow pleases you.",
+            "p": "Which shadow looks at home on that curve?",
+            "f": "I enjoy what the changing light can make."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Semillas en la palma",
+            "r": "Cierra la mano un momento y compara dos semillas sin mirar su color.",
+            "c": "Escoge dos semillas de cocina con tamaños distintos y pon una en cada palma. Intercámbialas y trata de reconocerlas por el peso antes de abrir las manos.",
+            "a": "Cambia las semillas de mano sin mirarlas.",
+            "p": "¿Cuál pude distinguir solo por cómo pesaba?",
+            "f": "Mis manos también juegan a reconocer."
+          },
+          "en": {
+            "t": "Seeds by feel",
+            "r": "Close your hands and compare two seeds without looking at their color.",
+            "c": "Pick two cooking seeds of different sizes and place one in each palm. Switch them and see whether you can tell them apart by weight before opening your hands.",
+            "a": "Swap the seeds without looking down.",
+            "p": "Which could I tell apart just by its weight?",
+            "f": "My hands can play a guessing game."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La funda todavía sirve",
+            "r": "El cojín perdió su forma, pero quizá solo hace falta sustituir el relleno.",
+            "c": "Abre el cierre y mira si la funda sigue entera en las esquinas. Pregunta cuánto cuesta un relleno de esa medida antes de comparar con un cojín nuevo.",
+            "a": "Mide la funda vacía antes de pedir precio.",
+            "p": "¿Qué parte de ese cojín todavía quiero conservar?",
+            "f": "Sé aprovechar lo que aún cumple su función."
+          },
+          "en": {
+            "t": "The cover still fits",
+            "r": "A cushion that has gone flat might only need a new insert.",
+            "c": "Open the zipper and inspect the corners of the cover. Ask what an insert of that size costs before comparing it with the price of an entirely new cushion.",
+            "a": "Measure the empty cover before asking the price.",
+            "p": "Which part of this cushion do I still want?",
+            "f": "I can make use of what still works."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El esqueje que sí quiere",
+            "r": "Compartir una planta puede empezar con una pregunta y no con la primera rama cortada.",
+            "c": "Una amistad se detiene frente a varias macetas de tu patio y se te ocurre ofrecerle un esqueje. Muéstrale cuáles puedes compartir y deja que elija cuál le gustaría cuidar.",
+            "a": "Señala las plantas disponibles antes de cortar un esqueje.",
+            "p": "¿Qué planta le interesa a mi amistad de verdad?",
+            "f": "Ofrezco con cariño y dejo que la otra persona elija."
+          },
+          "en": {
+            "t": "Which cutting would you like",
+            "r": "Sharing a plant can begin with asking rather than snipping the first stem.",
+            "c": "A friend pauses by several pots in your yard and you think of offering a cutting. Show which plants you can share and let them choose one they'd enjoy tending.",
+            "a": "Show the options before cutting a stem.",
+            "p": "Which plant actually interests my friend?",
+            "f": "I can offer something and leave the choice open."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Pelar con los pies apoyados",
+            "r": "La preparación de la comida se siente distinta al cambiar cómo cargas tu peso.",
+            "c": "Llevas un rato pelando verduras y tienes un pie cruzado detrás del otro. Aparta el cuchillo, acomoda ambos pies y acércate a la tabla sin inclinarte tanto.",
+            "a": "Apoya ambos pies antes de seguir pelando verduras.",
+            "p": "¿Me acomoda la postura con que empecé este quehacer?",
+            "f": "Puedo preparar la comida sin dejar mi comodidad al final."
+          },
+          "en": {
+            "t": "Both feet on the floor",
+            "r": "Preparing food feels different when you change how you carry your weight.",
+            "c": "You've been peeling vegetables with one foot crossed behind the other. Put the knife down, settle both feet and move closer to the board without leaning so far.",
+            "a": "Plant both feet before you resume peeling.",
+            "p": "Does my original stance still feel comfortable?",
+            "f": "I can make room for comfort while I cook."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "La cara que queda afuera",
+            "r": "Una caja bien rotulada puede perder su nombre en cuanto la acomodas en el estante.",
+            "c": "Guardas los materiales con el rótulo hacia adentro porque el asa queda del lado opuesto. Conserva la orientación que te sirve y agrega el nombre junto al asa.",
+            "a": "Escribe el contenido en la cara que queda afuera.",
+            "p": "¿Qué parte miro primero cuando busco esa caja?",
+            "f": "Organizo para el gesto que realmente hago."
+          },
+          "en": {
+            "t": "The side that faces out",
+            "r": "A well labeled box loses its name when you turn it toward the shelf.",
+            "c": "You store supplies with the label facing inward because the handle is on the opposite end. Keep the box facing the useful way and add its name beside the handle.",
+            "a": "Write the contents on the outward facing end.",
+            "p": "Which side do I actually see when looking?",
+            "f": "I organize for the way I really reach."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Dos lugares para desayunar",
+            "r": "Acompañar a tu visita no implica dejar tu propio desayuno para seguir otro plan.",
+            "c": "Habías puesto café y alguien propone salir a desayunar a otro lugar. Di que te apetece quedarte y decidan dónde volverán a encontrarse después de comer.",
+            "a": "Propón reencontrarse después de sus desayunos por separado.",
+            "p": "¿Qué gusto mío puedo conservar al recibir una visita?",
+            "f": "Sé ofrecer compañía sin renunciar a cada preferencia."
+          },
+          "en": {
+            "t": "Breakfast in two places",
+            "r": "Hosting a visitor doesn't mean dropping the breakfast you already wanted to have.",
+            "c": "You've made coffee when someone suggests going out for breakfast. Say that you'd rather stay in and decide where to meet again after you've both eaten.",
+            "a": "Suggest meeting after you've each had breakfast.",
+            "p": "Which pleasure can I keep while having someone over?",
+            "f": "I can be welcoming and keep a preference."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Letras de cáscara",
+            "r": "Unas cáscaras secas tienen curvas suficientes para escribir sin sacar un lápiz.",
+            "c": "Reúne pedacitos secos de cáscara de naranja y ponlos sobre un fondo oscuro. Acomoda primero la curva más marcada y mira qué letra pide a su lado.",
+            "a": "Forma tus iniciales con las curvas que encuentres.",
+            "p": "¿Qué letra salió distinta de como la escribiría?",
+            "f": "Me gusta inventar con formas que ya existen."
+          },
+          "en": {
+            "t": "Letters made of peel",
+            "r": "A few dry curls of peel can make letters without a pencil.",
+            "c": "Gather scraps of dried orange peel and set them against a dark surface. Place the strongest curve first and see what letter wants to sit beside it.",
+            "a": "Piece together your initials from the curves you find.",
+            "p": "Which letter surprised me by taking another shape?",
+            "f": "I enjoy inventing with shapes I find."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
         }
       ]
     },
@@ -3532,6 +3910,762 @@
           "energia": "media",
           "amor": "medio",
           "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Cuántos pasajes son",
+            "r": "Dos rutas con los mismos minutos pueden cobrarte distinto cada vez que cambias de vehículo.",
+            "c": "El mapa te ofrece dos maneras de llegar al centro y una exige transbordar. Cuenta los accesos que se pagan por separado antes de elegir por el tiempo anunciado.",
+            "a": "Anota cuántos pasajes pagas en cada ruta.",
+            "p": "¿Qué camino me conviene al considerar cada cambio?",
+            "f": "Puedo comparar más que los minutos del mapa."
+          },
+          "en": {
+            "t": "Count the fares",
+            "r": "Two routes taking the same time can cost different amounts when you switch vehicles.",
+            "c": "The map offers two ways downtown and one requires a transfer. Count the fares charged separately before choosing by the advertised travel time.",
+            "a": "Write down how many fares each route needs.",
+            "p": "Which trip makes sense once I count every transfer?",
+            "f": "I compare more than the minutes on the map."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La revista que ya tienes",
+            "r": "Una portada distinta puede hacerte comprar un número de revista que ya guardaste.",
+            "c": "Ves una edición con otra foto en portada y dudas si completa tu colección. Compara el índice con el del ejemplar que guardas antes de comprarla.",
+            "a": "Busca una diferencia en el índice antes de pagar.",
+            "p": "¿Qué contenido me falta aparte de la portada?",
+            "f": "Distingo una variante de algo que sí me falta."
+          },
+          "en": {
+            "t": "The cover looks new",
+            "r": "A different cover can disguise an issue of a magazine you already own.",
+            "c": "An edition has another photo on the front and you wonder if it fills a gap. Compare its contents with your copy before paying for it.",
+            "a": "Look for a difference inside before paying.",
+            "p": "What am I missing besides that cover?",
+            "f": "I can tell a variant from an actual gap."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Titular para una amistad",
+            "r": "Una noticia que solo ustedes entienden puede hacerle sitio a una risa compartida.",
+            "c": "Recuerda algo inesperado que ocurrió cuando se vieron, como una paloma que se robó la botana. Cuéntalo en un titular inventado y mándaselo a quien se acuerda del resto.",
+            "a": "Envía un titular sobre lo que hicieron en compañía.",
+            "p": "¿Qué frase cuenta la mitad y deja la otra mitad de nuestro lado?",
+            "f": "Puedo hacerle un guiño a una amistad con pocas palabras."
+          },
+          "en": {
+            "t": "Headlines for an audience of two",
+            "r": "News that only you two understand can make room for a shared laugh.",
+            "c": "Recall something unexpected from a visit, like a pigeon that stole the snacks. Turn it into a mock headline for the friend who already knows the rest.",
+            "a": "Send a headline about something you did together.",
+            "p": "What phrase leaves half the story between us?",
+            "f": "I can wink at a friend in a few words."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Dos nombres para la esquina",
+            "r": "Una esquina conocida puede tener dos nombres entre personas de una misma familia.",
+            "c": "Al revisar los mensajes ves que quedaron de encontrarse junto a lugares que sonaban distintos. Describe el letrero más cercano y pregunta si se referían a la misma esquina.",
+            "a": "Manda una referencia visible sin usar el apodo familiar.",
+            "p": "¿Qué nombre aprendí que no todo el mundo usa?",
+            "f": "Puedo aclarar una diferencia sin borrar nuestra historia."
+          },
+          "en": {
+            "t": "Two names for one corner",
+            "r": "Even people from the same family can call a familiar corner different things.",
+            "c": "Looking back at the messages, you arranged to meet by places that sounded different. Describe the nearest sign and ask whether you both meant the same corner.",
+            "a": "Send a landmark without using the family nickname.",
+            "p": "Which name did I learn that others don't use?",
+            "f": "I can clarify without erasing our story."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Una pista sin palabras",
+            "r": "Una canción instrumental deja que tu atención siga un sonido en lugar de una historia.",
+            "c": "El coro que tenías pegado sigue volviendo aunque apagaste la música. Busca una pieza sin letra, cierra los ojos si te acomoda y sigue la entrada del primer instrumento.",
+            "a": "Sigue el primer instrumento sin buscarle palabras.",
+            "p": "¿Qué sonido me resulta fácil escuchar sin traducirlo?",
+            "f": "Puedo prestar atención sin armar un relato."
+          },
+          "en": {
+            "t": "One wordless track",
+            "r": "An instrumental lets your attention follow a sound instead of following a story.",
+            "c": "A chorus keeps looping in your head even after you turn off the music. Start an instrumental track, close your eyes if comfortable and listen for the opening instrument.",
+            "a": "Follow the opening instrument without adding words.",
+            "p": "Which sound feels easy to hear without interpreting it?",
+            "f": "I can pay attention without making a story."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Fuera del encuadre",
+            "r": "La videollamada acaba aunque tu silla y tus ojos sigan apuntando al mismo cuadro.",
+            "c": "Cierras la llamada y vas a leer el siguiente mensaje sin cambiar de postura. Gira tu silla para quedar frente a otra parte del cuarto antes de volver a la pantalla.",
+            "a": "Orienta la silla hacia un punto fuera de pantalla.",
+            "p": "¿Qué veo desde un lugar donde nadie me está mirando?",
+            "f": "Puedo salir de cuadro para recuperar espacio."
+          },
+          "en": {
+            "t": "Step out of frame",
+            "r": "The video call ends even if your chair and gaze stay where they were.",
+            "c": "You close the call and reach for the next message without changing position. Turn your chair toward a different part of the room before facing the screen again.",
+            "a": "Turn your chair to face something else.",
+            "p": "What do I see from a place nobody is watching?",
+            "f": "I can leave the frame and take up space."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "La dirección del otro lado",
+            "r": "Una indicación puede sonar clarísima hasta que la intenta seguir alguien desde otra entrada.",
+            "c": "Desde el mostrador indicas por dónde queda la salida y alguien mira hacia el lado contrario. Pídele que te diga qué ve enfrente y usa esa referencia para guiarle.",
+            "a": "Usa su punto de vista para nombrar la salida.",
+            "p": "¿Qué queda a mi derecha pero a su izquierda?",
+            "f": "Puedo explicar desde donde empieza otra persona."
+          },
+          "en": {
+            "t": "Directions from the other side",
+            "r": "Directions sound crystal clear until someone starts from somewhere you didn't expect.",
+            "c": "You point out the exit from a counter and someone looks the opposite way. Ask what they can see in front of them and guide them from that landmark.",
+            "a": "Describe the exit from their point of view.",
+            "p": "What's on my right but their left?",
+            "f": "I can explain from where another person starts."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Nombres que no se confunden",
+            "r": "Dos controles de prueba merecen nombres distintos incluso cuando solo los escuchas de pasada.",
+            "c": "En un ensayo alguien pide activar un control y dos personas señalan botones diferentes. Escribe los nombres disponibles y léelos en voz alta para quitar los que suenan casi iguales.",
+            "a": "Sustituye uno de los nombres que se oyen igual.",
+            "p": "¿Qué palabra se entiende sin mirar dónde está escrita?",
+            "f": "Sé escoger nombres que ayudan a actuar."
+          },
+          "en": {
+            "t": "Names that sound distinct",
+            "r": "Two test controls deserve names you can distinguish even by ear.",
+            "c": "During a dry run someone calls for a control and two people point to different buttons. Write out the names and read them aloud to catch any that sound alike.",
+            "a": "Replace one label that sounds like another.",
+            "p": "Which word is clear even when I can't see it?",
+            "f": "I can choose names that help people act."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Esa junta no fue tuya",
+            "r": "Hablar con soltura no te compromete a representar una conversación que no presenciaste.",
+            "c": "Te preguntan en el pasillo por el acuerdo de una junta a la que no fuiste. En vez de completar los huecos, dirige la pregunta a quien sí estuvo ahí.",
+            "a": "Remite la pregunta a alguien que estuvo presente.",
+            "p": "¿Qué parte puedo contar sin fingir que la escuché?",
+            "f": "No tengo que llenar todos los silencios."
+          },
+          "en": {
+            "t": "You weren't in that meeting",
+            "r": "Speaking easily doesn't commit you to representing a conversation you never heard.",
+            "c": "Someone in the hallway asks about a decision from a meeting you missed. Instead of filling the gap, direct the question to a person who was actually there.",
+            "a": "Send the question to someone who attended.",
+            "p": "What can I say without pretending I heard it?",
+            "f": "I don't have to fill every silence."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Esa historia sin micrófono",
+            "r": "Contar una anécdota en confianza no es lo mismo que autorizar que alguien la anuncie.",
+            "c": "Quien lleva el micrófono quiere contar algo gracioso que le dijiste a solas. Aclara cuál historia prefieres que se quede entre ustedes antes de que empiece a presentarla.",
+            "a": "Pide que deje esa historia fuera del micrófono.",
+            "p": "¿Dónde me gusta compartir algo y dónde prefiero reservarlo?",
+            "f": "Puedo ponerle un límite a una historia que ya conté."
+          },
+          "en": {
+            "t": "Keep that one off mic",
+            "r": "Telling a story privately doesn't give anyone permission to announce it to a room.",
+            "c": "The person holding the microphone wants to repeat something funny you told them alone. Be clear about which story you'd like kept between you before the introduction begins.",
+            "a": "Ask to keep that story off the microphone.",
+            "p": "Where do I enjoy sharing and where do I hold back?",
+            "f": "I can set a boundary on a story I've already told."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Un coro para el aviso",
+            "r": "Una regla aburrida puede sonar distinta si la cantas con un ritmo de juego.",
+            "c": "Lee un aviso sencillo, como el que pide cerrar bien la puerta. Repite una de sus palabras como coro e improvisa otra nota donde normalmente harías la pausa.",
+            "a": "Canta dos veces una palabra de un aviso común.",
+            "p": "¿Qué palabra se volvió graciosa al cambiar de tono?",
+            "f": "Puedo encontrar un juego en un letrero serio."
+          },
+          "en": {
+            "t": "A chorus for the sign",
+            "r": "A dull rule sounds different when you give it a playful rhythm.",
+            "c": "Read an ordinary notice, perhaps a reminder to keep the door shut. Repeat one word as a chorus and improvise a note where you would normally pause.",
+            "a": "Sing one word from an ordinary sign twice.",
+            "p": "Which word turned funny when I changed its tune?",
+            "f": "I can find play in a serious sign."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La silueta cambia de oficio",
+            "r": "Basta cambiar lo que carga una figura para imaginarle una vida completamente distinta.",
+            "c": "Dibuja la misma silueta en dos esquinas del papel y no le pongas cara. Dale una red a una y un manojo de llaves a la otra.",
+            "a": "Dales dos objetos distintos a figuras iguales.",
+            "p": "¿Qué di por hecho sobre cada figura al ver su objeto?",
+            "f": "Mi imaginación puede cambiar de historia con poco."
+          },
+          "en": {
+            "t": "Same outline, different life",
+            "r": "Change what a figure carries and you can imagine a completely different life.",
+            "c": "Draw the same outline in two corners of the page and leave both faces blank. Give one a net and the other a bunch of keys.",
+            "a": "Give matching outlines two different things to hold.",
+            "p": "What did I assume about each figure from its object?",
+            "f": "My imagination can turn a story on a small detail."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "El programa doble",
+            "r": "Ver dos películas anunciadas juntas no aclara si basta con una sola entrada.",
+            "c": "El cine pone dos funciones bajo el mismo encabezado y tú solo quieres ver la segunda. Pregunta en taquilla qué cubre el boleto antes de escoger tu horario.",
+            "a": "Pregunta si cada función se vende por separado.",
+            "p": "¿Qué estaba dando por hecho al leer el anuncio?",
+            "f": "Puedo preguntar antes de dar por incluido algo."
+          },
+          "en": {
+            "t": "One ticket or two",
+            "r": "Two films on the same board don't tell you whether one ticket covers both.",
+            "c": "The cinema lists two screenings under one heading, and you only want the second. Ask at the ticket window what admission covers before picking your time.",
+            "a": "Ask whether each screening has its own ticket.",
+            "p": "What did I assume from how the sign was arranged?",
+            "f": "I can check what a ticket includes."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La cara que cobran",
+            "r": "Una hoja impresa por ambos lados puede contar como dos impresiones en el mostrador.",
+            "c": "Tienes varias páginas que caben en menos hojas si usas ambos lados. Antes de mandarlas, pregunta si la copistería cobra por hoja o por cada cara impresa.",
+            "a": "Pide el costo por cara y por hoja.",
+            "p": "¿A qué se refiere ese precio tan corto?",
+            "f": "Puedo comparar precios con las mismas unidades."
+          },
+          "en": {
+            "t": "What counts as a page",
+            "r": "Printing on both sides of a sheet can still count as two pages at the shop.",
+            "c": "You've arranged the document so it takes fewer sheets when printed on both sides. Ask whether the shop charges for each sheet or each printed side before sending it.",
+            "a": "Ask what counts toward the printing charge.",
+            "p": "What does that short price label actually measure?",
+            "f": "I can compare prices using the same units."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Una respuesta en el camino",
+            "r": "Una caminata compartida puede dejar preguntas pendientes sin que tengan que contestarlas todas.",
+            "c": "A mitad de la cuadra, pregunta qué duda tuya le gustaría que la otra persona respondiera por ti. Inviertan los papeles al volver y comparen qué parte supieron adivinar.",
+            "a": "Escoge una pregunta que tu compañía respondería por ti.",
+            "p": "¿Qué sabe de mí alguien con quien camino seguido?",
+            "f": "Puedo conocerme también por lo que otros recuerdan."
+          },
+          "en": {
+            "t": "An answer along the way",
+            "r": "A walk with someone can leave room for questions you don't have to settle.",
+            "c": "Partway down the block, ask which question about you your companion would like to try answering. Switch roles on the way back and see what each of you guessed.",
+            "a": "Choose one question your companion can answer about you.",
+            "p": "What does someone who walks with me already know?",
+            "f": "I can learn from what others remember about me."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La foto salió borrosa",
+            "r": "Una foto movida puede guardar dos recuerdos de la misma tarde entre amistades.",
+            "c": "Encuentras una imagen borrosa de una reunión y no logras distinguir lo que estaba pasando. Envíala en privado a quien estuvo allí y pregunta qué detalle le recuerda.",
+            "a": "Pide un recuerdo sin compartir primero tu versión.",
+            "p": "¿Qué recuerda mi amistad que yo había pasado por alto?",
+            "f": "Puedo disfrutar dos versiones de un recuerdo."
+          },
+          "en": {
+            "t": "The blurry picture",
+            "r": "A blurry photo can hold two friends' memories of the same afternoon.",
+            "c": "You find a blurred photo of a gathering and can't quite make out what was happening. Send it privately to someone who was there and ask what they remember.",
+            "a": "Ask for one detail before offering your version.",
+            "p": "What did my friend remember that I'd missed?",
+            "f": "I can enjoy two versions of a memory."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "El pulgar en pausa",
+            "r": "Cambiar de aplicación una y otra vez puede dejarte con la mano siempre en guardia.",
+            "c": "Notas que el pulgar sigue doblado aunque ya apartaste la vista del teléfono. Déjalo sobre la mesa y estira los dedos sin intentar hacer nada más con ellos.",
+            "a": "Apoya el teléfono y deja de sostenerlo un rato.",
+            "p": "¿Cuándo pasó mi mano de usarlo a sostenerlo por costumbre?",
+            "f": "Puedo descansar incluso en medio de una búsqueda."
+          },
+          "en": {
+            "t": "A pause for your thumb",
+            "r": "Switching apps over and over can leave your hand poised for another tap.",
+            "c": "Your thumb is still bent even after you look away from the phone. Set it on the table and let your fingers open without giving them another job.",
+            "a": "Set the phone down and let go briefly.",
+            "p": "When did holding it become a habit?",
+            "f": "I can rest in the middle of looking for something."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Escuchar sin cargar",
+            "r": "Tu oído puede seguir un audio aunque tu brazo deje de sostener el teléfono.",
+            "c": "El audio sigue y te descubres cambiando el teléfono de oído porque el brazo pesa. En un lugar privado, bájalo a una superficie y continúa a un volumen cómodo.",
+            "a": "Deja el teléfono apoyado para terminar el audio.",
+            "p": "¿Cómo puedo escuchar sin quedarme en la misma postura?",
+            "f": "Mi atención no depende de sostener el teléfono."
+          },
+          "en": {
+            "t": "Listening without holding on",
+            "r": "You can keep listening when your arm stops holding up the phone.",
+            "c": "The voice note keeps going and you switch ears because your arm feels heavy. Somewhere private, set the phone down and continue at a comfortable volume.",
+            "a": "Set the phone down to finish listening.",
+            "p": "How can I listen without holding the same position?",
+            "f": "My attention doesn't depend on holding the phone."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Flechas desde la entrada",
+            "r": "Un croquis puede ser más útil cuando se lee como si ya estuvieras caminando.",
+            "c": "En tu plano escribiste norte y sur, pero alguien entra al edificio y no sabe orientarse. Redibuja el primer giro con una flecha junto a un objeto reconocible.",
+            "a": "Dibuja el primer giro junto a un objeto visible.",
+            "p": "¿Qué referencia existe tanto en el plano como en el lugar?",
+            "f": "Puedo explicar un recorrido sin exigir una brújula."
+          },
+          "en": {
+            "t": "Arrows from the entrance",
+            "r": "A sketch map is easier to use if it reads like the walk itself.",
+            "c": "Your plan uses north and south, but someone entering the building may have no idea which way they're facing. Draw the first turn beside a recognizable object instead.",
+            "a": "Draw the first turn next to a visible landmark.",
+            "p": "Which landmark appears both on paper and in the room?",
+            "f": "I can give directions without asking for a compass."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Al pasar por el aviso",
+            "r": "Un aviso en el pasillo solo dispone de unos pasos para comunicar lo esencial.",
+            "c": "Cuelga el aviso en su sitio y camina frente a él como lo haría alguien que no se detiene. Comprueba qué dato te faltó leer y súbelo al primer renglón.",
+            "a": "Pon el dato que faltó en el primer renglón.",
+            "p": "¿Qué se alcanza a entender sin detenerse?",
+            "f": "Puedo ayudar a que una instrucción llegue a tiempo."
+          },
+          "en": {
+            "t": "Read at walking speed",
+            "r": "A hallway notice gets only a few steps to convey what matters.",
+            "c": "Hang your notice where it belongs and walk past without stopping. See which detail you failed to catch and move it to the first line.",
+            "a": "Put the missed detail on the first line.",
+            "p": "What can someone understand without stopping?",
+            "f": "I can help an instruction reach someone in time."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El minuto que importa",
+            "r": "Un audio largo no siempre requiere que escuches toda la historia para contestar una pregunta.",
+            "c": "Te mandan una grabación extensa y te piden decidir entre dos opciones. Pregunta en qué minuto aparecen las opciones para escuchar esa parte sin recorrer todo el relato.",
+            "a": "Pide el minuto exacto antes de abrir la grabación.",
+            "p": "¿Cuánta información necesito para responder con cuidado?",
+            "f": "Puedo pedir que una pregunta llegue más directa."
+          },
+          "en": {
+            "t": "The minute that matters",
+            "r": "A long voice note doesn't always need a full listen to answer one question.",
+            "c": "You receive a lengthy recording and are asked to choose between two options. Ask when the options come up so you can hear that part without tracing the whole story.",
+            "a": "Ask for the time stamp before opening the recording.",
+            "p": "How much context do I need to answer thoughtfully?",
+            "f": "I can ask for a more direct question."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Ya hay una decisión",
+            "r": "Puedes dejar una lluvia de ideas cuando el grupo pasó de explorar a escoger.",
+            "c": "Surgen ocurrencias nuevas aunque el equipo ya votó por una propuesta. Deja anotada la decisión y avisa que te retiras de la conversación hasta que necesiten revisar lo acordado.",
+            "a": "Anota lo elegido antes de salir del chat.",
+            "p": "¿Qué momento separa explorar opciones de volver a empezar?",
+            "f": "Puedo dejar abierta mi curiosidad sin quedarme en cada charla."
+          },
+          "en": {
+            "t": "The choice is on record",
+            "r": "You can leave a brainstorm once the group has moved from exploring to choosing.",
+            "c": "New ideas keep coming even though the team already voted on one proposal. Record the decision and say you're stepping away until the agreement needs revisiting.",
+            "a": "Write down the choice before leaving the chat.",
+            "p": "When does exploring options become starting over?",
+            "f": "I can stay curious without staying in every discussion."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Pronóstico de una mandarina",
+            "r": "El aroma de una fruta puede ser noticia en una estación de radio imaginaria.",
+            "c": "Sostén una mandarina y describe su cáscara como si anunciaras el clima de un pueblo diminuto. Agrega qué cambia en ese clima al quitar el primer pedacito.",
+            "a": "Narra el clima al abrir la mandarina.",
+            "p": "¿Qué tiempo hace según mi nariz?",
+            "f": "Puedo cambiar de género para contar lo cotidiano."
+          },
+          "en": {
+            "t": "The tangerine forecast",
+            "r": "The smell of fruit can be news on an imaginary radio station.",
+            "c": "Hold a tangerine and describe its peel as though reporting the weather for a tiny town. Add what happens to that weather when you pull away the first strip.",
+            "a": "Announce the forecast as the tangerine opens.",
+            "p": "What weather does my nose report?",
+            "f": "I can tell ordinary stories in a different genre."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Una banda de dos letreros",
+            "r": "Las palabras que encuentras en la calle pueden servir para bautizar un grupo inventado.",
+            "c": "Elige una palabra de un anuncio y una de un rótulo de tienda. Júntalas en dos órdenes y escoge cuál te daría más curiosidad ver en un cartel de concierto.",
+            "a": "Bautiza la banda con dos palabras de la calle.",
+            "p": "¿Qué música me imagino antes de oírla?",
+            "f": "Puedo hacer algo nuevo con palabras que se cruzan."
+          },
+          "en": {
+            "t": "A band named by signs",
+            "r": "Words spotted on the street can name a band that doesn't exist.",
+            "c": "Take one word from an advertisement and one from a shop sign. Put them together both ways and pick the one you'd be more curious to see on a gig poster.",
+            "a": "Name your band with two words you spotted outside.",
+            "p": "What music do I imagine before hearing it?",
+            "f": "I can make something new from words that cross paths."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La letra de la recarga",
+            "r": "El número más grande del anuncio puede ser el precio y no los minutos incluidos.",
+            "c": "En el mostrador te ofrecen dos recargas con nombres casi iguales. Pide que te indiquen cuántos minutos trae cada una antes de comparar los números del cartel.",
+            "a": "Pide que separen precio y minutos de la recarga.",
+            "p": "¿Qué dato estaba leyendo como si significara otra cosa?",
+            "f": "Puedo aclarar una oferta con una sola pregunta."
+          },
+          "en": {
+            "t": "Read the top-up details",
+            "r": "The biggest number on a poster might be the price, not the minutes included.",
+            "c": "At the counter two top-ups have nearly identical names. Ask how many minutes each one includes before you compare the figures printed on the poster.",
+            "a": "Ask for the price and the minutes separately.",
+            "p": "Which number was I reading as something else?",
+            "f": "I can clear up an offer with one question."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El talón que queda",
+            "r": "Antes de tirar un boleto usado, distingue la entrada del pequeño talón que queda.",
+            "c": "Al salir de una exposición, notas que el boleto tiene una parte desprendible con otra leyenda. Lee esa parte y verifica si sirve para volver a entrar sin pagar otro boleto.",
+            "a": "Lee el texto del talón antes de tirarlo.",
+            "p": "¿Qué detalle quedó fuera cuando solo miré la entrada?",
+            "f": "Puedo releer un papel antes de desecharlo."
+          },
+          "en": {
+            "t": "The stub you keep",
+            "r": "Before throwing out a used ticket, look at what the little stub actually says.",
+            "c": "Leaving an exhibit, you notice a detachable strip with its own wording. Read it and check whether it lets you return without paying again for admission.",
+            "a": "Read the stub before throwing it away.",
+            "p": "What did I miss when I looked only at admission?",
+            "f": "I can check a slip before letting it go."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Palabra de recreo",
+            "r": "Un dicho que inventaron en la escuela puede bastar para saludar a una amistad.",
+            "c": "Te acuerdas de una palabra que tu grupo usaba para una situación muy específica. Mándasela a una amistad de entonces y cuenta en qué momento se te volvió a aparecer.",
+            "a": "Recupera una palabra de su recreo compartido.",
+            "p": "¿Qué frase reconocería esa amistad aunque nadie más la entienda?",
+            "f": "Mis afectos tienen su propio vocabulario."
+          },
+          "en": {
+            "t": "A word from recess",
+            "r": "One word you made up at school can be enough to greet an old friend.",
+            "c": "A word comes back that your group used for a particular situation. Send it to a friend from that time and say what brought it to mind again.",
+            "a": "Share one word from your schoolyard vocabulary.",
+            "p": "What would my friend recognize that nobody else understands?",
+            "f": "My friendships have a language of their own."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Un cuento con dos finales",
+            "r": "Los recuerdos de un cuento familiar pueden convivir aunque nadie recuerde el mismo final.",
+            "c": "Tú recuerdas que el personaje regresaba y otra persona jura que se iba. Pídele que te cuente su último párrafo sin interrumpir para corregirlo o defender el tuyo.",
+            "a": "Escucha entero el final que recuerda tu familiar.",
+            "p": "¿Qué cambia si disfruto esa versión en lugar de corregirla?",
+            "f": "Puedo guardar más de una forma de recordar."
+          },
+          "en": {
+            "t": "A story with two endings",
+            "r": "A family story can hold more than one remembered ending without spoiling either version.",
+            "c": "You remember the character coming back, but someone insists they left. Ask them to tell their final paragraph without interrupting to defend your own memory.",
+            "a": "Hear your relative's ending all the way through.",
+            "p": "What changes when I enjoy their version instead of correcting it?",
+            "f": "I can keep more than one way of remembering."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Se acabó el ensayo",
+            "r": "Tu cara puede quedarse preparando otra respuesta aunque ya terminaste de practicar en voz alta.",
+            "c": "Ensayaste lo que dirías y notas que sigues juntando los dientes entre frases. Entreabre la boca sin forzarla y deja un hueco donde iría la siguiente réplica.",
+            "a": "Deja la mandíbula suelta después de la última frase.",
+            "p": "¿Cómo noto que el ensayo ya puede quedarse ahí?",
+            "f": "Puedo descansar sin ensayar cada respuesta."
+          },
+          "en": {
+            "t": "Rehearsal is over",
+            "r": "Your face can stay ready for another reply after you've finished practicing out loud.",
+            "c": "You rehearsed what to say and your teeth are still pressed together between lines. Ease your jaw open a little and leave the next reply unspoken.",
+            "a": "Let your jaw ease after the last line.",
+            "p": "How do I know I've rehearsed enough?",
+            "f": "I can rest without practicing every answer."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "El asa queda vacía",
+            "r": "Tu lectura puede seguir aunque tus dedos ya no sostengan el asa de la taza.",
+            "c": "Dejaste la taza en la mesa y todavía tienes dos dedos metidos en el asa. Sácalos sin levantar la vista y siente dónde quiere descansar la mano.",
+            "a": "Aparta los dedos del asa mientras lees.",
+            "p": "¿Qué sigo agarrando después de haberlo soltado?",
+            "f": "Puedo darle descanso a una mano sin parar todo."
+          },
+          "en": {
+            "t": "Leave the handle empty",
+            "r": "You can keep reading without leaving your fingers hooked through the mug handle.",
+            "c": "The mug is already on the table and two fingers are still through the handle. Slide them out without looking away and notice where your hand settles.",
+            "a": "Unhook your fingers and keep reading.",
+            "p": "What do I keep holding after setting it down?",
+            "f": "I can rest one hand without stopping everything."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Lo que tienes enfrente",
+            "r": "Una indicación se entiende mejor si comienza con algo que la persona ya puede ver.",
+            "c": "Quien abre las instrucciones quizá tenga dos piezas parecidas sobre la mesa. Nombra un rasgo que las distinga antes de indicar cuál va primero en el armado.",
+            "a": "Describe una diferencia visible antes del primer paso.",
+            "p": "¿Qué podría reconocer sin conocer los nombres de las piezas?",
+            "f": "Sé dar instrucciones desde un punto compartido."
+          },
+          "en": {
+            "t": "Start with what's visible",
+            "r": "An instruction lands better when it starts from something the reader can actually see.",
+            "c": "Someone opening your instructions may have two similar parts in front of them. Name a visible difference before telling them which part goes first in the assembly.",
+            "a": "Describe a visible difference before the first step.",
+            "p": "What could I recognize without knowing the parts' names?",
+            "f": "I can give directions from shared ground."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La lista contra la luz",
+            "r": "Una marca evidente al escribir puede desaparecer justo donde alguien necesita leerla de paso.",
+            "c": "Pegaste los turnos en una puerta de vidrio y desde adentro se leen bien. Sal al otro lado y prueba si la luz deja distinguir las correcciones hechas a lápiz.",
+            "a": "Repasa la corrección que no se alcanza a leer.",
+            "p": "¿Qué se pierde cuando leo desde el sitio de los demás?",
+            "f": "Compruebo que mis notas lleguen a quien las necesita."
+          },
+          "en": {
+            "t": "The list against the light",
+            "r": "A mark that's obvious while writing can vanish right where someone needs to read it.",
+            "c": "You've posted the shifts on a glass door and they read clearly from inside. Step outside and see whether the light washes out any corrections written in pencil.",
+            "a": "Darken the correction you can't read from outside.",
+            "p": "What disappears from the reader's side of the door?",
+            "f": "I check that my notes reach their readers."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Contexto sin cita",
+            "r": "Puedes explicar por qué cambió un plan sin leer en voz alta un mensaje privado.",
+            "c": "Alguien pide contexto y tienes la conversación abierta en la pantalla. Resume solo el acuerdo que afecta al grupo y deja las palabras personales donde se escribieron.",
+            "a": "Cuenta el acuerdo sin mostrar la conversación privada.",
+            "p": "¿Qué necesita saber el grupo para continuar sin esa cita?",
+            "f": "Puedo informar sin volver público cada detalle."
+          },
+          "en": {
+            "t": "Context without quotation",
+            "r": "You can explain a change of plans without reading a private message out loud.",
+            "c": "Someone asks what happened and the conversation is open on your screen. Share only the agreement that affects the group and leave personal wording where it was written.",
+            "a": "State the agreement without showing the private chat.",
+            "p": "What does the group need to know without that quote?",
+            "f": "I can explain without making every detail public."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "No sumes otra versión",
+            "r": "Un rumor no necesita que le prestes tu ingenio para volverlo más interesante.",
+            "c": "En el pasillo ya circulan dos explicaciones y te piden una tercera. Di que no tienes datos de primera mano y usa ese momento para despedirte.",
+            "a": "Sal de la charla sin completar el rumor.",
+            "p": "¿Qué parte de lo que diría sería pura invención?",
+            "f": "No necesito aportar una versión a cada historia."
+          },
+          "en": {
+            "t": "Don't add another version",
+            "r": "A rumor doesn't need your quick thinking to turn it into something more interesting.",
+            "c": "Two explanations are already making the rounds in the hallway and someone asks for yours. Say you have no firsthand information and take the chance to leave.",
+            "a": "Leave without making the rumor more complete.",
+            "p": "Which part of what I'd say would be invention?",
+            "f": "I don't owe every story another version."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Abecedario de taller",
+            "r": "Un taller también tiene letras que se oyen antes de poder escribirlas.",
+            "c": "Escucha el golpe de una puerta, el roce de un cepillo o el clic de una caja. Elige cuál merece una letra inventada y dibuja su forma.",
+            "a": "Dibuja una letra para un sonido de taller.",
+            "p": "¿Qué forma dibuja en mi cabeza ese ruido?",
+            "f": "Puedo escuchar algo común como si fuera nuevo."
+          },
+          "en": {
+            "t": "Workshop alphabet",
+            "r": "A workshop has letters you can hear before you know how to write them.",
+            "c": "Listen for a door thud, a brush scrape or the click of a box. Choose which one deserves an invented letter and draw what it looks like.",
+            "a": "Draw a letter for one workshop sound.",
+            "p": "What shape does that ordinary noise make in my mind?",
+            "f": "I can hear familiar things as something new."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "El mapa sin calles",
+            "r": "Los olores y los colores también pueden servir para contar cómo llegas a un lugar.",
+            "c": "Traza un trayecto que conozcas sin escribir un solo nombre de calle. Señala el puesto que huele a pan y el muro más brillante como si fueran dos estaciones.",
+            "a": "Marca dos lugares usando olores o colores.",
+            "p": "¿Qué ruta puedo contar sin usar nombres oficiales?",
+            "f": "Puedo ubicarme por detalles que me dan curiosidad."
+          },
+          "en": {
+            "t": "The nameless route",
+            "r": "Smells and colors can tell someone how you get somewhere without naming the streets.",
+            "c": "Sketch a route you know and leave every street name off it. Mark the stall that smells of bread and the brightest wall as though they were two stations.",
+            "a": "Mark two landmarks using smells or colors.",
+            "p": "Which route can I tell without official names?",
+            "f": "I can find my way by the details I notice."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
         }
       ]
     },
@@ -4194,6 +5328,888 @@
             "p": "Which object tells how I like to live?",
             "f": "My home holds stories I can draw."
           }
+        },
+        {
+          "es": {
+            "t": "Lo que trajo la visita",
+            "r": "El recibo del mandado puede mezclar lo habitual con lo que compraste para recibir gente.",
+            "c": "Volviste del mercado con la despensa y con cosas para una visita en la misma bolsa. Marca lo que compraste para el encuentro antes de comparar con otros mandados.",
+            "a": "Rodea los artículos que compraste para la visita.",
+            "p": "¿Qué gasto fue especial y no parte de mi rutina?",
+            "f": "Puedo cuidar mi casa sin confundir sus gastos."
+          },
+          "en": {
+            "t": "Groceries and guests",
+            "r": "One receipt can mix your ordinary groceries with things you bought for guests.",
+            "c": "You came back from the market with pantry staples and supplies for a visit in the same bag. Mark the items for the gathering before comparing this trip with others.",
+            "a": "Circle what you bought specifically for your guests.",
+            "p": "Which expense was special rather than routine?",
+            "f": "I can keep track of what home costs me."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El precio de dejar la maleta",
+            "r": "Una visita corta puede incluir un gasto que no aparece hasta que dejas la maleta.",
+            "c": "Quieres pasar a saludar antes de volver a la terminal y no puedes llevar todo contigo. Pregunta cómo cobran por guardarlo y calcula solo el tiempo que necesitas.",
+            "a": "Consulta si cobran por bulto o por hora.",
+            "p": "¿Qué lugar me permite visitar sin cargar de más?",
+            "f": "Tomo en cuenta el costo de llegar con calma."
+          },
+          "en": {
+            "t": "Leaving the bag behind",
+            "r": "Even a short visit can include a cost you won't see until storing your luggage.",
+            "c": "You want to stop by before heading back to the terminal and can't carry everything. Ask how storage is charged and work out the time you actually need.",
+            "a": "Ask if storage is per bag or per hour.",
+            "p": "Where can I visit without carrying everything with me?",
+            "f": "I make room for the cost of arriving comfortably."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Donde nos despedimos",
+            "r": "Un sitio conocido puede ser una manera discreta de decir que recordaste a alguien.",
+            "c": "Pasas frente al lugar donde te despediste de una amistad hace bastante. Si te nace, comparte una foto del sitio y una línea sobre lo que recuerdas de aquel encuentro.",
+            "a": "Manda una imagen del lugar con un recuerdo breve.",
+            "p": "¿Qué detalle quisiera compartir sin exigir una respuesta?",
+            "f": "Puedo decir que recuerdo sin pedir nada a cambio."
+          },
+          "en": {
+            "t": "Where we said goodbye",
+            "r": "A familiar place can be a quiet way to tell someone you thought of them.",
+            "c": "You pass the spot where you said goodbye to a friend a while ago. If you feel like it, share a photo and one line of what you remember.",
+            "a": "Send a picture of the place with one memory.",
+            "p": "What detail could I share without expecting a reply?",
+            "f": "I can say I remember without asking for anything back."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Dos sillas para la lluvia",
+            "r": "Recibir a alguien también puede ser ofrecerle compañía sin preparar una tarde entera de planes.",
+            "c": "Empieza a llover justo cuando llega tu visita y no se puede salir. Acerca dos sillas a la ventana y pregunta si le gustaría quedarse un rato mirando contigo.",
+            "a": "Pon dos sillas donde se vea la lluvia.",
+            "p": "¿Qué parte de recibir me gusta cuando dejo de entretener?",
+            "f": "Puedo compartir un rato sin organizarlo todo."
+          },
+          "en": {
+            "t": "Two chairs for the rain",
+            "r": "Welcoming someone can mean keeping them company without filling an afternoon with plans.",
+            "c": "Rain starts just as your visitor arrives and going out is off. Pull two chairs to the window and ask whether they'd like to sit and watch with you.",
+            "a": "Set two chairs where you can see the rain.",
+            "p": "What do I like about hosting when I stop entertaining?",
+            "f": "I can share time without organizing every minute."
+          },
+          "energia": "baja",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La toalla al alcance",
+            "r": "Un baño tranquilo puede empezar con una toalla donde la encuentren tus manos sin buscar.",
+            "c": "Vas a lavarte el cabello y la toalla quedó atravesando el cuarto. Ponla cerca antes de mojarte para que puedas tomarla sin llevar agua por todo el piso.",
+            "a": "Acerca la toalla antes de lavarte el cabello.",
+            "p": "¿Qué puedo preparar para salir sin apurarme?",
+            "f": "Puedo recibirme con el mismo cuidado que ofrezco."
+          },
+          "en": {
+            "t": "The towel within reach",
+            "r": "A quiet shower can begin by putting the towel where your hands can find it.",
+            "c": "You're going to wash your hair and the towel is across the room. Move it closer before getting wet so you can grab it without dripping across the floor.",
+            "a": "Move the towel closer before washing your hair.",
+            "p": "What can I set out so I don't have to hurry afterward?",
+            "f": "I can give myself the care I'd offer someone else."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Fuera de la corriente",
+            "r": "Ese asiento que escoges por costumbre puede quedar justo donde se cuela el aire frío.",
+            "c": "Al abrirse la puerta te encoges un poquito pero sigues en la misma silla. Muévela fuera del paso y nota si puedes quedarte sin guardar los hombros hacia el pecho.",
+            "a": "Prueba otra silla fuera de la corriente de aire.",
+            "p": "¿Qué asiento elijo cuando también cuento mi comodidad?",
+            "f": "Mi lugar puede cambiar con lo que necesito."
+          },
+          "en": {
+            "t": "Out of the draft",
+            "r": "The chair you choose by habit may be right where the cold air comes in.",
+            "c": "You hunch a little whenever the door opens but stay in the same chair. Move out of the draft and notice whether your shoulders can settle again.",
+            "a": "Try another chair away from the draft.",
+            "p": "Which seat would I choose if comfort counted too?",
+            "f": "I can move when my needs change."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Las llaves de regreso",
+            "r": "Que un salón cierre bien también depende de saber quién devuelve cada llave al final.",
+            "c": "Termina una actividad y quedan varias personas recogiendo, pero nadie sabe quién trae las llaves. Pon un nombre junto a cada llave prestada antes de repartir las tareas de cierre.",
+            "a": "Anota quién devuelve cada llave del salón.",
+            "p": "¿Qué responsabilidad se pierde cuando todas las personas la dan por hecha?",
+            "f": "Puedo cuidar el cierre con un acuerdo claro."
+          },
+          "en": {
+            "t": "Keys on their way back",
+            "r": "Closing a shared room depends on knowing who will bring each key back.",
+            "c": "A session ends and several people are clearing up, but nobody knows who has the keys. Put a name beside each borrowed key before dividing the remaining jobs.",
+            "a": "Write down who returns each room key.",
+            "p": "What gets lost when everyone assumes someone else has it?",
+            "f": "I can look after a shared space with clear agreements."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Un paso por detrás",
+            "r": "Preparar un espacio incluye pensar en quien necesita salir sin cruzar frente a nadie.",
+            "c": "Mientras acomodas las sillas para una charla, imagina que alguien necesita ir al baño a la mitad. Deja una ruta libre por detrás y comprueba que se pueda abrir la puerta.",
+            "a": "Recorre el pasillo de atrás antes de abrir el salón.",
+            "p": "¿Qué salida habría agradecido si necesitara levantarme?",
+            "f": "Puedo cuidar la comodidad de quien llega sin hacer ruido."
+          },
+          "en": {
+            "t": "A path out behind the chairs",
+            "r": "Setting up a room includes thinking about people who need to slip out unnoticed.",
+            "c": "While arranging seats for a talk, imagine someone needing the restroom halfway through. Leave an aisle clear behind the chairs and check that the door can swing open.",
+            "a": "Walk the back aisle before opening the room.",
+            "p": "What exit would I appreciate if I needed to get up?",
+            "f": "I can make it easier for people to step out."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La caja se queda cerrada",
+            "r": "Tener visita no obliga a mostrar una caja de recuerdos que todavía prefieres guardar.",
+            "c": "Alguien ve la caja sobre el librero y pregunta qué hay adentro. Puedes decir que prefieres dejarla cerrada y acercar algo que sí te nazca compartir en ese momento.",
+            "a": "Di que prefieres guardar la caja cerrada.",
+            "p": "¿Qué recuerdo quiero mantener solo para mí por ahora?",
+            "f": "Puedo guardar lo íntimo sin dejar de recibir con cariño."
+          },
+          "en": {
+            "t": "The box stays closed",
+            "r": "Having company doesn't oblige you to show a box of things you'd rather keep private.",
+            "c": "Someone spots the box on the shelf and asks what's inside. Say you'd rather leave it closed and bring over something you actually feel like sharing instead.",
+            "a": "Tell your visitor you'd rather leave the box closed.",
+            "p": "Which memory would I like to keep to myself for now?",
+            "f": "I can protect what is private and still be welcoming."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La puerta no es horario",
+            "r": "Vivir cerca no significa estar disponible para recibir encargos cada vez que tocan tu puerta.",
+            "c": "Te buscan para dejar un paquete cuando ya ibas a descansar y no puedes atenderlo. Indica otro momento en que puedas recibirlo sin disculparte por necesitar esa pausa en casa.",
+            "a": "Ofrece una hora concreta para recibir el paquete.",
+            "p": "¿En qué momento puedo ayudar sin perder mi descanso?",
+            "f": "Puedo convivir con mi gente y cuidar mis horarios."
+          },
+          "en": {
+            "t": "The door isn't a schedule",
+            "r": "Living nearby doesn't mean you're available for errands whenever someone knocks at your door.",
+            "c": "Someone wants to drop off a parcel just as you settle down to rest. Give them a time you can take it without apologizing for needing a pause.",
+            "a": "Offer a specific time to take the parcel.",
+            "p": "When can I help without giving up my rest?",
+            "f": "I can stay connected and keep my own hours."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Cortina hecha de ventanas",
+            "r": "Las ventanas que recuerdas pueden dar forma a una cortina que no existe en ninguna casa.",
+            "c": "Dibuja tres ventanas de sitios donde te hayas sentido a gusto. Ponlas en fila y conecta los bordes con una línea ondulada como si colgaran de la misma tela.",
+            "a": "Une las tres ventanas con una sola línea.",
+            "p": "¿Cuál de esas ventanas quisiera mirar desde dentro?",
+            "f": "Puedo hacer un lugar nuevo con lo que recuerdo."
+          },
+          "en": {
+            "t": "A curtain made of windows",
+            "r": "Windows you remember can shape a curtain that hangs in no actual house.",
+            "c": "Draw three windows from places where you felt at ease. Put them in a row and join their outlines with a wavy line as if all three hung from fabric.",
+            "a": "Join the three windows with a single line.",
+            "p": "Which window would I like to look out from?",
+            "f": "I can build a new place out of what I remember."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Receta para recibir",
+            "r": "Una bienvenida también se puede escribir como receta aunque no lleve nada que se coma.",
+            "c": "Imagina que solo tienes tres gestos para recibir a alguien que quieres. Escríbelos en orden de preparación y ponle a la receta el nombre de una hora del día.",
+            "a": "Apunta tres gestos como ingredientes de una bienvenida.",
+            "p": "¿Qué detalle me gustaría encontrar si yo llegara?",
+            "f": "Puedo jugar con las formas de cuidar."
+          },
+          "en": {
+            "t": "A recipe for welcoming",
+            "r": "A welcome can read like a recipe even when there's nothing to eat.",
+            "c": "Imagine you have just three gestures to welcome someone you care about. Write them as steps in a recipe and name it after an hour of the day.",
+            "a": "Write three gestures as ingredients for a welcome.",
+            "p": "Which detail would I want if I were arriving?",
+            "f": "I can play with the ways I show care."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Un sobre para el cambio",
+            "r": "Guardar aparte el cambio de un encargo también cuida la confianza entre vecinos.",
+            "c": "Te pidieron traer jabón y tienes tu compra y la de al lado en la misma bolsa. Separa las monedas del encargo con su ticket antes de volver a casa.",
+            "a": "Guarda el cambio del vecino junto a su ticket.",
+            "p": "¿Qué detalle me permite entregar cuentas claras con calma?",
+            "f": "Puedo hacer favores sin mezclar cuentas."
+          },
+          "en": {
+            "t": "An envelope for the change",
+            "r": "Keeping the change separate is one small way to honor a neighbor's trust.",
+            "c": "Someone asked you to pick up soap, and both purchases are in one bag. Put their change together with the receipt before you go home.",
+            "a": "Keep your neighbor's change with their receipt.",
+            "p": "What helps me hand over the right amount without rushing?",
+            "f": "I can help without mixing up our money."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El canal sin audiencia",
+            "r": "Un servicio de casa puede seguir en el recibo aunque ya nadie lo use.",
+            "c": "Aparece un paquete de canales que pagas desde que alguien seguía un programa específico. Pregunta si todavía lo ven y revisa cuánto cuesta por separado antes de decidir qué hacer.",
+            "a": "Busca el cargo del paquete en el recibo.",
+            "p": "¿Quién usa lo que seguimos pagando en casa?",
+            "f": "Puedo revisar un gasto sin dar por hecho que sobra."
+          },
+          "en": {
+            "t": "The unwatched channels",
+            "r": "A household service can stay on the bill long after anyone uses it.",
+            "c": "You spot the channel bundle you bought when someone followed a particular show. Ask whether anyone still watches it and check its separate cost before making a decision.",
+            "a": "Find the channel bundle charge on the bill.",
+            "p": "Who still uses what we're paying for at home?",
+            "f": "I can review an expense without assuming it should go."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El nombre de quien la cambió",
+            "r": "Compartir una receta también permite reconocer manos que hicieron suyo un detalle.",
+            "c": "Te piden la receta de un guiso de casa y sabes quién le puso el toque que más gusta. Añade su nombre junto a ese cambio cuando compartas la receta.",
+            "a": "Anota quién agregó ese ingrediente a la receta.",
+            "p": "¿En qué sabor reconozco el aporte de otra persona?",
+            "f": "Puedo agradecer a quien cambió algo para bien."
+          },
+          "en": {
+            "t": "Credit for the extra ingredient",
+            "r": "Sharing a recipe is a chance to name the person behind a change.",
+            "c": "Someone asks for your household stew recipe, and you know who added the ingredient everyone likes. Write their name beside that change when you pass the recipe along.",
+            "a": "Credit the person who added that ingredient.",
+            "p": "Whose contribution can I recognize in the flavor?",
+            "f": "I can thank people for the changes they make."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Hasta que llegue el camión",
+            "r": "Quedarte unos minutos en la parada puede ser compañía sin preguntas ni consejos.",
+            "c": "Una amistad espera el camión y tú ya tienes cómo irte. Ofrécele esperar a su lado y no conviertas el rato en una conversación pendiente que tenga que resolver.",
+            "a": "Ofrece esperar el camión junto a tu amistad.",
+            "p": "¿Qué puedo ofrecer sin pedir que alguien me explique nada?",
+            "f": "Mi compañía puede ser sencilla y sin condiciones."
+          },
+          "en": {
+            "t": "Until the bus comes",
+            "r": "A few minutes at a bus stop can be company without questions or advice.",
+            "c": "A friend is waiting for the bus and your ride is already here. Offer to stay beside them without treating the wait as time to settle an unfinished conversation.",
+            "a": "Offer to wait for the bus together.",
+            "p": "What can I offer without asking for an explanation?",
+            "f": "My company can be simple and freely given."
+          },
+          "energia": "baja",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Una luz menos en el cuarto",
+            "r": "Un punto de luz también puede robarte atención aunque lo demás ya esté oscuro.",
+            "c": "Desde la cama ves el indicador de un aparato que no usas al dormir. Si puedes apagar su luz desde los controles, prueba cómo queda el cuarto sin ese punto encendido.",
+            "a": "Apaga el indicador desde sus controles si se puede.",
+            "p": "¿Qué luz sigo mirando cuando quiero dejar de mirar?",
+            "f": "Puedo hacerle espacio a la oscuridad que disfruto."
+          },
+          "en": {
+            "t": "One less light in the room",
+            "r": "A tiny point of light can still draw your attention in an otherwise dark room.",
+            "c": "From your bed you can see the standby light on a device you don't use while sleeping. If its settings allow, switch the light off and see how the room feels.",
+            "a": "Use the settings to switch off that indicator.",
+            "p": "Which light keeps catching my eye when I want to rest?",
+            "f": "I can make room for darkness I enjoy."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Un codo que descansa",
+            "r": "Escuchar a alguien en el patio también puede ser cómodo para tu cuerpo.",
+            "c": "La plática se alarga y llevas rato sosteniendo la cabeza con la mano. Acerca un respaldo o una mesa para apoyar el brazo sin salir de la conversación.",
+            "a": "Dale a tu codo un apoyo mientras escuchas.",
+            "p": "¿Qué postura puedo cambiar sin dejar de acompañar?",
+            "f": "Puedo cuidar mi cuerpo mientras escucho a alguien."
+          },
+          "en": {
+            "t": "Somewhere to rest an elbow",
+            "r": "Listening to someone on the patio can feel comfortable in your body too.",
+            "c": "The conversation goes on and you've been holding your head up with one hand. Move closer to a chair back or table where you can rest your arm and keep listening.",
+            "a": "Find a resting place for your elbow.",
+            "p": "What can I shift without leaving the conversation?",
+            "f": "I can look after myself while I listen."
+          },
+          "energia": "baja",
+          "amor": "alto",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "La caja que se abre primero",
+            "r": "Preparar una mesa para otras manos incluye dejar claro por dónde conviene empezar.",
+            "c": "Juntaste todo para que el siguiente equipo monte una mesa, pero los manteles quedaron debajo. Marca la caja que deben abrir primero y déjala encima de las otras.",
+            "a": "Pon la caja de manteles encima de las demás.",
+            "p": "¿Qué necesitaría encontrar primero si me tocara llegar después?",
+            "f": "Puedo cuidar el trabajo de quien sigue."
+          },
+          "en": {
+            "t": "The box to open first",
+            "r": "Setting up for another crew includes making it clear where they can start.",
+            "c": "You gathered everything for the next team to set up a table, but the tablecloths landed underneath. Mark the box to open first and move it to the top.",
+            "a": "Put the tablecloth box on top of the others.",
+            "p": "What would I need first if I arrived after everyone else?",
+            "f": "I can make the next person's work easier."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La sala cambió de lugar",
+            "r": "Un cambio de sala no sirve de mucho si el aviso no llega a la entrada.",
+            "c": "Te enteras de que movieron la actividad y alguien ya esperaba fuera del salón original. Camina hasta ahí y escoge dónde poner un aviso que pueda ver quien viene llegando.",
+            "a": "Prueba la vista del aviso desde la entrada.",
+            "p": "¿En qué punto se quedaría esperando quien no vio el cambio?",
+            "f": "Puedo pensar en quien llega sin contexto."
+          },
+          "en": {
+            "t": "The room has changed",
+            "r": "A room change only helps people who know about it before they sit waiting.",
+            "c": "You learn the activity has moved and somebody is already outside the original room. Walk there yourself and pick a spot for a notice someone arriving can easily see.",
+            "a": "Check whether the notice is visible from the entrance.",
+            "p": "Where would someone wait if they missed the change?",
+            "f": "I can think of people arriving without the context."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "El regalo espera a solas",
+            "r": "Puedes agradecérselo a alguien sin tener que abrir el regalo delante de todo el grupo.",
+            "c": "Te entregan un regalo y varias miradas se quedan esperando tu reacción. Da las gracias y di que prefieres abrirlo con calma antes de quitarle el papel.",
+            "a": "Di cuándo prefieres abrir el regalo en privado.",
+            "p": "¿Qué parte de recibir quiero disfrutar sin que me observen?",
+            "f": "Puedo agradecer sin ofrecer mi reacción como espectáculo."
+          },
+          "en": {
+            "t": "Open it in your own time",
+            "r": "You can thank someone without opening their gift in front of everybody there.",
+            "c": "A gift arrives and several people are waiting for your reaction. Say thank you and mention you'd rather open it in your own time before tearing into the wrapping.",
+            "a": "Say you'd prefer to open the gift privately.",
+            "p": "Which part of receiving would I rather enjoy unwatched?",
+            "f": "I can be grateful without putting my reactions on display."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La bici no se queda",
+            "r": "Prestar un rincón por un rato no te obliga a volverlo bodega de otra persona.",
+            "c": "Alguien quiere dejar su bici en tu patio sin saber cuándo regresará por ella. Di hasta qué día puedes guardarla antes de hacerle lugar junto a la pared.",
+            "a": "Acuerda el día en que recogerán la bici.",
+            "p": "¿Cuánto tiempo puedo prestar ese rincón con gusto?",
+            "f": "Puedo ponerle fecha al espacio que comparto."
+          },
+          "en": {
+            "t": "The bike needs a pickup day",
+            "r": "Offering space for a little while doesn't make it someone else's storage room.",
+            "c": "Someone wants to leave their bike in your yard without knowing when they'll collect it. Say how long you can keep it before clearing a spot by the wall.",
+            "a": "Agree on a pickup day for the bike.",
+            "p": "How long can I lend that corner gladly?",
+            "f": "I can give shared space an end date."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Colores de una fachada",
+            "r": "Los colores de un lugar querido pueden tener nombres que solo vengan de tu memoria.",
+            "c": "Piensa en una fachada que reconocías desde lejos y dibuja tres manchas de sus colores. Nombra cada mancha por algo que ocurría cerca, sin buscar el tono exacto.",
+            "a": "Ponle un nombre de recuerdo a cada color.",
+            "p": "¿Qué color apareció junto con una escena que no esperaba?",
+            "f": "Puedo pintar recuerdos sin copiarlos al pie de la letra."
+          },
+          "en": {
+            "t": "Colors on a familiar front",
+            "r": "The colors of a beloved place can have names that come only from memory.",
+            "c": "Picture a building front you knew from far off and draw three patches of color from it. Name each patch for something that happened nearby without trying to match the shade.",
+            "a": "Give each color a name from memory.",
+            "p": "Which color brought back an unexpected scene?",
+            "f": "I can paint my memories without copying them exactly."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Desde abajo del sillón",
+            "r": "Mirar un mueble desde muy abajo te deja imaginar cómo lo conoce una mascota.",
+            "c": "Elige un sillón conocido y observa desde una altura cómoda cómo se ven sus patas. Dibuja lo que quedaría oculto para alguien que recorre el cuarto a ras del piso.",
+            "a": "Dibuja el sillón visto desde la altura de una mascota.",
+            "p": "¿Qué descubrí al cambiar de altura en mi propio cuarto?",
+            "f": "Puedo mirar lo familiar como un lugar nuevo."
+          },
+          "en": {
+            "t": "From beneath the couch",
+            "r": "Looking at furniture from below lets you imagine how a pet knows it.",
+            "c": "Choose a familiar couch and see what its legs look like from a comfortable low spot. Sketch what's hidden from someone traveling just above the floor.",
+            "a": "Draw the couch from a pet's height.",
+            "p": "What did I find by changing height in a familiar room?",
+            "f": "I can see a familiar place as something new."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La jarra vuelve vacía",
+            "r": "Al pagar por el agua quizá estás dejando también un depósito por el garrafón.",
+            "c": "Vas por agua para la casa y el precio en caja no coincide con el letrero. Pregunta cuánto corresponde al envase y qué comprobante necesitas para recuperar ese importe.",
+            "a": "Pide que anoten el depósito del garrafón por separado.",
+            "p": "¿Qué parte del precio no es un gasto definitivo?",
+            "f": "Puedo preguntar con calma por lo que estoy pagando."
+          },
+          "en": {
+            "t": "The empty jug comes back",
+            "r": "Paying for drinking water may also mean leaving a deposit on the jug.",
+            "c": "You refill the household water and the register price doesn't match the sign. Ask how much goes toward the container and what proof you need to get that amount back.",
+            "a": "Ask for the jug deposit to be listed separately.",
+            "p": "Which part of this price can come back to me?",
+            "f": "I can ask calmly what I'm paying for."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Un regalo que sí use",
+            "r": "Un regalo de talla incierta no pierde cariño porque dejes abierta la posibilidad de cambiarlo.",
+            "c": "Tienes una prenda para alguien de casa, pero no conoces su talla exacta. Antes de pagar, pregunta qué debe conservar para cambiarla y cómo puede hacerlo sin pedirte el recibo.",
+            "a": "Pide un comprobante de cambio para el regalo.",
+            "p": "¿Qué detalle deja más espacio para quien recibe?",
+            "f": "Puedo regalar sin decidir a la fuerza por la otra persona."
+          },
+          "en": {
+            "t": "A gift they can wear",
+            "r": "A gift doesn't lose its warmth simply because you leave room for a different size.",
+            "c": "You've picked out something to wear without knowing the person's size. Before paying, ask what they need to keep to exchange it without having to ask you for the receipt.",
+            "a": "Ask for a gift receipt before paying.",
+            "p": "What would leave the person receiving it more room?",
+            "f": "I can give without choosing for someone else."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Una vuelta para festejar",
+            "r": "Celebrar un logro pequeño no exige reunir a todo el mundo para que cuente.",
+            "c": "Una amistad terminó su primer proyecto y se te ocurre organizar una reunión. Pregunta si prefiere caminar contigo y contar qué fue lo que más gusto le dio al terminar.",
+            "a": "Invita a caminar para celebrar su primer logro.",
+            "p": "¿Qué forma de celebrar le permitiría hablar a su ritmo?",
+            "f": "Sé festejar algo importante sin hacerlo enorme."
+          },
+          "en": {
+            "t": "A walk to celebrate",
+            "r": "A small achievement counts without having to gather everyone in one room.",
+            "c": "A friend finished their first project and you think of throwing a get together. Ask if they'd rather walk with you and tell you what they most enjoyed about finishing.",
+            "a": "Offer a walk to celebrate their first success.",
+            "p": "Which celebration would let them speak at their pace?",
+            "f": "I can celebrate something meaningful without making it huge."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "El rincón que eliges mostrar",
+            "r": "Recibir a alguien no significa que tengas que enseñarle toda tu casa de golpe.",
+            "c": "Una visita entra y quieres mostrarle cada cambio que hiciste. Ofrécele escoger entre asomarse al patio o ver el librero y deja el resto para cuando se dé la conversación.",
+            "a": "Ofrece dos rincones en vez de un recorrido completo.",
+            "p": "¿Qué parte de mi casa me gusta compartir sin prisa?",
+            "f": "Puedo abrir mi casa de poquito en poquito."
+          },
+          "en": {
+            "t": "One corner to show",
+            "r": "Welcoming someone doesn't have to mean showing them the whole house at once.",
+            "c": "A visitor arrives and you're tempted to show every change you've made. Let them choose between the yard and the bookcase and leave the rest until it comes up naturally.",
+            "a": "Offer two places rather than a full tour.",
+            "p": "What part of my home do I like sharing slowly?",
+            "f": "I can open my home bit by bit."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Los platos más abajo",
+            "r": "Al guardar lo que usas seguido, toma en cuenta lo que pesa cada pieza.",
+            "c": "Sacas un plato pesado del estante alto y notas que vuelves a estirarte para regresarlo. Hazle espacio más abajo para que tu brazo no tenga que subir tanto cada vez.",
+            "a": "Baja un plato pesado a una repisa cómoda.",
+            "p": "¿Qué objeto podría guardar donde mi cuerpo ya alcanza?",
+            "f": "Puedo acomodar mi casa para cuidarme en lo cotidiano."
+          },
+          "en": {
+            "t": "Keep heavy plates lower",
+            "r": "Where you store something you use often can reflect how much it weighs.",
+            "c": "You take a heavy plate from an upper shelf and stretch again to put it back. Make some space lower down so your arm won't need to reach as far.",
+            "a": "Move a heavy plate to an easier shelf.",
+            "p": "What could I put somewhere my body already reaches?",
+            "f": "I can arrange my home to care for myself."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Sombra durante la espera",
+            "r": "Una fila puede avanzar igual aunque elijas un sitio más amable para esperar tu turno.",
+            "c": "Te toca esperar donde el sol da de frente y hay sombra unos pasos al lado. Pregunta si puedes moverte sin perder tu lugar y disfruta el cambio de temperatura.",
+            "a": "Pregunta dónde puedes esperar a la sombra.",
+            "p": "¿Qué comodidad me cuesta pedir aunque esté a la vista?",
+            "f": "Puedo buscar abrigo donde me toca esperar."
+          },
+          "en": {
+            "t": "Shade while you wait",
+            "r": "You can choose a kinder place to stand while the line moves along.",
+            "c": "You're waiting in direct sun and there is shade a few steps away. Ask whether you can move over without losing your place and enjoy the cooler spot.",
+            "a": "Ask where you can wait in the shade.",
+            "p": "Which comfort is hard to ask for even when it's close?",
+            "f": "I can find shelter while I wait."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Lo que queda encendido",
+            "r": "Quien toma tu turno también necesita saber qué dejaste funcionando y por qué.",
+            "c": "Estás por entregar el puesto y queda una lámpara encendida para quien llega por el pasillo. Dile para qué sirve esa luz para que pueda decidir cuándo apagarla.",
+            "a": "Nombra qué lámpara dejas encendida al entregar el turno.",
+            "p": "¿Qué detalle explica una decisión que parece un olvido?",
+            "f": "Puedo pasar un turno con cuidado por quien sigue."
+          },
+          "en": {
+            "t": "What stays switched on",
+            "r": "The person taking your shift also needs to know what you've left running and why.",
+            "c": "You're handing over the desk and one lamp stays lit for people coming down the hall. Explain what that light is for so the next person can choose when to switch it off.",
+            "a": "Mention the lamp you're leaving on at handover.",
+            "p": "Which detail makes an apparent oversight make sense?",
+            "f": "I can hand over my shift with care."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Un sitio para el vaso",
+            "r": "Preparar una sala puede empezar por imaginar qué traerá la gente en las manos.",
+            "c": "En el salón solo hay sillas y quienes llegan con agua no tienen dónde dejarla. Despeja una superficie estable cerca de la entrada y avisa para qué la apartaste.",
+            "a": "Señala dónde dejar los vasos al entrar.",
+            "p": "¿Qué pequeño apoyo me gustaría encontrar al llegar con las manos ocupadas?",
+            "f": "Puedo preparar un espacio pensando en cómo se usa."
+          },
+          "en": {
+            "t": "A place for the glass",
+            "r": "Preparing a room can start with imagining what people will bring in their hands.",
+            "c": "The room only has chairs and anyone arriving with water has nowhere to set it. Clear a stable surface near the entrance and say what you've set it aside for.",
+            "a": "Point out where people can leave their glasses.",
+            "p": "What support would I appreciate when my hands are full?",
+            "f": "I can prepare a room for how people use it."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La nota sigue en casa",
+            "r": "Una receta compartida no vuelve compartido todo lo que aparece escrito en el papel.",
+            "c": "Una amistad quiere copiar tu receta y abajo hay unas palabras familiares que te gusta guardar. Tapa esa parte y pídele que se lleve solo los pasos del guiso.",
+            "a": "Cubre la nota antes de compartir la receta.",
+            "p": "¿Qué parte de este papel prefiero dejar en casa?",
+            "f": "Puedo compartir lo útil y reservar lo íntimo."
+          },
+          "en": {
+            "t": "Keep the note at home",
+            "r": "Sharing a recipe doesn't make every line on the paper available to pass around.",
+            "c": "A friend wants a copy of your recipe, and below it are family words you keep close. Cover that portion and ask them to take just the cooking instructions.",
+            "a": "Cover the note before sharing the recipe.",
+            "p": "Which part of this page should stay with me?",
+            "f": "I can share what helps and keep what's private."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Este buzón no es almacén",
+            "r": "Puedes compartir una dirección para un favor sin ofrecer tu buzón para todos los pedidos.",
+            "c": "Empiezan a llegar paquetes de otra persona al lugar donde recibes tus cartas. Pide que te avise y confirme contigo antes de usar esa dirección para otra entrega.",
+            "a": "Aclara que cada entrega necesita tu permiso previo.",
+            "p": "¿Qué encargo acepté una vez sin ofrecerlo para siempre?",
+            "f": "Puedo prestar ayuda sin abrir un servicio permanente."
+          },
+          "en": {
+            "t": "This mailbox has limits",
+            "r": "Sharing an address for one favor doesn't make your mailbox available for every order.",
+            "c": "Someone else's packages start arriving where you collect your letters. Ask them to check with you before using the address for another delivery.",
+            "a": "Ask for a check before each new delivery.",
+            "p": "Which favor did I agree to once rather than forever?",
+            "f": "I can help without making the arrangement permanent."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Una cajita para el sonido",
+            "r": "Un ruido querido puede convertirse en un objeto imaginario que te guste tener cerca.",
+            "c": "Escoge un sonido de casa y dibuja una cajita que le quede a la medida. Ponle una tapa que explique cómo se escucharía cuando la abras.",
+            "a": "Dibuja una caja para guardar un ruido familiar.",
+            "p": "¿Qué sonido guardaría aunque nadie más lo encuentre especial?",
+            "f": "Puedo hacerle sitio a un ruido que quiero."
+          },
+          "en": {
+            "t": "A little box for sound",
+            "r": "A sound you love can become an imaginary object you'd like to keep close.",
+            "c": "Choose a sound from home and draw a box that could hold it. Give it a lid that hints at what you'd hear if you opened it.",
+            "a": "Sketch a box for one familiar noise.",
+            "p": "What sound would I keep even if it's nobody else's favorite?",
+            "f": "I can make room for a sound I love."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La luz recorre el muro",
+            "r": "El mismo muro puede darte dos dibujos distintos sin mover los muebles de su sitio.",
+            "c": "Marca en papel dónde cae una franja de luz cuando la encuentres en la pared. Vuelve a mirar más tarde y une las dos posiciones como si contaras su paseo.",
+            "a": "Une en papel dos posiciones de la luz.",
+            "p": "¿Qué camino dibujó sin que yo mirara todo el rato?",
+            "f": "Puedo jugar con lo que cambia en casa."
+          },
+          "en": {
+            "t": "Light travels the wall",
+            "r": "The same wall can give you two drawings without moving a single piece of furniture.",
+            "c": "Mark on paper where a strip of light falls when you spot it on the wall. Look again later and join the two positions as though tracing its walk.",
+            "a": "Connect two positions of light on paper.",
+            "p": "What path did it make while I wasn't looking?",
+            "f": "I can play with what's changing at home."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Cuenta antes de comprar",
+            "r": "Recibir a varias personas no significa comprar un juego entero de vasos desechables.",
+            "c": "Se acerca la reunión y piensas comprar vasos para que alcance. Cuenta primero los que ya tienes y pregunta si alguien puede llevar los dos o tres que falten.",
+            "a": "Cuenta tus vasos antes de hacer el mandado.",
+            "p": "¿Qué puedo resolver con lo que ya tenemos entre todos?",
+            "f": "Puedo recibir gente sin comprar de más."
+          },
+          "en": {
+            "t": "Count what you have",
+            "r": "Having people over doesn't mean buying a whole pack of disposable cups.",
+            "c": "The gathering is coming up and you consider buying cups so there's enough. Count the ones you own and see if someone can bring the few that are missing.",
+            "a": "Count the cups before heading to the shop.",
+            "p": "What could we cover with what we already own?",
+            "f": "I can welcome people without buying too much."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Un recuerdo de cualquier ánimo",
+            "r": "Compartir recuerdos no obliga a escoger solo aquello que puedan contar con una sonrisa.",
+            "c": "Quieres intercambiar historias de la escuela con una amistad. Al invitarle, deja claro que puede traer una historia triste, una rara o ninguna y seguir disfrutando el encuentro.",
+            "a": "Invita a recordar sin exigir una anécdota alegre.",
+            "p": "¿Qué recuerdos prefiero escuchar sin intentar corregir su tono?",
+            "f": "Puedo recibir historias tal como llegan."
+          },
+          "en": {
+            "t": "A memory in any mood",
+            "r": "Sharing memories doesn't require picking only ones you can tell with a smile.",
+            "c": "You want to swap school stories with a friend. When you invite them, make room for a sad one, an odd one or no story at all.",
+            "a": "Invite a memory without asking for a happy one.",
+            "p": "Which memories could I hear without softening their tone?",
+            "f": "I can welcome stories as they come."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Los pies durante el cuento",
+            "r": "Escuchar un relato largo resulta distinto cuando también encuentras dónde descansar los pies.",
+            "c": "Alguien lee en voz alta y te acomodas sin fijarte en que los pies cuelgan. Acerca un apoyo estable y busca una postura en la que puedas quedarte a escuchar.",
+            "a": "Acerca un apoyo estable para tus pies.",
+            "p": "¿Cómo cambia mi atención al sentir apoyo debajo?",
+            "f": "Puedo escuchar con el cuerpo a gusto."
+          },
+          "en": {
+            "t": "Rest your feet and listen",
+            "r": "A long story feels different once your feet have somewhere to settle.",
+            "c": "Someone is reading aloud and you sit without noticing that your feet dangle. Bring a stable footrest closer and find a position you can keep while listening.",
+            "a": "Find a steady place to rest your feet.",
+            "p": "How does my attention change when I feel supported?",
+            "f": "I can listen with my body at ease."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "El bastón junto a la silla",
+            "r": "Un asiento reservado también necesita un lugar para lo que ayuda a llegar hasta ahí.",
+            "c": "Preparas una sala y ves que junto a la primera silla solo queda el pasillo. Deja un apoyo al lado interior para que alguien pueda tener su bastón cerca sin estorbar.",
+            "a": "Comprueba el espacio libre junto a la primera silla.",
+            "p": "¿Qué objeto necesita quedar a mano al levantarse?",
+            "f": "Puedo preparar una bienvenida que también facilite salir."
+          },
+          "en": {
+            "t": "Room for a walking stick",
+            "r": "A reserved seat needs room for whatever helps a person reach it.",
+            "c": "You're preparing a room and the aisle is the only space beside the first chair. Leave room on the inner side so a walking stick can stay within reach.",
+            "a": "Check the space beside the first chair.",
+            "p": "What needs to be close when someone stands up?",
+            "f": "I can welcome people and help them leave easily."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Mi cajón de cartas",
+            "r": "Tener confianza con alguien no da permiso automático para abrir lo que guardas en casa.",
+            "c": "Quien busca una pluma pone la mano en el cajón donde guardas tus cartas. Indícale otro sitio para buscar y di que prefieres que ese cajón se quede cerrado.",
+            "a": "Ofrece una pluma sin abrir tu cajón de cartas.",
+            "p": "¿Qué espacio de casa quiero nombrar como privado?",
+            "f": "Puedo pedir privacidad sin poner distancia afectiva."
+          },
+          "en": {
+            "t": "My drawer of letters",
+            "r": "Trust doesn't automatically give someone permission to open what you keep at home.",
+            "c": "Someone reaches for your letter drawer looking for a pen. Point them somewhere else and say you prefer to keep that particular drawer closed when people are visiting.",
+            "a": "Offer a pen without opening your letter drawer.",
+            "p": "What space at home would I like to keep private?",
+            "f": "I can ask for privacy without pulling away."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Refugio en miniatura",
+            "r": "Una repisa conocida puede convertirse en todo el paisaje para alguien del tamaño de una uña.",
+            "c": "Imagina un personaje minúsculo que necesita refugio entre los objetos de la repisa. Dibuja cómo llegaría desde el borde hasta una sombra donde quepa con lo que lleva.",
+            "a": "Marca dónde descansaría tu personaje entre los objetos.",
+            "p": "¿Qué cosa común le serviría de techo a alguien diminuto?",
+            "f": "Puedo descubrir refugios con la imaginación."
+          },
+          "en": {
+            "t": "Shelter in miniature",
+            "r": "A familiar shelf can be an entire landscape for someone the size of a fingernail.",
+            "c": "Imagine a tiny character looking for shelter among the things on your shelf. Draw a route from the edge to a patch of shade big enough for their belongings.",
+            "a": "Mark where your character could rest among the objects.",
+            "p": "What ordinary thing could roof a tiny home?",
+            "f": "I can imagine places that offer shelter."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
         }
       ]
     },
@@ -4604,6 +6620,510 @@
             "p": "What did I say without using a word?",
             "f": "My body can tell stories too."
           }
+        },
+        {
+          "es": {
+            "t": "El marco que acompaña",
+            "r": "Tu dibujo puede llamar la atención sin que el marco tenga que costar lo mismo.",
+            "c": "En la tienda te muestran un marco vistoso que casi tapa las orillas de tu pieza. Pide ver uno sencillo y compara cuánto espacio deja para apreciar lo que hiciste.",
+            "a": "Compara dos marcos con tu dibujo puesto dentro.",
+            "p": "¿Qué borde deja que se vea el trabajo que quiero mostrar?",
+            "f": "Puedo darle presencia a mi obra sin gastar de más."
+          },
+          "en": {
+            "t": "A frame that fits the work",
+            "r": "Your picture can draw attention without its frame taking up your whole budget.",
+            "c": "A flashy frame in the shop nearly covers the edges of your piece. Ask to see a plain one and compare how much room each leaves for your work.",
+            "a": "Compare two frames with your picture inside them.",
+            "p": "Which edge shows the work I want people to see?",
+            "f": "I can give my work presence without overspending."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La dedicatoria aparte",
+            "r": "El cariño detrás de una dedicatoria no depende de pagar para que la escriban sobre algo.",
+            "c": "Te cotizan un objeto con una dedicatoria grabada y solo te dan un total. Pide que separen ambos precios y decide si prefieres acompañarlo con palabras escritas de tu mano.",
+            "a": "Pregunta cuánto cuesta el objeto sin el grabado.",
+            "p": "¿Qué frase mía daría gusto recibir aunque venga en papel?",
+            "f": "Puedo hacer especial un gesto con mis propias palabras."
+          },
+          "en": {
+            "t": "What the inscription costs",
+            "r": "A dedication doesn't need paid engraving for its affection to come through.",
+            "c": "You get one price for a gift and its inscription combined. Ask for the prices separately and decide whether words in your own handwriting would suit it better.",
+            "a": "Ask what the gift costs without the engraving.",
+            "p": "What words of mine would I enjoy receiving on paper?",
+            "f": "My own words can make a gesture special."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La noticia es suya",
+            "r": "El entusiasmo por el logro de alguien también puede esperar a que decida cómo contarlo.",
+            "c": "Te enteras de una buena noticia y estás por anunciarla al resto del grupo. Felicita a esa persona en privado y pregúntale si prefiere dar la noticia por su cuenta.",
+            "a": "Deja que esa persona anuncie primero su logro.",
+            "p": "¿Cómo puedo celebrar sin tomar el momento para mí?",
+            "f": "Puedo aplaudir desde un lugar fuera del centro."
+          },
+          "en": {
+            "t": "It's theirs to announce",
+            "r": "Excitement about someone's good news can wait for them to decide how to tell it.",
+            "c": "You hear good news and almost announce it to the whole group. Congratulate the person privately and ask whether they would rather share the news on their own.",
+            "a": "Leave the first announcement to the person involved.",
+            "p": "How can I celebrate without taking over the moment?",
+            "f": "I can cheer from somewhere other than center stage."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La risa que ya conoces",
+            "r": "Una amistad también puede celebrarse recordando ese detalle que siempre le da risa.",
+            "c": "Piensa en una ocasión en que hicieron una pausa para reír mientras ocurría algo ordinario. Recupera una palabra o un gesto de ese rato y compártelo sin explicar el chiste entero.",
+            "a": "Manda el detalle gracioso que solo ustedes reconocen.",
+            "p": "¿Qué tipo de alegría comparto con esa amistad?",
+            "f": "Puedo celebrar a alguien en su propio tono."
+          },
+          "en": {
+            "t": "The laugh you know",
+            "r": "You can celebrate a friendship by recalling the little thing that always makes them laugh.",
+            "c": "Think of a time you both stopped to laugh during something ordinary. Bring back a word or gesture from that moment without explaining the whole joke again.",
+            "a": "Send the funny detail only you two recognize.",
+            "p": "What kind of joy do I share with this friend?",
+            "f": "I can celebrate someone in their own register."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Un asiento tras el aplauso",
+            "r": "Después de mostrar algo tuyo, puedes sentarte sin quedarte de pie para seguir agradando.",
+            "c": "Terminó tu participación y notas que te mantienes en pie aunque ya no tienes nada que presentar. Siéntate cerca y deja que el aplauso termine sin agregar una despedida más.",
+            "a": "Toma asiento al terminar tu parte del encuentro.",
+            "p": "¿Cómo se siente dejar que el momento termine por sí solo?",
+            "f": "Puedo recibir un aplauso y descansar enseguida."
+          },
+          "en": {
+            "t": "Sit after the applause",
+            "r": "After sharing something of your own, you don't need to keep standing to please the room.",
+            "c": "Your part is over and you're still on your feet though there's nothing more to present. Sit down nearby and let the applause end without adding another goodbye.",
+            "a": "Take a seat when your part is done.",
+            "p": "What does it feel like to let the moment end on its own?",
+            "f": "I can accept applause and rest afterward."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Sin el aro encendido",
+            "r": "Terminar una grabación también puede marcar el regreso a una luz que te resulte cómoda.",
+            "c": "Grabaste un video y el aro de luz sigue apuntando a tus ojos mientras ordenas las cosas. Apágalo y enciende solo la lámpara que usarías si no hubiera cámara.",
+            "a": "Apaga el aro cuando dejes de grabar.",
+            "p": "¿Con qué luz prefiero estar cuando nadie me está viendo?",
+            "f": "Puedo elegir la luz para estar y no para mostrarme."
+          },
+          "en": {
+            "t": "Turn off the ring light",
+            "r": "Finishing a recording can mark a return to light that actually feels comfortable.",
+            "c": "You recorded a video and the ring light still points at your eyes while you put everything away. Switch it off and use only the lamp you'd choose without a camera.",
+            "a": "Turn off the ring light when recording ends.",
+            "p": "What light do I like when nobody's watching?",
+            "f": "I can choose light for living rather than looking good."
+          },
+          "energia": "baja",
+          "amor": "medio",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "El mérito del último detalle",
+            "r": "Una presentación que luce bien también habla del cuidado de quien arregló algo al final.",
+            "c": "Antes de mostrar el resultado, busca qué cambió alguien que no va a salir al frente. Agradece ese detalle por su nombre para que el aporte no quede perdido detrás de tu presentación.",
+            "a": "Nombra el detalle y a quien lo resolvió.",
+            "p": "¿Qué trabajo no se vería si solo aplaudimos a quien presenta?",
+            "f": "Puedo repartir el reconocimiento con claridad."
+          },
+          "en": {
+            "t": "Credit for the finishing touch",
+            "r": "A presentation that looks good also reflects care from someone who fixed a last detail.",
+            "c": "Before showing the result, notice what was changed by someone who won't stand at the front. Thank them for that specific detail so their work doesn't disappear behind the presentation.",
+            "a": "Name the detail and who took care of it.",
+            "p": "What work would be missed if we only applauded the speaker?",
+            "f": "I can give credit clearly and generously."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Tu frase de relevo",
+            "r": "En una reunión puedes animar el momento y luego ceder la palabra con intención.",
+            "c": "Te toca abrir una conversación y ya tienes planeado lo que quieres contar. Ensaya una frase que conecte tu última idea con algo que pueda explicar la persona que sigue.",
+            "a": "Ensaya una frase para dar paso a otra voz.",
+            "p": "¿Qué idea puedo dejar en manos de otra persona?",
+            "f": "Puedo sostener el ánimo sin sostener todo el turno."
+          },
+          "en": {
+            "t": "Your line for handing over",
+            "r": "You can get a room going and then hand over the floor on purpose.",
+            "c": "You're opening a conversation and already know what you want to say. Rehearse a sentence that links your last point to something the next person can explain in their own words.",
+            "a": "Practice one line that brings in another voice.",
+            "p": "Which idea can I place in someone else's hands?",
+            "f": "I can keep the energy without keeping the whole turn."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Improvisar sin cámara",
+            "r": "Que te guste hacer reír no da permiso automático para grabar lo que estás inventando.",
+            "c": "Estás improvisando y alguien levanta el teléfono para filmarte. Si prefieres seguir sin registro, pide que baje la cámara y decide después si todavía quieres continuar.",
+            "a": "Pide que bajen la cámara antes de seguir improvisando.",
+            "p": "¿Qué cambia en mi juego cuando no queda grabado?",
+            "f": "Puedo divertir a alguien sin renunciar a mi privacidad."
+          },
+          "en": {
+            "t": "Improv without the camera",
+            "r": "Enjoying making people laugh doesn't give anyone automatic permission to film what you make up.",
+            "c": "You're improvising when someone raises their phone. If you want to keep it unrecorded, ask them to lower the camera and then decide whether you still feel like continuing.",
+            "a": "Ask for the camera down before continuing.",
+            "p": "What changes in my play when it isn't recorded?",
+            "f": "I can entertain people and keep my privacy."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Un brindis que no debes",
+            "r": "Tener facilidad para hablar no te obliga a improvisar un discurso cuando te pasan la copa.",
+            "c": "En mitad de la comida alguien propone que digas unas palabras y no quieres hacerlo. Brinda con el grupo y ofrece felicitar a la persona después, cuando puedas elegir tus palabras.",
+            "a": "Brinda sin aceptar el discurso que te piden.",
+            "p": "¿Qué puedo celebrar sin ponerme al frente de la mesa?",
+            "f": "Puedo decir que no y seguir compartiendo la alegría."
+          },
+          "en": {
+            "t": "A toast you don't owe",
+            "r": "Being good with words doesn't oblige you to give a speech when someone passes the glass.",
+            "c": "Midway through a meal someone asks you to say a few words and you don't want to. Join the toast and offer congratulations later when you can choose your words.",
+            "a": "Raise a glass without taking on the speech.",
+            "p": "What can I celebrate without taking the floor?",
+            "f": "I can say no and still share the joy."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Fanfarrias para el brote",
+            "r": "Una hoja que apenas asoma merece un saludo imposible de confundir con cualquier otro.",
+            "c": "Busca un brote que te dé gusto ver y compón una fanfarria de tres sonidos. Hazla una vez bajito y prueba cuál de las notas le queda mejor a esa hoja.",
+            "a": "Inventa tres notas para saludar al brote.",
+            "p": "¿Qué sonido le pondría a ese primer asomo de verde?",
+            "f": "Me gusta celebrar lo pequeño con imaginación."
+          },
+          "en": {
+            "t": "A fanfare for a sprout",
+            "r": "A leaf just coming through can have a greeting nobody could mistake for another.",
+            "c": "Find a sprout you're pleased to see and invent a fanfare of three sounds. Try it softly and decide which note best fits that little leaf.",
+            "a": "Make up three notes to greet the sprout.",
+            "p": "What would that first glimpse of green sound like?",
+            "f": "I like celebrating small things imaginatively."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Vestuario de clóset",
+            "r": "Dos prendas que ya tienes pueden bastar para inventar un personaje que nunca comprarías hecho.",
+            "c": "Elige algo que usas seguido y júntalo con una prenda que casi nunca combinas. Pruébate ambas y decide cómo caminaría un personaje que las escogiera para entrar en escena.",
+            "a": "Arma un personaje con dos prendas propias.",
+            "p": "¿Qué actitud me sugiere vestirlas juntas por primera vez?",
+            "f": "Puedo encontrar un escenario dentro de mi clóset."
+          },
+          "en": {
+            "t": "A costume from the closet",
+            "r": "Two pieces you already own can invent a character you'd never find ready made.",
+            "c": "Pick something you wear often and pair it with a garment you rarely combine with it. Try them together and imagine how someone dressed that way would walk onto a stage.",
+            "a": "Make a character from two pieces you own.",
+            "p": "What attitude appears when I wear them together?",
+            "f": "I can find a stage inside my own closet."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Lo que cuesta la vista",
+            "r": "Una buena vista desde la mesa puede tener un cargo aparte de la comida.",
+            "c": "Al reservar te ofrecen una mesa junto al escenario y otra al fondo. Pregunta si cambia el consumo mínimo antes de decidir qué parte de la salida quieres lucir.",
+            "a": "Compara el consumo mínimo de ambas mesas.",
+            "p": "¿Qué lugar disfrutaría si nadie supiera cuánto pagué?",
+            "f": "Puedo elegir una buena salida sin pagar por impresionar."
+          },
+          "en": {
+            "t": "What a fine view costs",
+            "r": "A better view from the table might cost extra beyond the meal itself.",
+            "c": "When booking, you're offered a table by the stage or farther back. Ask whether the minimum spend changes before deciding which part of the outing matters most.",
+            "a": "Compare the minimum spend for both tables.",
+            "p": "Which seat would I enjoy if nobody knew the price?",
+            "f": "I can enjoy a night out on my own terms."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Accesorios entre bastidores",
+            "r": "El accesorio que completa un personaje puede esperar a que averigües qué ya tiene el grupo.",
+            "c": "Estás por comprar un sombrero para el número de cierre y te acuerdas del ropero común. Pregunta qué piezas prestan para la función y prueba cómo se ve una de ellas.",
+            "a": "Consulta el ropero del grupo antes de comprar.",
+            "p": "¿Qué parte del vestuario puedo resolver con lo que hay?",
+            "f": "Puedo vestir una idea sin estrenar cada pieza."
+          },
+          "en": {
+            "t": "Props behind the curtain",
+            "r": "The right accessory might already be waiting in the group's costume cupboard for you.",
+            "c": "You're about to buy a hat for the closing number and remember the shared wardrobe. Ask what's available to borrow and try on a piece before spending anything.",
+            "a": "Check the shared wardrobe before buying a prop.",
+            "p": "Which part can I make from what's already there?",
+            "f": "I can dress up an idea without buying everything new."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Sorpresa con permiso",
+            "r": "Festejar a tu amistad incluye averiguar si quiere encontrarse de golpe con toda la gente.",
+            "c": "Tienes ganas de organizarle una fiesta sorpresa a alguien que quieres. Pregunta primero cómo le gusta recibir atención en una fecha especial, sin anunciar detalles ni hacer que adivine el plan.",
+            "a": "Consulta si le gustan las sorpresas en grupo.",
+            "p": "¿Qué celebración le daría gusto aunque sea menos vistosa?",
+            "f": "Puedo celebrar de la forma que otra persona elija."
+          },
+          "en": {
+            "t": "Ask before surprising",
+            "r": "Celebrating a friend includes finding out how they feel about being surprised by a crowd.",
+            "c": "You want to throw a surprise party for someone dear to you. First ask how they like receiving attention on special occasions without revealing details or making them guess.",
+            "a": "Ask whether they enjoy surprises in a group.",
+            "p": "Which celebration would suit them even if it's quieter?",
+            "f": "I can celebrate someone the way they choose."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Una habilidad fuera de cuadro",
+            "r": "Alguien de tu familia también merece reconocimiento por lo que hace fuera de su papel habitual.",
+            "c": "Piensa en un familiar al que siempre agradecen lo mismo en las reuniones. Pregúntale por una actividad que acaba de aprender y presta atención al detalle que más disfruta mostrar.",
+            "a": "Pregunta qué aprendió y qué parte le da orgullo.",
+            "p": "¿Qué estoy descubriendo de alguien que creía conocer bien?",
+            "f": "Puedo mirar a mi gente con curiosidad nueva."
+          },
+          "en": {
+            "t": "Talent beyond the usual role",
+            "r": "Family members deserve recognition for things they do beyond their usual part in the group.",
+            "c": "Think of a relative who always gets thanked for the same thing. Ask about a skill they've picked up and listen for the part they most enjoy showing you.",
+            "a": "Ask about a skill they're proud to share.",
+            "p": "What am I discovering about someone I thought I knew?",
+            "f": "I can see my family with fresh curiosity."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Entrega la música",
+            "r": "El gusto por poner ambiente no te obliga a vigilar la música toda la reunión.",
+            "c": "Llevas rato levantándote para buscar otra canción y casi no te has sentado con tu gente. Pregunta quién quiere elegir las siguientes y quédate a disfrutar una completa sin intervenir.",
+            "a": "Cede la música durante una canción completa.",
+            "p": "¿Qué escucho distinto cuando no estoy preparando la siguiente pieza?",
+            "f": "Puedo disfrutar lo que otra persona eligió."
+          },
+          "en": {
+            "t": "Hand over the music",
+            "r": "Enjoying the role of host doesn't mean managing every song throughout the gathering.",
+            "c": "You keep getting up to queue another track and barely get to sit with anyone. Ask who wants to choose the next few and stay for a whole song without intervening.",
+            "a": "Hand over the music for one full song.",
+            "p": "What do I hear when I'm not choosing the next track?",
+            "f": "I can enjoy another person's selection."
+          },
+          "energia": "baja",
+          "amor": "alto",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "Tu voz fuera del ensayo",
+            "r": "Después de ensayar en voz alta puedes buscar silencio sin dejar de estar en compañía.",
+            "c": "Acabas de repetir tus líneas varias veces y quieres seguir platicando con el grupo. Propón quedarse a escuchar lo que suena en el lugar un rato antes de volver a hablar.",
+            "a": "Pide una pausa sin conversación al terminar el ensayo.",
+            "p": "¿Qué puedo compartir sin usar más mi voz?",
+            "f": "Mi presencia también cuenta cuando estoy en silencio."
+          },
+          "en": {
+            "t": "Let your voice finish rehearsal",
+            "r": "After rehearsing aloud you can choose quiet without having to leave the people around you.",
+            "c": "You've repeated your lines several times and want to stay with the group. Suggest listening to the sounds in the room for a bit before starting another conversation.",
+            "a": "Ask for a quiet pause after rehearsal.",
+            "p": "What can I share without using my voice again?",
+            "f": "I can be present in silence too."
+          },
+          "energia": "baja",
+          "amor": "alto",
+          "enfoque": "bajo"
+        },
+        {
+          "es": {
+            "t": "La prueba de última fila",
+            "r": "Una presentación puede verse distinta desde la silla que nadie escoge para ensayar.",
+            "c": "Deja tu primera diapositiva en pantalla y camina hasta la última fila. Marca el renglón que ya no distingues y dale espacio antes de agregar otra imagen decorativa.",
+            "a": "Lee el primer renglón desde la última fila.",
+            "p": "¿Qué detalle se perdió cuando dejé de verlo de cerca?",
+            "f": "Puedo darle forma a una presentación pensando en quien la recibe."
+          },
+          "en": {
+            "t": "Test the back row",
+            "r": "A presentation looks different from the seat nobody thinks to use during rehearsal.",
+            "c": "Leave the first slide up and walk to the last row. Find the line you can no longer read and give it more space before adding another decorative picture.",
+            "a": "Read the first line from the last row.",
+            "p": "What disappeared when I stopped looking from up close?",
+            "f": "I can shape a presentation around its audience."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "La conclusión en otra voz",
+            "r": "Guiar una conversación también puede ser dar espacio a quien encontró la pregunta más útil.",
+            "c": "Al cerrar la reunión ya traes preparada una explicación de lo que acordaron. Invita a quien hizo la última pregunta a contar qué conclusión se lleva y escucha antes de sumar la tuya.",
+            "a": "Ofrece el cierre a quien hizo la última pregunta.",
+            "p": "¿Qué escucho en una conclusión que no preparé?",
+            "f": "Puedo acompañar una idea sin tener la última palabra."
+          },
+          "en": {
+            "t": "Someone else's closing thought",
+            "r": "Leading a discussion can mean yielding to the person who found the most useful question.",
+            "c": "As the meeting closes you already have a summary prepared. Invite whoever asked the last question to share what they're taking away before you add your own account.",
+            "a": "Offer the closing thought to the last questioner.",
+            "p": "What can I hear in a conclusion I didn't prepare?",
+            "f": "I can guide without having the final word."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "alto"
+        },
+        {
+          "es": {
+            "t": "Acompañar sin animar",
+            "r": "Que sepas levantar el ánimo del grupo no te obliga a hacerlo cada vez.",
+            "c": "Llegas con pocas ganas de hablar y alguien te pide que pongas ambiente. Di que prefieres acompañar desde tu lugar y pregunta quién más quiere empezar la conversación.",
+            "a": "Declina animar y quédate junto a tu gente.",
+            "p": "¿Cómo quiero participar cuando no tengo ganas de entretener?",
+            "f": "Mi compañía vale aunque no sea quien haga reír."
+          },
+          "en": {
+            "t": "There without performing",
+            "r": "Being able to lift a room doesn't oblige you to do it every time.",
+            "c": "You arrive in a quiet mood and someone asks you to get the group going. Say you'd rather stay in your seat and ask who else wants to start the conversation.",
+            "a": "Decline the hosting role and stay with the group.",
+            "p": "How would I like to join when I don't feel entertaining?",
+            "f": "My company matters even without making anyone laugh."
+          },
+          "energia": "baja",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La foto que sí eliges",
+            "r": "Mostrar una actuación no significa compartir cada imagen que hayan tomado de ti.",
+            "c": "Te mandan varias fotos de una presentación y una captura un gesto que quieres reservarte. Señala la imagen que sí te gustaría publicar y pide que las demás queden privadas.",
+            "a": "Escoge qué imagen de la actuación quieres compartir.",
+            "p": "¿Qué foto me representa sin pedirme mostrarlo todo?",
+            "f": "Puedo elegir cómo queda registrado lo que hice."
+          },
+          "en": {
+            "t": "Choose the photo you share",
+            "r": "Sharing a performance doesn't mean publishing every image someone took of you during it.",
+            "c": "You receive several photos from a performance and one shows a moment you'd rather keep private. Pick the image you'd like shared and ask to hold the others back.",
+            "a": "Choose which performance photo you'd like to share.",
+            "p": "Which picture feels like me without showing everything?",
+            "f": "I can choose how my work is remembered."
+          },
+          "energia": "media",
+          "amor": "alto",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "La miga más ilustre",
+            "r": "Una miga sobre el plato puede merecer el título más solemne que se te ocurra.",
+            "c": "Busca la miga más pequeña que quedó en el plato y preséntala como si inaugurara un museo. Ponle un título que contradiga por completo su tamaño real.",
+            "a": "Bautiza una miga como si fuera una obra monumental.",
+            "p": "¿Qué adjetivo le queda justo porque le queda enorme?",
+            "f": "Puedo darle grandeza a lo más pequeño por juego."
+          },
+          "en": {
+            "t": "The most illustrious crumb",
+            "r": "A crumb on your plate can have the grandest title you can think of.",
+            "c": "Find the smallest crumb left on the plate and introduce it as though it were opening a museum. Give it a title that wildly exaggerates its size.",
+            "a": "Name one crumb as though it were monumental.",
+            "p": "Which adjective fits because it's much too grand?",
+            "f": "I can make small things grand for fun."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
+        },
+        {
+          "es": {
+            "t": "Aventura con dos lámparas",
+            "r": "Dos lámparas comunes pueden contar una aventura que oscurezca justo en el momento correcto.",
+            "c": "Enciende dos lámparas del cuarto y decide cuál representa la llegada de un personaje. Apaga la otra a mitad de una frase y termina la historia con la sombra que quede.",
+            "a": "Cambia la luz a mitad de tu historia.",
+            "p": "¿Qué parte del relato se entendió por la luz y no por mis palabras?",
+            "f": "Puedo hacer teatro con las cosas de casa."
+          },
+          "en": {
+            "t": "An adventure in lamplight",
+            "r": "Two ordinary lamps can tell an adventure that goes dark at exactly the right moment.",
+            "c": "Switch on two lamps and decide which means a character has arrived. Turn the other off midway through a line and finish the story with whatever shadow remains.",
+            "a": "Change the light halfway through your story.",
+            "p": "What did the light tell that my words didn't?",
+            "f": "I can make theater out of what I have."
+          },
+          "energia": "media",
+          "amor": "medio",
+          "enfoque": "medio"
         }
       ]
     },
