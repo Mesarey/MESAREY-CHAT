@@ -895,11 +895,11 @@ button, input { font: inherit; color: inherit; }
   box-shadow: 0 6cqw 18cqw rgba(4, 2, 16, .7), 0 0 9cqw rgba(var(--g-acc), .28);
 }
 .guia-dialog[open] .guia-card { animation: guia-in .5s cubic-bezier(.2, .9, .3, 1.05); }
-@keyframes guia-in { from { opacity: 0; translate: 0 4cqw; } }
+@keyframes guia-in { from { translate: 0 4cqw; } }
 .guia-card.is-in-r .guia-arte, .guia-card.is-in-r .guia-body { animation: guia-r .45s cubic-bezier(.2, .9, .3, 1); }
 .guia-card.is-in-l .guia-arte, .guia-card.is-in-l .guia-body { animation: guia-l .45s cubic-bezier(.2, .9, .3, 1); }
-@keyframes guia-r { from { opacity: 0; translate: 6cqw 0; } }
-@keyframes guia-l { from { opacity: 0; translate: -6cqw 0; } }
+@keyframes guia-r { from { translate: 6cqw 0; } }
+@keyframes guia-l { from { translate: -6cqw 0; } }
 .guia-arte, .guia-flashes { position: absolute; left: -3cqw; top: -3cqw; width: calc(100% + 6cqw); height: calc(100% + 6cqw); z-index: -2;
   translate: calc(var(--gx, 0) * -2.6cqw) calc(var(--gy, 0) * -2.2cqw); will-change: translate; }
 .guia-arte { object-fit: cover; object-position: 50% 0; }

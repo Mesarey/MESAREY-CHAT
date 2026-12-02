@@ -1,3 +1,4 @@
+import { fundido } from './fundido.js';
 // A11 · Vista previa de cada guía (diseños aprobados, hechos con Higgsfield).
 // Al tocar un banner se abre una ficha del mismo tamaño para los cuatro, con la ilustración de su mundo a sangre y
 // encima un HUD con el estilo de ese mundo:
@@ -153,7 +154,7 @@ export function guidePreview({ guias, lang, sfx, onStart, reduced }) {
     const i = guias.findIndex((x) => x.id === current), next = guias[(i + dir + guias.length) % guias.length].id;
     sfx(guideSound(next));
     render(next);
-    if (!reduced()) { card.classList.remove('is-in-l', 'is-in-r'); void card.offsetWidth; card.classList.add(dir > 0 ? 'is-in-r' : 'is-in-l'); }
+    if (!reduced()) { card.classList.remove('is-in-l', 'is-in-r'); void card.offsetWidth; card.classList.add(dir > 0 ? 'is-in-r' : 'is-in-l'); fundido(card, true, { dur: 450, delay: 0 }); }
     card.querySelector('.guia-start').focus({ preventScroll: true });
   }
 
@@ -165,7 +166,7 @@ export function guidePreview({ guias, lang, sfx, onStart, reduced }) {
     await Promise.race([ready(id), new Promise((r) => setTimeout(r, 600))]);
     render(id);
     card.classList.remove('is-in-l', 'is-in-r');
-    if (!dlg.open) dlg.showModal();
+    if (!dlg.open) { dlg.showModal(); if (!reduced()) fundido(card, true, { dur: 500, delay: 0 }); }
     card.querySelector('.guia-start').focus({ preventScroll: true });
   }
   function close() { if (dlg.open) dlg.close(); }
