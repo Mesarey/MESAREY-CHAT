@@ -125,7 +125,20 @@ export function setupHoy({ $, t, lang, toast, sfx, scene, motion }) {
     fitSaludo();
   };
   // el saludo es un globo de diálogo junto a Alaira: al cambiar (ánimo, idioma) aparece de nuevo, como si hablara
+  // fuera del cumpleaños, el saludo va justo encima de la afirmación (sigue su alto: 2 o 3 renglones)
+  const pegaSaludo = () => {
+    const p = saludo.parentElement, af = $('l01-afirmacion');
+    if (!af || document.documentElement.dataset.alairaAnimo === 'cumple') { p.style.removeProperty('top'); return; }
+    const base = p.offsetParent?.getBoundingClientRect(), r = af.getBoundingClientRect();
+    if (!base || !r.height) return;
+    p.style.setProperty('top', `${r.top - base.top - p.offsetHeight - 2}px`, 'important');
+  };
+  new ResizeObserver(pegaSaludo).observe($('l01-afirmacion'));
+  new MutationObserver(() => requestAnimationFrame(pegaSaludo)).observe($('l01-afirmacion'), { childList: true, characterData: true, subtree: true });
+  setInterval(() => { if (!document.hidden) pegaSaludo(); }, 1200); // la entrada animada de la L01 mueve el bloque
+  addEventListener('resize', pegaSaludo); document.addEventListener('kura:animo', () => requestAnimationFrame(pegaSaludo));
   const fitSaludo = () => {
+    requestAnimationFrame(pegaSaludo);
     const p = saludo.parentElement; p.classList.remove('is-dice'); void p.offsetWidth; p.classList.add('is-dice');
     // si no cabe a lo ancho (nombre largo), se achica
     p.style.removeProperty('--fit'); const max = p.clientWidth * .78, w = saludo.scrollWidth; if (w > max) p.style.setProperty('--fit', (max / w).toFixed(3));
