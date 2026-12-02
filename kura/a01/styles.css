@@ -2621,3 +2621,8 @@ body.en-l02 .toast { z-index: 22; }
 .l01-fuegos-capa { pointer-events: none; display: none; }
 .scene-l01.animo-cumple .l01-fuegos-capa { display: block; }
 .l01-fuegos-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* L01: más aire para Alaira — saludo, afirmación y atajos más abajo; Ritual más chico */
+#l01-saludo { translate: 0 calc(130 * var(--v)); }
+.panel-l01 > :is(.l01-afirmacion, .l01-lado, .l01-filete, .l01-deshacer, .l01-flecha), .l01-atajos, .l01-filete-2 { translate: 0 calc(130 * var(--v)); }
+.l01-ritual { scale: .7; translate: 0 calc(72 * var(--v)); }
+.l01-ritual:active { scale: .66; }
