@@ -153,14 +153,55 @@ function texDestello(S = 512) {
 }
 
 
+// destello cardinal: coordenadas -1..1, el eje Y apunta hacia afuera del círculo
+const DESTELLO_FS = `uniform float uT, uF, uP; varying vec2 vUv;
+  float rayo(vec2 p, float largo, float grosor){ float u = clamp(abs(p.y) / largo, 0., 1.); float w = grosor * (1. - u) + .002; return smoothstep(w, 0., abs(p.x)) * pow(1. - u, 1.15); }
+  mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+  void main(){
+    vec2 p = vUv; float r = length(p), t = uT + uF;
+    float late = .85 + .15 * sin(t * 1.7) + uP * .6;                  // el núcleo respira
+    float chispazo = pow(.5 + .5 * sin(t * .83), 14.) * .9;           // de vez en cuando un destello fuerte
+    // cuerpo de cuatro puntas con lados curvos (astroide) que late
+    float s = .3 * late; float ast = pow(abs(p.x) / (s * .62), .66) + pow(abs(p.y) / s, .66);
+    float cuerpo = smoothstep(1.05, .7, ast);
+    // rayos largos (afuera / adentro) y cortos a los lados, más largos en el chispazo
+    float L = (.86 + .18 * sin(t * 1.3) + chispazo * .25) * late;
+    float rayos = (rayo(p, L, .05) + rayo(p.yx, L * .6, .038)) * 1.9;
+    // rayos diagonales que giran despacio y parpadean
+    vec2 q = rot(t * .45) * p; float diag = (rayo(rot(.785) * q, .5 * late, .026) + rayo(rot(-.785) * q, .5 * late, .026)) * (.45 + .4 * sin(t * 2.3));
+    // segunda estrella lavanda, más chica, girada 45° y girando al revés del resto
+    vec2 w = rot(.785 - t * .3) * p; float ast2 = pow(abs(w.x) / (s * .4), .66) + pow(abs(w.y) / (s * .62), .66);
+    float petalo = smoothstep(1.05, .6, ast2) * (.55 + .3 * sin(t * 1.9));
+    // aro punteado que respira y gira al revés
+    float R = .34 + .03 * sin(t * .9), ang = atan(p.y, p.x);
+    float aro = smoothstep(.02, 0., abs(r - R)) * smoothstep(.2, .9, .5 + .5 * sin(ang * 12. - t * 1.4)) * .55;
+    // tres chispas que orbitan
+    float orb = 0.;
+    for (int i = 0; i < 3; i++) { float fi = float(i); float a = t * (.7 + fi * .15) + fi * 2.094; vec2 c = vec2(cos(a), sin(a)) * (R + .06 * sin(t + fi));
+      orb += exp(-dot(p - c, p - c) * 900.) * (.6 + .4 * sin(t * 3. + fi * 2.)); }
+    float nucleo = exp(-r * r * 420.) * 1.3 + exp(-r * r * 30.) * (.22 + chispazo * .45);
+    float blanco = clamp(nucleo + cuerpo * smoothstep(.75, .2, ast) * .8, 0., 1.);
+    vec3 oro = vec3(1., .78, .52), lav = vec3(.78, .68, 1.);
+    vec3 col = oro * (rayos + cuerpo * .7 + diag * 1.1) + lav * (aro + orb + petalo + exp(-r * r * 9.) * .25) + vec3(1., .97, .92) * blanco;
+    float a = clamp(max(max(col.r, col.g), col.b), 0., 1.) * smoothstep(1., .85, r);
+    gl_FragColor = vec4(col * smoothstep(1., .85, r), a); }`;
+
 // ---------- la estrella 3D: dos tetraedros entrelazados (de frente se ve como el hexagrama de la referencia) ----------
 // Las aristas son cintas que se orientan a la cámara en el shader: núcleo blanco fino + halo cálido, nítidas a cualquier tamaño.
 function makeMerkaba(texChispa) {
   const u = F / 500, ap = 445 * u, ba = 178 * u, hw = 368 * u, h = 0, z0 = 0;
   const A = [[0, ap, z0], [hw, -ba, z0], [-hw, -ba, z0], [0, 0, h]];     // tetraedro que apunta arriba (y hacia la cámara)
   const B = [[0, -ap, -z0], [hw, ba, -z0], [-hw, ba, -z0], [0, 0, -h]];  // el que apunta abajo (y hacia atrás)
-  const aristas = [];
-  for (const T of [A, B]) { aristas.push([T[0], T[1], 1], [T[1], T[2], .93], [T[2], T[0], .86]); } // los dos triángulos en el mismo plano, como la referencia
+  const mat = matCinta();
+  const tris = [A, B].map((T) => { // los dos triángulos en el mismo plano, cada uno en su grupo para girar al revés del otro
+    const g = new THREE.Group(); g.add(new THREE.Mesh(geoCinta([[T[0], T[1], 1], [T[1], T[2], .93], [T[2], T[0], .86]]), mat));
+    for (const v of T.slice(0, 3)) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: texChispa, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false })); sp.position.set(...v); sp.scale.setScalar(.075); g.add(sp); }
+    return g;
+  });
+  const grupo = new THREE.Group(); grupo.add(...tris);
+  return { grupo, tris, mat };
+}
+function geoCinta(aristas) {
   const n = aristas.length, pa = new Float32Array(n * 12), pb = new Float32Array(n * 12), lado = new Float32Array(n * 4), fin = new Float32Array(n * 4), alfa = new Float32Array(n * 4), idx = [];
   aristas.forEach(([a, b, al], i) => {
     for (let j = 0; j < 4; j++) { pa.set(a, (i * 4 + j) * 3); pb.set(b, (i * 4 + j) * 3); lado[i * 4 + j] = j % 2 ? 1 : -1; fin[i * 4 + j] = j < 2 ? 0 : 1; alfa[i * 4 + j] = al; }
@@ -169,8 +210,10 @@ function makeMerkaba(texChispa) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pa, 3)); geo.setAttribute('aB', new THREE.BufferAttribute(pb, 3));
   geo.setAttribute('aLado', new THREE.BufferAttribute(lado, 1)); geo.setAttribute('aFin', new THREE.BufferAttribute(fin, 1)); geo.setAttribute('aAlfa', new THREE.BufferAttribute(alfa, 1));
-  geo.setIndex(idx);
-  const mat = new THREE.ShaderMaterial({
+  geo.setIndex(idx); return geo;
+}
+function matCinta() {
+  return new THREE.ShaderMaterial({
     transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uW: { value: 7 }, uT: { value: 0 }, uLuz: { value: 1 } },
     vertexShader: `attribute vec3 aB; attribute float aLado, aFin, aAlfa; uniform vec2 uRes; uniform float uW;
@@ -187,19 +230,6 @@ function makeMerkaba(texChispa) {
         vec3 col = mix(vec3(1., .66, .38), vec3(1., .97, .92), nucleo);
         float i = (nucleo + halo) * (g + viaje) * vAlfa * uLuz; gl_FragColor = vec4(col * i, i); }`,
   });
-  const grupo = new THREE.Group(); grupo.add(new THREE.Mesh(geo, mat));
-  // destellos en las puntas
-  for (const v of [...A.slice(0, 3), ...B.slice(0, 3)]) {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: texChispa, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
-    sp.position.set(...v); sp.scale.setScalar(.075); grupo.add(sp);
-  }
-  // destellos pequeños donde se cruzan los dos triángulos
-  const t1 = (ap - ba) / (ap + ba), t2 = ap / (ap + ba);
-  for (const [x, y] of [[hw * t1, ba], [-hw * t1, ba], [hw * t1, -ba], [-hw * t1, -ba], [hw * t2, 0], [-hw * t2, 0]]) {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: texChispa, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, opacity: .8 }));
-    sp.position.set(x, y, 0); sp.scale.setScalar(.05); grupo.add(sp);
-  }
-  return { grupo, mat };
 }
 
 export function makeRuna(canvas, { reducido = false } = {}) {
@@ -215,10 +245,17 @@ export function makeRuna(canvas, { reducido = false } = {}) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat(capa(n === 'interior' ? Math.round(S * .75) : S, DIBUJOS[n]), op));
     m.position.z = z; m.scale.setScalar(s); m.userData = { v, op }; runa.add(m); return m;
   });
-  // destellos cardinales
-  const tD = texDestello(); const cards = [0, 1, 2, 3].map((i) => {
-    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tD, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-    const a = i * Math.PI / 2 + Math.PI / 2, r = .94; sp.position.set(Math.cos(a) * r, Math.sin(a) * r, .12); sp.scale.setScalar(i % 2 ? .3 : .34); sp.material.rotation = i % 2 ? Math.PI / 2 : 0; sp.userData = { f: i * 1.7, rot: sp.material.rotation }; runa.add(sp); return sp;
+  // destellos cardinales: estrella animada por shader (núcleo que late, rayos largos hacia afuera, rayos diagonales que giran,
+  // cuerpo de cuatro puntas curvas, aro punteado que respira y chispas que orbitan); fijos en su sitio, nunca una imagen quieta
+  const geoD = new THREE.PlaneGeometry(1, 1);
+  const cards = [0, 1, 2, 3].map((i) => {
+    const m = new THREE.Mesh(geoD, new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
+      uniforms: { uT: { value: 0 }, uF: { value: i * 1.7 }, uP: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: DESTELLO_FS,
+    }));
+    const a = i * Math.PI / 2 + Math.PI / 2, r = .94; m.position.set(Math.cos(a) * r, Math.sin(a) * r, .12); m.rotation.z = a - Math.PI / 2; m.scale.setScalar(i % 2 ? .6 : .66); runa.add(m); return m;
   });
   // polvo mágico que orbita y sube despacio
   const N = 70, pos = new Float32Array(N * 3), sem = new Float32Array(N * 4);
@@ -239,7 +276,7 @@ export function makeRuna(canvas, { reducido = false } = {}) {
         vec3 col = mix(vec3(.80, .70, 1.), vec3(1., .9, .72), vOro); float v = clamp((c + cruz) * vA, 0., 1.); gl_FragColor = vec4(col * v, v); }`,
   }));
   runa.add(polvo);
-  const estrella = makeMerkaba(tD); runa.add(estrella.grupo);
+  const estrella = makeMerkaba(texDestello(128)); runa.add(estrella.grupo);
 
   let W = 1, H = 1, t = 0, last = 0, raf = 0, on = false, look = { x: 0, y: 0 }, lx = 0, ly = 0, pulso = 0;
   function fit() {
@@ -256,11 +293,11 @@ export function makeRuna(canvas, { reducido = false } = {}) {
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t += reducido ? dt * .25 : dt;
     planos.forEach((m) => { m.rotation.z += m.userData.v * dt * (reducido ? .25 : 1) * (1 + pulso * 6); });
     // la estrella 3D gira sin parar (al revés que el anillo crema) y se mece para mostrar su volumen
-    const eg = estrella.grupo, vel = reducido ? .25 : 1; eg.rotation.z += .05 * dt * vel * (1 + pulso * 5); // gira en su plano, sin volumen
+    const vel = reducido ? .25 : 1, [tA, tB] = estrella.tris; tA.rotation.z += .06 * dt * vel * (1 + pulso * 5); tB.rotation.z -= .045 * dt * vel * (1 + pulso * 5); // un triángulo a la izquierda y el otro a la derecha, en el mismo plano
     estrella.mat.uniforms.uT.value = t; estrella.mat.uniforms.uLuz.value = 1 + pulso * .8;
     // respiración: la runa sube y baja su brillo, y cada capa late un poco desfasada
     planos.forEach((m, i) => { m.material.opacity = m.userData.op * (.9 + .1 * Math.sin(t * .9 + i * 1.3)) * (1 + pulso * .6); });
-    cards.forEach((s) => { const k = .75 + .25 * Math.sin(t * 1.6 + s.userData.f) + pulso; s.material.opacity = Math.min(1, k); s.material.rotation = s.userData.rot + Math.sin(t * .4 + s.userData.f) * .05; });
+    cards.forEach((m) => { m.material.uniforms.uT.value = t; m.material.uniforms.uP.value = pulso; });
     pulso *= Math.pow(.2, dt);
     // inclinación 3D: idle lento + el dedo / giroscopio
     lx += (look.x - lx) * Math.min(1, dt * 3); ly += (look.y - ly) * Math.min(1, dt * 3);
