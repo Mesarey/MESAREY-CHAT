@@ -24,20 +24,6 @@ export function setupL021({ $, t, sfx, toast }) {
     const r = lectura(i, per, l), medidas = MEDIDAS.map(([k, tt]) => ({ t: tt, n: r.indicadores[k] }));
     $('l021-titulo').textContent = r.titulo;
     const tx = $('l021-texto'); tx.replaceChildren(...r.lectura.map((p) => { const e = document.createElement('p'); e.textContent = p; return e; }));
-    // Hoy: el primer párrafo es una metáfora; se marca como tal y el botón «i» despliega su moraleja
-    if (per === 'hoy') {
-      const cab = document.createElement('div'); cab.className = 'l021-metafora';
-      const et = document.createElement('span'); et.textContent = t('l02Metafora'); cab.append(et);
-      if (r.moraleja) {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'l021-info'; b.textContent = 'i';
-        b.setAttribute('aria-label', t('l02MoralejaLabel')); b.setAttribute('aria-expanded', 'false');
-        const m = document.createElement('p'); m.className = 'l021-moraleja'; m.hidden = true;
-        const h = document.createElement('b'); h.textContent = `${t('l02Moraleja')}: `; m.append(h, r.moraleja);
-        b.addEventListener('click', () => { m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); b.classList.toggle('on', !m.hidden); desliza(); });
-        cab.append(b); tx.firstChild.after(m);
-      }
-      tx.prepend(cab);
-    }
     // la pregunta del periodo, para quedarte pensando
     const q = document.createElement('p'); q.className = 'l021-pregunta'; q.textContent = r.pregunta; tx.append(q);
     $('l021-medidas').innerHTML = medidas.map((m) => `<div class="l021-medida"><span>${t(m.t)}</span><span class="l022-est" role="img" aria-label="${t('l02Estrellas').replace('{n}', m.n)}">${Array.from({ length: 5 }, (_, j) => `<i class="${j < m.n ? 'on' : ''}"></i>`).join('')}</span></div>`).join('');
