@@ -28,6 +28,11 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   const hoy = () => { let s = ''; try { s = localStorage.getItem('kura.fecha.sim') || ''; } catch {} const d = s ? new Date(`${s}T12:00`) : new Date(); return isNaN(d) ? new Date() : d; };
   const nacimiento = () => { if (fechaOtra) return fechaOtra; try { return localStorage.getItem('kura.nacimiento') || ''; } catch { return ''; } };
   const nombre = (i) => `${ROMANO[i]} · ${ARCANOS[L()][i]}`;
+  // ajusta el tamaño de letra para que el texto quepa en su botón (cualquier resolución e idioma)
+  const ajusta = (el, min = .6) => { if (!el || !el.clientWidth) return; el.style.fontSize = ''; let fs = parseFloat(getComputedStyle(el).fontSize); const tope = fs * min; while (el.scrollWidth > el.clientWidth + .5 && fs > tope) { fs -= .5; el.style.fontSize = `${fs}px`; } };
+  const ajustaTodo = () => { root.querySelectorAll('.l03-arcano b, .l03-arcano small').forEach((e) => ajusta(e)); ajusta($('l03-revelar-txt'), .7); };
+  new ResizeObserver(() => ajustaTodo()).observe(root.querySelector('.l03-arcanos'));
+  document.fonts?.ready.then(ajustaTodo);
   function pinta() {
     const iso = nacimiento(), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso), anio = hoy().getFullYear();
     $('l03-anio-t').textContent = `${tx('l03Anio', L() === 'en' ? 'Year' : 'Año')} · ${anio}`;
@@ -35,14 +40,14 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
     const [a, mm, d] = [+m[1], +m[2], +m[3]];
     $('l03-fecha-txt').textContent = L() === 'en' ? `${MESES.en[mm - 1]} ${d}, ${a}` : `${d} ${MESES.es[mm - 1]} ${a}`;
     $('l03-nac').textContent = nombre(arcanoNacimiento(d, mm, a));
-    $('l03-anio').textContent = nombre(arcanoAnio(d, mm, anio));
+    $('l03-anio').textContent = nombre(arcanoAnio(d, mm, anio)); requestAnimationFrame(ajustaTodo);
   }
   function pintaModo() {
     const dia = modo === 'dia', en = L() === 'en';
     root.querySelector('.l03-modo-sw').classList.toggle('mes', !dia);
     root.querySelectorAll('.l03-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.modo === modo)));
     $('l03-sub').textContent = dia ? tx('l03SubDia', en ? 'Your card for today' : 'Tu carta de hoy') : tx('l03SubMes', en ? 'Your reading for the month' : 'Tu lectura del mes');
-    $('l03-revelar-txt').textContent = dia ? tx('l03Revelar', en ? 'Reveal card' : 'Revelar carta') : tx('l03RevelarMes', en ? 'Reveal reading' : 'Revelar lectura');
+    $('l03-revelar-txt').textContent = dia ? tx('l03Revelar', en ? 'Reveal card' : 'Revelar carta') : tx('l03RevelarMes', en ? 'Reveal reading' : 'Revelar lectura'); requestAnimationFrame(ajustaTodo);
   }
 
   // carta 3D: flota sola y se inclina hacia el dedo / el giroscopio
