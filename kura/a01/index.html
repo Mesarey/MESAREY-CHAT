@@ -28,13 +28,11 @@
       <div class="l03-fondo" aria-hidden="true"><img src="assets/l03/fondo.webp" alt="" draggable="false"></div>
       <canvas class="l03-runa" id="l03-runa" aria-hidden="true"></canvas>
       <div class="l03-hud">
-        <div class="l03-logo" aria-hidden="true"><img src="assets/img/logo-simbolo.png" alt=""><img src="assets/img/logo-texto.png" alt=""></div>
-        <button class="l03-atras" id="l03-atras" type="button" data-i18n-attr="aria-label:l02Atras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <div class="l03-top"><button class="l03-atras" id="l03-atras" type="button" data-i18n-attr="aria-label:l02Atras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button></div>
         <h2 class="l03-titulo" id="l03-h"><i class="l03-rayita" aria-hidden="true"></i><span data-i18n="l01Tarot">Cartas</span><i class="l03-rayita der" aria-hidden="true"></i></h2>
         <div class="l03-fecha">
           <span class="l03-fecha-dia"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span id="l03-fecha-txt">—</span></span>
           <button type="button" class="l03-fecha-cambiar" id="l03-cambiar" data-i18n="l03Cambiar">Cambiar fecha</button>
-          <input type="date" id="l03-fecha-in" class="l03-fecha-in" tabindex="-1" aria-hidden="true">
         </div>
         <div class="l03-carta-zona">
           <button class="l03-carta" id="l03-carta" type="button" data-i18n-attr="aria-label:l03Revelar" aria-label="Revelar carta">
@@ -46,8 +44,8 @@
           </button>
         </div>
         <div class="l03-arcanos">
-          <div class="l03-arcano"><span class="l03-arcano-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.4 6.1L19.5 7l-4.4 4.5 4.4 4.5-6.1-1.6L12 21.5l-1.4-7.1L4.5 16l4.4-4.5L4.5 7l6.1 1.6Z"/><path d="M12 7.5v9M7.5 12h9"/></svg></span><small data-i18n="l03Nacimiento">Nacimiento</small><b id="l03-nac">—</b></div>
-          <div class="l03-arcano"><span class="l03-arcano-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3.5h4M12 3.5v2M8.5 7.5h7l.8 1.6v8.4l-.8 1.5h-7l-.8-1.5V9.1Z"/><path d="M8 7.5c0-1.2 1.8-2 4-2s4 .8 4 2M12 11c-1.3 1.3-1.3 3 0 4 1.3-1 1.3-2.7 0-4Z"/></svg></span><small id="l03-anio-t">Año</small><b id="l03-anio">—</b></div>
+          <button type="button" class="l03-arcano" id="l03-arc-nac"><span class="l03-arcano-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l1.4 6.1L19.5 7l-4.4 4.5 4.4 4.5-6.1-1.6L12 21.5l-1.4-7.1L4.5 16l4.4-4.5L4.5 7l6.1 1.6Z"/><path d="M12 7.5v9M7.5 12h9"/></svg></span><small data-i18n="l03Nacimiento">Nacimiento</small><b id="l03-nac">—</b></button>
+          <button type="button" class="l03-arcano" id="l03-arc-anio"><span class="l03-arcano-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 3.5h4M12 3.5v2M8.5 7.5h7l.8 1.6v8.4l-.8 1.5h-7l-.8-1.5V9.1Z"/><path d="M8 7.5c0-1.2 1.8-2 4-2s4 .8 4 2M12 11c-1.3 1.3-1.3 3 0 4 1.3-1 1.3-2.7 0-4Z"/></svg></span><small id="l03-anio-t">Año</small><b id="l03-anio">—</b></button>
         </div>
         <div class="l03-modo" role="tablist">
           <i class="l03-modo-deco" aria-hidden="true"></i>
@@ -60,6 +58,13 @@
         <p class="l03-sub" id="l03-sub">Tu carta de hoy</p>
         <button class="l03-revelar" id="l03-revelar" type="button"><svg class="l03-orbita" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="200" cy="50" rx="196" ry="40"/><circle r="2.6"><animateMotion dur="8s" repeatCount="indefinite" path="M4,50 a196,40 0 1,0 392,0 a196,40 0 1,0 -392,0"/></circle></svg><span class="l03-revelar-in"><i aria-hidden="true">✦</i><span id="l03-revelar-txt">Revelar carta</span><i aria-hidden="true">✦</i></span></button>
         <button class="l03-guardadas" id="l03-guardadas" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg><span data-i18n="l03Guardadas">Guardadas</span></button>
+      </div>
+      <div class="l03-velo" id="l03-velo" hidden></div>
+      <div class="l03-hoja" id="l03-hoja" hidden role="dialog" aria-modal="true" aria-labelledby="l03-hoja-t">
+        <img class="l03-orn" src="assets/l03/ornamento.webp" alt="" aria-hidden="true">
+        <button class="l03-hoja-x" id="l03-hoja-x" type="button" data-i18n-attr="aria-label:l01Cerrar" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h3 class="l03-hoja-t" id="l03-hoja-t"></h3>
+        <div class="l03-hoja-c" id="l03-hoja-c"></div>
       </div>
     </section>
     <section class="l02" id="l02" hidden aria-labelledby="l02-h">
