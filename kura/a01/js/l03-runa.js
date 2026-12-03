@@ -65,6 +65,8 @@ const DIBUJOS = {
     for (let i = 0; i <= 64; i++) { const a = rad(-166 + i * 152 / 64), u = 1 - Math.abs(i - 32) / 32; const [x, y] = P(532 * F * k, a); punto(g, k, glow, x, y, .9 + u * 1.1, LAV, .25 + u * .7); }
     for (const d of [-118, -104, -70, -28, 12, 33, 60, 96, 122, 152, 168, 196, 212, 241, 256, 296, 318, 336]) { const [x, y] = P(R * k, rad(d)); punto(g, k, glow, x, y, d % 3 ? 1.8 : 2.6, CREMA, .95); }
     for (let i = 0; i < 4; i++) { const [x, y] = P(R * k, rad(-135 + i * 90)); chispa(g, k, glow, x, y, 24 * F, 24 * F, LAV, 1, VIO); }
+    for (const d of [-160, -112, -64, -20, 20, 64, 112, 160, 200, 248, 292, 340]) { const [x, y] = P(R * k, rad(d)); chispa(g, k, glow, x, y, 9 * F, 9 * F, CREMA, .95); }
+    for (let i = 0; i < 120; i++) { const a = rad(i * 3), [x, y] = P(515 * F * k, a); if (Math.sin(a * 5) > .2) punto(g, k, glow, x, y, .8, LAV, .45); }
   },
   // anillo crema, hexagrama, ejes y radios con cuentas
   hexagrama(g, k, glow) {
@@ -87,6 +89,16 @@ const DIBUJOS = {
     const cruces = [[-hw * .52, -ba], [hw * .52, -ba], [-hw * .52, ba], [hw * .52, ba], [-hw * .78, 0], [hw * .78, 0]];
     void cruces;
     for (let i = 0; i < 24; i++) { const [x, y] = P(R, rad(i * 15 + 7.5)); punto(g, k, glow, x, y, i % 2 ? 1.3 : 1.9, CREMA, .85); }
+    // constelaciones: radios tenues a ±15° del eje horizontal y a ±60° con cuentas
+    for (const d of [-165, -15, 15, 165, -120, -60, 60, 120]) {
+      const r0 = Math.abs(d) % 60 === 0 ? 300 : 330, [x0, y0] = P(r0 * f, rad(d)), [x1, y1] = P(470 * f, rad(d));
+      trazo(g, k, glow, L(x0, y0, x1, y1), { w: .6, a: .3 });
+      for (let r = r0 + 20; r < 470; r += 38) { const [x, y] = P(r * f, rad(d)); punto(g, k, glow, x, y, 1, CREMA, .55); }
+    }
+    // círculo fino interior del anillo y puntos de polvo dorado entre anillos
+    trazo(g, k, glow, (h) => h.arc(0, 0, 430 * f, 0, TAU), { w: .5, a: .22 });
+    let sem = 3; const rnd = () => ((sem = (sem * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 46; i++) { const [x, y] = P((380 + rnd() * 80) * f, rnd() * TAU); punto(g, k, glow, x, y, .8 + rnd(), CREMA, .4 + rnd() * .5); }
   },
   // dos círculos de guiones finos y polvo de estrellas
   puntos(g, k, glow) {
@@ -108,6 +120,15 @@ const DIBUJOS = {
     for (const [r, o] of [[118, O], [92, V], [62, V]]) trazo(g, k, glow, poli([[0, -r * f], [r * f, 0], [0, r * f], [-r * f, 0]]), o);
     trazo(g, k, glow, L(-t, -t, t, t), { ...V, a: .5 }); trazo(g, k, glow, L(t, -t, -t, t), { ...V, a: .5 });
     trazo(g, k, glow, L(-205 * f, 0, 205 * f, 0), { w: 1.2, a: .8 });
+    trazo(g, k, glow, L(0, -214 * f, 0, 214 * f), { w: 1.1, a: .8 });
+    // rombo blanco de 155 y retícula diagonal (blanca y violeta alternadas) recortada dentro de él
+    const D = 155 * f; trazo(g, k, glow, poli([[0, -D], [D, 0], [0, D], [-D, 0]]), O);
+    for (const [c, o] of [[-116, V], [-77, O], [-38, V], [38, V], [77, O], [116, V]]) {
+      const cc = c * f, e = D / 2; // segmento de la recta x+y=c (y x−y=c) dentro del rombo |x|+|y|<=D
+      const oo = { ...o, w: o.w * .8, a: (o.a ?? 1) * .75 };
+      trazo(g, k, glow, L(cc / 2 - e, cc / 2 + e, cc / 2 + e, cc / 2 - e), oo);
+      trazo(g, k, glow, L(cc / 2 - e, -cc / 2 - e, cc / 2 + e, -cc / 2 + e), oo);
+    }
     trazo(g, k, glow, poli([[0, -34 * f], [34 * f, 0], [0, 34 * f], [-34 * f, 0]]), { w: 2.4 });
     for (const [x, y] of [[-t, -t], [t, -t], [t, t], [-t, t], [-76 * f, -76 * f], [76 * f, -76 * f], [76 * f, 76 * f], [-76 * f, 76 * f]]) chispa(g, k, glow, x, y, 5, 5, CREMA, .9);
   },
@@ -135,11 +156,11 @@ function texDestello(S = 512) {
 // ---------- la estrella 3D: dos tetraedros entrelazados (de frente se ve como el hexagrama de la referencia) ----------
 // Las aristas son cintas que se orientan a la cámara en el shader: núcleo blanco fino + halo cálido, nítidas a cualquier tamaño.
 function makeMerkaba(texChispa) {
-  const u = F / 500, ap = 445 * u, ba = 178 * u, hw = 368 * u, h = .62, z0 = -h / 3;
+  const u = F / 500, ap = 445 * u, ba = 178 * u, hw = 368 * u, h = 0, z0 = 0;
   const A = [[0, ap, z0], [hw, -ba, z0], [-hw, -ba, z0], [0, 0, h]];     // tetraedro que apunta arriba (y hacia la cámara)
   const B = [[0, -ap, -z0], [hw, ba, -z0], [-hw, ba, -z0], [0, 0, -h]];  // el que apunta abajo (y hacia atrás)
   const aristas = [];
-  for (const T of [A, B]) { aristas.push([T[0], T[1], 1], [T[1], T[2], 1], [T[2], T[0], 1], [T[3], T[0], .42], [T[3], T[1], .42], [T[3], T[2], .42]); }
+  for (const T of [A, B]) { aristas.push([T[0], T[1], 1], [T[1], T[2], .93], [T[2], T[0], .86]); } // los dos triángulos en el mismo plano, como la referencia
   const n = aristas.length, pa = new Float32Array(n * 12), pb = new Float32Array(n * 12), lado = new Float32Array(n * 4), fin = new Float32Array(n * 4), alfa = new Float32Array(n * 4), idx = [];
   aristas.forEach(([a, b, al], i) => {
     for (let j = 0; j < 4; j++) { pa.set(a, (i * 4 + j) * 3); pb.set(b, (i * 4 + j) * 3); lado[i * 4 + j] = j % 2 ? 1 : -1; fin[i * 4 + j] = j < 2 ? 0 : 1; alfa[i * 4 + j] = al; }
@@ -172,6 +193,12 @@ function makeMerkaba(texChispa) {
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: texChispa, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
     sp.position.set(...v); sp.scale.setScalar(.075); grupo.add(sp);
   }
+  // destellos pequeños donde se cruzan los dos triángulos
+  const t1 = (ap - ba) / (ap + ba), t2 = ap / (ap + ba);
+  for (const [x, y] of [[hw * t1, ba], [-hw * t1, ba], [hw * t1, -ba], [-hw * t1, -ba], [hw * t2, 0], [-hw * t2, 0]]) {
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: texChispa, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, opacity: .8 }));
+    sp.position.set(x, y, 0); sp.scale.setScalar(.05); grupo.add(sp);
+  }
   return { grupo, mat };
 }
 
@@ -183,7 +210,7 @@ export function makeRuna(canvas, { reducido = false } = {}) {
   const S = Math.min(2048, (renderer.capabilities.maxTextureSize || 2048));
   const mat = (map, op = 1) => new THREE.MeshBasicMaterial({ map, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false });
   // capa: [nombre, z (profundidad), velocidad (rad/s), escala, opacidad]
-  const CAPAS = [['interior', -.14, .045, 1, .95], ['puntos', -.07, -.025, 1, .95], ['hexagrama', 0, .012, 1, 1], ['exterior', .09, -.007, 1, 1]];
+  const CAPAS = [['interior', -.06, .07, 1, .95], ['puntos', -.03, -.04, 1, .95], ['hexagrama', 0, -.022, 1, 1], ['exterior', .03, .016, 1, 1]];
   const planos = CAPAS.map(([n, z, v, s, op]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat(capa(n === 'interior' ? Math.round(S * .75) : S, DIBUJOS[n]), op));
     m.position.z = z; m.scale.setScalar(s); m.userData = { v, op }; runa.add(m); return m;
@@ -222,15 +249,14 @@ export function makeRuna(canvas, { reducido = false } = {}) {
     // la runa ocupa todo el ancho del lienzo
     const ancho = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z * cam.aspect; runa.scale.setScalar(ancho / 2.12);
     polvo.material.uniforms.uPx.value = q * Math.min(W, H) / 360;
-    estrella.mat.uniforms.uRes.value.set(W * q / 2, H * q / 2); estrella.mat.uniforms.uW.value = Math.max(4, W * q / 85);
+    estrella.mat.uniforms.uRes.value.set(W * q / 2, H * q / 2); estrella.mat.uniforms.uW.value = Math.max(3.5, W * q / 100);
   }
   function frame(now) {
     raf = on ? requestAnimationFrame(frame) : 0;
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t += reducido ? dt * .25 : dt;
     planos.forEach((m) => { m.rotation.z += m.userData.v * dt * (reducido ? .25 : 1) * (1 + pulso * 6); });
     // la estrella 3D gira sin parar (al revés que el anillo crema) y se mece para mostrar su volumen
-    const eg = estrella.grupo, vel = reducido ? .25 : 1; eg.rotation.z -= .05 * dt * vel * (1 + pulso * 5);
-    eg.rotation.x = Math.sin(t * .23) * .34 * vel; eg.rotation.y = Math.sin(t * .29 + 1.3) * .34 * vel;
+    const eg = estrella.grupo, vel = reducido ? .25 : 1; eg.rotation.z += .05 * dt * vel * (1 + pulso * 5); // gira en su plano, sin volumen
     estrella.mat.uniforms.uT.value = t; estrella.mat.uniforms.uLuz.value = 1 + pulso * .8;
     // respiración: la runa sube y baja su brillo, y cada capa late un poco desfasada
     planos.forEach((m, i) => { m.material.opacity = m.userData.op * (.9 + .1 * Math.sin(t * .9 + i * 1.3)) * (1 + pulso * .6); });

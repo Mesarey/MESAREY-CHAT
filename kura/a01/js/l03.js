@@ -88,20 +88,40 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   // ---------- pop-up de un arcano: carta, palabras clave, significado, alegoría y cómo se calculó ----------
   const fechaPartes = () => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(nacimiento()); return m ? [+m[3], +m[2], +m[1]] : null; };
   const pasos = (n) => { const out = [n]; while (n > 22) { n = String(n).split('').reduce((a, d) => a + +d, 0); out.push(n); } return out; };
-  function popArcano(tipo) {
+  // guardadas: [{ id, guardada: 'AAAA-MM-DD', tipo: 'nac' | 'anio' | 'dia' | 'mes', carta, anio?, base? }] (también las lee el perfil)
+  const CLAVE = 'kura.l03.guardadas', isoDe = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+  const leeGuardadas = () => { let l = []; try { l = JSON.parse(localStorage.getItem(CLAVE) || '[]'); } catch {} return (Array.isArray(l) ? l : []).map((g) => ({ ...g, tipo: g.tipo || g.modo || 'dia', guardada: g.guardada || g.fecha, id: g.id || `${g.tipo || g.modo}-${g.carta}-${g.fecha}` })); };
+  const escribe = (l) => { try { localStorage.setItem(CLAVE, JSON.stringify(l)); } catch {} };
+  const idDe = (g) => [g.tipo, g.carta, g.anio || '', g.base || ''].join('|');
+  const yaGuardada = (g) => leeGuardadas().some((x) => x.id === idDe(g));
+  function alterna(g) { const l = leeGuardadas(), id = idDe(g), i = l.findIndex((x) => x.id === id); if (i >= 0) { l.splice(i, 1); escribe(l); return false; } l.push({ ...g, id, guardada: isoDe(hoy()) }); escribe(l); return true; }
+
+  function popArcano(tipo, anioSel) {
     const f = fechaPartes(); if (!f) { abreFecha(); return; }
-    const [d, m, a] = f, anio = hoy().getFullYear(), en = L() === 'en';
+    const [d, m, a] = f, actual = hoy().getFullYear(), anio = anioSel || actual, en = L() === 'en';
     const suma = tipo === 'nac' ? d + m + a : d + m + anio, i = reduce(suma), S = SIGNIFICADO[L()][i];
     const c = document.createDocumentFragment();
+    if (tipo === 'anio') { // año actual y el siguiente
+      const sw = el('div', 'l03-anios'); sw.setAttribute('role', 'tablist');
+      for (const y of [actual, actual + 1]) { const b = el('button', '', String(y)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(y === anio)); b.addEventListener('click', () => { if (y !== anio) { sfx?.('l02Area'); popArcano('anio', y); } }); sw.append(b); }
+      c.append(sw);
+    }
     const mini = el('div', 'l03-mini'); mini.innerHTML = '<img src="assets/l03/reverso.webp" alt="">'; const sp = el('span'); sp.append(el('b', '', ROMANO[i]), el('small', '', ARCANOS[L()][i])); mini.append(sp);
     c.append(mini, el('p', 'l03-clave', S.k), el('p', '', S.s), el('p', 'l03-escena', S.e));
     const intro = tipo === 'nac'
       ? (en ? 'Your birth arcana stays with you for life: it speaks of your essence.' : 'Tu arcano de nacimiento te acompaña toda la vida: habla de tu esencia.')
-      : (en ? `Your arcana for ${anio} marks the theme of this year; it changes every year.` : `Tu arcano de ${anio} marca el tema de este año; cambia cada año.`);
+      : (anio === actual
+        ? (en ? `Your arcana for ${anio} marks the theme of this year; it changes every year.` : `Tu arcano de ${anio} marca el tema de este año; cambia cada año.`)
+        : (en ? `This will be your arcana for ${anio}: the theme waiting for you next year.` : `Este será tu arcano de ${anio}: el tema que te espera el próximo año.`));
     c.append(el('p', '', intro));
     const p = pasos(suma), cuenta = `${d} + ${m} + ${tipo === 'nac' ? a : anio} = ${p[0]}${p.slice(1).map((x) => ` → ${x}`).join('')}${p.at(-1) === 22 ? ' (0)' : ''}`;
     c.append(el('p', 'l03-calculo', cuenta));
-    sfx?.('l02Ver'); runa.pulso(.5);
+    const g = { tipo, carta: i, base: nacimiento(), ...(tipo === 'anio' ? { anio } : {}) };
+    const acc = el('div', 'l03-acciones'), bg = el('button', 'pri'); bg.type = 'button';
+    const pintaB = () => { const ok = yaGuardada(g); bg.classList.toggle('ok', ok); bg.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg>`; bg.append(ok ? tx('l03Guardada', en ? 'Saved' : 'Guardada') : tx('l03Guardar', en ? 'Save' : 'Guardar')); };
+    bg.addEventListener('click', () => { const ok = alterna(g); sfx?.(ok ? 'guardar' : 'desguardar'); runa.pulso(ok ? .6 : .2); toast?.(ok ? (en ? 'Saved in Saved cards' : 'Guardada en Guardadas') : (en ? 'Removed from Saved' : 'Quitada de Guardadas')); pintaB(); if (!pg.hidden) pintaPagina(); });
+    pintaB(); acc.append(bg); c.append(acc);
+    if (!anioSel) { sfx?.('l02Ver'); runa.pulso(.5); }
     abreHoja(tipo === 'nac' ? tx('l03PopNac', en ? 'Your birth arcana' : 'Tu arcano de nacimiento') : `${tx('l03PopAnio', en ? 'Your arcana for' : 'Tu arcano de')} ${anio}`, c);
   }
   $('l03-arc-nac').addEventListener('click', () => popArcano('nac'));
@@ -137,17 +157,40 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   }
   $('l03-cambiar').addEventListener('click', () => { sfx?.('tap'); abreFecha(); });
 
-  // ---------- Guardadas: lista de cartas guardadas, con la de hoy arriba ----------
+  // ---------- Guardadas: página completa (como las páginas de L02), agrupada por fecha, con filtros ----------
   const fechaLarga = (dt) => (L() === 'en' ? `${MESES.en[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}` : `${dt.getDate()} ${MESES.es[dt.getMonth()]} ${dt.getFullYear()}`);
-  function abreGuardadas() {
-    const en = L() === 'en'; let lista = []; try { lista = JSON.parse(localStorage.getItem('kura.l03.guardadas') || '[]'); } catch {}
-    const ul = el('div', 'l03-lista'), item = (img, titulo, sub, nota, hoyCls) => { const it = el('div', `l03-item${hoyCls ? ' hoy' : ''}`); const im = el('img'); im.src = img; im.alt = ''; const tx2 = el('div'); tx2.append(el('b', '', titulo), el('small', '', sub)); if (nota) tx2.append(el('em', '', nota)); it.append(im, tx2); return it; };
-    ul.append(item('assets/l03/reverso.webp', `${en ? 'Today' : 'Hoy'} · ${fechaLarga(hoy())}`, en ? 'Card of the day' : 'Carta del día', en ? 'Reveal it to save it' : 'Revélala para guardarla', true));
-    lista.slice().reverse().forEach((g) => ul.append(item('assets/l03/reverso.webp', `${ROMANO[g.carta]} · ${ARCANOS[L()][g.carta]}`, `${g.modo === 'mes' ? (en ? 'Reading of the month' : 'Lectura del mes') : (en ? 'Card of the day' : 'Carta del día')} · ${fechaLarga(new Date(`${g.fecha}T12:00`))}`)));
-    const c = document.createDocumentFragment(); c.append(ul);
-    if (!lista.length) c.append(el('p', 'l03-calculo', en ? 'Cards you save will appear here with their date.' : 'Las cartas que guardes aparecerán aquí con su fecha.'));
-    abreHoja(tx('l03Guardadas', en ? 'Saved' : 'Guardadas'), c);
+  const pg = $('l03-pg'); let filtro = 'todas', pgT = 0;
+  const TIPOS = () => { const en = L() === 'en'; return { nac: en ? 'Birth arcana' : 'Arcano de nacimiento', anio: en ? 'Arcana of the year' : 'Arcano del año', dia: en ? 'Card of the day' : 'Carta del día', mes: en ? 'Reading of the month' : 'Lectura del mes' }; };
+  function pintaPagina() {
+    const en = L() === 'en', l = leeGuardadas(), T = TIPOS();
+    const F = [['todas', en ? 'All' : 'Todas'], ['arcanos', en ? 'Arcana' : 'Arcanos'], ['dia', en ? 'Day' : 'Día'], ['mes', en ? 'Month' : 'Mes']];
+    const fil = $('l03-pg-filtros'); fil.replaceChildren(...F.map(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === filtro)); b.addEventListener('click', () => { if (filtro !== k) { filtro = k; sfx?.('l02Area'); pintaPagina(); } }); return b; }));
+    const vis = l.filter((g) => filtro === 'todas' || (filtro === 'arcanos' ? g.tipo === 'nac' || g.tipo === 'anio' : g.tipo === filtro)).sort((a, b) => (b.guardada || '').localeCompare(a.guardada || ''));
+    $('l03-pg-sub').textContent = `${en ? 'Today' : 'Hoy'} · ${fechaLarga(hoy())} · ${l.length} ${en ? (l.length === 1 ? 'card' : 'cards') : (l.length === 1 ? 'carta' : 'cartas')}`;
+    const lista = $('l03-pg-lista'), out = []; let dia = '', n = 0;
+    for (const g of vis) {
+      if (g.guardada !== dia) { dia = g.guardada; const dt = new Date(`${dia}T12:00`); out.push(el('p', 'l03-pg-dia', dia === isoDe(hoy()) ? `${en ? 'Today' : 'Hoy'} · ${fechaLarga(dt)}` : fechaLarga(dt))); }
+      const b = el('button', 'l03-gc'); b.type = 'button'; b.style.animationDelay = `${Math.min(n++, 10) * 45}ms`;
+      const cc = el('span', 'l03-gc-carta'); cc.innerHTML = '<img src="assets/l03/reverso.webp" alt="">'; const sp = el('span'); sp.append(el('b', '', ROMANO[g.carta]), el('small', '', ARCANOS[L()][g.carta])); cc.append(sp);
+      b.append(cc, el('span', 'l03-gc-tipo', g.tipo === 'anio' ? `${T.anio} · ${g.anio}` : T[g.tipo] || T.dia), el('span', 'l03-gc-fecha', g.base && /^\d{4}-\d{2}-\d{2}$/.test(g.base) ? `${en ? 'Date' : 'Fecha'}: ${fechaLarga(new Date(`${g.base}T12:00`))}` : ''));
+      b.addEventListener('click', () => detalle(g)); out.push(b);
+    }
+    if (!vis.length) { const v = el('div', 'l03-pg-vacio'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg>'; v.append(l.length ? (en ? 'Nothing saved in this section yet.' : 'Aún no hay nada guardado en esta sección.') : (en ? 'Save your arcana and cards with the Save button: they will appear here with their date.' : 'Guarda tus arcanos y cartas con el botón Guardar: aparecerán aquí con su fecha.')); out.push(v); }
+    lista.replaceChildren(...out);
   }
+  // detalle de una guardada: su significado y la opción de quitarla
+  function detalle(g) {
+    const en = L() === 'en', S = SIGNIFICADO[L()][g.carta], T = TIPOS(), c = document.createDocumentFragment();
+    const mini = el('div', 'l03-mini'); mini.innerHTML = '<img src="assets/l03/reverso.webp" alt="">'; const sp = el('span'); sp.append(el('b', '', ROMANO[g.carta]), el('small', '', ARCANOS[L()][g.carta])); mini.append(sp);
+    c.append(mini, el('p', 'l03-clave', S.k), el('p', '', S.s), el('p', 'l03-escena', S.e), el('p', 'l03-calculo', `${en ? 'Saved on' : 'Guardada el'} ${fechaLarga(new Date(`${g.guardada}T12:00`))}`));
+    const acc = el('div', 'l03-acciones'), q = el('button', '', en ? 'Remove' : 'Quitar'); q.type = 'button';
+    q.addEventListener('click', () => { const l = leeGuardadas().filter((x) => x.id !== g.id); escribe(l); sfx?.('desguardar'); cierraHoja(); pintaPagina(); });
+    acc.append(q); c.append(acc); sfx?.('l02Ver');
+    abreHoja(g.tipo === 'anio' ? `${T.anio} · ${g.anio}` : T[g.tipo] || T.dia, c);
+  }
+  function abreGuardadas() { clearTimeout(pgT); filtro = 'todas'; pintaPagina(); pg.hidden = false; void pg.offsetWidth; pg.classList.add('on'); $('l03-pg-lista').scrollTop = 0; sfx?.('l02Categoria'); }
+  const cierraPagina = () => { if (pg.hidden) return false; pg.classList.remove('on'); sfx?.('l02Volver'); pgT = setTimeout(() => { pg.hidden = true; }, motion?.reduced ? 0 : 420); return true; };
+  $('l03-pg-atras').addEventListener('click', () => { if (!cierraHoja()) cierraPagina(); });
 
   const abrir = () => {
     if (abierta) return; abierta = true; fechaOtra = ''; modo = 'dia'; t0 = 0;
@@ -157,18 +200,18 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
     if (location.hash !== '#l03') history.replaceState(null, '', '#l03');
   };
   const cerrar = () => {
-    if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = true; hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
+    if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = pg.hidden = true; pg.classList.remove('on'); hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
     sfx?.('entrarMundo'); root.classList.remove('abierta'); cancelAnimationFrame(raf);
     if (location.hash === '#l03') history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); } }, motion?.reduced ? 0 : 420);
   };
-  $('l03-atras').addEventListener('click', () => { if (!cierraHoja()) cerrar(); });
-  addEventListener('keydown', (e) => { if (abierta && e.key === 'Escape' && !cierraHoja()) cerrar(); });
+  $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !cierraPagina()) cerrar(); });
+  addEventListener('keydown', (e) => { if (abierta && e.key === 'Escape' && !cierraHoja() && !cierraPagina()) cerrar(); });
   document.addEventListener('visibilitychange', () => { if (!abierta) return; if (document.hidden) runa.pause(); else runa.play(); });
 
   return {
     abrir, cerrar, abierta: () => abierta,
     look([x, y]) { tilt = [x, y]; root.style.setProperty('--tx', x.toFixed(3)); root.style.setProperty('--ty', y.toFixed(3)); if (!dedo) runa.look({ x, y }); },
-    idioma() { if (abierta) { pinta(); pintaModo(); } },
+    idioma() { if (abierta) { pinta(); pintaModo(); if (!pg.hidden) pintaPagina(); } },
   };
 }
