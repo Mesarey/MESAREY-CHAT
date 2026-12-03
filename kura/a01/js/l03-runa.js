@@ -280,7 +280,7 @@ export function makeRuna(canvas, { reducido = false } = {}) {
     const q = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height;
     renderer.setPixelRatio(q); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     // la runa ocupa todo el ancho del lienzo
-    const ancho = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z * cam.aspect; runa.scale.setScalar(ancho / 2.12);
+    const ancho = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z * cam.aspect; runa.scale.setScalar(ancho / (2.12 * 1.3)); // el lienzo es 1.3× la runa (margen para la luz)
     polvo.material.uniforms.uPx.value = q * Math.min(W, H) / 360;
     estrella.mat.uniforms.uRes.value.set(W * q / 2, H * q / 2); estrella.mat.uniforms.uW.value = Math.max(3.5, W * q / 100);
   }
