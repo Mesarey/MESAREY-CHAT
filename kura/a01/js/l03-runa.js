@@ -5,7 +5,6 @@
 // empieza tenue y termina más fuerte, así que al girar la luz «recorre» la runa.
 // Todo se dibuja una vez en lienzos 2D (trazo nítido + resplandor desenfocado) y luego solo se mueve en la GPU.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 // Colores de la referencia: trazos color melocotón-blanco con halo dorado cálido; anillo exterior lavanda; líneas violetas al centro
 const CREMA = [255, 246, 236], ORO = [255, 190, 140], LAV = [226, 212, 255], VIO = [150, 112, 255], BLANCO = [255, 255, 255];
@@ -154,34 +153,26 @@ function texDestello(S = 512) {
 
 
 // destello cardinal: coordenadas -1..1, el eje Y apunta hacia afuera del círculo
-const DESTELLO_FS = `uniform float uT, uF, uP, uFl, uAro; uniform vec3 uC; varying vec2 vUv;
-  float rayo(vec2 p, float largo, float grosor){ float u = clamp(abs(p.y) / largo, 0., 1.); float w = grosor * (1. - u) + .002; return smoothstep(w, 0., abs(p.x)) * pow(1. - u, 1.15); }
-  mat2 rot(float a){ float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+const DESTELLO_FS = `uniform float uT, uF, uP, uFl; uniform vec3 uC; varying vec2 vUv;
+  float h(float n){ return fract(sin(n) * 43758.5453); }
+  float vn(float x){ float i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(h(i), h(i + 1.), f); }
   void main(){
-    vec2 p = vUv; float r = length(p), t = uT + uF;
-    float late = .8 + .12 * sin(t * 1.7) + uP * .5 + uFl * .7;
-    // rayos largos (afuera / adentro) y cortos a los lados; en el flash se estiran y brillan
-    float L = (.55 + .1 * sin(t * 1.3) + uFl * .45) * late;
-    float rayos = (rayo(p, L, .035) + rayo(p.yx, L * .62, .028)) * (1. + uFl * 1.5);
-    vec2 q = rot(t * .45) * p; float diag = (rayo(rot(.785) * q, .42 * late, .02) + rayo(rot(-.785) * q, .42 * late, .02)) * (.3 + .3 * sin(t * 2.3) + uFl);
-    float R = .36 + .03 * sin(t * .9) + uFl * .08, ang = atan(p.y, p.x);
-    float aro = smoothstep(.018, 0., abs(r - R)) * smoothstep(.2, .9, .5 + .5 * sin(ang * 12. - t * 1.4)) * .5 * uAro;
-    float orb = 0.;
-    for (int i = 0; i < 3; i++) { float fi = float(i); float a = t * (.7 + fi * .15) + fi * 2.094; vec2 c = vec2(cos(a), sin(a)) * (R + .06 * sin(t + fi));
-      orb += exp(-dot(p - c, p - c) * 900.) * (.6 + .4 * sin(t * 3. + fi * 2.)) * uAro; }
-    float halo = exp(-r * r * 14.) * (.18 + uFl * .6), nucleo = exp(-r * r * 300.) * uFl * 1.6;
-    vec3 lav = vec3(.78, .68, 1.);
-    vec3 col = uC * (rayos + diag + halo) + lav * (aro + orb) + vec3(1.) * nucleo;
-    float v = smoothstep(1., .85, r); float a = clamp(max(max(col.r, col.g), col.b), 0., 1.) * v;
-    gl_FragColor = vec4(col * v, a); }`;
-
-// estrella de cuatro puntas en 3D: facetas planas (anillo de 8 puntos entre un vértice delantero y uno trasero)
-function geoEstrella(L = 1, Ls = .62, ins = .22, prof = .2) {
-  const anillo = []; for (let i = 0; i < 8; i++) { const a = Math.PI / 2 + i * Math.PI / 4, r = i % 2 ? ins : (i % 4 === 0 ? L : Ls); anillo.push([Math.cos(a) * r, Math.sin(a) * r, 0]); }
-  const fr = [0, 0, prof], at = [0, 0, -prof], v = [];
-  for (let i = 0; i < 8; i++) { const a = anillo[i], b = anillo[(i + 1) % 8]; v.push(...a, ...b, ...fr, ...b, ...a, ...at); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); return g;
-}
+    vec2 p = vUv; float r = length(p), a = atan(p.y, p.x), t = uT + uF, fl = uFl + uP * .4;
+    float vida = .72 + .28 * vn(t * 2.1) * vn(t * 3.7 + 9.);                 // la luz «respira» de forma irregular, viva
+    // estelas de luz: larga hacia afuera/adentro del círculo, más corta a los lados; crecen en el flash
+    float sy = exp(-abs(p.x) * 48.) * exp(-abs(p.y) * (4.6 - fl * 2.4) * (p.y > 0. ? 2.2 : 1.)); // hacia afuera más corta: no se corta en el borde
+    float sx = exp(-abs(p.y) * 56.) * exp(-abs(p.x) * (7. - fl * 3.));
+    // rayos finos tipo estallido que titilan uno por uno y giran muy despacio
+    float b1 = pow(abs(cos((a + t * .1) * 4.)), 80.) * (.4 + .6 * vn(a * 3. + t * 1.3));
+    float b2 = pow(abs(cos((a - t * .07) * 9.)), 140.) * vn(a * 9. + t * 2.6);
+    float burst = (b1 * .45 + b2 * .55) * exp(-r * (5.5 - fl * 2.5)) * (.6 + fl);
+    float nucleo = exp(-r * r * 160.) * (.7 + fl * .5) + exp(-r * r * 10.) * (.3 + fl * .35);
+    // halo cromático muy tenue que aparece con el flash
+    float R = .3 + fl * .12; vec3 aro = vec3(exp(-pow((r - R) * 45., 2.)), exp(-pow((r - R * .96) * 45., 2.)), exp(-pow((r - R * .92) * 45., 2.))) * .1 * fl;
+    vec3 col = uC * ((sy + sx * .7 + burst) * vida) + mix(uC, vec3(1.), .45) * nucleo * vida + aro * mix(uC, vec3(1.), .5);
+    col = 1. - exp(-col * 2.6);                                                // contraste suave, sin quemar a blanco
+    col *= smoothstep(1., .75, r);
+    gl_FragColor = vec4(col, max(max(col.r, col.g), col.b)); }`;
 
 // ---------- la estrella 3D: dos tetraedros entrelazados (de frente se ve como el hexagrama de la referencia) ----------
 // Las aristas son cintas que se orientan a la cámara en el shader: núcleo blanco fino + halo cálido, nítidas a cualquier tamaño.
@@ -242,31 +233,25 @@ export function makeRuna(canvas, { reducido = false } = {}) {
     m.position.z = z; m.scale.setScalar(s); m.userData = { v, op }; runa.add(m); return m;
   });
   // luz para las estrellas 3D: entorno de estudio (reflejos en las facetas) + una luz cálida que da vueltas
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; pm.dispose();
-  const luz = new THREE.DirectionalLight(0xfff0dc, 2.2); scene.add(luz, new THREE.AmbientLight(0x8a78ff, .6));
-  const geoD = new THREE.PlaneGeometry(1, 1), geoE = geoEstrella();
-  const ORO3 = new THREE.MeshStandardMaterial({ color: 0xffe2b0, metalness: 1, roughness: .18, emissive: 0xffb36a, emissiveIntensity: .35, envMapIntensity: 2.2 });
-  const LAV3 = new THREE.MeshStandardMaterial({ color: 0xa98aff, metalness: .7, roughness: .16, emissive: 0x7444ff, emissiveIntensity: .9, envMapIntensity: 1.6 });
+  const geoD = new THREE.PlaneGeometry(1, 1);
   // cada destello: un pivote fijo (el eje Y apunta hacia afuera del círculo), la estrella 3D que gira sobre ese eje y su luz por shader
-  function destello(padre, ang, r, tam, mat, color, fase, aro) {
+  function destello(padre, ang, r, tam, color, fase) {
     const piv = new THREE.Group(); piv.position.set(Math.cos(ang) * r, Math.sin(ang) * r, .14); piv.rotation.z = ang - Math.PI / 2;
     const luzD = new THREE.Mesh(geoD, new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
-      uniforms: { uT: { value: 0 }, uF: { value: fase }, uP: { value: 0 }, uFl: { value: 0 }, uAro: { value: aro }, uC: { value: new THREE.Color(...color) } },
+      uniforms: { uT: { value: 0 }, uF: { value: fase }, uP: { value: 0 }, uFl: { value: 0 }, uC: { value: new THREE.Color(...color) } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
       fragmentShader: DESTELLO_FS,
     }));
-    luzD.scale.setScalar(tam * 6.2); luzD.renderOrder = 2;
-    const est = new THREE.Mesh(geoE, mat.clone()); est.scale.setScalar(tam); est.renderOrder = 3;
-    piv.add(luzD, est); padre.add(piv);
-    return { est, luzD, fase, tam };
+    luzD.scale.setScalar(tam); luzD.renderOrder = 2;
+    piv.add(luzD); padre.add(piv);
+    return { luzD, fase };
   }
-  const cards = [0, 1, 2, 3].map((i) => destello(runa, i * Math.PI / 2 + Math.PI / 2, .94, i % 2 ? .088 : .1, ORO3, [1, .8, .55], i * 1.7, 1));
+  const cards = [0, 1, 2, 3].map((i) => destello(runa, i * Math.PI / 2 + Math.PI / 2, .94, i % 2 ? .62 : .7, [1, .78, .5], i * 1.7));
   // los moraditos del anillo exterior: van pegados a esa capa (giran con ella) y también son 3D y lanzan flashes
   const capaExt = planos[3];
-  const moras = [0, 1, 2, 3].map((i) => destello(capaExt, rad(-135 + i * 90), .94, .072, LAV3, [.66, .5, 1], 3.1 + i * 2.3, 0));
+  const moras = [0, 1, 2, 3].map((i) => destello(capaExt, rad(-135 + i * 90), .94, .56, [.7, .52, 1], 3.1 + i * 2.3));
   const destellos = [...cards, ...moras];
-  destellos.forEach((d) => { d.est.position.z = 0; });
   // polvo mágico que orbita y sube despacio
   const N = 70, pos = new Float32Array(N * 3), sem = new Float32Array(N * 4);
   for (let i = 0; i < N; i++) { sem.set([Math.random() * TAU, .55 + Math.random() * .5, .2 + Math.random() * .8, Math.random()], i * 4); }
@@ -288,6 +273,7 @@ export function makeRuna(canvas, { reducido = false } = {}) {
   runa.add(polvo);
   const estrella = makeMerkaba(texDestello(128)); runa.add(estrella.grupo);
 
+  let giro = 0, fase = 0, alineada = false;
   let W = 1, H = 1, t = 0, last = 0, raf = 0, on = false, look = { x: 0, y: 0 }, lx = 0, ly = 0, pulso = 0;
   function fit() {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
@@ -303,17 +289,18 @@ export function makeRuna(canvas, { reducido = false } = {}) {
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t += reducido ? dt * .25 : dt;
     planos.forEach((m) => { m.rotation.z += m.userData.v * dt * (reducido ? .25 : 1) * (1 + pulso * 6); });
     // la estrella 3D gira sin parar (al revés que el anillo crema) y se mece para mostrar su volumen
-    const vel = reducido ? .25 : 1; estrella.tris.forEach((g, i) => { g.rotation.z += [.06, -.045, .03][i] * dt * vel * (1 + pulso * 5); }); // derecha, izquierda, derecha
+    const vel = reducido ? .25 : 1; giro += .02 * dt * vel * (1 + pulso * 4); fase += dt * vel / 16; // un ciclo cada 16 s
+    // cada triángulo avanza 120° (o 240°) por ciclo en su sentido, frena y se alinea con los otros en la estrella de 9 puntas
+    { const c = Math.floor(fase), q = Math.min(1, Math.max(0, (fase - c - .14) / .86)), e = q * q * q * (q * (q * 6 - 15) + 10);
+      const al = 1 - Math.min(1, Math.min(fase - c, c + 1 - fase) * 14); if (al > .6 && !alineada) { alineada = true; pulso = Math.min(1.5, pulso + .35); } else if (al < .2) alineada = false;
+      estrella.tris.forEach((g, i) => { g.rotation.z = giro + [1, -1, 2][i] * (c + e) * TAU / 3; }); } // derecha, izquierda, derecha (más rápido)
     estrella.mat.uniforms.uT.value = t; estrella.mat.uniforms.uLuz.value = 1 + pulso * .8;
     // respiración: la runa sube y baja su brillo, y cada capa late un poco desfasada
     planos.forEach((m, i) => { m.material.opacity = m.userData.op * (.9 + .1 * Math.sin(t * .9 + i * 1.3)) * (1 + pulso * .6); });
     // destellos 3D: giran sobre su propio eje (las facetas atrapan la luz) y cada tanto lanzan un flash
-    luz.position.set(Math.cos(t * .6) * 3, Math.sin(t * .45) * 2, 3);
     destellos.forEach((d) => {
-      const ft = t + d.fase, fl = Math.pow(Math.max(0, Math.sin(ft * .9)), 40) + pulso * .5; // un flash cada ~7 s, desfasados
-      d.est.rotation.y = ft * 1.1; d.est.rotation.x = Math.sin(ft * .7) * .35;
-      d.est.scale.setScalar(d.tam * (1 + fl * .35)); d.est.material.emissiveIntensity = (d.est.material.userData.e ??= d.est.material.emissiveIntensity) * (1 + fl * 4);
-      const u = d.luzD.material.uniforms; u.uT.value = t; u.uP.value = pulso; u.uFl.value = Math.min(1.4, fl);
+      const ft = t + d.fase, fl = Math.pow(Math.max(0, Math.sin(ft * .9)), 40); // un flash cada ~7 s, desfasados
+      const u = d.luzD.material.uniforms; u.uT.value = t; u.uP.value = pulso; u.uFl.value = fl;
     });
     pulso *= Math.pow(.2, dt);
     // inclinación 3D: idle lento + el dedo / giroscopio
