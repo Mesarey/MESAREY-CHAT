@@ -175,8 +175,11 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
       b.append(cc, el('span', 'l03-gc-tipo', g.tipo === 'anio' ? `${T.anio} · ${g.anio}` : T[g.tipo] || T.dia), el('span', 'l03-gc-fecha', g.base && /^\d{4}-\d{2}-\d{2}$/.test(g.base) ? `${en ? 'Date' : 'Fecha'}: ${fechaLarga(new Date(`${g.base}T12:00`))}` : ''));
       b.addEventListener('click', () => detalle(g)); out.push(b);
     }
-    if (!vis.length) { const v = el('div', 'l03-pg-vacio'); v.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg>'; v.append(l.length ? (en ? 'Nothing saved in this section yet.' : 'Aún no hay nada guardado en esta sección.') : (en ? 'Save your arcana and cards with the Save button: they will appear here with their date.' : 'Guarda tus arcanos y cartas con el botón Guardar: aparecerán aquí con su fecha.')); out.push(v); }
-    lista.replaceChildren(...out);
+    lista.replaceChildren(...out); lista.hidden = !vis.length; $('l03-pg-vacio').hidden = !!vis.length;
+    $('l03-pg-filtros').hidden = !l.length;
+    $('l03-pg-vacio-t').textContent = l.length ? (en ? 'Nothing here yet' : 'Aún no hay nada aquí') : (en ? 'No saved cards yet' : 'Aún no guardas cartas');
+    $('l03-pg-vacio-p').textContent = l.length ? (en ? 'Nothing saved in this section yet. Try another filter.' : 'Todavía no guardas nada en esta sección. Prueba con otro filtro.') : (en ? 'Tap «Save» on your arcana or your cards and they will appear here with their date, so you can come back to them anytime.' : 'Toca «Guardar» en tus arcanos o en tus cartas y aparecerán aquí con su fecha para volver a ellas cuando quieras.');
+    $('l03-pg-ir').textContent = en ? 'See my arcana' : 'Ver mis arcanos';
   }
   // detalle de una guardada: su significado y la opción de quitarla
   function detalle(g) {
@@ -188,8 +191,15 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
     acc.append(q); c.append(acc); sfx?.('l02Ver');
     abreHoja(g.tipo === 'anio' ? `${T.anio} · ${g.anio}` : T[g.tipo] || T.dia, c);
   }
-  function abreGuardadas() { clearTimeout(pgT); filtro = 'todas'; pintaPagina(); pg.hidden = false; void pg.offsetWidth; pg.classList.add('on'); $('l03-pg-lista').scrollTop = 0; sfx?.('l02Categoria'); }
-  const cierraPagina = () => { if (pg.hidden) return false; pg.classList.remove('on'); sfx?.('l02Volver'); pgT = setTimeout(() => { pg.hidden = true; }, motion?.reduced ? 0 : 420); return true; };
+  function abreGuardadas() {
+    clearTimeout(pgT); filtro = 'todas'; pintaPagina(); pg.hidden = false; void pg.offsetWidth; pg.classList.add('on'); root.classList.add('pg-on'); $('l03-pg-lista').scrollTop = 0; sfx?.('l02Categoria');
+    if (location.hash !== '#l03.01') history.replaceState(null, '', '#l03.01');
+  }
+  const cierraPagina = () => {
+    if (pg.hidden) return false; pg.classList.remove('on'); root.classList.remove('pg-on'); sfx?.('l02Volver'); pgT = setTimeout(() => { pg.hidden = true; }, motion?.reduced ? 0 : 420);
+    if (location.hash === '#l03.01') history.replaceState(null, '', '#l03'); return true;
+  };
+  $('l03-pg-ir').addEventListener('click', () => { cierraPagina(); setTimeout(() => runa.pulso(.6), 200); });
   $('l03-pg-atras').addEventListener('click', () => { if (!cierraHoja()) cierraPagina(); });
 
   const abrir = () => {
@@ -197,12 +207,12 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
     pinta(); pintaModo(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
     sfx?.('l02Entrar'); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); raf = requestAnimationFrame(anima);
     clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
-    if (location.hash !== '#l03') history.replaceState(null, '', '#l03');
+    if (!/^#l03(\.01)?$/.test(location.hash)) history.replaceState(null, '', '#l03');
   };
   const cerrar = () => {
-    if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = pg.hidden = true; pg.classList.remove('on'); hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
+    if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = pg.hidden = true; pg.classList.remove('on'); root.classList.remove('pg-on'); hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
     sfx?.('entrarMundo'); root.classList.remove('abierta'); cancelAnimationFrame(raf);
-    if (location.hash === '#l03') history.replaceState(null, '', '#l01');
+    if (/^#l03(\.01)?$/.test(location.hash)) history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); } }, motion?.reduced ? 0 : 420);
   };
   $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !cierraPagina()) cerrar(); });
@@ -211,6 +221,7 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
 
   return {
     abrir, cerrar, abierta: () => abierta,
+    guardadas() { abrir(); if (pg.hidden) abreGuardadas(); },
     look([x, y]) { tilt = [x, y]; root.style.setProperty('--tx', x.toFixed(3)); root.style.setProperty('--ty', y.toFixed(3)); if (!dedo) runa.look({ x, y }); },
     idioma() { if (abierta) { pinta(); pintaModo(); if (!pg.hidden) pintaPagina(); } },
   };

@@ -60,13 +60,21 @@
         <button class="l03-guardadas" id="l03-guardadas" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg><span data-i18n="l03Guardadas">Guardadas</span></button>
       </div>
       <div class="l03-pg" id="l03-pg" hidden role="dialog" aria-modal="true" aria-labelledby="l03-pg-t">
+        <header class="l03-pg-top">
+          <button class="l03-atras" id="l03-pg-atras" type="button" data-i18n-attr="aria-label:l02Atras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <h3 class="l03-pg-t" id="l03-pg-t" data-i18n="l03Guardadas">Guardadas</h3>
+        </header>
         <div class="l03-pg-cab">
-          <div class="l03-top"><button class="l03-atras" id="l03-pg-atras" type="button" data-i18n-attr="aria-label:l02Atras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button></div>
-          <h3 class="l03-pg-t" id="l03-pg-t"><i class="l03-rayita" aria-hidden="true"></i><span data-i18n="l03Guardadas">Guardadas</span><i class="l03-rayita der" aria-hidden="true"></i></h3>
           <p class="l03-pg-sub" id="l03-pg-sub"></p>
           <div class="l03-pg-filtros" id="l03-pg-filtros" role="tablist"></div>
         </div>
         <div class="l03-pg-lista" id="l03-pg-lista"></div>
+        <div class="l03-pg-vacio" id="l03-pg-vacio" hidden>
+          <span class="l021-aro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-3.6-5 3.6Z"/></svg></span>
+          <h3 id="l03-pg-vacio-t">Aún no guardas cartas</h3>
+          <p id="l03-pg-vacio-p">Toca «Guardar» en tus arcanos o en tus cartas y aparecerán aquí con su fecha para volver a ellas cuando quieras.</p>
+          <button class="l02-ver" id="l03-pg-ir" type="button">Ver mis arcanos</button>
+        </div>
       </div>
       <div class="l03-velo" id="l03-velo" hidden></div>
       <div class="l03-hoja" id="l03-hoja" hidden role="dialog" aria-modal="true" aria-labelledby="l03-hoja-t">
