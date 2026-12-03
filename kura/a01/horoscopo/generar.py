@@ -54,7 +54,7 @@ def rotacion(n, d, salt, solo=None):
     Las secuencias se calculan una vez desde EPOCA y se guardan en memoria.
     Con `solo` se calcula únicamente ese periodo (los bancos de Semana y Mes son pequeños y no tienen secuencia diaria)."""
     def M(x): return (x.year * 12 + x.month + salt) % n
-    kw, kd = (2 if n >= 8 else 1), max(1, min(6, n - 5))
+    kw, kd = (max(2, n - 3) if n >= 8 else 1), max(1, min(6, n - 5))  # la semana no repite hasta recorrer casi toda su lista
     d = max(d, EPOCA)
     sem = _SEM.setdefault((n, salt), [])
     def W(x):

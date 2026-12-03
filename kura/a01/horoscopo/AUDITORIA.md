@@ -101,3 +101,239 @@ Reglas:
 - No repitas ideas de estos temas que ya existen: {LISTA DE TÍTULOS ACTUALES}.
 El inglés es una adaptación natural, no una traducción literal.
 ```
+
+
+# Cierre de la Ronda 6 · Lotes y auditorías
+
+## aire-aire
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2026-12-01
+lecturas diarias distintas por signo: 360 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.7
+días hasta repetir una frase de área: mínimo 7 · promedio 88.5
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2028-01-01
+lecturas diarias distintas por signo: 361 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.8
+días hasta repetir una frase de área: mínimo 7 · promedio 87.6
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2030-06-01
+lecturas diarias distintas por signo: 364 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 66.0
+días hasta repetir una frase de área: mínimo 7 · promedio 87.1
+repeticiones: ninguna
+```
+
+## agua-aire
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2026-12-01
+lecturas diarias distintas por signo: 360 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.7
+días hasta repetir una frase de área: mínimo 7 · promedio 88.5
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2028-01-01
+lecturas diarias distintas por signo: 361 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.8
+días hasta repetir una frase de área: mínimo 7 · promedio 87.6
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2030-06-01
+lecturas diarias distintas por signo: 364 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 66.0
+días hasta repetir una frase de área: mínimo 7 · promedio 87.1
+repeticiones: ninguna
+```
+
+## agua-agua
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2026-12-01
+lecturas diarias distintas por signo: 360 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.7
+días hasta repetir una frase de área: mínimo 7 · promedio 88.5
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2028-01-01
+lecturas diarias distintas por signo: 361 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.8
+días hasta repetir una frase de área: mínimo 7 · promedio 87.6
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2030-06-01
+lecturas diarias distintas por signo: 364 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 66.0
+días hasta repetir una frase de área: mínimo 7 · promedio 87.1
+repeticiones: ninguna
+```
+
+## agua-tierra
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2026-12-01
+lecturas diarias distintas por signo: 360 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.7
+días hasta repetir una frase de área: mínimo 7 · promedio 88.5
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2028-01-01
+lecturas diarias distintas por signo: 361 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.8
+días hasta repetir una frase de área: mínimo 7 · promedio 87.6
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2030-06-01
+lecturas diarias distintas por signo: 364 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 66.0
+días hasta repetir una frase de área: mínimo 7 · promedio 87.1
+repeticiones: ninguna
+```
+
+## Luna, primer lote
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2026-12-01
+lecturas diarias distintas por signo: 360 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.7
+días hasta repetir una frase de área: mínimo 7 · promedio 88.5
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2028-01-01
+lecturas diarias distintas por signo: 361 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.8
+días hasta repetir una frase de área: mínimo 7 · promedio 87.6
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2030-06-01
+lecturas diarias distintas por signo: 364 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 66.0
+días hasta repetir una frase de área: mínimo 7 · promedio 87.1
+repeticiones: ninguna
+```
+
+## Luna, segundo lote
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2026-12-01
+lecturas diarias distintas por signo: 360 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.7
+días hasta repetir una frase de área: mínimo 7 · promedio 88.5
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2028-01-01
+lecturas diarias distintas por signo: 361 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.8
+días hasta repetir una frase de área: mínimo 7 · promedio 87.6
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2030-06-01
+lecturas diarias distintas por signo: 364 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 66.0
+días hasta repetir una frase de área: mínimo 7 · promedio 87.1
+repeticiones: ninguna
+```
+
+## Mercurio
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2026-12-01
+lecturas diarias distintas por signo: 360 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.7
+días hasta repetir una frase de área: mínimo 7 · promedio 88.5
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2028-01-01
+lecturas diarias distintas por signo: 361 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.8
+días hasta repetir una frase de área: mínimo 7 · promedio 87.6
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2030-06-01
+lecturas diarias distintas por signo: 364 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 66.0
+días hasta repetir una frase de área: mínimo 7 · promedio 87.1
+repeticiones: ninguna
+```
+
+## Fechas especiales
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2026-12-01
+lecturas diarias distintas por signo: 360 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.7
+días hasta repetir una frase de área: mínimo 7 · promedio 88.5
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2028-01-01
+lecturas diarias distintas por signo: 361 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 65.8
+días hasta repetir una frase de área: mínimo 7 · promedio 87.6
+repeticiones: ninguna
+```
+
+```text
+corpus: {'temas por signo': 72, 'semana por elemento': 52, 'mes por elemento': 36, 'lecturas por área': 96} · errores: ninguno
+365 días desde 2030-06-01
+lecturas diarias distintas por signo: 364 a 365
+días hasta repetir el tema de un signo: mínimo 7 · promedio 66.0
+días hasta repetir una frase de área: mínimo 7 · promedio 87.1
+repeticiones: ninguna
+```
+

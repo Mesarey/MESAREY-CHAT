@@ -1,5 +1,7 @@
 # Tarea para Codex · Horóscopo de Alaira (KURA) · ampliación por rondas
 
+> **ESTADO (dic 2026): TODAS LAS RONDAS (1–6) TERMINADAS E INTEGRADAS.** Corpus final auditado; ya no hay tarea pendiente para Codex.
+
 > **MODO COMPLETO:** sigue en orden: termina la Ronda 2 (Leo hasta 72, luego Virgo, Libra y Escorpio hasta 72) y después las Rondas 3, 4, 5 y 6.
 > Trabaja en lotes de 12 filas y corre las tres auditorías después de CADA lote; si falla, corrige antes de seguir.
 > Si se te acaba el tiempo, entrega lo que tengas terminado y auditado (nunca filas a medias) y di en RESUMEN.md en qué ronda y signo te quedaste.

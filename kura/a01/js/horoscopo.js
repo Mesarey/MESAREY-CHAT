@@ -54,7 +54,7 @@ const dias = (a, b) => ordinal(b) - ordinal(a);
 export function rotacion(n, d0, salt, solo) {
   let d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate()); if (d < EPOCA) d = EPOCA;
   const M = (x) => (x.getFullYear() * 12 + x.getMonth() + 1 + salt) % n;
-  const kw = n >= 8 ? 2 : 1, kd = Math.max(1, Math.min(6, n - 5)), key = `${n}|${salt}`;
+  const kw = n >= 8 ? Math.max(2, n - 3) : 1, kd = Math.max(1, Math.min(6, n - 5)), key = `${n}|${salt}`;
   const excl = (base, h, k) => { const e = new Set(base); for (let q = Math.max(0, h.length - k); q < h.length; q++) e.add(h[q]); return e; };
   if (!SEM.has(key)) { SEM.set(key, []); DIA.set(key, []); }
   const sem = SEM.get(key), dia = DIA.get(key);
