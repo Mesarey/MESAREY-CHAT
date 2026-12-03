@@ -2632,3 +2632,11 @@ body.en-l02 .toast { z-index: 22; }
 :root[data-alaira-animo="cumple"] :is(.l01-atajos, .l01-filete-2) { translate: 0 calc(130 * var(--v)); }
 :root[data-alaira-animo="cumple"] .l01-ritual { scale: .7; translate: 0 calc(72 * var(--v)); }
 :root[data-alaira-animo="cumple"] .l01-ritual:active { scale: .66; }
+
+/* Mi día: etiqueta de metáfora + botón «i» con la moraleja */
+.l021-metafora { display: flex; align-items: center; gap: 1.6cqw; margin: 0 0 1cqw; font: 500 max(10px, 2.5cqw)/1 var(--l02-sans); letter-spacing: .14em; text-transform: uppercase; color: #e9c79f; }
+.l021-info { width: max(20px, 5cqw); height: max(20px, 5cqw); border-radius: 50%; border: 1px solid rgba(233,199,159,.7); background: rgba(255,240,220,.08); color: #f6dcc4; font: italic 600 max(11px, 2.9cqw)/1 var(--serif); display: grid; place-items: center; cursor: pointer; padding: 0; transition: background .2s, transform .2s; }
+.l021-info.on, .l021-info:active { background: rgba(233,199,159,.3); transform: scale(.94); }
+.l021-texto p.l021-moraleja { margin-top: -.4cqw; padding: 2cqw 3cqw; border-left: 2px solid #e9c79f; border-radius: 0 2cqw 2cqw 0; background: rgba(255,235,210,.07); color: #f6e6d4; font-style: italic; animation: l021-mor .35s ease; }
+.l021-moraleja b { font-style: normal; font-weight: 600; color: #e9c79f; }
+@keyframes l021-mor { from { opacity: 0; transform: translateY(-4px); } }

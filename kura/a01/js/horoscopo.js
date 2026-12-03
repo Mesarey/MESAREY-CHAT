@@ -145,7 +145,7 @@ export function lectura(i, p, l = 'es', d = fechaActual()) {
   });
   const elegida = ORDEN_AREAS[(k + i) % 4], t0 = areas[elegida].lectura[0];
   const esp = p === 'hoy' ? C.especiales[`${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`] : null;
-  const r = { id: key, signo: s.id, periodo: p, inicio: iso(inicio), fin: iso(fin), titulo: tema.t, resumen: tema.r,
+  const r = { id: key, signo: s.id, periodo: p, inicio: iso(inicio), fin: iso(fin), titulo: tema.t, resumen: tema.r, moraleja: p === 'hoy' ? (tema.m || null) : null,
     lectura: [tema.c, `${C.enlaces[elegida][l]} ${t0[0].toLowerCase()}${t0.slice(1)}`, C.continuacion[p][l]],
     indicadores: ind, consejo: tema.a, pregunta: tema.p, afirmacion: tema.f, areas, cielo: cieloDe(d, p, l, key),
     especial: esp ? { titulo: esp[l][0], texto: esp[l][1] } : null, revision: REVISION };

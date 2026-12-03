@@ -39,6 +39,23 @@ for a, rows in C['areas'].items():
     for n, r in enumerate(rows): revisa(f'{a}{n}', r, [0, 1, 2], False)
 for k, rows in C['parElementos'].items():
     for n, r in enumerate(rows): revisa(f'par.{k}{n}', r, [0, 1, 2], False)
+# moraleja (m) de cada tema del día: una frase que explica en lenguaje directo qué enseña la metáfora
+morales, n_m = [], 0
+for s in C['signos']:
+    for n, t in enumerate(s['temas']):
+        tiene = [l for l in ('es', 'en') if t[l].get('m', '').strip()]
+        if not tiene: continue
+        n_m += 1
+        if len(tiene) < 2: errores.append(f"{s['id']}.tema{n}: moraleja sin {'en' if 'es' in tiene else 'es'}")
+        for l in tiene:
+            v = t[l]['m']; w = len(v.split())
+            if not 8 <= w <= 22: errores.append(f"{s['id']}.tema{n}.{l}.m: {w} palabras (8–22)")
+            if TIEMPO.search(v) or RAROS.search(v): errores.append(f"{s['id']}.tema{n}.{l}.m: fecha o palabra prohibida «{v}»")
+            if v.strip().lower() in (t[l]['r'].strip().lower(), t[l]['a'].strip().lower(), t[l]['f'].strip().lower()): errores.append(f"{s['id']}.tema{n}.{l}.m: copia otro campo")
+        morales.append(t['es'].get('m', ''))
+dm = {x for x in morales if x and morales.count(x) > 1}
+if dm: errores.append(f'moralejas repetidas: {sorted(dm)[:5]}')
+print(f"moralejas: {n_m} de {sum(len(s['temas']) for s in C['signos'])} temas")
 resumenes = [t['es']['r'] for s in C['signos'] for t in s['temas']] + [t['es']['r'] for b in ('semana', 'mes') for v in C[b].values() for t in v] + [r['es'][0] for v in C['areas'].values() for r in v]
 dup = {x for x in resumenes if resumenes.count(x) > 1}
 if dup: errores.append(f'resúmenes repetidos: {sorted(dup)[:5]}')
