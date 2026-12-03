@@ -1,5 +1,7 @@
 # Tarea para Codex · Moralejas de los temas del día (KURA · Alaira)
 
+> Ahora forma parte de **CODEX_CLARIDAD.md** (claridad + moraleja en la misma pasada). Este archivo queda como la guía de cómo escribir la moraleja.
+
 ## Qué es
 En «Mi día», el primer párrafo de cada tema (`c`) es una **metáfora**: una escena pequeña (un patio antiguo, un mapa sin calles, un abecedario de taller) que en realidad habla de una habilidad o una actitud de la vida diaria.
 La app ya muestra la etiqueta «Metáfora del día» y un botón **«i»**. Al tocarlo se despliega la **moraleja**: qué quiere decir la metáfora, en palabras directas.
