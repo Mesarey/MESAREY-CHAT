@@ -34,6 +34,13 @@
     .seccion:not([open]) > summary::after { transform: rotate(-90deg); }
     .seccion > summary small { opacity: .55; }
     .seccion > .grid { padding: 0 8px 8px; }
+    .seccion .sub { margin: 0 8px 8px; border: 1px solid var(--line); border-radius: 9px; }
+    .seccion .sub > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; padding: 7px 10px; font-size: 12px; user-select: none; }
+    .seccion .sub > summary::-webkit-details-marker { display: none; }
+    .seccion .sub > summary::after { content: '▾'; margin-left: auto; opacity: .6; transition: transform .2s; }
+    .seccion .sub:not([open]) > summary::after { transform: rotate(-90deg); }
+    .seccion .sub > summary small { opacity: .55; }
+    .seccion .sub > .grid { padding: 0 6px 6px; }
     .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .grid button { padding: 0; font-weight: 600; }
     [data-animo].is-on, [data-levo].is-on { outline: 2px solid #f3d29a; }
@@ -139,15 +146,26 @@
         <button type="button" data-screen="a12" title="Alaira, tu guía principal">A12</button>
       </div>
     </details>
-    <details class="seccion" open><summary><b>L</b> · Mundo de Alaira <small>2</small></summary>
-      <div class="grid">
-        <button type="button" data-screen="l01" title="Hoy con Alaira (portada de su mundo)">L01</button>
-        <button type="button" data-screen="l02" title="Horóscopo">L02</button>
-        <button type="button" data-screen="l02.01" title="Horóscopo · Mi día">L02.01</button>
-        <button type="button" data-screen="l02.02" title="Horóscopo · Por área">L02.02</button>
-        <button type="button" data-screen="l02.03" title="Horóscopo · Compatibilidad">L02.03</button>
-        <button type="button" data-screen="l02.04" title="Horóscopo · Guardados">L02.04</button>
-      </div>
+    <details class="seccion" open><summary><b>L</b> · Mundo de Alaira <small>3 páginas</small></summary>
+      <details class="sub" open><summary>L01 · Hoy con Alaira <small>1</small></summary>
+        <div class="grid">
+          <button type="button" data-screen="l01" title="Hoy con Alaira (portada de su mundo)">L01</button>
+        </div>
+      </details>
+      <details class="sub"><summary>L02 · Horóscopo <small>5</small></summary>
+        <div class="grid">
+          <button type="button" data-screen="l02" title="Horóscopo">L02</button>
+          <button type="button" data-screen="l02.01" title="Horóscopo · Mi día">L02.01</button>
+          <button type="button" data-screen="l02.02" title="Horóscopo · Por área">L02.02</button>
+          <button type="button" data-screen="l02.03" title="Horóscopo · Compatibilidad">L02.03</button>
+          <button type="button" data-screen="l02.04" title="Horóscopo · Guardados">L02.04</button>
+        </div>
+      </details>
+      <details class="sub" open><summary>L03 · Cartas <small>1</small></summary>
+        <div class="grid">
+          <button type="button" data-screen="l03" title="Cartas: tarot de Alaira (runa 3D y carta)">L03</button>
+        </div>
+      </details>
     </details>
     <h2>Hora del día (L01)</h2>
     <div class="grid">
