@@ -46,7 +46,7 @@ export function makeGlobos(cv, { reducido = false } = {}) {
   function cuadro(now) {
     raf = requestAnimationFrame(cuadro);
     const dt = Math.min(.05, (now - (last || now)) / 1000), t = now / 1000; last = now;
-    if (!W || cv.width !== Math.round(cv.getBoundingClientRect().width * dpr)) mide();
+    if (!W) mide(); // el tamaño lo actualiza un ResizeObserver (leerlo en cada cuadro forzaba un layout)
     if (!W) return;
     if (siembra) { siembra = false; globos.length = 0; for (let k = 0; k < 3; k++) nuevo(rnd(.2, 1.05) * H); prox = 2; } // al abrir ya hay globos a media subida
     if ((prox -= dt) <= 0 && globos.length < 5) { nuevo(); prox = rnd(3.5, 6.5); }
@@ -66,6 +66,7 @@ export function makeGlobos(cv, { reducido = false } = {}) {
     }
     g.globalAlpha = 1;
   }
+  new ResizeObserver(() => { if (on) mide(); }).observe(cv);
   const arranca = () => { if (raf || !on || !jugando) return; last = 0; raf = requestAnimationFrame(cuadro); };
   const para = () => { cancelAnimationFrame(raf); raf = 0; };
   return {

@@ -73,7 +73,7 @@ export function reversoMes(img, tema, W = 600, H = 900) {
 function texReverso(img, tema = null) {
   const W = 600, H = 900, c = lienzo(W, H), g = c.getContext('2d');
   rrect(g, 0, 0, W, H, 30); g.clip();
-  if (img?.complete && img.naturalWidth) g.drawImage(tema ? reversoMes(img, tema) : img, 0, 0, W, H); else { g.fillStyle = '#2a1660'; g.fillRect(0, 0, W, H); }
+  if (img?.complete && img.naturalWidth) g.drawImage(tema ? reversoMes(img, tema, 450, 675) : img, 0, 0, W, H); else { g.fillStyle = '#2a1660'; g.fillRect(0, 0, W, H); }
   return textura(c);
 }
 // cara de la carta del mes: otro diseño, sin oro. Platino teñido con la piedra del mes, ventana en arco,
@@ -208,7 +208,7 @@ function texCara(d) {
 // carta: textura + destello que la recorre + luz extra (para el flash del volteo)
 const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
 const FS_CARTA = `uniform sampler2D map; uniform float uS, uG; varying vec2 vUv;
-void main(){ vec4 c = texture2D(map, vUv); if (c.a < .02) discard;
+void main(){ vec4 c = texture2D(map, vUv); vec2 e = min(vUv, 1. - vUv) / (fwidth(vUv) * 1.5); c.a *= clamp(min(e.x, e.y), 0., 1.); if (c.a < .02) discard;
   float b = smoothstep(.13, 0., abs(vUv.x * .8 + vUv.y * .6 - uS)); c.rgb += b * vec3(1., .94, .86) * .6 + uG; gl_FragColor = c; }`;
 // Partículas soñadas: tres tipos en un mismo sistema.
 //  0 · polvo de luz: núcleo fino y halo suave.   1 · destello: estrella de 4 rayos que gira y titila.
@@ -217,10 +217,11 @@ void main(){ vec4 c = texture2D(map, vUv); if (c.a < .02) discard;
 // El color se mezcla con un tornasol pastel que cambia despacio con el tiempo.
 const VS_P = `attribute float aSize, aAlpha, aType, aSeed; attribute vec3 aColor; uniform float uPx, uTime;
 varying vec3 vC; varying float vA, vT, vS, vDof;
-void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.);
+void main(){ if (aAlpha < .004) { gl_PointSize = 0.; gl_Position = vec4(2., 2., 2., 1.); return; } // apagada: no se dibuja
+  vec4 mv = modelViewMatrix * vec4(position, 1.);
   float dof = clamp(abs(-mv.z - 10.) / 3.5, 0., 1.);
   float k = aType > 1.5 ? 1. + dof * .6 : (aType > .5 ? 2.4 : 1. + dof * 1.8);
-  gl_PointSize = min(aSize * k * uPx / -mv.z, 120.); gl_Position = projectionMatrix * mv;
+  gl_PointSize = min(aSize * k * uPx / -mv.z, 96.); gl_Position = projectionMatrix * mv;
   vC = aColor; vA = aAlpha * (1. - dof * .45); vT = aType; vS = aSeed; vDof = dof; }`;
 const FS_P = `uniform float uTime; varying vec3 vC; varying float vA, vT, vS, vDof;
 void main(){ vec2 p = gl_PointCoord - .5; float d = length(p), a, core;
@@ -257,7 +258,9 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   const q = (s) => capa.querySelector(s), cv = q('.l03-rev-cv'), info = q('.l03-rev-info');
 
   // ---------- escena ----------
-  const renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  // rendimiento: densidad máx. 1.5× y sin MSAA (el borde de la carta se suaviza en su shader)
+  const DPR_MAX = Math.min(1.5, devicePixelRatio || 1);
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: DPR_MAX < 1.2, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100); cam.position.z = 10;
   const VH = 2 * 10 * Math.tan(THREE.MathUtils.degToRad(15)); // alto visible en z = 0
@@ -353,7 +356,7 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   let p0 = new THREE.Vector3(), w0 = 1, p1 = new THREE.Vector3(), w1 = 1, tilt = [0, 0], tiltS = [0, 0], shake = 0;
   function medidas() {
     const r = root.getBoundingClientRect(); W = r.width; H = r.height; u = VH / H;
-    const dpr = Math.min(devicePixelRatio || 1, 2); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+    const dpr = DPR_MAX; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
     cam.aspect = W / H; cam.updateProjectionMatrix(); matP.uniforms.uPx.value = H * dpr / VH * 10;
     w1 = Math.min(W * .48, H * .21) * u; p1.set(0, -(H * .335 - H / 2) * u, 0);
   }
@@ -474,10 +477,11 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     // luces
     const fl = t >= TF ? Math.exp(-(t - TF) * 5) : 0;
     halo.position.set(c.x, c.y, -.8); halo.scale.setScalar(w * (3.2 + pB * 1.5 + fl * 4 + idle * Math.sin(t * 2) * .25)); halo.material.opacity = cl(pB * .9 + fl) * (t >= TF ? .75 + .25 * Math.sin(t * 2) : 1);
-    rayos.position.set(c.x, c.y, -1.2); rayos.rotation.z = t * (mes ? -.1 : .18); rayos.scale.setScalar(w * (6 + fl * 3)); rayos.material.opacity = cl((t - TF) * 1.5) * .36 + fl * .4;
+    rayos.position.set(c.x, c.y, -1.2); rayos.rotation.z = t * (mes ? -.1 : .18); rayos.scale.setScalar(w * (6 + fl * 3)); rayos.material.opacity = cl((t - TF) * 1.5) * .36 + fl * .4; rayos.visible = rayos.material.opacity > .003; halo.visible = halo.material.opacity > .003;
     const o1 = cl((t - TF) / .9), o2 = cl((t - TF - .14) / 1.1);
     onda1.rotation.x = onda2.rotation.x = mes ? 1.27 : 0; // en el mes las ondas salen inclinadas, como anillos de un planeta
     onda1.position.set(c.x, c.y, -.3); onda1.scale.setScalar(.6 + eOutC(o1) * 9); onda1.material.opacity = t >= TF ? (1 - o1) : 0;
+    onda1.visible = t >= TF && o1 < 1; onda2.visible = t >= TF + .14 && o2 < 1; // fuera de su momento no se dibujan (son planos enormes)
     onda2.position.set(c.x, c.y, -.35); onda2.scale.setScalar(.4 + eOutC(o2) * 6); onda2.material.opacity = t >= TF + .14 ? (1 - o2) * .7 : 0;
     borde.material.opacity = cl(pB * 1.2) * (t < TF ? 1 : .55 + .25 * Math.sin(t * 2.2));
     // destello que recorre la cara y luz del volteo
@@ -576,5 +580,7 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     }, reducido ? 0 : 450);
     return true;
   }
-  return { play, cerrar, activo: () => activo, guardada: (ok) => { ops.guardada = ok; if (datos) pintaGuardar(ok); } };
+  // precompila shaders y sube geometrías antes del primer revelado
+  function calienta() { try { medidas(); papel.visible = orbes.visible = true; renderer.compile(scene, cam); papel.visible = orbes.visible = false; } catch {} }
+  return { play, cerrar, calienta, activo: () => activo, guardada: (ok) => { ops.guardada = ok; if (datos) pintaGuardar(ok); } };
 }

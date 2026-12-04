@@ -171,6 +171,13 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   }
   let revR = null;
   let globosR = null; const globos = () => (globosR ||= makeGlobos($('l03-globos'), { reducido: !!motion?.reduced }));
+  // mientras se ve el revelado, lo de atrás (runa, globos, carta flotante) queda quieto: un solo WebGL dibujando a la vez
+  let enRev = false, pausaT = 0;
+  function fondoPausa(v) {
+    enRev = v; clearTimeout(pausaT);
+    if (v) { runa.pause(); globos().pause(); cancelAnimationFrame(raf); raf = 0; }
+    else if (abierta && !document.hidden) { runa.play(); globos().play(); if (!raf) raf = requestAnimationFrame(anima); }
+  }
   const rev = () => (revR ||= makeRevelado(root, { reducido: !!motion?.reduced, sfx }));
   const revela = () => {
     if (bloqueada()) { sfx?.('decline'); carta.classList.remove('l03-no'); void carta.offsetWidth; carta.classList.add('l03-no'); toast?.(falta()); return; }
@@ -189,8 +196,9 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
       desde: carta.querySelector('.l03-cuerpo'), guardada: yaGuardada(g),
       onGuardar: () => { const ok = alterna(g); sfx?.(ok ? 'guardar' : 'desguardar'); toast?.(ok ? (en ? 'Saved in Saved cards' : 'Guardada en Guardadas') : (en ? 'Removed from Saved' : 'Quitada de Guardadas')); return ok; },
       onVer: () => abreHoja(TIPOS()[m0], fichaArcano(i), true),
-      onCerrar: () => { pintaBloqueo(); runa.pulso(.4); },
+      onCerrar: () => { fondoPausa(false); pintaBloqueo(); runa.pulso(.4); },
     });
+    clearTimeout(pausaT); pausaT = setTimeout(() => { if (revR?.activo()) fondoPausa(true); }, motion?.reduced ? 0 : 650); // ya cubierto por el velo
   };
   // viaje en el tiempo del visor (fecha simulada): se vuelve a pintar todo (arcano del año, color del mes, bloqueo y reloj)
   document.addEventListener('kura:fecha', () => { if (!abierta) return; relojClave = ''; pinta(); pintaModo(); });
@@ -406,6 +414,8 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     if (abierta) return; abierta = true; fechaOtra = ''; modo = 'dia'; t0 = 0;
     pinta(); pintaModo(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta'); document.body.classList.add('en-l03');
     sfx?.('l02Entrar'); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); globos().play(); ambiente(); raf = requestAnimationFrame(anima);
+    // el revelado (WebGL + shaders) se prepara en un momento libre, no al tocar la carta: así el primer toque no se traba
+    if (!revR) { const prep = () => { if (abierta && !revR) rev().calienta(); }; 'requestIdleCallback' in window ? requestIdleCallback(prep, { timeout: 1500 }) : setTimeout(prep, 900); }
     clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
     if (!/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l03');
   };
@@ -417,7 +427,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   };
   $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !revR?.cerrar() && !cierraPagina()) cerrar(); });
   addEventListener('keydown', (e) => { if (abierta && e.key === 'Escape' && !cierraHoja() && !cierraPagina()) cerrar(); });
-  document.addEventListener('visibilitychange', () => { if (!abierta) return; ambiente(); if (document.hidden) { runa.pause(); globos().pause(); } else { runa.play(); globos().play(); } });
+  document.addEventListener('visibilitychange', () => { if (!abierta) return; ambiente(); if (document.hidden) { runa.pause(); globos().pause(); } else if (!enRev) { runa.play(); globos().play(); } });
 
   return {
     abrir, cerrar, abierta: () => abierta,

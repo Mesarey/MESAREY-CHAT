@@ -220,11 +220,13 @@ function matCinta() {
 }
 
 export function makeRuna(canvas, { reducido = false, onAlinea = null, onDestello = null, adelanto = 1 } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, premultipliedAlpha: true });
+  // rendimiento: la runa es luz suave (texturas y cintas con borde por shader), no necesita MSAA ni más de 1.5× de densidad
+  const DPR_MAX = Math.min(1.5, devicePixelRatio || 1);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: DPR_MAX < 1.2, premultipliedAlpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 50); cam.position.set(0, 0, 4.2);
   const runa = new THREE.Group(); scene.add(runa);
-  const S = Math.min(2048, (renderer.capabilities.maxTextureSize || 2048));
+  const S = 1024; // la runa nunca se ve a más de ~700 px: 1024 basta (antes 2048: 4× memoria y un arranque más lento)
   const mat = (map, op = 1) => new THREE.MeshBasicMaterial({ map, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false });
   // capa: [nombre, z (profundidad), velocidad (rad/s), escala, opacidad]
   const CAPAS = [['interior', -.06, .07, 1, .95], ['puntos', -.03, -.04, 1, .95], ['hexagrama', 0, -.022, 1, 1], ['exterior', .03, .016, 1, 1]];
@@ -276,10 +278,10 @@ export function makeRuna(canvas, { reducido = false, onAlinea = null, onDestello
   let giro = 0, fase = 0, alineada = false, avisada = -1;
   // giro extra al tocar la carta: los triángulos aceleran ~0.5 s y frenan suave; avanzan 240° (múltiplo de 120°, la alineación no se pierde)
   let extra = 0, extraBase = 0, extraT = -1; const EXTRA = TAU * 2 / 3, EXTRA_T = 1.4;
-  let W = 1, H = 1, t = 0, last = 0, raf = 0, on = false, look = { x: 0, y: 0 }, lx = 0, ly = 0, pulso = 0;
+  let q = DPR_MAX, medT = 0, medN = 0, W = 1, H = 1, t = 0, last = 0, raf = 0, on = false, look = { x: 0, y: 0 }, lx = 0, ly = 0, pulso = 0;
   function fit() {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
-    const q = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height;
+    W = r.width; H = r.height;
     renderer.setPixelRatio(q); renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     // la runa ocupa todo el ancho del lienzo
     const ancho = 2 * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z * cam.aspect; runa.scale.setScalar(ancho / (2.12 * 1.3)); // el lienzo es 1.3× la runa (margen para la luz)
@@ -288,7 +290,10 @@ export function makeRuna(canvas, { reducido = false, onAlinea = null, onDestello
   }
   function frame(now) {
     raf = on ? requestAnimationFrame(frame) : 0;
-    const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t += reducido ? dt * .25 : dt;
+    const dtR = last ? now - last : 16, dt = Math.min(.05, dtR / 1000); last = now; t += reducido ? dt * .25 : dt;
+    // resolución adaptable: si el teléfono no llega a ~45 fps, la runa baja su densidad de píxeles (hasta 1×)
+    medT += dtR; medN++; if (medT > 1500) { const avg = medT / medN; medT = medN = 0;
+      if (avg > 22 && q > 1) { q = Math.max(1, q - .25); fit(); } else if (avg < 15 && q < DPR_MAX) { q = Math.min(DPR_MAX, q + .25); fit(); } }
     planos.forEach((m) => { m.rotation.z += m.userData.v * dt * (reducido ? .25 : 1) * (1 + pulso * 6); });
     // la estrella 3D gira sin parar (al revés que el anillo crema) y se mece para mostrar su volumen
     const vel = reducido ? .25 : 1; giro += .02 * dt * vel * (1 + pulso * 4); fase += dt * vel / 16; // un ciclo cada 16 s
@@ -317,7 +322,7 @@ export function makeRuna(canvas, { reducido = false, onAlinea = null, onDestello
   }
   const ro = new ResizeObserver(fit); ro.observe(canvas); fit();
   return {
-    play() { if (on) return; on = true; last = 0; fit(); raf = requestAnimationFrame(frame); },
+    play() { if (on) return; on = true; last = 0; medT = medN = 0; fit(); raf = requestAnimationFrame(frame); },
     pause() { on = false; cancelAnimationFrame(raf); raf = 0; },
     look(o) { look = { x: Math.max(-1, Math.min(1, o.x || 0)), y: Math.max(-1, Math.min(1, o.y || 0)) }; },
     pulso(k = 1) { pulso = Math.min(1.5, pulso + k); },
