@@ -130,9 +130,14 @@ export function setupL03({ $, t, lang, sfx, loop, motion, toast }) {
     es: ['Alaira admira tu optimismo, pero las cartas solo leen hasta {max}.', 'Ni las estrellas se atreven a predecir tanto. Elige hasta {max}.', 'Alaira se ríe bajito y guarda la baraja: el límite es {max}.', 'Si llegas, te leemos las cartas gratis. Por ahora, hasta {max}.'],
     en: ['Alaira admires your optimism, but the cards only read up to {max}.', 'Not even the stars dare to predict that far. Choose up to {max}.', 'Alaira laughs softly and puts the deck away: the limit is {max}.', 'If you make it, the reading is on us. For now, up to {max}.'],
   };
-  let burlaN = 0;
+  // más de 100 años antes de tu nacimiento
+  const VIEJO = {
+    es: ['Ni Alaira recuerda tanto. Las cartas leen desde {min}.', 'Ese año solo lo recuerdan las estrellas. Elige desde {min}.', 'Para eso necesitarías a tu tatarabuela. Elige desde {min}.'],
+    en: ['Not even Alaira remembers that far. The cards read from {min}.', 'Only the stars remember that year. Choose from {min}.', "You'd need your great-great-grandmother for that. Choose from {min}."],
+  };
+  let burlaN = 0, viejoN = 0;
   function selectorAnio(anio, nac, actual) {
-    const en = L() === 'en', min = nac, max = nac + 100, box = el('div', 'l03-anio-box');
+    const en = L() === 'en', min = nac - 100, max = nac + 100, box = el('div', 'l03-anio-box');
     const fila = el('div', 'l03-anio-sel'), msg = el('div', 'l03-anio-msg'); msg.setAttribute('aria-live', 'polite');
     const flecha = (dir) => { const b = el('button', 'l03-anio-f'); b.type = 'button'; b.setAttribute('aria-label', dir < 0 ? (en ? 'Previous year' : 'Año anterior') : (en ? 'Next year' : 'Año siguiente')); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dir < 0 ? 'm14.5 6-6 6 6 6' : 'm9.5 6 6 6-6 6'}"/></svg>`; b.addEventListener('click', () => ir(anio + dir)); return b; };
     const campo = el('label', 'l03-anio-in'), inp = el('input'); inp.type = 'text'; inp.inputMode = 'numeric'; inp.maxLength = 4; inp.value = String(anio); inp.autocomplete = 'off';
@@ -147,7 +152,7 @@ export function setupL03({ $, t, lang, sfx, loop, motion, toast }) {
     function ir(y) {
       if (!Number.isFinite(y) || String(y).length !== 4) { inp.value = String(anio); return; }
       if (y === anio) { inp.value = String(anio); return; }
-      if (y < min) return avisa(en ? `You weren't here yet in ${y}` : `En ${y} aún no estabas aquí`, en ? `Your story starts in ${min}: choose that year or a later one.` : `Tu historia empieza en ${min}: elige ese año o uno posterior.`);
+      if (y < min) { const l = VIEJO[L()]; return avisa(en ? "You don't know anyone that old…" : 'No conoces a nadie tan antiguo…', l[viejoN++ % l.length].replace('{min}', min)); }
       if (y > max) { const l = BURLA[L()]; return avisa(en ? 'Do you really think you will last more than 100 years?' : '¿En serio crees durar más de 100 años?', l[burlaN++ % l.length].replace('{max}', max)); }
       sfx?.('l02Ruleta'); popArcano('anio', y);
     }
@@ -156,8 +161,8 @@ export function setupL03({ $, t, lang, sfx, loop, motion, toast }) {
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ir(+inp.value); inp.blur(); } if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); ir(anio + (e.key === 'ArrowUp' ? 1 : -1)); } });
     inp.addEventListener('blur', () => { if (inp.value !== String(anio)) ir(+inp.value); });
     const atajos = el('div', 'l03-anios'); atajos.setAttribute('role', 'tablist');
-    for (const [y, t] of [[min, en ? `Born · ${min}` : `Naciste · ${min}`], [actual, en ? `This year · ${actual}` : `Este año · ${actual}`], [actual + 1, String(actual + 1)]]) {
-      if (y > max || (y === min && min === actual)) continue;
+    for (const [y, t] of [[nac, en ? `Born · ${nac}` : `Naciste · ${nac}`], [actual, en ? `This year · ${actual}` : `Este año · ${actual}`], [actual + 1, String(actual + 1)]]) {
+      if (y > max || (y === nac && nac === actual)) continue;
       const b = el('button', '', t); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(y === anio)); b.addEventListener('click', () => ir(y)); atajos.append(b);
     }
     box.append(fila, msg, atajos);
@@ -175,7 +180,9 @@ export function setupL03({ $, t, lang, sfx, loop, motion, toast }) {
       ? (en ? 'Your birth arcana stays with you for life: it speaks of your essence.' : 'Tu arcano de nacimiento te acompaña toda la vida: habla de tu esencia.')
       : (anio === actual
         ? (en ? `Your arcana for ${anio} marks the theme of this year; it changes every year.` : `Tu arcano de ${anio} marca el tema de este año; cambia cada año.`)
-        : anio < actual
+        : anio < a
+          ? (en ? `In ${anio} you weren't born yet: this was the arcana of your birthday that year.` : `En ${anio} aún no nacías: este fue el arcano de tu cumpleaños ese año.`)
+          : anio < actual
           ? (en ? `This was your arcana in ${anio}: the theme that marked that year of your life.` : `Este fue tu arcano en ${anio}: el tema que marcó ese año de tu vida.`)
           : anio === actual + 1
             ? (en ? `This will be your arcana for ${anio}: the theme waiting for you next year.` : `Este será tu arcano de ${anio}: el tema que te espera el próximo año.`)
