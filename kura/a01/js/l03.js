@@ -18,14 +18,14 @@ export const MES_TEMA = [
   { hex: '#a3123a', es: 'Granate', en: 'Garnet' }, { hex: '#a463f2', es: 'Amatista', en: 'Amethyst' }, { hex: '#46d3c8', es: 'Aguamarina', en: 'Aquamarine' },
   { hex: '#dfe6ff', es: 'Diamante', en: 'Diamond' }, { hex: '#2fcf78', es: 'Esmeralda', en: 'Emerald' }, { hex: '#e07ad8', es: 'Alejandrita', en: 'Alexandrite' },
   { hex: '#ff2e6e', es: 'Rubí', en: 'Ruby' }, { hex: '#a6d936', es: 'Peridoto', en: 'Peridot' }, { hex: '#3a72ff', es: 'Zafiro', en: 'Sapphire' },
-  { hex: '#ff7f5c', es: 'Ópalo de fuego', en: 'Fire opal' }, { hex: '#ffc23b', es: 'Topacio', en: 'Topaz' }, { hex: '#36c6f4', es: 'Turquesa', en: 'Turquoise' },
+  { hex: '#ff7f5c', es: 'Ópalo de fuego', en: 'Fire opal' }, { hex: '#9cc8ee', es: 'Topacio azul', en: 'Blue topaz', sat: .5 }, { hex: '#36c6f4', es: 'Turquesa', en: 'Turquoise' },
 ].map((m) => {
   const n = parseInt(m.hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
   const hue = d ? (mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 : 265, l = (mx + mn) / 2, sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
   // el reverso es violeta (≈ 265°): se gira al tono del mes; el diamante casi sin color
   const poco = d < .3; // casi sin color (diamante): plateado
   const filtro = poco ? 'saturate(.18) brightness(1.18)' : `hue-rotate(${Math.round(hue - 265)}deg) saturate(1.15)`;
-  return { ...m, hue: Math.round(hue), sat: poco ? .25 : 1, filtro };
+  return { ...m, hue: Math.round(hue), sat: poco ? .25 : m.sat ?? 1, filtro }; // topacio azul: azul hielo (menos saturado) para no confundirse con el zafiro
 });
 const ROMANO = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
 const MESES = { es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
@@ -76,7 +76,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     pintaBloqueo();
   }
 
-  // cumpleaños: el día de tu cumpleaños la carta del día usa el reverso de cumpleaños (velas, listones y confeti);
+  // cumpleaños: el día de tu cumpleaños la carta del día usa el reverso de cumpleaños (pastel de cristal, globos, banderines y confeti; marco de perla);
   // en el mes de tu cumpleaños la lectura del mes también, teñida con el color de la piedra del mes
   const SRC_CUMPLE = 'assets/l03/reverso-cumple.webp';
   const esCumple = () => { const f = fechaPartes(), h = hoy(); return !!f && f[0] === h.getDate() && f[1] === h.getMonth() + 1; };

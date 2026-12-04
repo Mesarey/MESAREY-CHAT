@@ -45,8 +45,10 @@ function texBorde() { // resplandor del contorno de la carta
 // reverso teñido con el color del mes: los violetas y azules toman el color de la piedra
 // y el oro se vuelve platino con un reflejo de ese mismo color (la carta del mes no lleva oro)
 const cacheMes = new Map();
-export function reversoMes(img, tema, W = 600, H = 900) {
+// fiesta (reverso de cumpleaños): solo el violeta del fondo y del pastel toma la piedra; perla, globos, confeti y llamas conservan su color
+export function reversoMes(img, tema, W = 600, H = 900, fiesta = /cumple/.test(img.src)) {
   const clave = `${img.src}|${tema.hex}|${W}`; if (cacheMes.has(clave)) return cacheMes.get(clave);
+  const R0 = fiesta ? 238 : 195, R1 = fiesta ? 312 : 330, BR = fiesta ? 14 : 25;
   const c = lienzo(W, H), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
   const im = g.getImageData(0, 0, W, H), px = im.data, poco = tema.sat < .5, H0 = tema.hue / 360;
   for (let k = 0; k < px.length; k += 4) {
@@ -54,15 +56,15 @@ export function reversoMes(img, tema, W = 600, H = 900) {
     if (d < .06) continue;
     let h = mx === r ? ((gg - b) / d + 6) % 6 : mx === gg ? (b - r) / d + 2 : (r - gg) / d + 4; h *= 60;
     const v = mx, sv = d / mx;
-    if (h >= 12 && h <= 72) { // oro y cremas → platino con un reflejo de la piedra
+    if (!fiesta && h >= 12 && h <= 72) { // oro y cremas → platino con un reflejo de la piedra
       const ko = cl((h - 12) / 10) * cl((72 - h) / 10), ns = Math.min(.32, sv * .38) * (poco ? .4 : 1), nv = Math.min(1, v * 1.08 + .04);
       let nh = H0; const i = Math.floor(nh * 6), f = nh * 6 - i, p = nv * (1 - ns), q = nv * (1 - f * ns), t = nv * (1 - (1 - f) * ns);
       const [R, G, B] = [[nv, t, p], [q, nv, p], [p, nv, t], [p, q, nv], [t, p, nv], [nv, p, q]][i % 6];
       px[k] = lerp(px[k], R * 255, ko); px[k + 1] = lerp(px[k + 1], G * 255, ko); px[k + 2] = lerp(px[k + 2], B * 255, ko); continue;
     }
-    if (h < 195 || h > 330) continue;
-    const k2 = cl((h - 195) / 25) * cl((330 - h) / 25); // borde suave del rango
-    let nh = H0 + (h - 265) / 360 * .4, ns = poco ? sv * .12 : Math.min(1, sv * 1.05), nv = poco ? Math.min(1, v * 1.12) : v;
+    if (h < R0 || h > R1) continue;
+    const k2 = cl((h - R0) / BR) * cl((R1 - h) / BR); // borde suave del rango
+    let nh = H0 + (h - 265) / 360 * .4, ns = poco ? sv * .12 : Math.min(1, sv * 1.05 * (tema.sat ?? 1)), nv = poco ? Math.min(1, v * 1.12) : v;
     nh = ((nh % 1) + 1) % 1; const i = Math.floor(nh * 6), f = nh * 6 - i, p = nv * (1 - ns), q = nv * (1 - f * ns), t = nv * (1 - (1 - f) * ns);
     const [R, G, B] = [[nv, t, p], [q, nv, p], [p, nv, t], [p, q, nv], [t, p, nv], [nv, p, q]][i % 6];
     px[k] = lerp(px[k], R * 255, k2); px[k + 1] = lerp(px[k + 1], G * 255, k2); px[k + 2] = lerp(px[k + 2], B * 255, k2);
