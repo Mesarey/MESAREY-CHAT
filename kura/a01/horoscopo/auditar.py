@@ -87,6 +87,19 @@ for a, rows in C['areas'].items():
 minimos = {'temas por signo': min(len(s['temas']) for s in C['signos']), 'semana por elemento': min(len(v) for v in C['semana'].values()), 'mes por elemento': min(len(v) for v in C['mes'].values()), 'lecturas por área': min(len(v) for v in C['areas'].values())}
 for k, v, m in [('temas por signo', minimos['temas por signo'], 8), ('semana por elemento', minimos['semana por elemento'], 4), ('mes por elemento', minimos['mes por elemento'], 3), ('lecturas por área', minimos['lecturas por área'], 8)]:
     if v < m: errores.append(f'{k}: {v} (mínimo {m})')
+# Público internacional y LATAM: nada de fechas ni palabras que solo se entienden en un país.
+REGION = re.compile(r"\b(m[eé]xic\w*|mexican\w*|cdmx|grito|guadalupe|puebla|candelaria|d[ií]a de muertos|day of the dead|tamal\w*|tortilla\w*|comal|tianguis|mandados?|platic\w*|platiqu\w*|pl[aá]ticas?|chamarras?|banquetas?|cobijas?|cami[oó]n|refri|quincenas?|colonia|renta\w*|refrescos?|ahorita|chido|padr[ií]simo|g[üu]ey|chamba|lana|cuate|checa\w*|jala\w*|pesos? mexicanos?|thanksgiving|super bowl|fourth of july)\b", re.I)
+REGION_EN = re.compile(r"\b(mexic\w*|grito|guadalupe|puebla|day of the dead|candlemas|tamal\w*|tortilla\w*|thanksgiving|super bowl|fourth of july|independence day)\b", re.I)
+def regional(o, donde, rx=REGION):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k != 'calendario': regional(v, f'{donde}.{k}' if donde else k, REGION_EN if k == 'en' else rx)
+    elif isinstance(o, list):
+        for i, v in enumerate(o): regional(v, f'{donde}.{i}', rx)
+    elif isinstance(o, str) and rx.search(o): errores.append(f'{donde}: regional «{rx.search(o).group(0)}» en «{o[:80]}»')
+regional({k: v for k, v in C.items() if k not in ('calendario', 'version', 'nota')}, '')
+for k, v in C['especiales'].items():
+    if v.get('region') not in (None, 'norte'): errores.append(f'especiales.{k}: región «{v.get("region")}» (solo fechas internacionales; «norte» para estaciones)')
 print('corpus:', minimos, '· errores:', errores[:12] or 'ninguno')
 
 ap = argparse.ArgumentParser()

@@ -63,7 +63,7 @@ Luego exporta (paso 3).
 | `cielo.luna.{nueva\|creciente\|llena\|menguante}` | Texto de cada fase lunar | `{ "es": [título, texto], "en": […] }` | Línea del cielo, Mi día |
 | `cielo.temporada.{signo}` | Temporada del Sol | `{ "es": [título, texto], "en": […] }`, una por signo | Línea del cielo, Mi día |
 | `cielo.mercurio` | Mercurio retrógrado | `{ "es": [título, texto], "en": […] }` | Línea del cielo, Mi día |
-| `especiales.{MM-DD}` | Fechas especiales de México | `{ "es": [título, texto], "en": […] }` | Tarjeta de la L02 y Mi día ese día |
+| `especiales.{MM-DD}` | Fechas especiales internacionales (Año nuevo, Navidad, Día de la Mujer…); `region: "norte"` solo para estaciones del hemisferio norte | `{ "es": [título, texto], "en": […] }` | Tarjeta de la L02 y Mi día ese día |
 | `calendario` | Lunas y Mercurio retrógrado **calculados** | lo escribe `cielo.py`; no se edita a mano | — |
 
 **Campos de un tema:**
@@ -98,7 +98,7 @@ Equilibra los temas: al menos uno de dinero cotidiano, uno de cuerpo, uno de ví
 Devuelve SOLO un arreglo JSON. Cada elemento:
 {"es":{"t","r","c","a","p","f"},"en":{"t","r","c","a","p","f"},"energia":"alta|media|baja","amor":"alto|medio","enfoque":"alto|medio|bajo"}
 t 2–6 palabras · r 10–18 · c 2 frases de 20–35 palabras · a acción de 5–12 · p pregunta · f afirmación en primera persona.
-Reglas: español de México, de tú, palabras sencillas, sin género para la persona, sin «hoy/mañana/esta semana/este mes»,
+Reglas: español neutro latinoamericano (sin modismos ni fechas de un solo país), de tú, palabras sencillas, sin género para la persona, sin «hoy/mañana/esta semana/este mes»,
 sin promesas ni predicciones, sin planetas, dinero sin inversiones, sin diagnósticos, amor incluye soltería y no adivina
 lo que siente otra persona. El inglés es una adaptación natural. No repitas estas ideas: {TÍTULOS EXISTENTES}.
 ```

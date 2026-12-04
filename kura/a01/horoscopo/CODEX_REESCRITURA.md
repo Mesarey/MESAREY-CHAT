@@ -12,7 +12,8 @@ Lo que quiere: **afirmaciones y recomendaciones directas**, como un horóscopo q
 - `areas.dinero / amor / proyectos / personal` (4 × 96): resumen, lectura y consejo
 - `parElementos` (10 × 24)
 - `cielo.luna`, `cielo.mercurio`, `enlaces`, `continuacion`, `ventanas`
-- `especiales`: solo revisa que sean directos; conserva sus fechas y su clave `region`.
+- `especiales`: solo revisa que sean directos; conserva sus fechas. Solo fechas internacionales: no agregues fechas de un país (el producto es para LATAM y el mundo).
+- Usa español neutro latinoamericano: «conversar» (no «platicar»), «las compras» (no «el mandado»), «chaqueta», «autobús», «barrio», «manta», «alquilar». Nada de comidas o costumbres de un solo país.
 
 **No cambies la estructura:** las mismas claves, el mismo número de filas en cada lista y el mismo orden.
 No toques `version`, `calendario`, `base` ni `separacion`. Ajusta las etiquetas `energia`, `amor` y `enfoque` para que correspondan al texto nuevo.

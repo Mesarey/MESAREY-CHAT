@@ -129,16 +129,14 @@ function cieloDe(d, p, l, key) {
 
 const cache = new Map();
 /** Lectura de un signo (0–11) en un periodo ('hoy' | 'semana' | 'mes') para la fecha d, en 'es' o 'en'. */
-// Dónde está la persona (por la zona horaria del teléfono): las fechas de México solo salen en México
-// y los inicios de estación del hemisferio norte no salen en el sur.
+// Hemisferio de la persona (por la zona horaria del teléfono): los inicios de estación del norte no salen en el sur.
+// Las fechas especiales son solo internacionales: el producto es para todo LATAM y el mundo, no para un país.
 let ZONA = null;
 export function zona() {
   if (ZONA) return ZONA;
   let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* sin zona */ }
-  const MX = /^America\/(Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Ciudad_Juarez|Ojinaga|Hermosillo|Mazatlan|Bahia_Banderas|Tijuana|Matamoros)$/;
-  const SUR = /^(America\/(Argentina\/|Buenos_Aires|Cordoba|Mendoza|Santiago|Montevideo|Asuncion|Sao_Paulo|Punta_Arenas)|Australia\/|Pacific\/Auckland|Africa\/(Johannesburg|Maputo|Windhoek))/;
-  const langs = (typeof navigator !== 'undefined' && navigator.languages) || [];
-  ZONA = { mx: MX.test(tz) || (!tz && langs.some((x) => /-MX$/i.test(x))), sur: SUR.test(tz) };
+  const SUR = /^(America\/(Argentina\/|Buenos_Aires|Cordoba|Mendoza|Santiago|Montevideo|Asuncion|Sao_Paulo|Punta_Arenas|La_Paz|Lima)|Australia\/|Pacific\/Auckland|Africa\/(Johannesburg|Maputo|Windhoek))/;
+  ZONA = { sur: SUR.test(tz) };
   return ZONA;
 }
 export function lectura(i, p, l = 'es', d = fechaActual()) {
@@ -157,7 +155,7 @@ export function lectura(i, p, l = 'es', d = fechaActual()) {
   });
   const elegida = ORDEN_AREAS[(k + i) % 4], t0 = areas[elegida].lectura[0];
   const espC = p === 'hoy' ? C.especiales[`${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`] : null;
-  const esp = espC && (espC.region === 'mx' ? zona().mx : espC.region === 'norte' ? !zona().sur : true) ? espC : null;
+  const esp = espC && (espC.region !== 'norte' || !zona().sur) ? espC : null;
   const r = { id: key, signo: s.id, periodo: p, inicio: iso(inicio), fin: iso(fin), titulo: tema.t, resumen: tema.r, moraleja: p === 'hoy' ? (tema.m || null) : null,
     lectura: [tema.c, `${C.enlaces[elegida][l]} ${t0[0].toLowerCase()}${t0.slice(1)}`, C.continuacion[p][l]],
     indicadores: ind, consejo: tema.a, pregunta: tema.p, afirmacion: tema.f, areas, cielo: cieloDe(d, p, l, key),

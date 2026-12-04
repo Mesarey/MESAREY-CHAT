@@ -1,6 +1,12 @@
 # Pendientes del Horóscopo (retomar)
+## Público internacional (dic 2026, corpus v7)
+- Fuera las 9 fechas solo de México (Grito, Independencia, Batalla de Puebla, Día de Muertos ×2, Candelaria, Día del Niño, Día de las Madres, Guadalupe).
+  Quedan solo fechas internacionales; las estaciones siguen marcadas `norte` y no salen en el hemisferio sur.
+- 128 textos pasados a español neutro (conversar, las compras, chaqueta, autobús, barrio, manta, alquilar, acera, bebida…).
+- `auditar.py` marca error si vuelve una fecha o palabra de un solo país.
+
 ## Reescritura directa (CODEX_REESCRITURA.md)
-- Rondas 1–3 integradas (dic 2026): los 864 temas diarios (72 × 12 signos) ya están en estilo directo. Corpus versión 6.
+- Rondas 1–3 integradas (dic 2026): los 864 temas diarios (72 × 12 signos) ya están en estilo directo. Corpus versión 6 (7 tras la limpieza regional).
 - Faltan las rondas 4–6: `tonos`, `semana`, `mes`, `areas` (dinero, amor, proyectos, personal), `parElementos`,
   `cielo.luna`, `cielo.mercurio`, `enlaces`, `continuacion`, `ventanas` y revisar `especiales`.
   Mientras tanto, el segundo párrafo de Mi día (la lectura de área) y la línea de la Luna siguen en el estilo de metáforas.

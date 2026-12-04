@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "nota": {
     "es": "Resultado calculado con el modelo astrológico de KURA, basado en la astrología tradicional: el elemento, la modalidad y la distancia entre los signos. Úsalo como una guía para conocerse mejor.",
     "en": "Result calculated with KURA's astrological model, based on traditional astrology: each sign's element, modality and the distance between signs. Use it as a guide to get to know each other better."
@@ -1195,7 +1195,7 @@
           "es": {
             "t": "Date tiempo al bañarte",
             "r": "Puedes hacer más agradable una pausa para bañarte si eliges la temperatura del agua que se siente cómoda.",
-            "c": "Tu rapidez para pasar de una actividad a otra también te deja decidir cuándo quieres dedicar unos segundos más a tu comodidad personal. Ajusta la temperatura antes de meterte a la regadera y compruébala con la mano para empezar el baño a tu gusto.",
+            "c": "Tu rapidez para pasar de una actividad a otra también te deja decidir cuándo quieres dedicar unos segundos más a tu comodidad personal. Ajusta la temperatura antes de meterte a la ducha y compruébala con la mano para empezar el baño a tu gusto.",
             "a": "Comprueba la temperatura antes de entrar a bañarte.",
             "p": "¿Qué temperatura te resulta agradable?",
             "f": "Cuido mi comodidad con acciones simples."
@@ -1696,7 +1696,7 @@
             "r": "Puedes darle a una amistad un momento tranquilo para conversar haciendo un plan sencillo que puedan sostener.",
             "c": "Tu manera constante de cuidar un vínculo sirve para mantener el contacto con alguien sin preparar una actividad que demande mucho tiempo. Propón una llamada corta o una visita tranquila y acuerden cuándo les acomoda para que conversar sea fácil de incorporar a su rutina.",
             "a": "Propón una llamada breve a una amistad.",
-            "p": "¿Con quién te gustaría platicar un rato?",
+            "p": "¿Con quién te gustaría conversar un rato?",
             "f": "Cuido mis amistades con tiempo y atención."
           },
           "en": {
@@ -2721,10 +2721,10 @@
         },
         {
           "es": {
-            "t": "Acomoda la cobija para descansar",
-            "r": "Tu atención a la temperatura te ayuda a ajustar la cobija hasta sentirte a gusto durante tu descanso.",
-            "c": "Tu gusto por estar a una temperatura agradable te permite notar cuándo estás usando más o menos abrigo del que prefieres para recostarte. Acomoda la cobija sobre los pies y deja libre el resto según te haga sentir más a gusto para que puedas quedarte descansando.",
-            "a": "Acomoda la cobija según la temperatura que prefieras.",
+            "t": "Acomoda la manta para descansar",
+            "r": "Tu atención a la temperatura te ayuda a ajustar la manta hasta sentirte a gusto durante tu descanso.",
+            "c": "Tu gusto por estar a una temperatura agradable te permite notar cuándo estás usando más o menos abrigo del que prefieres para recostarte. Acomoda la manta sobre los pies y deja libre el resto según te haga sentir más a gusto para que puedas quedarte descansando.",
+            "a": "Acomoda la manta según la temperatura que prefieras.",
             "p": "¿Cuánto abrigo te resulta cómodo?",
             "f": "Ajusto mi espacio para descansar a gusto."
           },
@@ -3501,7 +3501,7 @@
           "es": {
             "t": "Pregunta antes de contar el final",
             "r": "Puedes disfrutar conversar sobre una lectura y preguntar hasta dónde llegó la otra persona antes de comentar.",
-            "c": "Los comentarios sobre un libro dan para conversar más cuando sabes qué partes ya leyó tu compañía y cuáles todavía quiere descubrir a su ritmo. Pregunta en qué página se quedó y comparte solo un detalle que ambos conozcan para disfrutar la plática sin adelantarle lo que viene.",
+            "c": "Los comentarios sobre un libro dan para conversar más cuando sabes qué partes ya leyó tu compañía y cuáles todavía quiere descubrir a su ritmo. Pregunta en qué página se quedó y comparte solo un detalle que ambos conozcan para disfrutar la conversación sin adelantarle lo que viene.",
             "a": "Confirma hasta dónde ha leído antes de comentar.",
             "p": "¿En qué página se quedó tu compañía?",
             "f": "Comparto mi entusiasmo con atención."
@@ -3732,7 +3732,7 @@
           "es": {
             "t": "Deja que elija el tema",
             "r": "Tu facilidad para hablar te ayuda a disfrutar un trayecto compartido y darle espacio a quien te acompaña.",
-            "c": "Si tienes ganas de platicar mientras viajas, puedes iniciar preguntando qué le interesa comentar o escuchar a la persona que también va contigo. Ofrece elegir entre conversación o música y sigue su preferencia un rato para que ambos tengan oportunidad de decidir cómo quieren pasar el trayecto.",
+            "c": "Si tienes ganas de conversar mientras viajas, puedes iniciar preguntando qué le interesa comentar o escuchar a la persona que también va contigo. Ofrece elegir entre conversación o música y sigue su preferencia un rato para que ambos tengan oportunidad de decidir cómo quieren pasar el trayecto.",
             "a": "Pregunta si prefiere conversar o escuchar música.",
             "p": "¿Qué le apetece escuchar a tu compañía?",
             "f": "Puedo compartir la conversación con atención."
@@ -4256,7 +4256,7 @@
             "r": "Tu curiosidad te ayuda a conocer qué recuerda una amistad de un momento que compartieron hace tiempo.",
             "c": "Un recuerdo compartido puede tener detalles distintos para cada persona, y escuchar primero te da la posibilidad de descubrir qué le llamó la atención. Pregúntale qué recuerda antes de contar tu versión para darle espacio a su respuesta y disfrutar una conversación que quizá te sorprenda.",
             "a": "Pregúntale qué recuerda antes de contar tu versión.",
-            "p": "¿De qué momento te gustaría platicar?",
+            "p": "¿De qué momento te gustaría conversar?",
             "f": "Disfruto conocer cómo recuerdan los demás."
           },
           "en": {
@@ -4485,7 +4485,7 @@
           "es": {
             "t": "Comparte una palabra de antes",
             "r": "Tu curiosidad por las palabras puede abrir una conversación divertida con alguien que conoces desde hace mucho tiempo.",
-            "c": "Una expresión que usaban de pequeños puede ayudarte a recordar qué compartían y a descubrir si la otra persona todavía la usa. Pregunta de dónde salió la frase y escucha su versión para conocer un detalle de su historia que tal vez nunca habían platicado.",
+            "c": "Una expresión que usaban de pequeños puede ayudarte a recordar qué compartían y a descubrir si la otra persona todavía la usa. Pregunta de dónde salió la frase y escucha su versión para conocer un detalle de su historia que tal vez nunca habían conversado.",
             "a": "Pregunta por el origen de una frase compartida.",
             "p": "¿Qué frase te recuerda a esa persona?",
             "f": "Puedo acercarme con una pregunta sencilla."
@@ -4756,8 +4756,8 @@
           "es": {
             "t": "Pon un monto para recibir",
             "r": "Puedes hacer sentir bien a tus visitas y cuidar el monto que quieres gastar al preparar la reunión.",
-            "c": "Tu facilidad para recibir a la gente se puede combinar con una lista breve que incluya comida, bebidas y las compras pequeñas de última hora. Decide el monto total antes de hacer el mandado y ajusta el menú a ese número para preparar la reunión con tranquilidad.",
-            "a": "Fija el monto total antes del mandado.",
+            "c": "Tu facilidad para recibir a la gente se puede combinar con una lista breve que incluya comida, bebidas y las compras pequeñas de última hora. Decide el monto total antes de hacer las compras y ajusta el menú a ese número para preparar la reunión con tranquilidad.",
+            "a": "Fija el monto total antes de las compras.",
             "p": "¿Cuánto te acomoda gastar en la reunión?",
             "f": "Recibo a mi gente con cuidado y claridad."
           },
@@ -4798,7 +4798,7 @@
           "es": {
             "t": "Pide compañía a tu manera",
             "r": "Puedes pedirle compañía a alguien de confianza y contarle solo la parte de tu situación que quieras compartir.",
-            "c": "Tu manera de cuidar los vínculos también incluye decir qué apoyo te daría gusto recibir, como salir a caminar o sentarte a conversar un rato. Propón un plan sencillo y explica si quieres platicar o estar en silencio para que tu amistad sepa cómo acompañarte con calma.",
+            "c": "Tu manera de cuidar los vínculos también incluye decir qué apoyo te daría gusto recibir, como salir a caminar o sentarte a conversar un rato. Propón un plan sencillo y explica si quieres conversar o estar en silencio para que tu amistad sepa cómo acompañarte con calma.",
             "a": "Propón un rato de compañía que te acomode.",
             "p": "¿Qué compañía te haría bien?",
             "f": "Puedo pedir compañía a mi manera."
@@ -5242,7 +5242,7 @@
           "es": {
             "t": "Distingue el gasto de la visita",
             "r": "Tu disposición a recibir gente te ayuda a distinguir cuáles compras corresponden a la visita.",
-            "c": "Cuando haces el mandado para tu casa y para una reunión a la vez, puedes identificar qué compras llevan un motivo distinto y organizarlas aparte. Marca en el recibo los artículos de la visita y suma sus precios para saber cuánto representó recibir a tus invitados.",
+            "c": "Cuando haces las compras para tu casa y para una reunión a la vez, puedes identificar qué compras llevan un motivo distinto y organizarlas aparte. Marca en el recibo los artículos de la visita y suma sus precios para saber cuánto representó recibir a tus invitados.",
             "a": "Separa en el recibo los artículos de la visita.",
             "p": "¿Qué compra corresponde a la visita?",
             "f": "Puedo recibir gente y cuidar mis cuentas."
@@ -5552,9 +5552,9 @@
         },
         {
           "es": {
-            "t": "Escucha mientras llega el camión",
+            "t": "Escucha mientras llega el autobús",
             "r": "Puedes aprovechar una espera compartida para preguntar cómo está alguien y escuchar lo que quiera contarte con calma.",
-            "c": "Una pausa entre trayectos puede darles tiempo para conversar, aunque cada persona tenga ganas distintas de hablar después de un día lleno de pendientes. Pregunta cómo va su día y deja que la respuesta marque la duración de la charla antes de que llegue el camión.",
+            "c": "Una pausa entre trayectos puede darles tiempo para conversar, aunque cada persona tenga ganas distintas de hablar después de un día lleno de pendientes. Pregunta cómo va su día y deja que la respuesta marque la duración de la charla antes de que llegue el autobús.",
             "a": "Haz una pregunta sencilla mientras esperan juntos.",
             "p": "¿Qué te gustaría preguntarle a tu compañía?",
             "f": "Puedo compartir un momento con atención."
@@ -6057,8 +6057,8 @@
         {
           "es": {
             "t": "Ofrece compañía sin llenar el rato",
-            "r": "Puedes estar cerca de alguien que aprecias y dejar que decida si quiere platicar durante ese momento.",
-            "c": "Un encuentro en casa puede sentirse acogedor cuando ambas personas saben que basta con estar presentes y que pueden hablar cuando les den ganas. Ofrece sentarte cerca y pregunta si prefiere platicar o estar en silencio para compartir un rato de la manera que le resulte cómoda.",
+            "r": "Puedes estar cerca de alguien que aprecias y dejar que decida si quiere conversar durante ese momento.",
+            "c": "Un encuentro en casa puede sentirse acogedor cuando ambas personas saben que basta con estar presentes y que pueden hablar cuando les den ganas. Ofrece sentarte cerca y pregunta si prefiere conversar o estar en silencio para compartir un rato de la manera que le resulte cómoda.",
             "a": "Pregunta cómo prefiere compartir el rato contigo.",
             "p": "¿A quién te gustaría acompañar un rato?",
             "f": "Puedo ofrecer compañía con respeto."
@@ -7086,7 +7086,7 @@
             "t": "Acompaña con la escucha",
             "r": "Puedes ofrecer cercanía a una persona querida y preguntarle qué clase de compañía le vendría bien.",
             "c": "Tu entusiasmo puede ser bienvenido en muchas ocasiones, y escuchar con calma también le da a alguien espacio para expresar cómo se siente. Pregunta si prefiere hablar o simplemente estar en compañía y deja que su respuesta te oriente sobre cómo compartir el rato con ella.",
-            "a": "Pregunta si quiere platicar o compartir el silencio.",
+            "a": "Pregunta si quiere conversar o compartir el silencio.",
             "p": "¿Qué clase de compañía te han pedido?",
             "f": "Puedo cuidar a alguien con mi atención."
           },
@@ -7654,7 +7654,7 @@
             "r": "Puedes conversar con más comodidad si eliges un sitio donde no tengas que alzar la voz para preguntar.",
             "c": "En un lugar con ruido, acercar tu asiento a la persona con la que quieres hablar puede permitirte preguntar y escuchar con menos esfuerzo. Propón moverse hacia un punto tranquilo y prueba hablar a tu volumen habitual para que ambos puedan entenderse sin repetir cada frase.",
             "a": "Busca un sitio tranquilo para hacer tu pregunta.",
-            "p": "¿Dónde podrían platicar a un volumen cómodo?",
+            "p": "¿Dónde podrían conversar a un volumen cómodo?",
             "f": "Puedo elegir un lugar donde se escuche mi voz."
           },
           "en": {
@@ -8929,8 +8929,8 @@
         },
         {
           "es": {
-            "t": "Inventa una letra de banqueta",
-            "r": "Fijarte en las marcas de la banqueta puede darte ideas para dibujar una letra con un estilo distinto.",
+            "t": "Inventa una letra de acera",
+            "r": "Fijarte en las marcas de la acera puede darte ideas para dibujar una letra con un estilo distinto.",
             "c": "Una grieta y una raya pintada pueden sugerir partes de una letra, aunque por separado parezcan detalles que suelen pasar inadvertidos durante una caminata. Dibuja dos marcas del suelo y júntalas en la hoja para probar cómo se verían al formar una letra que inventaste tú.",
             "a": "Dibuja una letra con dos marcas del suelo.",
             "p": "¿Qué letra te sugieren esas dos marcas?",
@@ -10336,8 +10336,8 @@
           "es": {
             "t": "Pregunta qué tipo de escucha quiere",
             "r": "Puedes priorizar tu comodidad al elegir un cojín aunque su color difiera del resto de los muebles.",
-            "c": "Alguien puede querer compartir una preocupación sin estar buscando soluciones todavía, y preguntar antes de proponer ideas permite que la conversación se sienta más cercana. Pregunta si quiere sugerencias o solo platicar y sigue su respuesta para ofrecer la compañía que en ese momento le resulta más útil.",
-            "a": "Pregunta si quiere ideas o solo quiere platicar.",
+            "c": "Alguien puede querer compartir una preocupación sin estar buscando soluciones todavía, y preguntar antes de proponer ideas permite que la conversación se sienta más cercana. Pregunta si quiere sugerencias o solo conversar y sigue su respuesta para ofrecer la compañía que en ese momento le resulta más útil.",
+            "a": "Pregunta si quiere ideas o solo quiere conversar.",
             "p": "¿Qué tipo de compañía te está pidiendo?",
             "f": "Puedo escuchar antes de ofrecer soluciones."
           },
@@ -13251,7 +13251,7 @@
           "es": {
             "t": "Calcula cuánto cuesta probar",
             "r": "Puedes explorar una actividad nueva con más libertad cuando sabes cuánto te costará hacer una primera prueba.",
-            "c": "Una clase de prueba puede incluir materiales, renta o transporte, y sumar esos gastos te ayuda a decidir con el costo completo en mente. Pregunta qué incluye la sesión y cuánto pagarías por lo demás para saber si te conviene probarla antes de hacer un compromiso mayor.",
+            "c": "Una clase de prueba puede incluir materiales, alquiler o transporte, y sumar esos gastos te ayuda a decidir con el costo completo en mente. Pregunta qué incluye la sesión y cuánto pagarías por lo demás para saber si te conviene probarla antes de hacer un compromiso mayor.",
             "a": "Suma los gastos de una sesión de prueba.",
             "p": "¿Cuánto quieres dedicar a probar esa actividad?",
             "f": "Puedo explorar sin perder de vista mi presupuesto."
@@ -13398,8 +13398,8 @@
           "es": {
             "t": "Explica con un ejemplo cercano",
             "r": "Puedes hacer más clara una idea de trabajo si la conectas con un lugar que conoces bien.",
-            "c": "Un ejemplo cercano puede ayudarte a explicar cómo funciona una idea, especialmente si quienes te escuchan necesitan visualizar qué cambia cuando la aplican a un caso concreto. Elige una situación de tu colonia y cuenta qué harías en ella para que el equipo pueda imaginar el paso que quieres poner a prueba.",
-            "a": "Usa un ejemplo de tu colonia para explicar un paso.",
+            "c": "Un ejemplo cercano puede ayudarte a explicar cómo funciona una idea, especialmente si quienes te escuchan necesitan visualizar qué cambia cuando la aplican a un caso concreto. Elige una situación de tu barrio y cuenta qué harías en ella para que el equipo pueda imaginar el paso que quieres poner a prueba.",
+            "a": "Usa un ejemplo de tu barrio para explicar un paso.",
             "p": "¿Qué caso cercano aclara lo que quieres explicar?",
             "f": "Puedo compartir ideas con ejemplos que se entienden."
           },
@@ -14047,8 +14047,8 @@
           "es": {
             "t": "Aparta dinero para gastos previstos",
             "r": "Tener una fecha y un monto estimado te ayuda a preparar un gasto antes de que llegue.",
-            "c": "Algunos pagos aparecen pocas veces al año, y saber aproximadamente cuándo vencen te permite tomar decisiones de presupuesto con tiempo para ajustar otros gastos. Elige un pago que puedas prever y divide su importe entre las quincenas disponibles para decidir cuánto quieres apartar cada vez que cobres.",
-            "a": "Anota cuánto apartarías por quincena para ese pago.",
+            "c": "Algunos pagos aparecen pocas veces al año, y saber aproximadamente cuándo vencen te permite tomar decisiones de presupuesto con tiempo para ajustar otros gastos. Elige un pago que puedas prever y divide su importe entre los cobros que tendrás antes de la fecha para decidir cuánto quieres apartar cada vez que cobres.",
+            "a": "Anota cuánto apartarías de cada cobro para ese pago.",
             "p": "¿Qué gasto puedes preparar con anticipación?",
             "f": "Puedo organizar mis gastos a largo plazo."
           },
@@ -14090,7 +14090,7 @@
             "t": "Pide compañía sin ofrecer un favor",
             "r": "Puedes invitar a alguien a compartir tiempo contigo porque te apetece su presencia en un momento tranquilo.",
             "c": "Una amistad puede disfrutar un rato contigo en el que no haya pendientes que resolver, especialmente cuando ambos tienen tiempo para conversar o caminar con calma. Propón una actividad sencilla y explica que tienes ganas de verle para que puedan dedicar el encuentro a lo que disfrutan compartir en compañía.",
-            "a": "Invita a alguien a caminar o platicar contigo.",
+            "a": "Invita a alguien a caminar o conversar contigo.",
             "p": "¿Con quién disfrutarías pasar un rato tranquilo?",
             "f": "Puedo pedir compañía con sencillez."
           },
@@ -14866,7 +14866,7 @@
           "es": {
             "t": "Comparte una foto cotidiana",
             "r": "Puedes acercarte a alguien al compartir una imagen sencilla de tu rutina y preguntar cómo va su día.",
-            "c": "Una foto cotidiana puede abrir una conversación sin exigir un motivo especial, sobre todo cuando ambas personas suelen estar ocupadas y disfrutan saber una de la otra. Elige una imagen que puedas enviar con una frase breve para compartir un momento que te dio gusto y dejar abierta la posibilidad de platicar después.",
+            "c": "Una foto cotidiana puede abrir una conversación sin exigir un motivo especial, sobre todo cuando ambas personas suelen estar ocupadas y disfrutan saber una de la otra. Elige una imagen que puedas enviar con una frase breve para compartir un momento que te dio gusto y dejar abierta la posibilidad de conversar después.",
             "a": "Envía una imagen de tu día con un saludo breve.",
             "p": "¿A quién te gustaría compartirle un detalle cotidiano?",
             "f": "Puedo cuidar mis vínculos con detalles sencillos."
@@ -15370,7 +15370,7 @@
           "es": {
             "t": "Haz tiempo para verse a gusto",
             "r": "Proponer un horario cómodo para ambos facilita que disfruten el tiempo juntos.",
-            "c": "Una invitación puede quedar mezclada con un mandado y dejar poco tiempo para conversar, aunque verse sea la parte que más les entusiasma del plan. Propón primero qué les gustaría compartir y acuerden después si el recado cabe en ese horario para dedicar al encuentro el tiempo que les apetece.",
+            "c": "Una invitación puede quedar mezclada con las compras y dejar poco tiempo para conversar, aunque verse sea la parte que más les entusiasma del plan. Propón primero qué les gustaría compartir y acuerden después si el recado cabe en ese horario para dedicar al encuentro el tiempo que les apetece.",
             "a": "Propón un momento claro para convivir sin prisas.",
             "p": "¿Qué parte del encuentro quieres disfrutar con tiempo?",
             "f": "Puedo apartar tiempo para la gente que aprecio."
@@ -15474,7 +15474,7 @@
         {
           "es": {
             "t": "Aclara qué estás aceptando",
-            "r": "Puedes aceptar la invitación y confirmar por separado si tienes tiempo para ayudar con el mandado.",
+            "r": "Puedes aceptar la invitación y confirmar por separado si tienes tiempo para ayudar con las compras.",
             "c": "Una invitación puede incluir una petición que cambie cuánto tiempo necesitas, y aclarar ambas cosas ayuda a que cada persona sepa qué puede esperar del plan. Confirma si quieres asistir y explica qué ayuda puedes ofrecer para que puedan elegir un horario que refleje lo que de verdad pueden hacer juntos.",
             "a": "Aclara si puedes acompañar y si puedes ayudar.",
             "p": "¿Qué parte del plan te gustaría aceptar?",
@@ -15938,7 +15938,7 @@
           "es": {
             "t": "Múdate a un lugar tranquilo",
             "r": "Puedes cuidar tu comodidad en una reunión eligiendo un sitio desde el que escuches sin tanta intensidad.",
-            "c": "Un espacio con varias conversaciones puede resultar más llevadero cuando eliges desde dónde participar según el volumen que te deja prestar atención con comodidad. Cambia a un asiento más alejado de la bocina y comprueba si puedes escuchar mejor a quien está platicando contigo sin elevar la voz.",
+            "c": "Un espacio con varias conversaciones puede resultar más llevadero cuando eliges desde dónde participar según el volumen que te deja prestar atención con comodidad. Cambia a un asiento más alejado de la bocina y comprueba si puedes escuchar mejor a quien está conversando contigo sin elevar la voz.",
             "a": "Cambia a un asiento lejos de la bocina.",
             "p": "¿Qué asiento te haría sentir más a gusto?",
             "f": "Puedo ajustar dónde me siento."
@@ -16419,7 +16419,7 @@
             "t": "Ve a tu pareja aparte",
             "r": "Hacer un plan entre dos les da tiempo para hablar con más calma.",
             "c": "Salir del plan habitual con amistades les permite preguntar cómo están y elegir juntos qué hacer sin decidir por todo el grupo. Propón una actividad corta que puedan disfrutar a solas y deja abierta la elección del horario para que ambos puedan participar con calma.",
-            "a": "Propón un paseo para platicar a solas.",
+            "a": "Propón un paseo para conversar a solas.",
             "p": "¿Qué plan disfrutarían solo ustedes dos?",
             "f": "También cuido mi relación fuera del grupo."
           },
@@ -16649,7 +16649,7 @@
           "es": {
             "t": "Saluda a quien suele pasar",
             "r": "Reconocer a una persona por su nombre facilita iniciar una conversación.",
-            "c": "Reconocer a una persona por su nombre facilita iniciar una conversación con alguien que suele estar cerca del grupo y quizá solo conoce de vista a los demás. Saluda a esa persona por su nombre y retoma un detalle que recuerdes de lo que contó para darle oportunidad de seguir la plática.",
+            "c": "Reconocer a una persona por su nombre facilita iniciar una conversación con alguien que suele estar cerca del grupo y quizá solo conoce de vista a los demás. Saluda a esa persona por su nombre y retoma un detalle que recuerdes de lo que contó para darle oportunidad de seguir la conversación.",
             "a": "Saluda a esa persona por su nombre.",
             "p": "¿Con quién te gustaría conversar más seguido?",
             "f": "Puedo acercarme con interés genuino."
@@ -16900,8 +16900,8 @@
         {
           "es": {
             "t": "Cambia de tema con interés",
-            "r": "Una pregunta nueva puede reanimar la plática entre personas que aprecias.",
-            "c": "Una pregunta nueva puede reanimar la plática entre personas que aprecias y abrir espacio para que alguien que ha hablado poco cuente una experiencia que le interese de verdad. Pregunta qué han disfrutado hacer últimamente y escucha un detalle de la respuesta para retomarlo cuando sea tu turno de decir qué te gusta hacer.",
+            "r": "Una pregunta nueva puede reanimar la conversación entre personas que aprecias.",
+            "c": "Una pregunta nueva puede reanimar la conversación entre personas que aprecias y abrir espacio para que alguien que ha hablado poco cuente una experiencia que le interese de verdad. Pregunta qué han disfrutado hacer últimamente y escucha un detalle de la respuesta para retomarlo cuando sea tu turno de decir qué te gusta hacer.",
             "a": "Pregunta qué han disfrutado hacer últimamente.",
             "p": "¿Qué has disfrutado hacer últimamente?",
             "f": "Puedo abrir una conversación con curiosidad."
@@ -17214,8 +17214,8 @@
           "es": {
             "t": "Pregunta cómo quieren compañía",
             "r": "Escuchar a una amistad te permite conocer qué apoyo le serviría.",
-            "c": "Escuchar a una amistad te permite conocer qué apoyo le serviría sin tomar por hecho que la mejor manera de cuidarla es resolver el asunto del que te habló. Pregunta si prefiere platicar o salir a caminar y deja que elija según lo que le resulte más cómodo hacer contigo en el momento que se vean.",
-            "a": "Pregunta si prefiere platicar o salir a caminar.",
+            "c": "Escuchar a una amistad te permite conocer qué apoyo le serviría sin tomar por hecho que la mejor manera de cuidarla es resolver el asunto del que te habló. Pregunta si prefiere conversar o salir a caminar y deja que elija según lo que le resulte más cómodo hacer contigo en el momento que se vean.",
+            "a": "Pregunta si prefiere conversar o salir a caminar.",
             "p": "¿Qué forma de compañía te pidió tu amistad?",
             "f": "Puedo acompañar de la forma que alguien necesita."
           },
@@ -17448,7 +17448,7 @@
           "es": {
             "t": "Comparte una historia que acompañe",
             "r": "Contar una experiencia breve puede acercarte a alguien que quiere compañía.",
-            "c": "Contar una experiencia breve puede acercarte a alguien que quiere compañía y darle una oportunidad de decir si le resulta familiar antes de seguir hablando de lo que está viviendo. Pregunta primero si quiere escuchar una historia tuya y al terminar dale tiempo para contar qué recordó o qué le gustaría seguir platicando contigo durante la visita.",
+            "c": "Contar una experiencia breve puede acercarte a alguien que quiere compañía y darle una oportunidad de decir si le resulta familiar antes de seguir hablando de lo que está viviendo. Pregunta primero si quiere escuchar una historia tuya y al terminar dale tiempo para contar qué recordó o qué le gustaría seguir conversando contigo durante la visita.",
             "a": "Pregunta primero si quiere escuchar una historia tuya.",
             "p": "¿Qué historia contarías para acompañar a alguien?",
             "f": "Comparto mis experiencias con cuidado."
@@ -17469,10 +17469,10 @@
           "es": {
             "t": "Sirve dos tazas con calma",
             "r": "Una bebida compartida te da tiempo para escuchar a alguien querido.",
-            "c": "Una bebida compartida te da tiempo para escuchar a alguien querido y permite elegir juntos si quieren platicar de algo importante o pasar un rato a gusto en compañía. Invita a sentarse y pregunta qué quiere tomar antes de elegir un tema que puedan conversar con calma mientras esperan a que la bebida esté lista.",
+            "c": "Una bebida compartida te da tiempo para escuchar a alguien querido y permite elegir juntos si quieren conversar de algo importante o pasar un rato a gusto en compañía. Invita a sentarse y pregunta qué quiere tomar antes de elegir un tema que puedan conversar con calma mientras esperan a que la bebida esté lista.",
             "a": "Invita a sentarse y pregunta qué quiere tomar.",
             "p": "¿Con quién compartirías una bebida sin prisa?",
-            "f": "Disfruto la compañía sin apurar la plática."
+            "f": "Disfruto la compañía sin apurar la conversación."
           },
           "en": {
             "t": "Share a drink at ease",
@@ -17802,9 +17802,9 @@
           "es": {
             "t": "Prueba el recorrido desde afuera",
             "r": "Hacer el recorrido antes de explicarlo te ayuda a ver qué indicaciones.",
-            "c": "Hacer el recorrido antes de explicarlo te ayuda a ver qué indicaciones le faltan a una persona que llega por primera vez y necesita encontrar el lugar sin una llamada adicional. Camina desde la banqueta hasta la entrada y apunta dos referencias visibles que una persona pueda reconocer sin saber de antemano cómo se ve la puerta.",
-            "a": "Camina desde la banqueta hasta la entrada.",
-            "p": "¿Qué referencia se distingue mejor desde la banqueta?",
+            "c": "Hacer el recorrido antes de explicarlo te ayuda a ver qué indicaciones le faltan a una persona que llega por primera vez y necesita encontrar el lugar sin una llamada adicional. Camina desde la acera hasta la entrada y apunta dos referencias visibles que una persona pueda reconocer sin saber de antemano cómo se ve la puerta.",
+            "a": "Camina desde la acera hasta la entrada.",
+            "p": "¿Qué referencia se distingue mejor desde la acera?",
             "f": "Puedo dar indicaciones que facilitan la llegada."
           },
           "en": {
@@ -17949,8 +17949,8 @@
           "es": {
             "t": "Quédate a conversar un rato",
             "r": "Alargar un poco la sobremesa te permite escuchar a alguien querido.",
-            "c": "Alargar un poco la sobremesa te permite escuchar a alguien querido cuando la conversación apenas empieza a sentirse más tranquila y ambos tienen tiempo para quedarse unos minutos sin otro pendiente. Pregunta si quiere quedarse a terminar la plática y retoma el detalle que te dio curiosidad para que tenga oportunidad de contarte cómo ocurrió mientras todavía pueden conversar.",
-            "a": "Pregunta si quiere quedarse a terminar la plática.",
+            "c": "Alargar un poco la sobremesa te permite escuchar a alguien querido cuando la conversación apenas empieza a sentirse más tranquila y ambos tienen tiempo para quedarse unos minutos sin otro pendiente. Pregunta si quiere quedarse a terminar la conversación y retoma el detalle que te dio curiosidad para que tenga oportunidad de contarte cómo ocurrió mientras todavía pueden conversar.",
+            "a": "Pregunta si quiere quedarse a terminar la conversación.",
             "p": "¿Qué detalle te gustaría que te contaran con más calma?",
             "f": "Puedo mostrar interés al quedarme a escuchar."
           },
@@ -17970,7 +17970,7 @@
           "es": {
             "t": "Calcula la hora de ambos",
             "r": "Confirmar la hora de la otra persona facilita ponerse de acuerdo.",
-            "c": "Confirmar la hora de la otra persona facilita ponerse de acuerdo para platicar con tranquilidad cuando viven en lugares distintos y cada quien tiene sus propios horarios de trabajo o descanso. Manda dos horarios con la hora de cada persona y deja que elija cuál le resulta más cómodo para que ambos puedan dedicar el tiempo que acordaron a la llamada.",
+            "c": "Confirmar la hora de la otra persona facilita ponerse de acuerdo para conversar con tranquilidad cuando viven en lugares distintos y cada quien tiene sus propios horarios de trabajo o descanso. Manda dos horarios con la hora de cada persona y deja que elija cuál le resulta más cómodo para que ambos puedan dedicar el tiempo que acordaron a la llamada.",
             "a": "Manda dos horarios con la hora de cada persona.",
             "p": "¿A qué hora pueden hablar sin sentirse apurados?",
             "f": "Puedo cuidar el tiempo de quienes quiero."
@@ -18117,7 +18117,7 @@
           "es": {
             "t": "Estampa la forma de una hoja",
             "r": "Imprimir las marcas de una hoja te ayuda a descubrir detalles.",
-            "c": "Imprimir las marcas de una hoja te ayuda a descubrir detalles que puedes pasar por alto cuando solo la ves mientras caminas cerca de las plantas de una banqueta o un patio. Coloca la hoja debajo de un papel delgado y frota un lápiz de lado para elegir cuál parte de la textura quieres destacar en el dibujo que hagas después.",
+            "c": "Imprimir las marcas de una hoja te ayuda a descubrir detalles que puedes pasar por alto cuando solo la ves mientras caminas cerca de las plantas de una acera o un patio. Coloca la hoja debajo de un papel delgado y frota un lápiz de lado para elegir cuál parte de la textura quieres destacar en el dibujo que hagas después.",
             "a": "Coloca la hoja debajo de un papel delgado.",
             "p": "¿Qué parte de la hoja te da ganas de dibujar?",
             "f": "Disfruto mirar de cerca lo que encuentro."
@@ -18846,7 +18846,7 @@
       },
       {
         "es": [
-          "Aparta el cambio del mandado",
+          "Aparta el cambio de las compras",
           "Si haces compras para otra persona, el cambio se puede mezclar con tu dinero. Guárdalo con su ticket hasta entregarlo.",
           "Envuelve el cambio con el ticket correspondiente."
         ],
@@ -19123,7 +19123,7 @@
       {
         "es": [
           "La cantidad en la terminal",
-          "En el tianguis puedes pedir ver el monto en pantalla antes de acercar la tarjeta. Pide copia del cobro si quieres comprobarlo al volver a casa.",
+          "En el mercado puedes pedir ver el monto en pantalla antes de acercar la tarjeta. Pide copia del cobro si quieres comprobarlo al volver a casa.",
           "Lee el importe mostrado en la terminal."
         ],
         "en": [
@@ -19135,7 +19135,7 @@
       {
         "es": [
           "La fianza de la cancha",
-          "Para rentar una cancha, pregunta qué parte del pago se devuelve al entregar el espacio. Confirma cuándo revisan la cancha y qué debe quedar en orden.",
+          "Para alquilar una cancha, pregunta qué parte del pago se devuelve al entregar el espacio. Confirma cuándo revisan la cancha y qué debe quedar en orden.",
           "Anota cuándo te devuelven la fianza."
         ],
         "en": [
@@ -19423,7 +19423,7 @@
       {
         "es": [
           "El mantel al devolverlo limpio",
-          "Al rentar un mantel, pregunta si puedes devolverlo lavado o hay un cargo de limpieza. Pide que dejen esa condición escrita junto al precio de la renta.",
+          "Al alquilar un mantel, pregunta si puedes devolverlo lavado o hay un cargo de limpieza. Pide que dejen esa condición escrita junto al precio del alquiler.",
           "Confirma quién cubre la limpieza del mantel."
         ],
         "en": [
@@ -19507,8 +19507,8 @@
       {
         "es": [
           "El costo de la misma vuelta",
-          "Al juntar un mandado con un trayecto en transporte, apunta qué pagaste en cada tramo. Si quieres repetir la vuelta, puedes comparar el costo con hacerlo en dos salidas.",
-          "Anota por separado el pasaje y el mandado."
+          "Al juntar las compras con un trayecto en transporte, apunta qué pagaste en cada tramo. Si quieres repetir la vuelta, puedes comparar el costo con hacerlo en dos salidas.",
+          "Anota por separado el pasaje y las compras."
         ],
         "en": [
           "What you spend in one trip",
@@ -19542,9 +19542,9 @@
       },
       {
         "es": [
-          "El refresco de quien salió primero",
+          "La bebida de quien salió primero",
           "Si alguien se va de la mesa antes de pagar, aparten qué pidió mientras lo recuerdan. Cuando llegue la cuenta, identifiquen su consumo y acuerden cómo se cubrirá.",
-          "Anota cuál refresco pidió la persona que salió."
+          "Anota qué bebida pidió la persona que salió."
         ],
         "en": [
           "The drink of someone who left early",
@@ -19567,8 +19567,8 @@
       {
         "es": [
           "La sombrilla por tramos de tiempo",
-          "Antes de instalarte bajo una sombrilla rentada, pregunta cuándo empieza y termina lo que cubre el pago. Revisa qué cobran si quieres quedarte un rato más.",
-          "Confirma la hora que cubre la renta."
+          "Antes de instalarte bajo una sombrilla alquilada, pregunta cuándo empieza y termina lo que cubre el pago. Revisa qué cobran si quieres quedarte un rato más.",
+          "Confirma la hora que cubre el alquiler."
         ],
         "en": [
           "The umbrella and its rental time",
@@ -19821,7 +19821,7 @@
       {
         "es": [
           "Un gesto concreto dice más que una indirecta.",
-          "Si extrañas a alguien, díselo de forma sencilla. Puedes abrir la puerta a una plática sin adivinar lo que la otra persona piensa o siente.",
+          "Si extrañas a alguien, díselo de forma sencilla. Puedes abrir la puerta a una conversación sin adivinar lo que la otra persona piensa o siente.",
           "Dile a alguien algo que aprecias de lo que comparten."
         ],
         "en": [
@@ -19977,7 +19977,7 @@
       {
         "es": [
           "Guarda el lugar sin hacer preguntas",
-          "Si alguien sale un momento de la conversación, no tiene que explicar por qué. Al volver, cuéntale con discreción por dónde va la plática.",
+          "Si alguien sale un momento de la conversación, no tiene que explicar por qué. Al volver, cuéntale con discreción por dónde va la charla.",
           "Resume el último punto cuando regrese."
         ],
         "en": [
@@ -20132,9 +20132,9 @@
       },
       {
         "es": [
-          "La chamarra que dejó tu amistad",
-          "Si encuentras una chamarra de alguien que se mudó, mándale una descripción y pregunta si todavía la quiere. Puedes ofrecer guardarla hasta que sepan cuándo volverán a verse.",
-          "Pregunta qué quiere hacer con la chamarra."
+          "La chaqueta que dejó tu amistad",
+          "Si encuentras una chaqueta de alguien que se mudó, mándale una descripción y pregunta si todavía la quiere. Puedes ofrecer guardarla hasta que sepan cuándo volverán a verse.",
+          "Pregunta qué quiere hacer con la chaqueta."
         ],
         "en": [
           "The jacket your friend left behind",
@@ -20253,7 +20253,7 @@
       {
         "es": [
           "Dos asientos para conversar distinto",
-          "Al recibir a dos personas cercanas, pregúntales dónde les gustaría sentarse para seguir la plática. Puede servir ofrecer un asiento más tranquilo y otro cerca del centro de la mesa.",
+          "Al recibir a dos personas cercanas, pregúntales dónde les gustaría sentarse para seguir la conversación. Puede servir ofrecer un asiento más tranquilo y otro cerca del centro de la mesa.",
           "Ofrece dos sitios con distintos niveles de ruido."
         ],
         "en": [
@@ -20565,7 +20565,7 @@
       {
         "es": [
           "Que la visita pueda esperar",
-          "Si una visita empieza a ordenar mientras tú sigues platicando, puedes pedirle que espere un rato. Agradece que quiera ayudar y di qué prefieres disfrutar antes de levantar la mesa.",
+          "Si una visita empieza a ordenar mientras tú sigues conversando, puedes pedirle que espere un rato. Agradece que quiera ayudar y di qué prefieres disfrutar antes de levantar la mesa.",
           "Pide dejar los platos hasta que termine la charla."
         ],
         "en": [
@@ -20648,9 +20648,9 @@
       },
       {
         "es": [
-          "Un saludo primero en la banqueta",
+          "Un saludo primero en la acera",
           "Si alguien llega con su animal, pregunta si les conviene conocerse afuera antes de pasar. Pueden tomar unos minutos para decidir si quieren continuar la visita adentro.",
-          "Propón encontrarse primero en la banqueta."
+          "Propón encontrarse primero en la acera."
         ],
         "en": [
           "A first hello on the sidewalk",
@@ -20865,7 +20865,7 @@
       {
         "es": [
           "Un pedazo de comida en compañía",
-          "Si a una amistad solo le alcanza el tiempo para parte de la comida, pregúntale qué tramo puede compartir. Pueden verse para el postre o platicar mientras llega la primera orden.",
+          "Si a una amistad solo le alcanza el tiempo para parte de la comida, pregúntale qué tramo puede compartir. Pueden verse para el postre o conversar mientras llega la primera orden.",
           "Pregunta qué parte de la comida puede compartir."
         ],
         "en": [
@@ -22189,7 +22189,7 @@
       {
         "es": [
           "Desconéctate un rato del celular.",
-          "Las notificaciones te jalan la atención sin que te des cuenta. Un rato sin pantallas te ayuda a descansar la mente y a estar más presente.",
+          "Las notificaciones te roban la atención sin que te des cuenta. Un rato sin pantallas te ayuda a descansar la mente y a estar más presente.",
           "Deja el celular en otro cuarto por una hora."
         ],
         "en": [
@@ -22357,7 +22357,7 @@
       {
         "es": [
           "Un final para las despedidas largas",
-          "Puedes retirarte sin esperar a que toda la plática encuentre su cierre. Despídete de quien te recibió y deja que la conversación continúe sin ti.",
+          "Puedes retirarte sin esperar a que toda la conversación encuentre su cierre. Despídete de quien te recibió y deja que la charla continúe sin ti.",
           "Agradece la visita y toma tu salida."
         ],
         "en": [
@@ -22572,9 +22572,9 @@
       },
       {
         "es": [
-          "La chamarra que sobra en la espera",
-          "Si empieza a darte calor al esperar, busca dónde puedas quitarte la chamarra sin tapar el paso. Dóblala sobre el brazo y nota cómo se siente quedarte en ese lugar.",
-          "Quítate la chamarra en una parte despejada."
+          "La chaqueta que sobra en la espera",
+          "Si empieza a darte calor al esperar, busca dónde puedas quitarte la chaqueta sin tapar el paso. Dóblala sobre el brazo y nota cómo se siente quedarte en ese lugar.",
+          "Quítate la chaqueta en una parte despejada."
         ],
         "en": [
           "A jacket you can take off while waiting",
@@ -22956,9 +22956,9 @@
       },
       {
         "es": [
-          "Una cobija menos al acostarte",
-          "Si tienes calor al intentar dormir, prueba retirar una cobija antes de cambiar toda la cama. Date un rato para acomodarte y fíjate si ya te resulta agradable quedarte así.",
-          "Aparta una cobija y vuelve a acomodarte."
+          "Una manta menos al acostarte",
+          "Si tienes calor al intentar dormir, prueba retirar una manta antes de cambiar toda la cama. Date un rato para acomodarte y fíjate si ya te resulta agradable quedarte así.",
+          "Aparta una manta y vuelve a acomodarte."
         ],
         "en": [
           "One less blanket at bedtime",
@@ -23077,7 +23077,7 @@
       {
         "es": [
           "El cuello antes de andar en bici",
-          "Antes de salir en bicicleta, acomoda el cuello de la chamarra para poder mirar a los lados sin roce. Gira la cabeza con la bici detenida y revisa cómo queda la tela.",
+          "Antes de salir en bicicleta, acomoda el cuello de la chaqueta para poder mirar a los lados sin roce. Gira la cabeza con la bici detenida y revisa cómo queda la tela.",
           "Acomoda el cuello antes de subirte a la bici."
         ],
         "en": [
@@ -24320,10 +24320,10 @@
       },
       {
         "es": {
-          "t": "Un hueco entre mandados",
+          "t": "Un hueco entre pendientes",
           "r": "Si vas a organizar un evento, deja libre una tarde entre las vueltas de la semana.",
-          "c": "Pon un par de mandados al principio de la semana y el resto después de tu tarde libre. Anota lo que sí puede esperar para llegar a esa pausa sin seguir repasando pendientes.",
-          "a": "Tacha una tarde del calendario de mandados.",
+          "c": "Pon un par de pendientes al principio de la semana y el resto después de tu tarde libre. Anota lo que sí puede esperar para llegar a esa pausa sin seguir repasando pendientes.",
+          "a": "Tacha una tarde del calendario de pendientes.",
           "p": "¿Qué puedo dejar programado para después de mi descanso?",
           "f": "Puedo organizar un evento y apartar descanso."
         },
@@ -24726,7 +24726,7 @@
         "es": {
           "t": "Lo primero que se acaba",
           "r": "Esta semana observa qué alimento se termina pronto y cuál siempre sobra.",
-          "c": "Antes de hacer el mandado, revisa dos recipientes que sueles rellenar. Al terminar la semana compara cuánto quedó y ajusta las cantidades de la siguiente lista.",
+          "c": "Antes de hacer las compras, revisa dos recipientes que sueles rellenar. Al terminar la semana compara cuánto quedó y ajusta las cantidades de la siguiente lista.",
           "a": "Cambia una cantidad según lo que quedó.",
           "p": "¿Qué compro por costumbre aunque casi no lo use?",
           "f": "Puedo escuchar lo que mi despensa cuenta."
@@ -24890,9 +24890,9 @@
       {
         "es": {
           "t": "La bolsa que sí sale",
-          "r": "Observa durante varios mandados cuáles bolsas usas y cuáles se quedan debajo de las demás.",
+          "r": "Observa durante varias compras cuáles bolsas usas y cuáles se quedan debajo de las demás.",
           "c": "Pon las bolsas de la compra donde puedas verlas antes de salir por primera vez. Después de cada vuelta, cuelga la que usaste aparte y mira cuáles vale la pena tener a mano.",
-          "a": "Cuelga la bolsa usada al volver del mandado.",
+          "a": "Cuelga la bolsa usada al volver de las compras.",
           "p": "¿Qué tamaño me resuelve más salidas de las que pensaba?",
           "f": "Puedo organizarme a partir de lo que uso."
         },
@@ -24933,7 +24933,7 @@
         "es": {
           "t": "Espacio para la tanda",
           "r": "Durante la semana libera un estante del congelador antes de preparar comida en una sola tanda.",
-          "c": "Mira qué recipientes ya están ahí y elige uno para descongelar en el refri para una comida próxima. Al final de la semana, comprueba cuánto espacio cabe destinar a las porciones nuevas.",
+          "c": "Mira qué recipientes ya están ahí y elige uno para descongelar en el refrigerador para una comida próxima. Al final de la semana, comprueba cuánto espacio cabe destinar a las porciones nuevas.",
           "a": "Elige un recipiente del congelador para la próxima comida.",
           "p": "¿Qué pude aprovechar antes de cocinar más?",
           "f": "Puedo preparar espacio antes de empezar otra tanda."
@@ -25732,9 +25732,9 @@
       {
         "es": {
           "t": "Conversaciones que suman",
-          "r": "Tus palabras abren puertas; esta semana busca pláticas que te inspiren.",
+          "r": "Tus palabras abren puertas; esta semana busca conversaciones que te inspiren.",
           "c": "Habla con alguien que piense distinto o que sepa algo que te interesa. Una buena conversación puede darte la idea que buscabas.",
-          "a": "Agenda una plática con alguien que te inspire.",
+          "a": "Agenda una conversación con alguien que te inspire.",
           "p": "¿Con quién me gustaría aprender algo esta semana?",
           "f": "Mis conversaciones me hacen crecer."
         },
@@ -26193,8 +26193,8 @@
       },
       {
         "es": {
-          "t": "Dos mapas de la colonia",
-          "r": "Compara el significado de los símbolos en dos mapas de la colonia durante tus vueltas de la semana.",
+          "t": "Dos mapas del barrio",
+          "r": "Compara el significado de los símbolos en dos mapas del barrio durante tus vueltas de la semana.",
           "c": "Al hacer un recorrido, busca en ambos mapas el símbolo del jardín o la cancha. Otro día reconoce en el camino lo que cada mapa destacó y decide qué indicación te sirvió más.",
           "a": "Encierra el mismo lugar en los dos mapas.",
           "p": "¿Cuál símbolo me ayudó a encontrar lo que buscaba?",
@@ -26914,7 +26914,7 @@
         "es": {
           "t": "Compañía sin pendientes",
           "r": "Reserva esta semana un encuentro que no tenga encargos de por medio.",
-          "c": "Tal vez tus llamadas se llenan de avisos y favores por resolver. Acuerden una llamada corta solo para platicar y pasen los encargos a otro momento.",
+          "c": "Tal vez tus llamadas se llenan de avisos y favores por resolver. Acuerden una llamada corta solo para conversar y pasen los encargos a otro momento.",
           "a": "Invita a una llamada que no requiera favores.",
           "p": "¿Con quién extraño conversar por el puro gusto?",
           "f": "Puedo acercarme sin llevar una solución."
@@ -27121,7 +27121,7 @@
         "es": {
           "t": "El silencio de llegada",
           "r": "Prueba durante varias tardes dejar un rato en silencio entre el regreso del trabajo y la primera conversación.",
-          "c": "Al entrar a casa, avisa que vas a guardar tus cosas antes de platicar. Repite ese rato unos días y observa si te acomoda seguir con silencio o empezar a contar cómo llegas.",
+          "c": "Al entrar a casa, avisa que vas a guardar tus cosas antes de conversar. Repite ese rato unos días y observa si te acomoda seguir con silencio o empezar a contar cómo llegas.",
           "a": "Pide unos minutos para guardar lo del trabajo.",
           "p": "¿Qué cambia cuando me doy tiempo de llegar?",
           "f": "Puedo llegar a casa con calma."
@@ -27435,7 +27435,7 @@
       {
         "es": {
           "t": "Comida para quien llega",
-          "r": "Calcula durante la semana dos formas de compartir comida con quien acaba de llegar a tu colonia.",
+          "r": "Calcula durante la semana dos formas de compartir comida con quien acaba de llegar a tu barrio.",
           "c": "Antes de ofrecer nada, pregunta qué comida acepta y calcula el costo de preparar una porción extra en casa. En otro rato compara cuánto cuesta compartir algo del puesto que ya conoce.",
           "a": "Apunta el costo de hacer una porción adicional.",
           "p": "¿Qué opción puedo ofrecer con gusto dentro de mi gasto?",
@@ -27476,10 +27476,10 @@
       },
       {
         "es": {
-          "t": "Una decisión en dos pláticas",
+          "t": "Una decisión en dos conversaciones",
           "r": "Aparten dos ratos de la semana para hablar en familia de una decisión que necesita tiempo.",
-          "c": "En la primera plática, escucha qué necesita cada persona antes de proponer qué hacer. Dejen pasar unos días y recuperen esas necesidades al volver a sentarse, antes de tomar una decisión entre todos.",
-          "a": "Anota una necesidad que se diga en la primera plática.",
+          "c": "En la primera conversación, escucha qué necesita cada persona antes de proponer qué hacer. Dejen pasar unos días y recuperen esas necesidades al volver a sentarse, antes de tomar una decisión entre todos.",
+          "a": "Anota una necesidad que se diga en la primera conversación.",
           "p": "¿Qué comprendí de otra persona cuando le dimos tiempo al tema?",
           "f": "Puedo dejar que una decisión madure en compañía."
         },
@@ -27583,7 +27583,7 @@
         "es": {
           "t": "Una visita de un rato",
           "r": "Antes de recibir a alguien esta semana, acuerda cuánto tiempo quieres compartir durante la visita.",
-          "c": "Unos días antes, invita a la persona para tomar algo y dile cuánto rato puedes quedarte a platicar. Cuando se acerque la despedida, vuelve a nombrar el acuerdo para cerrar la visita con calma.",
+          "c": "Unos días antes, invita a la persona para tomar algo y dile cuánto rato puedes quedarte a conversar. Cuando se acerque la despedida, vuelve a nombrar el acuerdo para cerrar la visita con calma.",
           "a": "Propón una hora de inicio y otra de despedida.",
           "p": "¿Qué tipo de encuentro puedo disfrutar dentro de un rato corto?",
           "f": "Puedo ofrecer compañía dentro del tiempo que tengo."
@@ -27690,7 +27690,7 @@
           "r": "Durante algunas comidas de la semana, observa en qué momento de la sobremesa necesitas levantarte un rato.",
           "c": "Si empiezas a dejar de oír lo que dicen, nota si quieres tomar aire antes de seguir. En otra sobremesa prueba despedirte un poco antes y compara cómo te sientes al salir del comedor.",
           "a": "Toma un rato de aire después de comer.",
-          "p": "¿Qué señal puedo reconocer antes de que la plática me pese?",
+          "p": "¿Qué señal puedo reconocer antes de que la conversación me pese?",
           "f": "Puedo atender cuándo necesito apartarme."
         },
         "en": {
@@ -27793,7 +27793,7 @@
         "es": {
           "t": "Una línea para volver",
           "r": "Escribe una línea sobre la conversación difícil y déjala reposar unos días antes de decidir cómo retomarla.",
-          "c": "Cuando termine la primera plática, apunta qué necesitas que siga siendo claro para ti. Antes del siguiente encuentro, relee esa línea y fíjate si todavía dice lo que te importa o necesita un ajuste.",
+          "c": "Cuando termine la primera conversación, apunta qué necesitas que siga siendo claro para ti. Antes del siguiente encuentro, relee esa línea y fíjate si todavía dice lo que te importa o necesita un ajuste.",
           "a": "Subraya la parte que sigue importándote al releerla.",
           "p": "¿Qué quiero poder decir con calma la próxima vez?",
           "f": "Puedo cuidar las palabras con que retomo una conversación."
@@ -27835,7 +27835,7 @@
         "es": {
           "t": "Fruta junto al desayuno",
           "r": "Durante varios desayunos, ofrece una fruta cortada y deja que la compañía encuentre su propio ritmo.",
-          "c": "Pregunta primero si le apetece compartir el desayuno en silencio un rato. En otro encuentro, pon el plato al alcance y fíjate si prefieres seguir desayunando con calma antes de empezar a platicar.",
+          "c": "Pregunta primero si le apetece compartir el desayuno en silencio un rato. En otro encuentro, pon el plato al alcance y fíjate si prefieres seguir desayunando con calma antes de empezar a conversar.",
           "a": "Deja el plato al alcance de las dos personas.",
           "p": "¿Cómo se siente acompañar a alguien sin apurar la charla?",
           "f": "Puedo dar cariño en un rato tranquilo."
@@ -27876,9 +27876,9 @@
       {
         "es": {
           "t": "El suéter en la visita",
-          "r": "Prepara durante la semana la prenda que vas a devolver y acuerda cuándo podrán platicar al entregarla.",
+          "r": "Prepara durante la semana la prenda que vas a devolver y acuerda cuándo podrán conversar al entregarla.",
           "c": "Aparta el suéter limpio antes de la visita y avisa que quieres pasar a devolverlo. Si además quedó pendiente una conversación, pregunta si les servirá ese momento o si prefieren otro rato a solas.",
-          "a": "Pregunta si desean platicar al devolver el suéter.",
+          "a": "Pregunta si desean conversar al devolver el suéter.",
           "p": "¿Qué parte de la visita quiero acordar antes de llegar?",
           "f": "Puedo devolver algo y cuidar el tiempo de la charla."
         },
@@ -29104,7 +29104,7 @@
           "c": "En la primera salida, marca qué tiendas quedan cerca y qué compras haces solo de vez en cuando. Prueba otro orden en las siguientes vueltas y conserva el que te deje regresar con comodidad.",
           "a": "Pon al final del recorrido la compra más pesada.",
           "p": "¿Qué orden me permite hacer las compras con menos vueltas?",
-          "f": "Puedo recorrer mi colonia de una forma cómoda."
+          "f": "Puedo recorrer mi barrio de una forma cómoda."
         },
         "en": {
           "t": "Shopping in one trip",
@@ -29225,10 +29225,10 @@
       },
       {
         "es": {
-          "t": "Cada quien su cobija",
-          "r": "Prepara el cuarto durante el mes para recibir visitas que prefieren dormir con distintos tipos de cobija.",
-          "c": "Para la primera visita, deja a la mano una cobija ligera y otra más gruesa. Cuando vuelva a quedarse alguien, pregunta cómo le resultó la elección y cambia de sitio lo que costó encontrar.",
-          "a": "Deja dos cobijas al alcance de la cama.",
+          "t": "Cada quien su manta",
+          "r": "Prepara el cuarto durante el mes para recibir visitas que prefieren dormir con distintos tipos de manta.",
+          "c": "Para la primera visita, deja a la mano una manta ligera y otra más gruesa. Cuando vuelva a quedarse alguien, pregunta cómo le resultó la elección y cambia de sitio lo que costó encontrar.",
+          "a": "Deja dos mantas al alcance de la cama.",
           "p": "¿Qué detalle hace más fácil descansar fuera de casa?",
           "f": "Puedo recibir con cuidado y dejar opciones."
         },
@@ -29612,7 +29612,7 @@
           "r": "Este mes intercambia una serie breve de cartas con alguien que disfrute escribir.",
           "c": "Acuerden un tema que ambos quieran explorar y un ritmo que no pese. Después de varias cartas relean la primera para notar qué pregunta nueva apareció entre ustedes.",
           "a": "Propón un intercambio con fecha de cierre acordada.",
-          "p": "¿Qué cabe en una carta que no surge al platicar?",
+          "p": "¿Qué cabe en una carta que no surge al conversar?",
           "f": "Puedo conversar dejando espacio entre respuestas."
         },
         "en": {
@@ -29711,7 +29711,7 @@
       {
         "es": {
           "t": "Cómo nombran el callejón",
-          "r": "Durante el mes, escucha cómo ubican un callejón de tu colonia que no tiene señal.",
+          "r": "Durante el mes, escucha cómo ubican un callejón de tu barrio que no tiene señal.",
           "c": "Pregunta en tus primeras vueltas cómo indica cada persona ese paso a alguien que viene de otra calle. Después de varias conversaciones, anota qué referencia se repite y pregunta de dónde salió.",
           "a": "Escribe dos maneras locales de ubicar el callejón.",
           "p": "¿Qué aprendí del lugar por cómo lo nombra la gente?",
@@ -30006,7 +30006,7 @@
         "es": {
           "t": "Una palabra para pausar",
           "r": "Prueben durante el mes una palabra corta que les permita pedir una pausa en los debates de mesa.",
-          "c": "Acuérdenla antes de la primera reunión y déjenla escrita donde pueda verse. Al final de otras comidas, platiquen cuándo sirvió y qué necesita pasar antes de volver al tema que quedó abierto.",
+          "c": "Acuérdenla antes de la primera reunión y déjenla escrita donde pueda verse. Al final de otras comidas, conversen cuándo sirvió y qué necesita pasar antes de volver al tema que quedó abierto.",
           "a": "Anota la palabra elegida donde todos puedan verla.",
           "p": "¿Qué me permite retomar un debate con más calma?",
           "f": "Puedo pedir una pausa y volver a escuchar."
@@ -30554,8 +30554,8 @@
         "es": {
           "t": "Silencio después del viaje",
           "r": "A lo largo del mes, acuerden un rato tranquilo al volver de sus salidas antes de repasar todo.",
-          "c": "Después de la primera salida, deja tus cosas donde puedas volver a ellas con calma. Al repetir el paseo, pide un rato de silencio y elige cuándo platicar lo que más disfrutaste.",
-          "a": "Avisa que prefieres platicar después de un rato tranquilo.",
+          "c": "Después de la primera salida, deja tus cosas donde puedas volver a ellas con calma. Al repetir el paseo, pide un rato de silencio y elige cuándo conversar lo que más disfrutaste.",
+          "a": "Avisa que prefieres conversar después de un rato tranquilo.",
           "p": "¿Qué me gusta recordar cuando ya tuve tiempo de llegar?",
           "f": "Puedo volver con calma de lo que compartimos."
         },
@@ -30615,7 +30615,7 @@
       },
       {
         "es": {
-          "t": "La plática que puede esperar",
+          "t": "La conversación que puede esperar",
           "r": "Acuerden durante el mes qué conversación necesita un momento en que ambas personas puedan escuchar con calma.",
           "c": "Cuando surja el tema, di qué parte quieres dejar pendiente y pregunta cuándo pueden retomarla. En los días siguientes, escribe una frase que te ayude a reconocer por dónde empezar.",
           "a": "Anota por dónde quieres empezar cuando retomen el tema.",
@@ -30804,12 +30804,12 @@
       },
       {
         "es": {
-          "t": "Una plática que queda abierta",
+          "t": "Una conversación que queda abierta",
           "r": "Durante el mes, ensayen cerrar una conversación en familia aunque todavía quede una parte por retomar.",
           "c": "Cuando el tema empiece a pesar, di qué sí alcanzaste a escuchar y qué te gustaría dejar pendiente. En el siguiente encuentro, pregunten si ya tienen ganas de retomarlo o si necesitan más tiempo.",
-          "a": "Nombra una cosa que entendiste antes de cerrar la plática.",
+          "a": "Nombra una cosa que entendiste antes de cerrar la conversación.",
           "p": "¿Qué puedo dejar pendiente sin dejar de cuidar el vínculo?",
-          "f": "Puedo cerrar una plática antes de tener todas las respuestas."
+          "f": "Puedo cerrar una conversación antes de tener todas las respuestas."
         },
         "en": {
           "t": "A conversation left open",
@@ -30968,7 +30968,7 @@
       {
         "es": [
           "Turnarse para hablar.",
-          "Los dos tienen ideas fuertes y ganas de decirlas. Dejar que cada quien termine evita que la plática se vuelva una discusión.",
+          "Los dos tienen ideas fuertes y ganas de decirlas. Dejar que cada quien termine evita que la conversación se vuelva una discusión.",
           "Escuchen hasta el final antes de responder."
         ],
         "en": [
@@ -31246,7 +31246,7 @@
       {
         "es": [
           "Ideas que encienden.",
-          "Uno aporta ideas y el otro las energía para hacerlas. Juntos pueden convertir una plática en un plan.",
+          "Uno aporta ideas y el otro las energía para hacerlas. Juntos pueden convertir una conversación en un plan.",
           "Conviertan una idea compartida en un plan con fecha."
         ],
         "en": [
@@ -31958,7 +31958,7 @@
       {
         "es": [
           "El impulso de regalar",
-          "Un gesto espectacular no siempre coincide con el cuidado que hace falta. Averigüen si una vuelta al mandado serviría más que una sorpresa grande.",
+          "Un gesto espectacular no siempre coincide con el cuidado que hace falta. Averigüen si acompañar a hacer las compras serviría más que una sorpresa grande.",
           "Ofrezcan ayuda concreta antes de planear la sorpresa."
         ],
         "en": [
@@ -32152,8 +32152,8 @@
       {
         "es": [
           "Una ruta todavía cómoda",
-          "Puede que mantengan un trayecto porque ya lo conocen de memoria. Caminen una cuadra distinta y comparen dónde les resulta más fácil platicar.",
-          "Comparen dos banquetas por su comodidad."
+          "Puede que mantengan un trayecto porque ya lo conocen de memoria. Caminen una cuadra distinta y comparen dónde les resulta más fácil conversar.",
+          "Comparen dos aceras por su comodidad."
         ],
         "en": [
           "A route worth keeping",
@@ -32283,8 +32283,8 @@
       },
       {
         "es": [
-          "Dos horarios para salir de mandado",
-          "Si los dos valoran seguir su rutina, lleven a la mesa una hora distinta para hacer el mandado. Prueben cuál deja tiempo de volver y acomodar las compras juntos.",
+          "Dos horarios para salir de compras",
+          "Si los dos valoran seguir su rutina, lleven a la mesa una hora distinta para hacer las compras. Prueben cuál deja tiempo de volver y acomodar las compras juntos.",
           "Escriban dos horas que sí les funcionen."
         ],
         "en": [
@@ -32514,7 +32514,7 @@
       {
         "es": [
           "La idea que se toca",
-          "Describir una textura puede volverse una plática divertida si tienen muestras cerca. Busquen dos telas y comparen qué palabras les quedan.",
+          "Describir una textura puede volverse una conversación divertida si tienen muestras cerca. Busquen dos telas y comparen qué palabras les quedan.",
           "Intercambien las telas antes de describirlas."
         ],
         "en": [
@@ -32744,7 +32744,7 @@
       {
         "es": [
           "Una visita más cómoda",
-          "Pueden cuidar con una cobija o con compañía silenciosa. Ofrezcan ambas opciones sin suponer cuál hace falta.",
+          "Pueden cuidar con una manta o con compañía silenciosa. Ofrezcan ambas opciones sin suponer cuál hace falta.",
           "Pregunten si prefieren abrigo o compañía."
         ],
         "en": [
@@ -32863,13 +32863,13 @@
       },
       {
         "es": [
-          "Tortilla en el comal",
-          "El olor a tortilla tostada puede llevar a Agua a una cocina querida. Tierra puede bajar el fuego mientras escucha quién solía estar ahí.",
-          "Bajen el fuego para seguir la plática."
+          "Pan tostado en casa",
+          "El olor a pan recién tostado puede llevar a Agua a una cocina querida. Tierra puede bajar el fuego mientras escucha quién solía estar ahí.",
+          "Bajen el fuego para seguir la conversación."
         ],
         "en": [
-          "A tortilla on the griddle",
-          "A toasted tortilla may take Water back to a beloved kitchen. Earth can turn down the heat and listen to who used to be there.",
+          "Toast in a warm kitchen",
+          "The smell of fresh toast may take Water back to a beloved kitchen. Earth can turn down the heat and listen to who used to be there.",
           "Turn down the heat and keep talking."
         ]
       },
@@ -32985,7 +32985,7 @@
     "aire-aire": [
       {
         "es": [
-          "Pláticas sin fin.",
+          "Conversaciones sin fin.",
           "Los dos disfrutan conversar e intercambiar ideas. Su conexión mental es fuerte; cuiden también lo emocional.",
           "Pregunten cómo se siente el otro, no solo qué piensa."
         ],
@@ -33117,7 +33117,7 @@
       },
       {
         "es": [
-          "Platicar mientras miran",
+          "Conversar mientras miran",
           "La curiosidad compartida no siempre necesita una teoría. Miren el mismo escaparate y describan qué detalle vio primero cada quien.",
           "Señalen sus hallazgos antes de explicarlos."
         ],
@@ -33262,7 +33262,7 @@
       {
         "es": [
           "Curiosidad en el bolsillo",
-          "En medio de una plática pueden surgir asuntos que merecen su propio rato. Escriban uno en un papelito y dejen que la conversación siga por donde iba.",
+          "En medio de una conversación pueden surgir asuntos que merecen su propio rato. Escriban uno en un papelito y dejen que la charla siga por donde iba.",
           "Guarden una pregunta aparte del tema presente."
         ],
         "en": [
@@ -34285,7 +34285,7 @@
         {
           "es": [
             "Luna menguante",
-            "Descuelga la chamarra que llevas tiempo sin ponerte y deja libre el gancho."
+            "Descuelga la chaqueta que llevas tiempo sin ponerte y deja libre el gancho."
           ],
           "en": [
             "Last quarter moon",
@@ -34368,7 +34368,7 @@
       "geminis": {
         "es": [
           "Temporada de Géminis",
-          "Curiosidad, pláticas y ganas de aprender."
+          "Curiosidad, conversaciones y ganas de aprender."
         ],
         "en": [
           "Gemini season",
@@ -34642,46 +34642,13 @@
     },
     "02-14": {
       "es": [
-        "Día del amor y la amistad",
+        "San Valentín",
         "Celebra a las personas que quieres, y también a ti."
       ],
       "en": [
         "Valentine's Day",
         "Celebrate the people you love, and yourself too."
       ]
-    },
-    "09-16": {
-      "es": [
-        "Día de la Independencia",
-        "Un buen día para celebrar con tu gente y lo que te hace sentir libre."
-      ],
-      "en": [
-        "Mexican Independence Day",
-        "A good day to celebrate with your people and what makes you feel free."
-      ],
-      "region": "mx"
-    },
-    "11-01": {
-      "es": [
-        "Día de Muertos",
-        "Recuerda con cariño a quienes ya no están; su memoria también te acompaña."
-      ],
-      "en": [
-        "Day of the Dead",
-        "Remember with love those who are gone; their memory is with you too."
-      ],
-      "region": "mx"
-    },
-    "11-02": {
-      "es": [
-        "Día de Muertos",
-        "Recuerda con cariño a quienes ya no están; su memoria también te acompaña."
-      ],
-      "en": [
-        "Day of the Dead",
-        "Remember with love those who are gone; their memory is with you too."
-      ],
-      "region": "mx"
     },
     "12-24": {
       "es": [
@@ -34734,28 +34701,6 @@
         "Care for a place near you in one way you can repeat."
       ]
     },
-    "04-30": {
-      "es": [
-        "Día del Niño",
-        "Recupera un juego sencillo que te daba gusto."
-      ],
-      "en": [
-        "Children’s Day",
-        "Revisit a simple game you used to enjoy."
-      ],
-      "region": "mx"
-    },
-    "05-10": {
-      "es": [
-        "Día de las Madres",
-        "Si celebras, agradece un gesto concreto. Si extrañas a alguien, date espacio para recordarlo a tu manera."
-      ],
-      "en": [
-        "Mother’s Day in Mexico",
-        "If you celebrate, thank someone for a specific act of care. If you are missing someone, make room to remember them in your own way."
-      ],
-      "region": "mx"
-    },
     "06-21": {
       "es": [
         "Inicio del verano",
@@ -34789,17 +34734,6 @@
       ],
       "region": "norte"
     },
-    "02-02": {
-      "es": [
-        "Día de la Candelaria",
-        "Deja un lugar en la mesa para quien pueda sentarse a compartir los tamales."
-      ],
-      "en": [
-        "Candlemas",
-        "Leave a place at the table for someone who can join you for tamales."
-      ],
-      "region": "mx"
-    },
     "03-08": {
       "es": [
         "Día Internacional de la Mujer",
@@ -34809,17 +34743,6 @@
         "International Women’s Day",
         "Acknowledge a specific contribution and credit the woman who made it."
       ]
-    },
-    "05-05": {
-      "es": [
-        "Batalla de Puebla",
-        "Escucha cómo cuenta alguien de Puebla una historia sobre la fecha que recuerdan."
-      ],
-      "en": [
-        "Battle of Puebla",
-        "Listen to someone from Puebla tell a story about the date they commemorate."
-      ],
-      "region": "mx"
     },
     "06-05": {
       "es": [
@@ -34831,17 +34754,6 @@
         "Find out what piece is missing from something you could still repair."
       ]
     },
-    "09-15": {
-      "es": [
-        "Noche del Grito",
-        "Elige desde dónde quieres escuchar el Grito y con quién te gustaría compartir el momento."
-      ],
-      "en": [
-        "Mexican Independence Eve",
-        "Choose where you'd like to hear the Grito and who you'd like to share it with."
-      ],
-      "region": "mx"
-    },
     "10-10": {
       "es": [
         "Día Mundial de la Salud Mental",
@@ -34851,17 +34763,6 @@
         "World Mental Health Day",
         "Tell someone you trust what kind of company would feel good."
       ]
-    },
-    "12-12": {
-      "es": [
-        "Día de la Virgen de Guadalupe",
-        "Pregunta qué tradición del 12 de diciembre quiso conservar la gente de casa."
-      ],
-      "en": [
-        "Our Lady of Guadalupe Day",
-        "Ask which December 12 tradition your family wanted to keep."
-      ],
-      "region": "mx"
     }
   },
   "calendario": {

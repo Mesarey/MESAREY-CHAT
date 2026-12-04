@@ -30,7 +30,7 @@ export function setupL021({ $, t, sfx, toast }) {
     $('l021-consejo-t').textContent = t(per === 'hoy' ? 'l02ConsejoDia' : per === 'semana' ? 'l02ConsejoSemana' : 'l02ConsejoMes');
     $('l021-consejo').textContent = `“${r.consejo}”`;
     $('l021-afirmacion').textContent = `${t('l02Afirmacion')}: «${r.afirmacion}»`;
-    // fecha especial (Año nuevo, Día de Muertos, Navidad…)
+    // fecha especial internacional (Año nuevo, Día de la Mujer, Navidad…)
     const es = $('l021-especial'); es.hidden = !r.especial; if (r.especial) es.textContent = `${r.especial.titulo} · ${r.especial.texto}`;
     // el cielo del periodo: temporada del Sol, Luna y Mercurio retrógrado (calendario astronómico real)
     $('l021-cielo-t').textContent = t(per === 'hoy' ? 'l02CieloHoy' : per === 'semana' ? 'l02CieloSemana' : 'l02CieloMes');
