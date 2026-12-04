@@ -246,7 +246,7 @@ audio.onChange(updateSoundButton);
 updateSoundButton();
 window.__kura = { audio, view: () => view.name, tilt,
   /** Visor: idioma de la app ('es' | 'en'), o null para seguir el del teléfono. */
-  setLang: (l) => { if (l) applyLanguage(l, { manual: true }); else { try { sessionStorage.removeItem('kura.lang'); } catch {} location.reload(); } }, flares: () => stars?.rects?.(), a06: () => a06, a10: () => a10, a11: () => a11, a12: () => a12, l01: () => l01, nivel: () => nivel, l02: () => l02, fecha: fijaFecha };
+  setLang: (l) => { if (l) applyLanguage(l, { manual: true }); else { try { sessionStorage.removeItem('kura.lang'); } catch {} location.reload(); } }, flares: () => stars?.rects?.(), a06: () => a06, a10: () => a10, a11: () => a11, a12: () => a12, l01: () => l01, nivel: () => nivel, l02: () => l02, l03: () => l03, fecha: fijaFecha };
 
 /* ---------- Términos y privacidad ---------- */
 const legal = legalDialog({ t, sfx: (n) => audio.sfx(n), lang: currentLang });

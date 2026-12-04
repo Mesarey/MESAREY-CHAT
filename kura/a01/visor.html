@@ -168,6 +168,8 @@
           <button type="button" data-screen="l03.02" title="Cartas · Arcano de nacimiento">L03.02</button>
           <button type="button" data-screen="l03.03" title="Cartas · Arcano del año (elige el año)">L03.03</button>
         </div>
+        <div class="row"><button type="button" id="l03-reset" title="Borra la carta del día y la lectura del mes ya reveladas: la carta vuelve a color y se puede picar otra vez">↺ Restablecer tiempo de carta</button></div>
+        <p class="note" id="l03-reset-note">La carta del día se puede revelar una vez cada 24 h y la lectura del mes, una vez al mes. Mientras tanto la carta queda en blanco y negro.</p>
       </details>
     </details>
     <h2>Hora del día (L01)</h2>
@@ -324,6 +326,16 @@
       if (k?.view?.() === 'l01') k.l02()?.abrir(); else if (onStar()) openApp('l02'); else w.location.hash = 'l02';
     }));
     app.addEventListener('load', pintaFecha); pintaFecha();
+    // L03: borra el registro de cartas reveladas para volver a probar la revelación y el bloqueo
+    $('l03-reset').addEventListener('click', () => {
+      const w = app.contentWindow, l = w.__kura?.l03?.();
+      try { w.localStorage.removeItem('kura.l03.revelada'); } catch {}
+      if (l) { l.restablecer(); if (!l.abierta()) w.location.hash = 'l03'; }
+      else if (onStar()) openApp('l03'); else w.location.hash = 'l03';
+      const n = $('l03-reset-note'), txt0 = n.dataset.txt || (n.dataset.txt = n.textContent);
+      n.textContent = 'Listo: la carta del día y la lectura del mes se pueden revelar otra vez.';
+      clearTimeout(n._t); n._t = setTimeout(() => { n.textContent = txt0; }, 5000);
+    });
     $('reload').addEventListener('click', () => openApp('a01'));
     $('star3d').addEventListener('click', () => { app.src = 'estrella.html'; });
 

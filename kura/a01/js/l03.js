@@ -351,6 +351,8 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   return {
     abrir, cerrar, abierta: () => abierta,
     guardadas() { abrir(); if (pg.hidden) abreGuardadas(); },
+    /** Visor: borra el registro de cartas reveladas (día y mes) para volver a probar la revelación. */
+    restablecer() { try { localStorage.removeItem(CLAVE_REV); } catch {} carta.classList.remove('l03-no'); if (abierta) { pintaModo(); runa.pulso(.6); } },
     arcano(tipo) { abrir(); if (!pg.hidden) cierraPagina(); popArcano(tipo === 'nac' ? 'nac' : 'anio'); },
     look([x, y]) { tilt = [x, y]; root.style.setProperty('--tx', x.toFixed(3)); root.style.setProperty('--ty', y.toFixed(3)); if (!dedo) runa.look({ x, y }); },
     idioma() { if (abierta) { pinta(); pintaModo(); if (!pg.hidden) pintaPagina(); } },
