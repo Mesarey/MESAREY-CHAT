@@ -20,8 +20,7 @@ export function arcanoNacimiento(d, m, a) { return reduce(d + m + a); }
 export function arcanoAnio(d, m, anio) { return reduce(d + m + anio); }
 
 export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
-  // los sonidos de interfaz anotan su hora: el ambiente no dispara sus eventos encima de uno (0.8 s)
-  let ultimoUI = 0; const sfx = (n, o) => { ultimoUI = performance.now(); sfx0?.(n, o); };
+  const sfx = sfx0;
   const root = $('l03'), carta = $('l03-carta'), L = () => (lang() === 'en' ? 'en' : 'es');
   // la runa se crea al abrir Cartas por primera vez (dibujar sus capas cuesta; no se paga si nunca se abre)
   let runaR = null; const NADA = { play() {}, pause() {}, look() {}, pulso() {}, gira() {} };
@@ -340,37 +339,13 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   $('l03-pg-ir').addEventListener('click', () => { cierraPagina(); setTimeout(() => runa.pulso(.6), 200); });
   $('l03-pg-atras').addEventListener('click', () => { if (!cierraHoja()) cierraPagina(); });
 
-  // ---------- ambiente de la runa (production/audio/l03-rueda/sfx-spec.md) ----------
-  // Suena solo en la pantalla principal de L03: sin hoja, sin Guardadas y con la app visible.
-  // Capas: bruma en bucle; campana al alinearse la estrella; chispa de los destellos dorados (la rueda se quitó).
-  const AMB = ['l03Bruma'];
-  let ambOn = false, ambDesde = 0, alN = 0, golpeAl = 0, chispaT = 0, chispaK = -1;
-  function ambiente() {
-    const x = abierta && !document.hidden && !hoja.classList.contains('on') && !pg.classList.contains('on');
-    if (x === ambOn) return; ambOn = x; if (x) { ambDesde = performance.now(); alN = 0; }
-    AMB.forEach((n) => loop?.(n, x));
-  }
-  // la runa avisa 0.1 s antes del pulso de luz (latencia del audio): el brillo y el cuenco empiezan junto con la luz
-  function alinea() {
-    const ahora = performance.now();
-    if (!ambOn || ahora - ambDesde < 2500 || ahora - ultimoUI < 800) return;
-    alN += 1; if (alN > 8 && alN % 2) return; // tras ~2 min suena 1 de cada 2
-    golpeAl = ahora + 100; sfx0?.('l03Alinear');
-  }
-  // solo los 4 destellos dorados; 9–15 s entre chispas, lejos de la alineación, en Re, Sol o Si
-  function chispa(i) {
-    const ahora = performance.now();
-    if (i > 3 || !ambOn || ahora < chispaT || ahora - ambDesde < 2500 || ahora - ultimoUI < 800) return;
-    if (Math.abs(ahora - golpeAl) < 3000 || runa.hastaAlinear?.() < 3) return;
-    chispaT = ahora + 9000 + Math.random() * 6000;
-    let k; do k = Math.floor(Math.random() * 3); while (k === chispaK); chispaK = k;
-    sfx0?.('l03Destello', { rate: [1, 1.3348, 1.6818][k] }); // Re7, Sol7, Si7
-  }
+  // la runa no tiene sonidos de fondo (bruma, alineación y destellos se quitaron); solo suenan los de la interfaz
+  const ambiente = () => {};
 
   const abrir = () => {
     if (abierta) return; abierta = true; fechaOtra = ''; modo = 'dia'; t0 = 0;
     pinta(); pintaModo(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta'); document.body.classList.add('en-l03');
-    sfx?.('l02Entrar'); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced, onAlinea: alinea, onDestello: chispa, adelanto: .1 }); runa.play(); ambiente(); raf = requestAnimationFrame(anima);
+    sfx?.('l02Entrar'); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); ambiente(); raf = requestAnimationFrame(anima);
     clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
     if (!/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l03');
   };
