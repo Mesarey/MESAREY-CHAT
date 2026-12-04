@@ -2937,3 +2937,19 @@ body.en-l03 .sound { z-index: 22; }
 body.en-l03 .sound-menu { z-index: 24; }
 body.en-l03 .toast { z-index: 23; }
 .l03-hoja.full .l03-hoja-x { right: auto; left: 5cqw; }
+
+/* L03: carta ya revelada (una por día / una lectura por mes): blanco y negro, con su luz y reflejos intactos */
+.l03-cuerpo img, .l03-borde { transition: filter .9s ease; }
+.l03-cuerpo { transition: box-shadow .9s ease, filter .9s ease; }
+.l03-carta.bloq { cursor: default; }
+.l03-carta.bloq .l03-cuerpo img { filter: grayscale(1) contrast(1.08) brightness(.92); }
+.l03-carta.bloq .l03-borde { filter: grayscale(1) brightness(1.1); }
+.l03-carta.bloq .l03-cuerpo { box-shadow: 0 0 0 1px rgba(236,236,240,.6), 0 0 0 2px rgba(150,150,160,.45), 0 1.4cqw 3cqw rgba(8,0,30,.7); }
+.l03-carta.bloq:active .l03-cuerpo { filter: none; }
+.l03-carta.l03-no .l03-cuerpo { animation: l03-nocarta .45s cubic-bezier(.36,.07,.19,.97); }
+@keyframes l03-nocarta { 20%, 60% { transform: translateZ(1px) translateX(-4%); } 40%, 80% { transform: translateZ(1px) translateX(4%); } }
+.l03-revelar.bloq { cursor: default; }
+.l03-revelar.bloq .l03-revelar-in { animation: none; filter: grayscale(1); opacity: .78; box-shadow: 0 0 8px rgba(255,255,255,.35), inset 0 0 12px rgba(255,255,255,.18); }
+.l03-revelar.bloq .l03-revelar-in::after { animation: none; opacity: 0; }
+.l03-revelar.bloq .l03-revelar-in span { font-size: 5.6cqw; }
+.l03-revelar.bloq:active .l03-revelar-in { transform: none; }

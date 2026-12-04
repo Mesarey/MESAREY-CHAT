@@ -24,7 +24,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   let ultimoUI = 0; const sfx = (n, o) => { ultimoUI = performance.now(); sfx0?.(n, o); };
   const root = $('l03'), carta = $('l03-carta'), L = () => (lang() === 'en' ? 'en' : 'es');
   // la runa se crea al abrir Cartas por primera vez (dibujar sus capas cuesta; no se paga si nunca se abre)
-  let runaR = null; const NADA = { play() {}, pause() {}, look() {}, pulso() {} };
+  let runaR = null; const NADA = { play() {}, pause() {}, look() {}, pulso() {}, gira() {} };
   const runa = new Proxy({}, { get: (_, k) => (runaR || NADA)[k] });
   let abierta = false, modo = 'dia', fechaOtra = '', raf = 0, tapaT = 0;
   const tx = (k, f) => { const v = t(k); return v && v !== k ? v : f; };
@@ -52,6 +52,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     root.querySelectorAll('.l03-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.modo === modo)));
     $('l03-sub').textContent = dia ? tx('l03SubDia', en ? 'Your card for today' : 'Tu carta de hoy') : tx('l03SubMes', en ? 'Your reading for the month' : 'Tu lectura del mes');
     $('l03-revelar-txt').textContent = dia ? tx('l03Revelar', en ? 'Reveal card' : 'Revelar carta') : tx('l03RevelarMes', en ? 'Reveal reading' : 'Revelar lectura'); requestAnimationFrame(ajustaTodo);
+    pintaBloqueo();
   }
 
   // carta 3D: flota sola y se inclina hacia el dedo / el giroscopio
@@ -74,8 +75,32 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   root.addEventListener('pointerleave', () => { dedo = null; });
   root.addEventListener('pointerup', () => { if (dedo) setTimeout(() => { dedo = null; }, 300); });
 
-  // revelar: por ahora la runa responde con un pulso de luz (la animación de revelado llega en la siguiente fase)
-  const revela = () => { sfx?.('l02Ver'); runa.pulso(1); carta.classList.remove('l03-tap'); void carta.offsetWidth; carta.classList.add('l03-tap'); toast?.(tx('l03Pronto', L() === 'en' ? 'The reveal is coming very soon' : 'La revelación llega muy pronto')); };
+  // revelar: la runa late y los triángulos giran rápido un momento (la animación de revelado llega en la siguiente fase).
+  // Una carta por día y una lectura por mes: ya revelada, la carta queda en blanco y negro y no se puede tocar hasta mañana / el próximo mes.
+  const CLAVE_REV = 'kura.l03.revelada';
+  const leeRev = () => { try { return JSON.parse(localStorage.getItem(CLAVE_REV) || '{}') || {}; } catch { return {}; } };
+  const periodo = (m) => (m === 'dia' ? isoDe(hoy()) : isoDe(hoy()).slice(0, 7));
+  const bloqueada = () => leeRev()[modo] === periodo(modo);
+  function falta() {
+    const en = L() === 'en';
+    if (modo === 'dia') { const ahora = new Date(), fin = new Date(ahora); fin.setHours(24, 0, 0, 0); const min = Math.max(1, Math.ceil((fin - ahora) / 6e4)), h = Math.floor(min / 60), mm = min % 60;
+      const t = h ? `${h} h ${mm} min` : `${mm} min`; return en ? `New card in ${t}` : `Nueva carta en ${t}`; }
+    const d = hoy(), dias = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth() + 1, 1) - d) / 864e5));
+    return en ? `New reading in ${dias} ${dias === 1 ? 'day' : 'days'}` : `Nueva lectura en ${dias} ${dias === 1 ? 'día' : 'días'}`;
+  }
+  function pintaBloqueo() {
+    const b = bloqueada(), rv = $('l03-revelar');
+    carta.classList.toggle('bloq', b); rv.classList.toggle('bloq', b); rv.setAttribute('aria-disabled', String(b)); carta.setAttribute('aria-disabled', String(b));
+    if (b) { $('l03-revelar-txt').textContent = falta(); requestAnimationFrame(ajustaTodo); }
+  }
+  const revela = () => {
+    if (bloqueada()) { sfx?.('decline'); carta.classList.remove('l03-no'); void carta.offsetWidth; carta.classList.add('l03-no'); toast?.(falta()); return; }
+    sfx?.('l02Ver'); runa.pulso(1); runa.gira(); carta.classList.remove('l03-tap'); void carta.offsetWidth; carta.classList.add('l03-tap');
+    const r = leeRev(); r[modo] = periodo(modo); try { localStorage.setItem(CLAVE_REV, JSON.stringify(r)); } catch {}
+    toast?.(tx('l03Pronto', L() === 'en' ? 'The reveal is coming very soon' : 'La revelación llega muy pronto'));
+    setTimeout(pintaBloqueo, motion?.reduced ? 0 : 1200);
+  };
+  setInterval(() => { if (abierta) { if (bloqueada()) pintaBloqueo(); else if (carta.classList.contains('bloq')) pintaModo(); } }, 30000);
   carta.addEventListener('click', revela);
   $('l03-revelar').addEventListener('click', revela);
   root.querySelectorAll('.l03-tab').forEach((b) => b.addEventListener('click', () => { if (modo === b.dataset.modo) return; modo = b.dataset.modo; sfx?.('l02Area'); runa.pulso(.35); pintaModo(); }));
@@ -281,8 +306,8 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
 
   // ---------- ambiente de la runa (production/audio/l03-rueda/sfx-spec.md) ----------
   // Suena solo en la pantalla principal de L03: sin hoja, sin Guardadas y con la app visible.
-  // Capas: rueda + bruma en bucle; campana al alinearse la estrella; chispa de los destellos dorados.
-  const AMB = ['l03Rueda', 'l03Bruma'];
+  // Capas: bruma en bucle; campana al alinearse la estrella; chispa de los destellos dorados (la rueda se quitó).
+  const AMB = ['l03Bruma'];
   let ambOn = false, ambDesde = 0, alN = 0, golpeAl = 0, chispaT = 0, chispaK = -1;
   function ambiente() {
     const x = abierta && !document.hidden && !hoja.classList.contains('on') && !pg.classList.contains('on');

@@ -274,6 +274,8 @@ export function makeRuna(canvas, { reducido = false, onAlinea = null, onDestello
   const estrella = makeMerkaba(texDestello(128)); runa.add(estrella.grupo);
 
   let giro = 0, fase = 0, alineada = false, avisada = -1;
+  // giro extra al tocar la carta: los triángulos aceleran ~0.5 s y frenan suave; avanzan 240° (múltiplo de 120°, la alineación no se pierde)
+  let extra = 0, extraBase = 0, extraT = -1; const EXTRA = TAU * 2 / 3, EXTRA_T = 1.4;
   let W = 1, H = 1, t = 0, last = 0, raf = 0, on = false, look = { x: 0, y: 0 }, lx = 0, ly = 0, pulso = 0;
   function fit() {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
@@ -293,7 +295,8 @@ export function makeRuna(canvas, { reducido = false, onAlinea = null, onDestello
     // cada triángulo avanza 120° (o 240°) por ciclo en su sentido, frena y se alinea con los otros en la estrella de 9 puntas
     { const c = Math.floor(fase), q = Math.min(1, Math.max(0, (fase - c - .14) / .86)), e = q * q * q * (q * (q * 6 - 15) + 10);
       const al = 1 - Math.min(1, Math.min(fase - c, c + 1 - fase) * 14); if (al > .6 && !alineada) { alineada = true; pulso = Math.min(1.5, pulso + .35); } else if (al < .2) alineada = false;
-      estrella.tris.forEach((g, i) => { g.rotation.z = giro + [1, -1, 2][i] * (c + e) * TAU / 3; }); // derecha, izquierda, derecha (más rápido)
+      if (extraT >= 0) { extraT += dt; const u = Math.min(1, extraT / EXTRA_T); extra = extraBase + EXTRA * (1 - Math.pow(1 - u, 4)); if (u >= 1) { extraBase += EXTRA; extra = extraBase; extraT = -1; } }
+      estrella.tris.forEach((g, i) => { g.rotation.z = giro + [1, -1, 2][i] * (c + e) * TAU / 3 + [1, -1, 1.5][i] * extra; }); // derecha, izquierda, derecha (más rápido)
       // aviso del sonido de alineación: «adelanto» segundos antes del pulso de luz (el ciclo es determinista)
       const falta = (c + 1 - 1 / 35 - fase) * 16 / vel; if (onAlinea && falta > 0 && falta <= adelanto && avisada !== c) { avisada = c; onAlinea(); } }
     estrella.mat.uniforms.uT.value = t; estrella.mat.uniforms.uLuz.value = 1 + pulso * .8;
@@ -318,6 +321,7 @@ export function makeRuna(canvas, { reducido = false, onAlinea = null, onDestello
     pause() { on = false; cancelAnimationFrame(raf); raf = 0; },
     look(o) { look = { x: Math.max(-1, Math.min(1, o.x || 0)), y: Math.max(-1, Math.min(1, o.y || 0)) }; },
     pulso(k = 1) { pulso = Math.min(1.5, pulso + k); },
+    gira() { if (extraT < 0) extraT = 0; },
     // segundos que faltan para el próximo pulso de alineación
     hastaAlinear() { const c = Math.floor(fase), f = (c + 1 - 1 / 35 - fase); return (f > 0 ? f : f + 1) * 16 / (reducido ? .25 : 1); },
     fit,
