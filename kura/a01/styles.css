@@ -2931,3 +2931,9 @@ body.en-l02 .toast { z-index: 22; }
 .l03-hoja.full .l03-anio-box .l03-anios { margin: 1.8cqh 0 0; flex-wrap: wrap; gap: 2cqw; }
 .l03-anio-box .l03-anios button { min-width: 0; height: 8.4cqw; padding: 0 3.6cqw; font-size: 3.9cqw !important; }
 @media (prefers-reduced-motion: reduce) { .l03-anio-sel.no { animation: none; } }
+
+/* L03: el botón de sonido siempre visible arriba a la derecha (como en L02); la X de la ficha pasa a la izquierda */
+body.en-l03 .sound { z-index: 22; }
+body.en-l03 .sound-menu { z-index: 24; }
+body.en-l03 .toast { z-index: 23; }
+.l03-hoja.full .l03-hoja-x { right: auto; left: 5cqw; }

@@ -279,14 +279,14 @@ export function setupL03({ $, t, lang, sfx, loop, motion, toast }) {
 
   const abrir = () => {
     if (abierta) return; abierta = true; fechaOtra = ''; modo = 'dia'; t0 = 0;
-    pinta(); pintaModo(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
+    pinta(); pintaModo(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta'); document.body.classList.add('en-l03');
     sfx?.('l02Entrar'); loop?.('l03Rueda', true); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); raf = requestAnimationFrame(anima);
     clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
     if (!/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l03');
   };
   const cerrar = () => {
     if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = pg.hidden = true; pg.classList.remove('on'); root.classList.remove('pg-on'); hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
-    sfx?.('entrarMundo'); loop?.('l03Rueda', false); root.classList.remove('abierta'); cancelAnimationFrame(raf);
+    sfx?.('entrarMundo'); loop?.('l03Rueda', false); root.classList.remove('abierta'); document.body.classList.remove('en-l03'); cancelAnimationFrame(raf);
     if (/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); } }, motion?.reduced ? 0 : 420);
   };
