@@ -3121,3 +3121,36 @@ body.en-l03 .toast { z-index: 23; }
 .l03-rev.mes .l03-rev-nombre span { text-shadow: 0 0 6px #fff, 0 0 18px color-mix(in srgb, var(--rev-c) 80%, #fff), 0 0 40px var(--rev-c); }
 .l03-rev.mes .l03-rev-chips span { border-color: color-mix(in srgb, var(--rev-c) 70%, #fff); background: color-mix(in srgb, var(--rev-c) 14%, transparent); color: color-mix(in srgb, var(--rev-c) 35%, #fff); box-shadow: 0 0 10px color-mix(in srgb, var(--rev-c) 35%, transparent); }
 .l03-rev.mes .l03-rev-tipo { color: color-mix(in srgb, var(--rev-c) 45%, #fff); }
+
+/* L03.01 · botones HUD de vidrio esmerilado: transparentes, con desenfoque, brillo de borde y reflejo */
+.l03-pg { --vid-bg: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 48%, rgba(255,255,255,.08));
+  --vid-borde: rgba(255,255,255,.26); --vid-sombra: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(255,255,255,.06), inset 0 0 14px rgba(200,180,255,.10), 0 6px 18px rgba(6,3,24,.28);
+  --vid-blur: blur(16px) saturate(170%);
+  --vid-on-bg: linear-gradient(160deg, rgba(255,236,206,.30), rgba(255,214,170,.08) 55%, rgba(255,236,206,.16));
+  --vid-on-sombra: inset 0 1px 0 rgba(255,248,232,.6), inset 0 0 14px rgba(255,214,170,.22), 0 0 16px rgba(255,206,150,.32), 0 6px 18px rgba(6,3,24,.28); }
+.l03-pg-filtros button, .l03-pg-herr, .l03-pg-chip, .l03-cal-anio button, .l03-cal-pie button, #l03-pg-atras {
+  border: 1px solid var(--vid-borde); background: var(--vid-bg); box-shadow: var(--vid-sombra);
+  backdrop-filter: var(--vid-blur); -webkit-backdrop-filter: var(--vid-blur);
+  transition: background .25s, border-color .25s, box-shadow .25s, transform .15s; }
+.l03-pg-filtros button:active, .l03-pg-herr:active, .l03-pg-chip:active, .l03-cal-anio button:active, .l03-cal-pie button:active, #l03-pg-atras:active { transform: scale(.94); }
+.l03-pg-filtros button[aria-selected="true"], .l03-pg-herr.on, .l03-pg-herr[aria-expanded="true"], .l03-pg-chip, .l03-cal-pie .hoy {
+  border-color: rgba(255,236,206,.7); background: var(--vid-on-bg); box-shadow: var(--vid-on-sombra); }
+#l03-pg-atras { width: 9.6cqw; height: 9.6cqw; border-radius: 50%; display: grid; place-items: center; }
+#l03-pg-atras svg { width: 52%; height: 52%; filter: none; }
+/* encabezados de mes: píldora de vidrio pegajosa */
+.l03-pg-mes-cab { background: var(--vid-bg), rgba(22,12,58,.34); box-shadow: inset 0 0 0 1px var(--vid-borde), var(--vid-sombra); backdrop-filter: var(--vid-blur); -webkit-backdrop-filter: var(--vid-blur); }
+.l03-pg-mes-cab b { color: #fff6e8; background: rgba(255,236,206,.18); box-shadow: inset 0 0 0 1px rgba(255,236,206,.55), 0 0 8px rgba(255,206,150,.3); }
+/* tablero: placas de vidrio */
+.l03-pg-dato { border-color: var(--vid-borde); background: var(--vid-bg); box-shadow: var(--vid-sombra); backdrop-filter: var(--vid-blur); -webkit-backdrop-filter: var(--vid-blur); }
+/* HUD de fecha: panel de cristal más transparente; las celdas son láminas sin desenfoque propio (ya lo da el panel) */
+.l03-cal { background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 45%, rgba(255,255,255,.07)), rgba(24,12,64,.38);
+  border-color: rgba(255,255,255,.3); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: 0 18px 44px rgba(4,2,16,.5), inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 26px rgba(200,180,255,.12); }
+.l03-cal::before { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); }
+.l03-cal-anio button, .l03-cal-pie button { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.l03-cal-m { border-color: rgba(255,255,255,.2); background: linear-gradient(160deg, rgba(255,255,255,.13), rgba(255,255,255,.02) 55%, rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.28); }
+.l03-cal-m.hoy { border-color: rgba(255,255,255,.5); }
+.l03-cal-m.sel { border-color: rgba(255,236,206,.85); background: var(--vid-on-bg); box-shadow: var(--vid-on-sombra); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .l03-pg-filtros button, .l03-pg-herr, .l03-pg-chip, #l03-pg-atras, .l03-pg-dato, .l03-pg-mes-cab { background-color: rgba(30,18,78,.7); }
+  .l03-cal { background-color: rgba(24,12,64,.9); } }
