@@ -2983,3 +2983,36 @@ body.en-l03 .toast { z-index: 23; }
 .l03-revelar.bloq .l03-orbita circle { display: none; }
 .l03-candado { display: none; width: 5.2cqw; height: 5.2cqw; margin-right: -2.6cqw; fill: none; stroke: rgba(236,236,242,.9); stroke-width: 1.6; stroke-linecap: round; }
 .l03-revelar.bloq .l03-candado { display: block; }
+
+/* L03: revelado de la carta (l03-revelado.js). Escena three.js a pantalla completa, por encima del HUD y por debajo de las hojas */
+.l03-rev { position: absolute; inset: 0; z-index: 4; overflow: hidden; }
+.l03-rev-velo { position: absolute; inset: 0; background: radial-gradient(90% 60% at 50% 36%, rgba(40,20,100,.55), rgba(6,3,20,.9) 70%); opacity: 0; transition: opacity .6s ease; }
+.l03-rev-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.l03-rev.on .l03-rev-velo { opacity: 1; }
+.l03-rev.sale { opacity: 0; transition: opacity .45s ease; }
+.l03-rev-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(60% 40% at 50% 34%, #fff, rgba(235,220,255,.75) 40%, rgba(160,120,255,0) 80%); mix-blend-mode: screen; }
+.l03-rev-flash.on { animation: l03-rev-flash .75s ease-out; }
+@keyframes l03-rev-flash { 0% { opacity: 0; } 8% { opacity: 1; } 100% { opacity: 0; } }
+.l03-rev-x { position: absolute; z-index: 2; left: 5cqw; top: calc(4.2cqh + var(--safe-top, 0px)); width: 10cqw; height: 10cqw; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.06); display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .5s ease; }
+.l03-rev.listo .l03-rev-x { opacity: 1; }
+.l03-rev-x svg { width: 44%; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }
+.l03-rev-info { position: absolute; left: 7cqw; right: 7cqw; top: 57.5cqh; bottom: calc(3.5cqh + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; }
+.l03-rev-info.on { pointer-events: auto; }
+.l03-rev-info > * { margin: 0; opacity: 0; transform: translateY(14px); filter: blur(6px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.9,.3,1.2), filter .6s ease; }
+.l03-rev-info.on > * { opacity: 1; transform: none; filter: none; }
+.l03-rev-info.on > :nth-child(1) { transition-delay: 0s; } .l03-rev-info.on > :nth-child(2) { transition-delay: .12s; } .l03-rev-info.on > :nth-child(3) { transition-delay: .2s; }
+.l03-rev-info.on > :nth-child(4) { transition-delay: .7s; } .l03-rev-info.on > :nth-child(5) { transition-delay: 1s; } .l03-rev-info.on > :nth-child(6) { transition-delay: 1.25s; } .l03-rev-info.on > :nth-child(7) { transition-delay: 1.5s; }
+.l03-rev-tipo { font-size: 3.2cqw; letter-spacing: .22em; text-transform: uppercase; color: rgba(226,214,255,.8); }
+.l03-rev-num { margin-top: .6cqh !important; font: italic 500 3.9cqw/1.2 'Playfair', serif; color: #f4ddb2; text-shadow: 0 0 10px rgba(255,200,120,.5); }
+.l03-rev-nombre { margin-top: .2cqh !important; font: italic 500 10cqw/1.1 'Playfair', serif; color: #fff; white-space: nowrap; }
+.l03-rev-nombre span { display: inline-block; opacity: 0; transform: translateY(.35em) scale(1.4); filter: blur(8px); text-shadow: 0 0 6px #fff, 0 0 18px rgba(210,180,255,.9), 0 0 40px rgba(150,110,255,.6); }
+.l03-rev-info.on .l03-rev-nombre span { animation: l03-rev-letra .7s cubic-bezier(.2,.9,.3,1.3) calc(.25s + var(--k) * .055s) forwards; }
+@keyframes l03-rev-letra { to { opacity: 1; transform: none; filter: none; } }
+.l03-rev-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.8cqw; margin-top: 1.4cqh !important; }
+.l03-rev-chips span { padding: .5cqh 3.2cqw; border-radius: 99px; border: 1px solid rgba(255,226,180,.6); background: rgba(255,226,180,.08); font-size: 3.5cqw; color: #ffe9c4; box-shadow: 0 0 10px rgba(255,200,120,.18); }
+.l03-rev-txt { margin-top: 1.5cqh !important; font-size: 4.2cqw; line-height: 1.35; color: rgba(240,234,255,.92); }
+.l03-rev-af { margin-top: 1.2cqh !important; font: italic 4cqw/1.3 'Playfair', serif; color: #f4ddb2; text-shadow: 0 0 10px rgba(255,200,120,.35); }
+.l03-rev-acc { width: 100%; margin-top: auto !important; padding-top: 1.4cqh; }
+.l03-rev-acc button { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .l03-rev-info > *, .l03-rev-nombre span { transition: opacity .3s; filter: none; transform: none; animation: none !important; opacity: 1; } }
+.l03.rev-on .l03-hud { opacity: .1; transition: opacity .6s ease; }

@@ -1,0 +1,299 @@
+// L03 · Revelado de la carta (three.js), con aire de videojuego.
+// 1) La carta sale de su lugar y sube al centro girando cada vez más rápido; un remolino de polvo de estrellas
+//    la envuelve y se cierra sobre ella.  2) Destello: luz blanca, onda expansiva doble, estallido de chispas y
+//    un temblor de cámara; en ese instante la carta se voltea y muestra su cara.  3) Frena con suavidad de frente,
+//    con rayos de luz girando detrás, un halo que respira y motas que suben; se inclina hacia el dedo.
+//    4) La información entra por partes (tipo, número, nombre letra por letra, palabras clave, texto, afirmación, botones).
+// La cara de la carta se dibuja con código (marco dorado, número romano, sello central con el símbolo astral
+// y el del elemento, y el nombre), así sirve para los 22 arcanos sin ilustraciones.
+import * as THREE from 'three';
+
+const TAU = Math.PI * 2;
+const cl = (x) => Math.max(0, Math.min(1, x));
+const eInC = (x) => x * x * x, eOutC = (x) => 1 - Math.pow(1 - x, 3), eIO = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eOutBack = (x, s = 1.5) => 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+const lerp = (a, b, k) => a + (b - a) * k;
+
+// ---------- texturas dibujadas en lienzos ----------
+const lienzo = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const textura = (c) => { const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; };
+function rrect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function texHalo() {
+  const c = lienzo(256, 256), g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.18, 'rgba(240,225,255,.8)'); r.addColorStop(.45, 'rgba(160,120,255,.32)'); r.addColorStop(1, 'rgba(90,50,200,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 256, 256); return textura(c);
+}
+function texRayos() {
+  const S = 512, c = lienzo(S, S), g = c.getContext('2d'); g.translate(S / 2, S / 2);
+  const r = g.createRadialGradient(0, 0, 0, 0, 0, S / 2); r.addColorStop(0, 'rgba(255,248,230,.9)'); r.addColorStop(.35, 'rgba(230,205,255,.35)'); r.addColorStop(1, 'rgba(160,120,255,0)');
+  g.fillStyle = r;
+  for (let i = 0; i < 30; i++) { const a = (i / 30) * TAU + Math.sin(i * 7.3) * .06, w = .02 + ((i * 37) % 5) * .012; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, S / 2, a - w, a + w); g.closePath(); g.fill(); }
+  return textura(c);
+}
+function texAnillo() {
+  const S = 512, c = lienzo(S, S), g = c.getContext('2d');
+  g.shadowColor = 'rgba(200,170,255,1)'; g.shadowBlur = 28; g.strokeStyle = 'rgba(255,250,255,.95)'; g.lineWidth = 7;
+  g.beginPath(); g.arc(S / 2, S / 2, S / 2 - 40, 0, TAU); g.stroke(); g.shadowBlur = 10; g.lineWidth = 2; g.stroke();
+  return textura(c);
+}
+function texBorde() { // resplandor del contorno de la carta
+  const c = lienzo(320, 440), g = c.getContext('2d'); g.filter = 'blur(14px)';
+  g.strokeStyle = 'rgba(235,220,255,1)'; g.lineWidth = 16; rrect(g, 40, 40, 240, 360, 18); g.stroke();
+  g.filter = 'blur(4px)'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 4; g.stroke();
+  return textura(c);
+}
+// reverso con esquinas redondeadas (la imagen de la carta)
+function texReverso(img) {
+  const W = 600, H = 900, c = lienzo(W, H), g = c.getContext('2d');
+  rrect(g, 0, 0, W, H, 30); g.clip();
+  if (img?.complete && img.naturalWidth) g.drawImage(img, 0, 0, W, H); else { g.fillStyle = '#2a1660'; g.fillRect(0, 0, W, H); }
+  return textura(c);
+}
+// cara de la carta: marco dorado, número romano, sello con el símbolo astral y el elemento, y el nombre
+function texCara(d) {
+  const W = 600, H = 900, c = lienzo(W, H), g = c.getContext('2d');
+  let s = (d.i + 1) * 9301; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280); // misma cara cada vez
+  rrect(g, 0, 0, W, H, 30); g.clip();
+  const fondo = g.createLinearGradient(0, 0, 0, H); fondo.addColorStop(0, '#2b1766'); fondo.addColorStop(.5, '#130a36'); fondo.addColorStop(1, '#22114f');
+  g.fillStyle = fondo; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 26; k++) { // nebulosa
+    const x = rnd() * W, y = rnd() * H, r = 60 + rnd() * 180, col = [[150, 90, 255], [90, 120, 255], [220, 120, 255]][k % 3], rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, `rgba(${col},.16)`); rg.addColorStop(1, `rgba(${col},0)`); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  }
+  const cen = g.createRadialGradient(W / 2, 410, 0, W / 2, 410, 300); cen.addColorStop(0, 'rgba(200,170,255,.5)'); cen.addColorStop(1, 'rgba(120,80,255,0)'); g.fillStyle = cen; g.fillRect(0, 0, W, H);
+  for (let k = 0; k < 140; k++) { g.fillStyle = `rgba(255,255,255,${.2 + rnd() * .7})`; g.beginPath(); g.arc(rnd() * W, rnd() * H, .5 + rnd() * 1.4, 0, TAU); g.fill(); }
+  const oro = (y0, y1) => { const o = g.createLinearGradient(0, y0, 0, y1); o.addColorStop(0, '#fff4d6'); o.addColorStop(.45, '#f0c46e'); o.addColorStop(.7, '#b98a3e'); o.addColorStop(1, '#ffe7a8'); return o; };
+  const brilla = (b = 14, col = 'rgba(255,200,120,.85)') => { g.shadowColor = col; g.shadowBlur = b; };
+  g.save(); g.translate(W / 2, 410); brilla(18); // rayos finos desde el sello
+  g.strokeStyle = 'rgba(255,226,170,.35)'; g.lineWidth = 1.2;
+  for (let k = 0; k < 48; k++) { const a = (k / 48) * TAU, r0 = 170, r1 = k % 2 ? 230 : 280; g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); g.stroke(); }
+  g.strokeStyle = oro(-170, 170); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 160, 0, TAU); g.stroke();
+  g.lineWidth = 1.4; g.beginPath(); g.arc(0, 0, 142, 0, TAU); g.stroke(); g.setLineDash([2, 7]); g.beginPath(); g.arc(0, 0, 122, 0, TAU); g.stroke(); g.setLineDash([]);
+  g.lineWidth = 2; g.beginPath(); // estrella de 8 puntas
+  for (let k = 0; k < 16; k++) { const a = (k / 16) * TAU - Math.PI / 2, r = k % 2 ? 58 : (k % 4 ? 110 : 150); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.stroke();
+  const ce = g.createRadialGradient(0, 0, 0, 0, 0, 80); ce.addColorStop(0, 'rgba(255,255,255,.35)'); ce.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = ce; g.beginPath(); g.arc(0, 0, 80, 0, TAU); g.fill();
+  brilla(22, 'rgba(255,255,255,.95)'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '500 96px "Cormorant", "Segoe UI Symbol", serif'; g.fillText(`${d.sim}︎`, 0, 4);
+  if (d.elem) { g.save(); g.translate(-24, 176); g.scale(2, 2); brilla(10); g.strokeStyle = oro(0, 24); g.lineWidth = 1.3; g.stroke(new Path2D(d.elem)); g.restore(); }
+  g.restore();
+  // marco
+  g.shadowBlur = 0; brilla(10); g.strokeStyle = oro(0, H); g.lineWidth = 5; rrect(g, 18, 18, W - 36, H - 36, 22); g.stroke();
+  g.lineWidth = 1.5; rrect(g, 32, 32, W - 64, H - 64, 14); g.stroke();
+  for (const [x, y, sx, sy] of [[32, 32, 1, 1], [W - 32, 32, -1, 1], [32, H - 32, 1, -1], [W - 32, H - 32, -1, -1]]) { // esquinas
+    g.save(); g.translate(x, y); g.scale(sx, sy); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(0, 70); g.quadraticCurveTo(6, 6, 70, 0); g.stroke();
+    g.beginPath(); g.moveTo(14, 44); g.quadraticCurveTo(18, 18, 44, 14); g.stroke();
+    g.fillStyle = '#ffe9b5'; g.beginPath(); g.moveTo(20, 8); g.lineTo(24, 20); g.lineTo(20, 32); g.lineTo(16, 20); g.closePath(); g.fill(); g.restore();
+  }
+  // número romano
+  g.textAlign = 'center'; g.textBaseline = 'middle'; brilla(14); g.fillStyle = oro(70, 130);
+  g.font = 'italic 500 66px "Playfair", Georgia, serif'; g.fillText(d.romano, W / 2, 104);
+  g.lineWidth = 1.5; g.strokeStyle = oro(0, H);
+  for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(W / 2 + sx * 70, 106); g.lineTo(W / 2 + sx * 170, 106); g.stroke(); g.fillStyle = '#ffe9b5'; g.beginPath(); g.arc(W / 2 + sx * 176, 106, 3.5, 0, TAU); g.fill(); }
+  // placa del nombre
+  g.fillStyle = 'rgba(16,8,44,.72)'; rrect(g, 70, 738, W - 140, 94, 16); g.fill(); g.lineWidth = 2; g.strokeStyle = oro(738, 832); g.stroke();
+  const nom = d.nombre.toUpperCase(); let fs = 46; g.font = `600 ${fs}px "Cormorant", Georgia, serif`;
+  if ('letterSpacing' in g) g.letterSpacing = '5px';
+  while (g.measureText(nom).width > W - 190 && fs > 24) { fs -= 2; g.font = `600 ${fs}px "Cormorant", Georgia, serif`; }
+  brilla(12, 'rgba(255,210,140,.9)'); g.fillStyle = oro(760, 810); g.fillText(nom, W / 2, 788);
+  return textura(c);
+}
+
+// carta: textura + destello que la recorre + luz extra (para el flash del volteo)
+const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }';
+const FS_CARTA = `uniform sampler2D map; uniform float uS, uG; varying vec2 vUv;
+void main(){ vec4 c = texture2D(map, vUv); if (c.a < .02) discard;
+  float b = smoothstep(.13, 0., abs(vUv.x * .8 + vUv.y * .6 - uS)); c.rgb += b * vec3(1., .94, .86) * .6 + uG; gl_FragColor = c; }`;
+const VS_P = `attribute float aSize, aAlpha; attribute vec3 aColor; uniform float uPx; varying vec3 vC; varying float vA;
+void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = aSize * uPx / -mv.z; gl_Position = projectionMatrix * mv; vC = aColor; vA = aAlpha; }`;
+const FS_P = `varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .0, d); a *= a; gl_FragColor = vec4(vC * (1. + a), a * vA); }`;
+const COLORES = [[1, 1, 1], [1, .85, .55], [.8, .7, 1], [1, .72, .92], [1, .95, .8]];
+
+export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
+  // ---------- capa DOM ----------
+  const capa = document.createElement('div'); capa.className = 'l03-rev'; capa.hidden = true;
+  capa.innerHTML = `<div class="l03-rev-velo"></div><canvas class="l03-rev-cv"></canvas><div class="l03-rev-flash"></div>
+    <button type="button" class="l03-rev-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="l03-rev-info" role="dialog" aria-modal="true" aria-labelledby="l03-rev-nombre">
+      <p class="l03-rev-tipo"></p><p class="l03-rev-num"></p><h3 class="l03-rev-nombre" id="l03-rev-nombre"></h3>
+      <div class="l03-rev-chips"></div><p class="l03-rev-txt"></p><blockquote class="l03-rev-af"></blockquote>
+      <div class="l03-acciones l03-rev-acc"><button type="button" class="l03-vidrio l03-rev-g"></button><button type="button" class="pri l03-vidrio l03-rev-ver"></button></div>
+    </div>`;
+  root.append(capa);
+  const q = (s) => capa.querySelector(s), cv = q('.l03-rev-cv'), info = q('.l03-rev-info');
+
+  // ---------- escena ----------
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  renderer.setClearColor(0x000000, 0);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100); cam.position.z = 10;
+  const VH = 2 * 10 * Math.tan(THREE.MathUtils.degToRad(15)); // alto visible en z = 0
+  const aditivo = (map, op = 1) => new THREE.MeshBasicMaterial({ map, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const plano = (w, h, mat, z = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.z = z; return m; };
+  const tHalo = texHalo();
+  const rayos = plano(1, 1, aditivo(texRayos(), 0), -1.2), halo = plano(1, 1, aditivo(tHalo, 0), -.8);
+  const tAnillo = texAnillo(), onda1 = plano(1, 1, aditivo(tAnillo, 0), -.3), onda2 = plano(1, 1, aditivo(tAnillo, 0), -.35);
+  scene.add(rayos, halo, onda1, onda2);
+  const carta = new THREE.Group(); scene.add(carta);
+  const imgRev = new Image(); imgRev.src = 'assets/l03/reverso.webp';
+  const matCarta = (map) => new THREE.ShaderMaterial({ uniforms: { map: { value: map }, uS: { value: -2 }, uG: { value: 0 } }, vertexShader: VS, fragmentShader: FS_CARTA, transparent: true });
+  const reverso = plano(1, 1.5, matCarta(null), .004), cara = plano(1, 1.5, matCarta(null), -.004); cara.rotation.y = Math.PI;
+  const borde = plano(1.333, 1.833, aditivo(texBorde(), 0), 0);
+  carta.add(borde, reverso, cara);
+
+  // partículas: remolino → estallido → motas que flotan
+  const N = 760, pos = new Float32Array(N * 3), vel = new Float32Array(N * 3), col = new Float32Array(N * 3), tam = new Float32Array(N), alf = new Float32Array(N);
+  const vida = new Float32Array(N), est = new Uint8Array(N), r0 = new Float32Array(N), th = new Float32Array(N), z0 = new Float32Array(N), fase = new Float32Array(N);
+  const geo = new THREE.BufferGeometry();
+  const at = (a, n) => { const b = new THREE.BufferAttribute(a, n); b.setUsage(THREE.DynamicDrawUsage); return b; };
+  geo.setAttribute('position', at(pos, 3)); geo.setAttribute('aColor', at(col, 3)); geo.setAttribute('aSize', at(tam, 1)); geo.setAttribute('aAlpha', at(alf, 1));
+  const matP = new THREE.ShaderMaterial({ uniforms: { uPx: { value: 1 } }, vertexShader: VS_P, fragmentShader: FS_P, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const puntos = new THREE.Points(geo, matP); puntos.frustumCulled = false; scene.add(puntos);
+
+  let W = 1, H = 1, u = 1, t0 = 0, last = 0, activo = false, datos = null, ops = {}, revelada = false, infoOn = false, saltado = false;
+  let p0 = new THREE.Vector3(), w0 = 1, p1 = new THREE.Vector3(), w1 = 1, tilt = [0, 0], tiltS = [0, 0], shake = 0;
+  const TF = 1.75; // instante del destello
+  function medidas() {
+    const r = root.getBoundingClientRect(); W = r.width; H = r.height; u = VH / H;
+    const dpr = Math.min(devicePixelRatio || 1, 2); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+    cam.aspect = W / H; cam.updateProjectionMatrix(); matP.uniforms.uPx.value = H * dpr / VH * 10;
+    w1 = Math.min(W * .48, H * .21) * u; p1.set(0, -(H * .335 - H / 2) * u, 0);
+  }
+  const aMundo = (x, y) => new THREE.Vector3((x - W / 2) * u, -(y - H / 2) * u, 0);
+  function iniciaParticulas() {
+    for (let i = 0; i < N; i++) {
+      est[i] = 0; r0[i] = 2.2 + Math.random() * 3.2; th[i] = Math.random() * TAU; z0[i] = (Math.random() - .5) * 2; fase[i] = Math.random() * TAU;
+      const c = COLORES[i % COLORES.length]; col.set(c, i * 3); tam[i] = .035 + Math.random() * .08; alf[i] = 0;
+    }
+  }
+  function estalla(c) {
+    for (let i = 0; i < N; i++) {
+      est[i] = 1; vida[i] = .8 + Math.random() * 1.6;
+      const a = Math.random() * TAU, e = Math.acos(2 * Math.random() - 1), v = 1.5 + Math.pow(Math.random(), 1.6) * 7.5;
+      if (i % 3 === 0) pos.set([c.x, c.y, c.z], i * 3);
+      vel.set([Math.sin(e) * Math.cos(a) * v, Math.sin(e) * Math.sin(a) * v, Math.cos(e) * v * .35], i * 3);
+      tam[i] = .04 + Math.random() * .1;
+    }
+  }
+  function particulas(t, dt, c) {
+    const pB = cl((t - .2) / (TF - .2));
+    for (let i = 0; i < N; i++) {
+      const k = i * 3;
+      if (est[i] === 0) { // remolino que se cierra sobre la carta
+        const r = r0[i] * (1 - eInC(pB)) + .25 + .1 * Math.sin(fase[i] + t * 3);
+        th[i] += dt * (1.2 + 5 / (r + .4)) * (i % 2 ? 1 : -1) * .9;
+        pos[k] = c.x + Math.cos(th[i]) * r; pos[k + 1] = c.y + Math.sin(th[i]) * r * .9; pos[k + 2] = z0[i] * (1 - pB) * 1.5;
+        alf[i] = cl(pB * 4 - (i % 7) * .1) * .95;
+      } else if (est[i] === 1) { // chispas del estallido
+        const dr = Math.pow(.9, dt * 60);
+        vel[k] *= dr; vel[k + 1] = vel[k + 1] * dr - dt * .9; vel[k + 2] *= dr;
+        pos[k] += vel[k] * dt; pos[k + 1] += vel[k + 1] * dt; pos[k + 2] += vel[k + 2] * dt;
+        vida[i] -= dt; alf[i] = cl(vida[i] / .6) * (0.7 + .3 * Math.sin(t * 30 + fase[i]));
+        if (vida[i] <= 0) {
+          if (i < 220) { est[i] = 2; r0[i] = .6 + Math.random() * 2.6; th[i] = Math.random() * TAU; pos[k + 1] = c.y - 2 + Math.random() * 4; vida[i] = 0; tam[i] = .03 + Math.random() * .06; }
+          else { est[i] = 3; alf[i] = 0; }
+        }
+      } else if (est[i] === 2) { // motas que suben despacio alrededor de la carta
+        vida[i] = Math.min(1, vida[i] + dt * .7);
+        pos[k] = c.x + Math.cos(th[i] + t * .12) * r0[i]; pos[k + 2] = Math.sin(th[i] + t * .12) * .8 - .4;
+        pos[k + 1] += dt * (.12 + (i % 5) * .03); if (pos[k + 1] > c.y + 2.6) pos[k + 1] = c.y - 2.4;
+        alf[i] = vida[i] * (.35 + .45 * Math.abs(Math.sin(t * 1.3 + fase[i])));
+      }
+    }
+    for (const n of ['position', 'aAlpha', 'aSize']) geo.attributes[n].needsUpdate = true;
+  }
+
+  function frame(now) {
+    if (!activo) return;
+    if (!t0) { t0 = now; last = now; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    let t = (now - t0) / 1000; if (reducido || saltado) t = Math.max(t, TF + 3);
+    const pB = cl((t - .2) / (TF - .2)), pC = cl((t - TF) / 1.15), idle = cl((t - TF - .9) / .9);
+    tiltS[0] += (tilt[0] - tiltS[0]) * .06; tiltS[1] += (tilt[1] - tiltS[1]) * .06;
+    // posición, tamaño y giro de la carta
+    const c = t < TF ? p0.clone().lerp(p1, eIO(pB)) : p1.clone();
+    c.y += Math.sin(pB * Math.PI) * .35 + idle * Math.sin(t * 1.2) * .05;
+    c.z = Math.sin(pB * Math.PI) * 1.2;
+    const w = t < TF ? lerp(w0, w1 * .82, eIO(pB)) : lerp(w1 * .82, w1, eOutBack(pC, 1.8));
+    carta.position.copy(c); carta.scale.setScalar(w);
+    carta.rotation.y = (t < TF ? TAU * 2 * eInC(pB) : TAU * 2 + Math.PI * 3 * eOutC(pC)) + idle * (tiltS[0] * .35 + Math.sin(t * .8) * .07);
+    carta.rotation.x = idle * (-tiltS[1] * .3 + Math.cos(t * .6) * .05);
+    carta.rotation.z = t < TF ? Math.sin(t * 9) * .12 * pB : Math.sin(t * 9) * .12 * (1 - pC);
+    if (!revelada && t >= TF) { revelada = true; destello(c); }
+    // luces
+    const fl = t >= TF ? Math.exp(-(t - TF) * 5) : 0;
+    halo.position.set(c.x, c.y, -.8); halo.scale.setScalar(w * (3.2 + pB * 1.5 + fl * 4 + idle * Math.sin(t * 2) * .25)); halo.material.opacity = cl(pB * .9 + fl) * (t >= TF ? .75 + .25 * Math.sin(t * 2) : 1);
+    rayos.position.set(c.x, c.y, -1.2); rayos.rotation.z = t * .18; rayos.scale.setScalar(w * (6 + fl * 3)); rayos.material.opacity = cl((t - TF) * 1.5) * .36 + fl * .4;
+    const o1 = cl((t - TF) / .9), o2 = cl((t - TF - .14) / 1.1);
+    onda1.position.set(c.x, c.y, -.3); onda1.scale.setScalar(.6 + eOutC(o1) * 9); onda1.material.opacity = t >= TF ? (1 - o1) : 0;
+    onda2.position.set(c.x, c.y, -.35); onda2.scale.setScalar(.4 + eOutC(o2) * 6); onda2.material.opacity = t >= TF + .14 ? (1 - o2) * .7 : 0;
+    borde.material.opacity = cl(pB * 1.2) * (t < TF ? 1 : .55 + .25 * Math.sin(t * 2.2));
+    // destello que recorre la cara y luz del volteo
+    const uc = cara.material.uniforms, ur = reverso.material.uniforms;
+    ur.uG.value = pB * pB * .35; uc.uG.value = fl * .9;
+    uc.uS.value = t < TF + .5 ? -1 : -1 + (((t - TF - .5) % 4.5) / 1.4) * 3;
+    // cámara: temblor del estallido
+    shake = t >= TF ? .09 * Math.exp(-(t - TF) * 6) : .02 * pB * pB;
+    cam.position.x = (Math.random() - .5) * shake; cam.position.y = (Math.random() - .5) * shake;
+    particulas(t, dt, c);
+    renderer.render(scene, cam);
+    if (!infoOn && t > TF + .85) muestraInfo();
+  }
+  function destello(c) {
+    estalla(c); sfx?.('granted');
+    const f = q('.l03-rev-flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+    navigator.vibrate?.(30);
+  }
+
+  // ---------- información ----------
+  function pintaInfo() {
+    const d = datos, en = d.en;
+    q('.l03-rev-tipo').textContent = d.tipo; q('.l03-rev-num').textContent = `${d.romano} · ${d.astro} · ${d.elemNombre}`;
+    const nom = q('.l03-rev-nombre'); nom.replaceChildren();
+    [...d.nombre].forEach((ch, k) => { const s = document.createElement('span'); s.textContent = ch === ' ' ? ' ' : ch; s.style.setProperty('--k', k); nom.append(s); });
+    const chips = q('.l03-rev-chips'); chips.replaceChildren();
+    d.clave.split(' · ').forEach((x, k) => { const s = document.createElement('span'); s.textContent = x; s.style.setProperty('--k', k); chips.append(s); });
+    q('.l03-rev-txt').textContent = d.texto; q('.l03-rev-af').textContent = `«${d.af}»`;
+    q('.l03-rev-ver').textContent = en ? 'Full meaning' : 'Ver significado'; pintaGuardar(ops.guardada);
+    q('.l03-rev-x').setAttribute('aria-label', en ? 'Close' : 'Cerrar');
+  }
+  function pintaGuardar(ok) {
+    const b = q('.l03-rev-g'), en = datos.en; b.classList.toggle('ok', !!ok);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg>';
+    b.append(ok ? (en ? 'Saved' : 'Guardada') : (en ? 'Save' : 'Guardar'));
+  }
+  function muestraInfo() { infoOn = true; info.classList.add('on'); capa.classList.add('listo'); sfx?.('frase'); }
+  q('.l03-rev-g').addEventListener('click', () => { const ok = ops.onGuardar?.(); ops.guardada = ok; pintaGuardar(ok); });
+  q('.l03-rev-ver').addEventListener('click', () => ops.onVer?.());
+  q('.l03-rev-x').addEventListener('click', () => cerrar());
+  // tocar durante la animación la adelanta al final; después, mover el dedo inclina la carta
+  capa.addEventListener('pointerdown', (e) => { if (!infoOn && !e.target.closest('button')) saltado = true; });
+  capa.addEventListener('pointermove', (e) => { const r = root.getBoundingClientRect(); tilt = [cl((e.clientX - r.left) / r.width) * 2 - 1, cl((e.clientY - r.top) / r.height) * 2 - 1]; });
+  capa.addEventListener('pointerleave', () => { tilt = [0, 0]; });
+  addEventListener('resize', () => { if (activo) medidas(); });
+
+  let desdeEl = null;
+  function play(d, o = {}) {
+    datos = d; ops = o; revelada = infoOn = saltado = false; t0 = 0; tilt = [0, 0]; tiltS = [0, 0];
+    reverso.material.uniforms.map.value?.dispose?.(); cara.material.uniforms.map.value?.dispose?.();
+    reverso.material.uniforms.map.value = texReverso(imgRev); cara.material.uniforms.map.value = texCara(d);
+    if (!imgRev.complete) imgRev.onload = () => { reverso.material.uniforms.map.value = texReverso(imgRev); };
+    medidas();
+    const rr = root.getBoundingClientRect(), r = o.desde?.getBoundingClientRect();
+    if (r) { p0 = aMundo(r.left - rr.left + r.width / 2, r.top - rr.top + r.height / 2); w0 = r.width * u; } else { p0 = p1.clone(); w0 = w1 * .6; }
+    desdeEl = o.desde?.closest('.l03-carta') || null; if (desdeEl) desdeEl.style.visibility = 'hidden';
+    iniciaParticulas(); pintaInfo(); info.classList.remove('on'); capa.classList.remove('listo', 'sale');
+    capa.hidden = false; void capa.offsetWidth; capa.classList.add('on'); root.classList.add('rev-on');
+    activo = true; renderer.setAnimationLoop(frame);
+    setTimeout(() => q('.l03-rev-x').focus({ preventScroll: true }), 50);
+  }
+  function cerrar() {
+    if (!activo) return false;
+    sfx?.('closeLegal'); capa.classList.add('sale'); capa.classList.remove('on'); root.classList.remove('rev-on');
+    setTimeout(() => {
+      activo = false; renderer.setAnimationLoop(null); capa.hidden = true; info.classList.remove('on'); capa.classList.remove('listo', 'sale');
+      if (desdeEl) desdeEl.style.visibility = ''; ops.onCerrar?.();
+    }, reducido ? 0 : 450);
+    return true;
+  }
+  return { play, cerrar, activo: () => activo, guardada: (ok) => { ops.guardada = ok; if (datos) pintaGuardar(ok); } };
+}

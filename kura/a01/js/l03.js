@@ -3,6 +3,7 @@
 // (flota, se inclina con el dedo o el giroscopio, aura y luz que recorre el borde, todo por código),
 // los arcanos personales (Nacimiento y Año, método de Mary K. Greer; ver tarot/DISENO.md), Día / Mes y «Revelar carta».
 import { makeRuna } from './l03-runa.js';
+import { makeRevelado } from './l03-revelado.js';
 import { SIGNIFICADO, DETALLE, ELEMENTO } from './l03-arcanos.js';
 // símbolos de los elementos dibujados (los glifos alquímicos no existen en todas las fuentes)
 const ELEM_SVG = { fuego: 'M12 4 20.5 19h-17Z', agua: 'M12 20 3.5 5h17Z', aire: 'M12 4 20.5 19h-17ZM6.6 13.5h10.8', tierra: 'M12 20 3.5 5h17ZM6.6 10.5h10.8' };
@@ -127,12 +128,29 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
       requestAnimationFrame(ajustaTodo);
     }
   }
+  // carta del día / lectura del mes (de prueba hasta tener el corpus): suma la fecha de hoy (o el mes) con tu día y mes de nacimiento
+  function cartaDe(m) {
+    const h = hoy(), [d, mn] = fechaPartes() || [0, 0];
+    return m === 'dia' ? reduce(h.getDate() + h.getMonth() + 1 + h.getFullYear() + d + mn) : reduce(h.getMonth() + 1 + h.getFullYear() + d + mn);
+  }
+  let revR = null;
+  const rev = () => (revR ||= makeRevelado(root, { reducido: !!motion?.reduced, sfx }));
   const revela = () => {
     if (bloqueada()) { sfx?.('decline'); carta.classList.remove('l03-no'); void carta.offsetWidth; carta.classList.add('l03-no'); toast?.(falta()); return; }
-    sfx?.('l02Ver'); runa.pulso(1); runa.gira(); carta.classList.remove('l03-tap'); void carta.offsetWidth; carta.classList.add('l03-tap');
+    if (revR?.activo()) return;
+    sfx?.('portal'); runa.pulso(1); runa.gira(); carta.classList.remove('l03-tap');
     const r = leeRev(); r[modo] = periodo(modo); try { localStorage.setItem(CLAVE_REV, JSON.stringify(r)); } catch {}
-    toast?.(tx('l03Pronto', L() === 'en' ? 'The reveal is coming very soon' : 'La revelación llega muy pronto'));
-    setTimeout(pintaBloqueo, motion?.reduced ? 0 : 1200);
+    const en = L() === 'en', i = cartaDe(modo), S = SIGNIFICADO[L()][i], D = DETALLE[L()][i], h = hoy(), m0 = modo;
+    const g = { tipo: m0, carta: i, base: nacimiento() };
+    rev().play({
+      i, en, romano: ROMANO[i], nombre: ARCANOS[L()][i], clave: S.k, texto: S.s, af: D.af, sim: D.sim, astro: D.astro, elem: ELEM_SVG[D.el], elemNombre: ELEMENTO[L()][D.el],
+      tipo: m0 === 'dia' ? `${en ? 'Your card for today' : 'Tu carta de hoy'} · ${h.getDate()} ${MESES[L()][h.getMonth()]}` : `${en ? 'Your reading for' : 'Tu lectura de'} ${MESES[L()][h.getMonth()]} ${h.getFullYear()}`,
+    }, {
+      desde: carta.querySelector('.l03-cuerpo'), guardada: yaGuardada(g),
+      onGuardar: () => { const ok = alterna(g); sfx?.(ok ? 'guardar' : 'desguardar'); toast?.(ok ? (en ? 'Saved in Saved cards' : 'Guardada en Guardadas') : (en ? 'Removed from Saved' : 'Quitada de Guardadas')); return ok; },
+      onVer: () => abreHoja(TIPOS()[m0], fichaArcano(i), true),
+      onCerrar: () => { pintaBloqueo(); runa.pulso(.4); },
+    });
   };
   // cada segundo: avanza el reloj; al llegar a cero (o al cambiar el día / el mes) la carta se libera sola
   setInterval(() => { if (!abierta || !carta.classList.contains('bloq')) return; if (!bloqueada() || restante() <= 0) pintaModo(); else pintaReloj(); }, 1000);
@@ -355,7 +373,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     if (/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); } }, motion?.reduced ? 0 : 420);
   };
-  $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !cierraPagina()) cerrar(); });
+  $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !revR?.cerrar() && !cierraPagina()) cerrar(); });
   addEventListener('keydown', (e) => { if (abierta && e.key === 'Escape' && !cierraHoja() && !cierraPagina()) cerrar(); });
   document.addEventListener('visibilitychange', () => { if (!abierta) return; ambiente(); if (document.hidden) runa.pause(); else runa.play(); });
 
