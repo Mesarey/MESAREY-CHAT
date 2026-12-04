@@ -367,26 +367,119 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   const fechaLarga = (dt) => (L() === 'en' ? `${MESES.en[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}` : `${dt.getDate()} ${MESES.es[dt.getMonth()]} ${dt.getFullYear()}`);
   const pg = $('l03-pg'); let filtro = 'todas', pgT = 0;
   const TIPOS = () => { const en = L() === 'en'; return { nac: en ? 'Birth arcana' : 'Arcano de nacimiento', anio: en ? 'Arcana of the year' : 'Arcano del año', dia: en ? 'Card of the day' : 'Carta del día', mes: en ? 'Reading of the month' : 'Lectura del mes' }; };
+  // Catálogo pensado para meses de uso: agrupado por mes (encabezados fijos y plegables), cuadrícula de 3 miniaturas,
+  // se dibuja por partes conforme haces scroll, y un panel HUD (botón de herramienta junto a «Mes») para ir a un mes.
+  let mesSel = '', plegados = new Set(), pgIO = null;
+  const SRC_MINI = 'assets/l03/reverso-mini.webp', miniBase = new Image(); miniBase.src = SRC_MINI;
+  const miniMes = new Map();
+  const miniDe = (g) => { // miniatura: la del mes va teñida con la piedra de su mes
+    if (g.tipo !== 'mes') return SRC_MINI;
+    const m = +g.guardada.slice(5, 7) - 1; if (miniMes.has(m)) return miniMes.get(m);
+    if (!miniBase.complete || !miniBase.naturalWidth) return SRC_MINI;
+    let u = SRC_MINI; try { u = reversoMes(miniBase, MES_TEMA[m], 200, 300).toDataURL('image/webp', .85); } catch {} miniMes.set(m, u); return u;
+  };
+  const ICO = {
+    dia: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
+    mes: '<svg viewBox="0 0 24 24"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 15.4A7 7 0 0 1 15.5 3.5Z"/></svg>',
+    arc: '<svg viewBox="0 0 24 24"><path d="M12 2.5l1.9 7.6 7.6 1.9-7.6 1.9L12 21.5l-1.9-7.6L2.5 12l7.6-1.9Z"/></svg>',
+  };
+  const filtrada = (l) => l.filter((g) => (filtro === 'todas' || (filtro === 'arcanos' ? g.tipo === 'nac' || g.tipo === 'anio' : g.tipo === filtro)) && (!mesSel || (g.guardada || '').startsWith(mesSel)))
+    .sort((a, b) => (b.guardada || '').localeCompare(a.guardada || ''));
   function pintaPagina() {
-    const en = L() === 'en', l = leeGuardadas(), T = TIPOS();
+    const en = L() === 'en', l = leeGuardadas(), T = TIPOS(), ML = MESES_L[L()];
     const F = [['todas', en ? 'All' : 'Todas'], ['arcanos', en ? 'Arcana' : 'Arcanos'], ['dia', en ? 'Day' : 'Día'], ['mes', en ? 'Month' : 'Mes']];
-    const fil = $('l03-pg-filtros'); fil.replaceChildren(...F.map(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === filtro)); b.addEventListener('click', () => { if (filtro !== k) { filtro = k; sfx?.('l02Area'); pintaPagina(); } }); return b; }));
-    const vis = l.filter((g) => filtro === 'todas' || (filtro === 'arcanos' ? g.tipo === 'nac' || g.tipo === 'anio' : g.tipo === filtro)).sort((a, b) => (b.guardada || '').localeCompare(a.guardada || ''));
-    $('l03-pg-sub').textContent = `${en ? 'Today' : 'Hoy'} · ${fechaLarga(hoy())} · ${l.length} ${en ? (l.length === 1 ? 'card' : 'cards') : (l.length === 1 ? 'carta' : 'cartas')}`;
-    const lista = $('l03-pg-lista'), out = []; let dia = '', n = 0;
-    for (const g of vis) {
-      if (g.guardada !== dia) { dia = g.guardada; const dt = new Date(`${dia}T12:00`); out.push(el('p', 'l03-pg-dia', dia === isoDe(hoy()) ? `${en ? 'Today' : 'Hoy'} · ${fechaLarga(dt)}` : fechaLarga(dt))); }
-      const b = el('button', 'l03-gc'); b.type = 'button'; b.style.animationDelay = `${Math.min(n++, 10) * 45}ms`;
-      const cc = el('span', 'l03-gc-carta'); cc.innerHTML = '<img src="assets/l03/reverso.webp" alt="">'; const sp = el('span'); sp.append(el('b', '', ROMANO[g.carta]), el('small', '', ARCANOS[L()][g.carta])); cc.append(sp);
-      b.append(cc, el('span', 'l03-gc-tipo', g.tipo === 'anio' ? `${T.anio} · ${g.anio}` : T[g.tipo] || T.dia), el('span', 'l03-gc-fecha', g.base && /^\d{4}-\d{2}-\d{2}$/.test(g.base) ? `${en ? 'Date' : 'Fecha'}: ${fechaLarga(new Date(`${g.base}T12:00`))}` : ''));
-      b.addEventListener('click', () => detalle(g)); out.push(b);
+    const fil = $('l03-pg-filtros');
+    fil.replaceChildren(...F.map(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(k === filtro)); b.addEventListener('click', () => { if (filtro !== k) { filtro = k; sfx?.('l02Area'); pintaPagina(); } }); return b; }));
+    const herr = el('button', 'l03-pg-herr' + (mesSel ? ' on' : '')); herr.type = 'button'; herr.setAttribute('aria-label', en ? 'Choose a date' : 'Elegir fecha'); herr.setAttribute('aria-expanded', 'false');
+    herr.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><path d="M15 4.6l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7Z" class="k"/><circle cx="9" cy="17" r="2"/></svg>';
+    herr.addEventListener('click', (e) => { e.stopPropagation(); abreCal(herr); }); fil.append(herr);
+    const vis = filtrada(l);
+    // subtítulo: el total, o el mes elegido con su botón para quitarlo
+    const sub = $('l03-pg-sub'); sub.replaceChildren();
+    if (mesSel) {
+      const [yy, mm] = mesSel.split('-').map(Number), q = el('button', 'l03-pg-chip'); q.type = 'button';
+      q.innerHTML = `<i>✦</i> ${ML[mm - 1]} ${yy} · ${vis.length} <b aria-hidden="true">✕</b>`; q.setAttribute('aria-label', en ? 'Clear date' : 'Quitar fecha');
+      q.addEventListener('click', () => { mesSel = ''; sfx?.('l02Volver'); pintaPagina(); }); sub.append(q);
+    } else sub.textContent = `${en ? 'Today' : 'Hoy'} · ${fechaLarga(hoy())} · ${l.length} ${en ? (l.length === 1 ? 'card' : 'cards') : (l.length === 1 ? 'carta' : 'cartas')}`;
+    // agrupar por mes
+    const porAnio = filtro === 'mes' || filtro === 'arcanos'; // pocas por mes: se agrupan por año para no dejar filas vacías
+    const grupos = []; for (const g of vis) { const k = (g.guardada || '').slice(0, porAnio ? 4 : 7); if (!grupos.length || grupos[grupos.length - 1].k !== k) grupos.push({ k, items: [] }); grupos[grupos.length - 1].items.push(g); }
+    const lista = $('l03-pg-lista'); pgIO?.disconnect(); lista.replaceChildren(); lista.scrollTop = 0;
+    // tablero: total, este mes y la carta que más se repite
+    if (l.length && !mesSel) {
+      const cuenta = new Map(); l.forEach((g) => cuenta.set(g.carta, (cuenta.get(g.carta) || 0) + 1));
+      const [top, veces] = [...cuenta].sort((a, b) => b[1] - a[1])[0], km = isoDe(hoy()).slice(0, 7), esteMes = l.filter((g) => (g.guardada || '').startsWith(km)).length;
+      const tab = el('div', 'l03-pg-tablero'), dato = (n, t) => { const d = el('div', 'l03-pg-dato'); d.append(el('b', '', n), el('small', '', t)); return d; };
+      tab.append(dato(String(l.length), en ? 'Saved' : 'Guardadas'), dato(String(esteMes), en ? 'This month' : 'Este mes'),
+        dato(veces > 1 ? `${ROMANO[top]} ×${veces}` : ROMANO[top], veces > 1 ? (en ? `Most repeated · ${ARCANOS.en[top]}` : `Más repetida · ${ARCANOS.es[top]}`) : ARCANOS[L()][top]));
+      lista.append(tab);
     }
-    lista.replaceChildren(...out); lista.hidden = !vis.length; $('l03-pg-vacio').hidden = !!vis.length;
+    let gi = 0, anim = 0; const sentinela = el('div', 'l03-pg-mas');
+    const tarjeta = (g) => {
+      const b = el('button', 'l03-gc t-' + (g.tipo === 'nac' || g.tipo === 'anio' ? 'arc' : g.tipo)); b.type = 'button';
+      if (anim < 12) b.style.animationDelay = `${anim++ * 40}ms`; else b.classList.add('ya');
+      const d = new Date(`${g.guardada}T12:00`), et = g.tipo === 'dia' ? `${d.getDate()} ${MESES[L()][d.getMonth()]}` : g.tipo === 'mes' ? MESES[L()][d.getMonth()] : g.tipo === 'anio' ? String(g.anio || d.getFullYear()) : (en ? 'Birth' : 'Nac.');
+      const cc = el('span', 'l03-gc-carta'); const im = el('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = miniDe(g); cc.append(im);
+      const tx2 = el('span', 'l03-gc-tx'); tx2.append(el('b', '', ROMANO[g.carta]), el('small', '', ARCANOS[L()][g.carta])); cc.append(tx2);
+      const ic = el('i', 'l03-gc-ico'); ic.innerHTML = ICO[g.tipo === 'nac' || g.tipo === 'anio' ? 'arc' : g.tipo] || ICO.dia; cc.append(ic, el('em', 'l03-gc-et', et));
+      if (g.tipo === 'mes') cc.style.setProperty('--gc-c', MES_TEMA[d.getMonth()].hex);
+      b.append(cc);
+      b.setAttribute('aria-label', `${g.tipo === 'anio' ? T.anio : T[g.tipo] || T.dia} · ${ROMANO[g.carta]} ${ARCANOS[L()][g.carta]} · ${fechaLarga(d)}`);
+      b.addEventListener('click', () => detalle(g)); return b;
+    };
+    const mas = () => { // agrega meses hasta ~36 cartas por tanda
+      let n = 0;
+      while (gi < grupos.length && n < 36) {
+        const { k, items } = grupos[gi++], [yy, mm] = k.split('-').map(Number), sec = el('section', 'l03-pg-mes' + (plegados.has(k) ? ' cerrado' : ''));
+        const cab = el('button', 'l03-pg-mes-cab'); cab.type = 'button'; cab.setAttribute('aria-expanded', String(!plegados.has(k)));
+        cab.style.setProperty('--gc-c', mm ? MES_TEMA[mm - 1].hex : '#f4ddb2');
+        cab.innerHTML = `<i class="gema" aria-hidden="true"></i><span>${mm ? `${ML[mm - 1]} <small>${yy}</small>` : yy}</span><b>${items.length}</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>`;
+        cab.addEventListener('click', () => { const c = sec.classList.toggle('cerrado'); c ? plegados.add(k) : plegados.delete(k); cab.setAttribute('aria-expanded', String(!c)); sfx?.('tap'); });
+        const red = el('div', 'l03-pg-red'); items.forEach((g) => red.append(tarjeta(g))); sec.append(cab, red); lista.insertBefore(sec, sentinela.isConnected ? sentinela : null); n += items.length;
+      }
+      if (gi >= grupos.length) { pgIO?.disconnect(); sentinela.remove(); }
+    };
+    lista.append(sentinela); mas();
+    if (gi < grupos.length) { pgIO = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) mas(); }, { root: lista, rootMargin: '0px 0px 700px 0px' }); pgIO.observe(sentinela); }
+    lista.hidden = !vis.length; $('l03-pg-vacio').hidden = !!vis.length;
     $('l03-pg-filtros').hidden = !l.length;
     $('l03-pg-vacio-t').textContent = l.length ? (en ? 'Nothing here yet' : 'Aún no hay nada aquí') : (en ? 'No saved cards yet' : 'Aún no guardas cartas');
     $('l03-pg-vacio-p').textContent = l.length ? (en ? 'Nothing saved in this section yet. Try another filter.' : 'Todavía no guardas nada en esta sección. Prueba con otro filtro.') : (en ? 'Tap «Save» on your arcana or your cards and they will appear here with their date, so you can come back to them anytime.' : 'Toca «Guardar» en tus arcanos o en tus cartas y aparecerán aquí con su fecha para volver a ellas cuando quieras.');
     $('l03-pg-ir').textContent = en ? 'See my arcana' : 'Ver mis arcanos';
   }
+  // ---------- panel HUD de fecha: año con flechas y los 12 meses con cuántas cartas hay en cada uno ----------
+  const cal = el('div', 'l03-cal'); cal.hidden = true; cal.setAttribute('role', 'dialog'); pg.append(cal);
+  let calAnio = 0;
+  const cierraCal = () => { if (cal.hidden) return false; cal.classList.remove('on'); pg.querySelector('.l03-pg-herr')?.setAttribute('aria-expanded', 'false'); setTimeout(() => { if (!cal.classList.contains('on')) cal.hidden = true; }, 220); return true; };
+  function pintaCal() {
+    const en = L() === 'en', l = leeGuardadas().filter((g) => filtro === 'todas' || (filtro === 'arcanos' ? g.tipo === 'nac' || g.tipo === 'anio' : g.tipo === filtro));
+    const porMes = new Map(); l.forEach((g) => { const k = (g.guardada || '').slice(0, 7); porMes.set(k, (porMes.get(k) || 0) + 1); });
+    const anios = [...new Set([...porMes.keys()].map((k) => +k.slice(0, 4)).concat(hoy().getFullYear()))].sort((a, b) => a - b);
+    if (!calAnio) calAnio = mesSel ? +mesSel.slice(0, 4) : (anios.includes(hoy().getFullYear()) ? hoy().getFullYear() : anios[anios.length - 1]);
+    const i = anios.indexOf(calAnio), totA = [...porMes].filter(([k]) => k.startsWith(`${calAnio}-`)).reduce((a, [, n]) => a + n, 0);
+    cal.innerHTML = `<i class="l03-cal-esq a"></i><i class="l03-cal-esq b"></i><i class="l03-cal-esq c"></i><i class="l03-cal-esq d"></i>
+      <p class="l03-cal-t">✦ ${en ? 'Go to a date' : 'Ir a una fecha'} ✦</p>
+      <div class="l03-cal-anio"><button type="button" class="ant" ${i <= 0 ? 'disabled' : ''} aria-label="${en ? 'Previous year' : 'Año anterior'}"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+        <span><b>${calAnio}</b><small>${totA} ${en ? (totA === 1 ? 'card' : 'cards') : (totA === 1 ? 'carta' : 'cartas')}</small></span>
+        <button type="button" class="sig" ${i >= anios.length - 1 ? 'disabled' : ''} aria-label="${en ? 'Next year' : 'Año siguiente'}"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+      <div class="l03-cal-meses"></div>
+      <div class="l03-cal-pie"><button type="button" class="todo">${en ? 'All dates' : 'Todas las fechas'}</button><button type="button" class="hoy">${en ? 'This month' : 'Este mes'}</button></div>`;
+    const grid = cal.querySelector('.l03-cal-meses'), km = isoDe(hoy()).slice(0, 7);
+    MESES[L()].forEach((t, m) => {
+      const k = `${calAnio}-${String(m + 1).padStart(2, '0')}`, n = porMes.get(k) || 0, b = el('button', 'l03-cal-m' + (k === mesSel ? ' sel' : '') + (k === km ? ' hoy' : '')); b.type = 'button'; b.disabled = !n;
+      b.style.setProperty('--gc-c', MES_TEMA[m].hex); b.innerHTML = `<span>${t}</span><small>${n ? n : '·'}</small>`;
+      b.addEventListener('click', () => { mesSel = k; sfx?.('l02Ver'); cierraCal(); pintaPagina(); }); grid.append(b);
+    });
+    cal.querySelector('.ant').addEventListener('click', () => { calAnio = anios[i - 1]; sfx?.('l02Ruleta'); pintaCal(); });
+    cal.querySelector('.sig').addEventListener('click', () => { calAnio = anios[i + 1]; sfx?.('l02Ruleta'); pintaCal(); });
+    cal.querySelector('.todo').addEventListener('click', () => { mesSel = ''; sfx?.('l02Volver'); cierraCal(); pintaPagina(); });
+    const bh = cal.querySelector('.hoy'); bh.disabled = !porMes.get(km); bh.addEventListener('click', () => { mesSel = km; sfx?.('l02Ver'); cierraCal(); pintaPagina(); });
+  }
+  function abreCal(btn) {
+    if (!cal.hidden && cal.classList.contains('on')) { cierraCal(); return; }
+    calAnio = 0; pintaCal(); cal.hidden = false; void cal.offsetWidth; cal.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); sfx?.('l02Categoria');
+  }
+  pg.addEventListener('click', (e) => { if (!cal.hidden && !e.target.closest('.l03-cal, .l03-pg-herr')) cierraCal(); });
   // detalle de una guardada: su significado y la opción de quitarla
   function detalle(g) {
     const en = L() === 'en', T = TIPOS(), c = document.createDocumentFragment();
@@ -397,11 +490,12 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     abreHoja(g.tipo === 'anio' ? `${T.anio} · ${g.anio}` : T[g.tipo] || T.dia, c, true);
   }
   function abreGuardadas() {
-    clearTimeout(pgT); filtro = 'todas'; pintaPagina(); pg.hidden = false; void pg.offsetWidth; pg.classList.add('on'); root.classList.add('pg-on'); ambiente(); $('l03-pg-lista').scrollTop = 0; sfx?.('l02Categoria');
+    clearTimeout(pgT); filtro = 'todas'; mesSel = ''; cal.hidden = true; cal.classList.remove('on'); pintaPagina(); setTimeout(() => { if (!pg.hidden && !enRev) runa.pause(); }, motion?.reduced ? 0 : 450); // la runa no se ve detrás de la página
+    pg.hidden = false; void pg.offsetWidth; pg.classList.add('on'); root.classList.add('pg-on'); ambiente(); $('l03-pg-lista').scrollTop = 0; sfx?.('l02Categoria');
     if (location.hash !== '#l03.01') history.replaceState(null, '', '#l03.01');
   }
   const cierraPagina = () => {
-    if (pg.hidden) return false; pg.classList.remove('on'); root.classList.remove('pg-on'); sfx?.('l02Volver'); ambiente(); pgT = setTimeout(() => { pg.hidden = true; }, motion?.reduced ? 0 : 420);
+    if (pg.hidden) return false; if (cierraCal()) return true; if (abierta && !enRev && !document.hidden) runa.play(); pg.classList.remove('on'); root.classList.remove('pg-on'); sfx?.('l02Volver'); ambiente(); pgT = setTimeout(() => { pg.hidden = true; }, motion?.reduced ? 0 : 420);
     if (location.hash === '#l03.01') history.replaceState(null, '', '#l03'); return true;
   };
   $('l03-pg-ir').addEventListener('click', () => { cierraPagina(); setTimeout(() => runa.pulso(.6), 200); });
