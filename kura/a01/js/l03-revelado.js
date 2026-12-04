@@ -42,11 +42,30 @@ function texBorde() { // resplandor del contorno de la carta
   g.filter = 'blur(4px)'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 4; g.stroke();
   return textura(c);
 }
+// reverso teñido con el color del mes: solo cambian los violetas y azules de la imagen; el oro y los blancos se quedan
+const cacheMes = new Map();
+export function reversoMes(img, tema, W = 600, H = 900) {
+  const clave = `${tema.hex}|${W}`; if (cacheMes.has(clave)) return cacheMes.get(clave);
+  const c = lienzo(W, H), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
+  const im = g.getImageData(0, 0, W, H), px = im.data, poco = tema.sat < .5, H0 = tema.hue / 360;
+  for (let k = 0; k < px.length; k += 4) {
+    const r = px[k] / 255, gg = px[k + 1] / 255, b = px[k + 2] / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), d = mx - mn;
+    if (d < .06) continue;
+    let h = mx === r ? ((gg - b) / d + 6) % 6 : mx === gg ? (b - r) / d + 2 : (r - gg) / d + 4; h *= 60;
+    if (h < 195 || h > 330) continue; // fuera de violetas/azules: oro, cremas
+    const v = mx, sv = d / mx, k2 = cl((h - 195) / 25) * cl((330 - h) / 25); // borde suave del rango
+    let nh = H0 + (h - 265) / 360 * .4, ns = poco ? sv * .12 : Math.min(1, sv * 1.05), nv = poco ? Math.min(1, v * 1.12) : v;
+    nh = ((nh % 1) + 1) % 1; const i = Math.floor(nh * 6), f = nh * 6 - i, p = nv * (1 - ns), q = nv * (1 - f * ns), t = nv * (1 - (1 - f) * ns);
+    const [R, G, B] = [[nv, t, p], [q, nv, p], [p, nv, t], [p, q, nv], [t, p, nv], [nv, p, q]][i % 6];
+    px[k] = lerp(px[k], R * 255, k2); px[k + 1] = lerp(px[k + 1], G * 255, k2); px[k + 2] = lerp(px[k + 2], B * 255, k2);
+  }
+  g.putImageData(im, 0, 0); cacheMes.set(clave, c); return c;
+}
 // reverso con esquinas redondeadas (la imagen de la carta)
-function texReverso(img) {
+function texReverso(img, tema = null) {
   const W = 600, H = 900, c = lienzo(W, H), g = c.getContext('2d');
   rrect(g, 0, 0, W, H, 30); g.clip();
-  if (img?.complete && img.naturalWidth) g.drawImage(img, 0, 0, W, H); else { g.fillStyle = '#2a1660'; g.fillRect(0, 0, W, H); }
+  if (img?.complete && img.naturalWidth) g.drawImage(tema ? reversoMes(img, tema) : img, 0, 0, W, H); else { g.fillStyle = '#2a1660'; g.fillRect(0, 0, W, H); }
   return textura(c);
 }
 // cara de la carta: marco dorado, número romano, sello con el símbolo astral y el elemento, y el nombre
@@ -54,20 +73,23 @@ function texCara(d) {
   const W = 600, H = 900, c = lienzo(W, H), g = c.getContext('2d');
   let s = (d.i + 1) * 9301; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280); // misma cara cada vez
   rrect(g, 0, 0, W, H, 30); g.clip();
-  const fondo = g.createLinearGradient(0, 0, 0, H); fondo.addColorStop(0, '#2b1766'); fondo.addColorStop(.5, '#130a36'); fondo.addColorStop(1, '#22114f');
+  // tono de la carta: violeta en la del día; en la del mes, el color de la piedra del mes
+  const HU = d.tema?.hue ?? 255, SA = d.tema?.sat ?? 1, hs = (l, sat = 65, a = 1, dh = 0) => `hsla(${HU + dh},${Math.round(sat * SA)}%,${l}%,${a})`;
+  const fondo = g.createLinearGradient(0, 0, 0, H); fondo.addColorStop(0, hs(25, 63)); fondo.addColorStop(.5, hs(12, 69)); fondo.addColorStop(1, hs(19, 65));
   g.fillStyle = fondo; g.fillRect(0, 0, W, H);
   for (let k = 0; k < 26; k++) { // nebulosa
-    const x = rnd() * W, y = rnd() * H, r = 60 + rnd() * 180, col = [[150, 90, 255], [90, 120, 255], [220, 120, 255]][k % 3], rg = g.createRadialGradient(x, y, 0, x, y, r);
-    rg.addColorStop(0, `rgba(${col},.16)`); rg.addColorStop(1, `rgba(${col},0)`); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    const x = rnd() * W, y = rnd() * H, r = 60 + rnd() * 180, dh = [0, -35, 30][k % 3], rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, hs(64, 100, .17, dh)); rg.addColorStop(1, hs(64, 100, 0, dh)); g.fillStyle = rg; g.fillRect(0, 0, W, H);
   }
-  const cen = g.createRadialGradient(W / 2, 410, 0, W / 2, 410, 300); cen.addColorStop(0, 'rgba(200,170,255,.5)'); cen.addColorStop(1, 'rgba(120,80,255,0)'); g.fillStyle = cen; g.fillRect(0, 0, W, H);
+  const cen = g.createRadialGradient(W / 2, 410, 0, W / 2, 410, 300); cen.addColorStop(0, hs(84, 100, .5)); cen.addColorStop(1, hs(66, 100, 0)); g.fillStyle = cen; g.fillRect(0, 0, W, H);
   for (let k = 0; k < 140; k++) { g.fillStyle = `rgba(255,255,255,${.2 + rnd() * .7})`; g.beginPath(); g.arc(rnd() * W, rnd() * H, .5 + rnd() * 1.4, 0, TAU); g.fill(); }
   const oro = (y0, y1) => { const o = g.createLinearGradient(0, y0, 0, y1); o.addColorStop(0, '#fff4d6'); o.addColorStop(.45, '#f0c46e'); o.addColorStop(.7, '#b98a3e'); o.addColorStop(1, '#ffe7a8'); return o; };
   const brilla = (b = 14, col = 'rgba(255,200,120,.85)') => { g.shadowColor = col; g.shadowBlur = b; };
   g.save(); g.translate(W / 2, 410); brilla(18); // rayos finos desde el sello
   g.strokeStyle = 'rgba(255,226,170,.35)'; g.lineWidth = 1.2;
   for (let k = 0; k < 48; k++) { const a = (k / 48) * TAU, r0 = 170, r1 = k % 2 ? 230 : 280; g.beginPath(); g.moveTo(Math.cos(a) * r0, Math.sin(a) * r0); g.lineTo(Math.cos(a) * r1, Math.sin(a) * r1); g.stroke(); }
-  g.strokeStyle = oro(-170, 170); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 160, 0, TAU); g.stroke();
+  if (d.tema) { const sg = g.createLinearGradient(0, -170, 0, 170); sg.addColorStop(0, '#fff'); sg.addColorStop(.5, hs(80, 100)); sg.addColorStop(1, '#fff'); g.strokeStyle = sg; g.shadowColor = hs(70, 100, .95); } else g.strokeStyle = oro(-170, 170);
+  g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 160, 0, TAU); g.stroke();
   g.lineWidth = 1.4; g.beginPath(); g.arc(0, 0, 142, 0, TAU); g.stroke(); g.setLineDash([2, 7]); g.beginPath(); g.arc(0, 0, 122, 0, TAU); g.stroke(); g.setLineDash([]);
   g.lineWidth = 2; g.beginPath(); // estrella de 8 puntas
   for (let k = 0; k < 16; k++) { const a = (k / 16) * TAU - Math.PI / 2, r = k % 2 ? 58 : (k % 4 ? 110 : 150); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); g.stroke();
@@ -148,10 +170,14 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   geo.setAttribute('position', at(pos, 3)); geo.setAttribute('aColor', at(col, 3)); geo.setAttribute('aSize', at(tam, 1)); geo.setAttribute('aAlpha', at(alf, 1));
   const matP = new THREE.ShaderMaterial({ uniforms: { uPx: { value: 1 } }, vertexShader: VS_P, fragmentShader: FS_P, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const puntos = new THREE.Points(geo, matP); puntos.frustumCulled = false; scene.add(puntos);
+  // lectura del mes: anillo de 12 orbes (uno por mes, cada uno en su color); el del mes actual va al centro de la carta
+  const NO = 12, oPos = new Float32Array(NO * 3), oCol = new Float32Array(NO * 3), oTam = new Float32Array(NO), oAlf = new Float32Array(NO), oGeo = new THREE.BufferGeometry();
+  oGeo.setAttribute('position', at(oPos, 3)); oGeo.setAttribute('aColor', at(oCol, 3)); oGeo.setAttribute('aSize', at(oTam, 1)); oGeo.setAttribute('aAlpha', at(oAlf, 1));
+  const orbes = new THREE.Points(oGeo, matP); orbes.frustumCulled = false; orbes.renderOrder = 2; scene.add(orbes);
 
+  let mes = false, TF = 1.75, mesI = 0; const cTema = new THREE.Color(1, 1, 1), cBlanco = new THREE.Color(1, 1, 1);
   let W = 1, H = 1, u = 1, t0 = 0, last = 0, activo = false, datos = null, ops = {}, revelada = false, infoOn = false, saltado = false;
   let p0 = new THREE.Vector3(), w0 = 1, p1 = new THREE.Vector3(), w1 = 1, tilt = [0, 0], tiltS = [0, 0], shake = 0;
-  const TF = 1.75; // instante del destello
   function medidas() {
     const r = root.getBoundingClientRect(); W = r.width; H = r.height; u = VH / H;
     const dpr = Math.min(devicePixelRatio || 1, 2); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
@@ -162,15 +188,22 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   function iniciaParticulas() {
     for (let i = 0; i < N; i++) {
       est[i] = 0; r0[i] = 2.2 + Math.random() * 3.2; th[i] = Math.random() * TAU; z0[i] = (Math.random() - .5) * 2; fase[i] = Math.random() * TAU;
-      const c = COLORES[i % COLORES.length]; col.set(c, i * 3); tam[i] = .035 + Math.random() * .08; alf[i] = 0;
-    }
+      const c = mes ? paleta[i % paleta.length] : COLORES[i % COLORES.length]; col.set(c, i * 3); tam[i] = .035 + Math.random() * .08; alf[i] = 0;
+      if (mes) { r0[i] = .9 + Math.pow(Math.random(), .7) * 3; th[i] = (i % 3) * TAU / 3 + r0[i] * 1.25 + (Math.random() - .5) * .7; } // galaxia de 3 brazos
+    }    geo.attributes.aColor.needsUpdate = true;
   }
+  let paleta = COLORES;
+  // punto en el disco inclinado de la galaxia / anillo (se ve como una elipse alrededor de la carta)
+  const enDisco = (c, r, a, out, k) => { out[k] = c.x + Math.cos(a) * r; out[k + 1] = c.y + Math.sin(a) * r * .3; out[k + 2] = c.z + Math.sin(a) * r * .9; };
   function estalla(c) {
     for (let i = 0; i < N; i++) {
       est[i] = 1; vida[i] = .8 + Math.random() * 1.6;
       const a = Math.random() * TAU, e = Math.acos(2 * Math.random() - 1), v = 1.5 + Math.pow(Math.random(), 1.6) * 7.5;
       if (i % 3 === 0) pos.set([c.x, c.y, c.z], i * 3);
-      vel.set([Math.sin(e) * Math.cos(a) * v, Math.sin(e) * Math.sin(a) * v, Math.cos(e) * v * .35], i * 3);
+      if (mes) { // espiral: las chispas salen girando en el plano de la galaxia
+        const ang = th[i], vr = v * .7, vt = v * .8;
+        vel.set([Math.cos(ang) * vr - Math.sin(ang) * vt, (Math.sin(ang) * vr + Math.cos(ang) * vt) * .3 + (Math.random() - .5) * 1.2, (Math.sin(ang) * vr + Math.cos(ang) * vt) * .9], i * 3);
+      } else vel.set([Math.sin(e) * Math.cos(a) * v, Math.sin(e) * Math.sin(a) * v, Math.cos(e) * v * .35], i * 3);
       tam[i] = .04 + Math.random() * .1;
     }
   }
@@ -178,7 +211,12 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     const pB = cl((t - .2) / (TF - .2));
     for (let i = 0; i < N; i++) {
       const k = i * 3;
-      if (est[i] === 0) { // remolino que se cierra sobre la carta
+      if (est[i] === 0 && mes) { // galaxia de 3 brazos que gira y al final se encoge hacia la carta
+        const enc = eInC(cl((t - 1.3) / (TF - 1.3))), r = r0[i] * (1 - enc * .9) + .15;
+        th[i] += dt * (.5 + 1.6 / (r + .5)) * (1 + enc * 3);
+        enDisco(c, r, th[i], pos, k); pos[k + 1] += Math.sin(fase[i] + t * 2) * .04;
+        alf[i] = cl(t * 1.4 - r0[i] * .2) * .9;
+      } else if (est[i] === 0) { // remolino que se cierra sobre la carta
         const r = r0[i] * (1 - eInC(pB)) + .25 + .1 * Math.sin(fase[i] + t * 3);
         th[i] += dt * (1.2 + 5 / (r + .4)) * (i % 2 ? 1 : -1) * .9;
         pos[k] = c.x + Math.cos(th[i]) * r; pos[k + 1] = c.y + Math.sin(th[i]) * r * .9; pos[k + 2] = z0[i] * (1 - pB) * 1.5;
@@ -192,6 +230,11 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
           if (i < 220) { est[i] = 2; r0[i] = .6 + Math.random() * 2.6; th[i] = Math.random() * TAU; pos[k + 1] = c.y - 2 + Math.random() * 4; vida[i] = 0; tam[i] = .03 + Math.random() * .06; }
           else { est[i] = 3; alf[i] = 0; }
         }
+      } else if (est[i] === 2 && mes) { // lluvia de estrellas: caen despacio y titilan
+        vida[i] = Math.min(1, vida[i] + dt * .7);
+        pos[k] = c.x + Math.cos(th[i]) * r0[i]; pos[k + 2] = Math.sin(th[i]) * .8 - .4;
+        pos[k + 1] -= dt * (.1 + (i % 5) * .035); if (pos[k + 1] < c.y - 2.6) pos[k + 1] = c.y + 2.4;
+        alf[i] = vida[i] * (.3 + .55 * Math.pow(Math.abs(Math.sin(t * 1.7 + fase[i])), 3));
       } else if (est[i] === 2) { // motas que suben despacio alrededor de la carta
         vida[i] = Math.min(1, vida[i] + dt * .7);
         pos[k] = c.x + Math.cos(th[i] + t * .12) * r0[i]; pos[k + 2] = Math.sin(th[i] + t * .12) * .8 - .4;
@@ -202,6 +245,23 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     for (const n of ['position', 'aAlpha', 'aSize']) geo.attributes[n].needsUpdate = true;
   }
 
+  function anilloMeses(t, c, w) {
+    const pr = cl((t - 1.35) / (TF - 1.35)), R0 = w1 * 1.9, gira = t * .55 + eInC(cl(t / TF)) * 5;
+    for (let k = 0; k < NO; k++) {
+      const j = k * 3, a = gira + (k / NO) * TAU, yo = k === mesI;
+      if (t < TF) {
+        const ap = cl((t - .35 - k * .06) / .3);
+        enDisco(c, R0 * (1 - (yo ? 0 : eInC(pr) * .75)), a, oPos, j);
+        if (yo && pr > 0) { const e = eInC(pr); oPos[j] = lerp(oPos[j], c.x, e); oPos[j + 1] = lerp(oPos[j + 1], c.y, e); oPos[j + 2] = lerp(oPos[j + 2], c.z + .3, e); }
+        oAlf[k] = ap * (yo ? 1 : 1 - pr * .9); oTam[k] = (yo ? .22 + pr * .5 : .13) * (.85 + .15 * Math.sin(t * 6 + k));
+      } else {
+        const ap = cl((t - TF - .45) / .9);
+        enDisco(c, w * 1.65, t * .22 + (k / NO) * TAU, oPos, j);
+        oAlf[k] = ap * (yo ? 1 : .55); oTam[k] = (yo ? .2 : .09) * (.85 + .15 * Math.sin(t * 2.5 + k));
+      }
+    }
+    for (const n of ['position', 'aAlpha', 'aSize']) oGeo.attributes[n].needsUpdate = true;
+  }
   function frame(now) {
     if (!activo) return;
     if (!t0) { t0 = now; last = now; }
@@ -210,20 +270,35 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     const pB = cl((t - .2) / (TF - .2)), pC = cl((t - TF) / 1.15), idle = cl((t - TF - .9) / .9);
     tiltS[0] += (tilt[0] - tiltS[0]) * .06; tiltS[1] += (tilt[1] - tiltS[1]) * .06;
     // posición, tamaño y giro de la carta
-    const c = t < TF ? p0.clone().lerp(p1, eIO(pB)) : p1.clone();
-    c.y += Math.sin(pB * Math.PI) * .35 + idle * Math.sin(t * 1.2) * .05;
-    c.z = Math.sin(pB * Math.PI) * 1.2;
-    const w = t < TF ? lerp(w0, w1 * .82, eIO(pB)) : lerp(w1 * .82, w1, eOutBack(pC, 1.8));
+    let c, w;
+    if (mes) { // la lectura del mes: sube despacio y flota; luego da vueltas de arriba abajo
+      const sube = eOutC(cl(t / 1.1)), vuelta = eInC(cl((t - 1.1) / (TF - 1.1)));
+      c = t < TF ? p0.clone().lerp(p1, sube) : p1.clone();
+      c.y += Math.sin(t * 2.2) * .05 * (1 - pC) + idle * Math.sin(t * 1.2) * .05; c.z = t < TF ? sube * .7 : .7 * (1 - eOutC(pC));
+      w = t < TF ? lerp(w0, w1 * .85, sube) : lerp(w1 * .85, w1, eOutBack(pC, 1.8));
+      carta.rotation.x = (t < TF ? TAU * 2 * vuelta : TAU * 2 + Math.PI * 3 * eOutC(pC)) + idle * (-tiltS[1] * .3 + Math.cos(t * .6) * .05);
+      carta.rotation.y = (t < TF ? Math.sin(t * 1.6) * .25 * (1 - vuelta) : 0) + idle * (tiltS[0] * .35 + Math.sin(t * .8) * .07);
+      carta.rotation.z = 0;
+    } else {
+      c = t < TF ? p0.clone().lerp(p1, eIO(pB)) : p1.clone();
+      c.y += Math.sin(pB * Math.PI) * .35 + idle * Math.sin(t * 1.2) * .05;
+      c.z = Math.sin(pB * Math.PI) * 1.2;
+      w = t < TF ? lerp(w0, w1 * .82, eIO(pB)) : lerp(w1 * .82, w1, eOutBack(pC, 1.8));
+      carta.rotation.y = (t < TF ? TAU * 2 * eInC(pB) : TAU * 2 + Math.PI * 3 * eOutC(pC)) + idle * (tiltS[0] * .35 + Math.sin(t * .8) * .07);
+      carta.rotation.x = idle * (-tiltS[1] * .3 + Math.cos(t * .6) * .05);
+      carta.rotation.z = t < TF ? Math.sin(t * 9) * .12 * pB : Math.sin(t * 9) * .12 * (1 - pC);
+    }
     carta.position.copy(c); carta.scale.setScalar(w);
-    carta.rotation.y = (t < TF ? TAU * 2 * eInC(pB) : TAU * 2 + Math.PI * 3 * eOutC(pC)) + idle * (tiltS[0] * .35 + Math.sin(t * .8) * .07);
-    carta.rotation.x = idle * (-tiltS[1] * .3 + Math.cos(t * .6) * .05);
-    carta.rotation.z = t < TF ? Math.sin(t * 9) * .12 * pB : Math.sin(t * 9) * .12 * (1 - pC);
+    // antes del destello solo se ve el reverso (por los dos lados); la cara aparece al voltearse
+    cara.visible = t >= TF; reverso.material.side = t < TF ? THREE.DoubleSide : THREE.FrontSide;
+    if (mes) anilloMeses(t, c, w);
     if (!revelada && t >= TF) { revelada = true; destello(c); }
     // luces
     const fl = t >= TF ? Math.exp(-(t - TF) * 5) : 0;
     halo.position.set(c.x, c.y, -.8); halo.scale.setScalar(w * (3.2 + pB * 1.5 + fl * 4 + idle * Math.sin(t * 2) * .25)); halo.material.opacity = cl(pB * .9 + fl) * (t >= TF ? .75 + .25 * Math.sin(t * 2) : 1);
-    rayos.position.set(c.x, c.y, -1.2); rayos.rotation.z = t * .18; rayos.scale.setScalar(w * (6 + fl * 3)); rayos.material.opacity = cl((t - TF) * 1.5) * .36 + fl * .4;
+    rayos.position.set(c.x, c.y, -1.2); rayos.rotation.z = t * (mes ? -.1 : .18); rayos.scale.setScalar(w * (6 + fl * 3)); rayos.material.opacity = cl((t - TF) * 1.5) * .36 + fl * .4;
     const o1 = cl((t - TF) / .9), o2 = cl((t - TF - .14) / 1.1);
+    onda1.rotation.x = onda2.rotation.x = mes ? 1.27 : 0; // en el mes las ondas salen inclinadas, como anillos de un planeta
     onda1.position.set(c.x, c.y, -.3); onda1.scale.setScalar(.6 + eOutC(o1) * 9); onda1.material.opacity = t >= TF ? (1 - o1) : 0;
     onda2.position.set(c.x, c.y, -.35); onda2.scale.setScalar(.4 + eOutC(o2) * 6); onda2.material.opacity = t >= TF + .14 ? (1 - o2) * .7 : 0;
     borde.material.opacity = cl(pB * 1.2) * (t < TF ? 1 : .55 + .25 * Math.sin(t * 2.2));
@@ -274,9 +349,23 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   let desdeEl = null;
   function play(d, o = {}) {
     datos = d; ops = o; revelada = infoOn = saltado = false; t0 = 0; tilt = [0, 0]; tiltS = [0, 0];
+    mes = d.modo === 'mes' && !!d.tema; TF = mes ? 2.15 : 1.75; mesI = d.mesI ?? 0;
+    // la cara se voltea de lado (día) o de arriba abajo (mes): así siempre queda derecha
+    cara.rotation.set(mes ? Math.PI : 0, mes ? 0 : Math.PI, 0);
+    orbes.visible = mes;
+    if (mes) {
+      cTema.set(d.tema.hex); const hsl = {}; cTema.getHSL(hsl);
+      const tono = (dh, s, l) => new THREE.Color().setHSL((hsl.h + dh + 1) % 1, s * Math.min(1, hsl.s * 1.3), l).toArray();
+      paleta = [[1, 1, 1], tono(0, 1, .78), tono(0, 1, .62), tono(.08, 1, .75), tono(-.08, 1, .8), [1, .92, .75]];
+      (d.colores || []).forEach((hx, k) => oCol.set(new THREE.Color(hx).toArray(), k * 3)); oGeo.attributes.aColor.needsUpdate = true;
+    } else paleta = COLORES;
+    const luz = mes ? new THREE.Color().setHSL(0, 0, 0).copy(cTema).lerp(cBlanco, .35) : cBlanco;
+    for (const m of [halo, rayos, onda1, onda2, borde]) m.material.color.copy(luz);
+    capa.style.setProperty('--rev-c', mes ? d.tema.hex : '#b48cff'); capa.classList.toggle('mes', mes);
     reverso.material.uniforms.map.value?.dispose?.(); cara.material.uniforms.map.value?.dispose?.();
-    reverso.material.uniforms.map.value = texReverso(imgRev); cara.material.uniforms.map.value = texCara(d);
-    if (!imgRev.complete) imgRev.onload = () => { reverso.material.uniforms.map.value = texReverso(imgRev); };
+    const tema = mes ? d.tema : null;
+    reverso.material.uniforms.map.value = texReverso(imgRev, tema); cara.material.uniforms.map.value = texCara(d);
+    if (!imgRev.complete) imgRev.onload = () => { reverso.material.uniforms.map.value = texReverso(imgRev, tema); };
     medidas();
     const rr = root.getBoundingClientRect(), r = o.desde?.getBoundingClientRect();
     if (r) { p0 = aMundo(r.left - rr.left + r.width / 2, r.top - rr.top + r.height / 2); w0 = r.width * u; } else { p0 = p1.clone(); w0 = w1 * .6; }

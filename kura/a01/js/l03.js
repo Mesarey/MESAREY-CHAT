@@ -3,7 +3,7 @@
 // (flota, se inclina con el dedo o el giroscopio, aura y luz que recorre el borde, todo por código),
 // los arcanos personales (Nacimiento y Año, método de Mary K. Greer; ver tarot/DISENO.md), Día / Mes y «Revelar carta».
 import { makeRuna } from './l03-runa.js';
-import { makeRevelado } from './l03-revelado.js';
+import { makeRevelado, reversoMes } from './l03-revelado.js';
 import { SIGNIFICADO, DETALLE, ELEMENTO } from './l03-arcanos.js';
 // símbolos de los elementos dibujados (los glifos alquímicos no existen en todas las fuentes)
 const ELEM_SVG = { fuego: 'M12 4 20.5 19h-17Z', agua: 'M12 20 3.5 5h17Z', aire: 'M12 4 20.5 19h-17ZM6.6 13.5h10.8', tierra: 'M12 20 3.5 5h17ZM6.6 10.5h10.8' };
@@ -12,6 +12,20 @@ export const ARCANOS = {
   es: ['El Loco', 'El Mago', 'La Sacerdotisa', 'La Emperatriz', 'El Emperador', 'El Hierofante', 'Los Enamorados', 'El Carro', 'La Fuerza', 'El Ermitaño', 'La Rueda', 'La Justicia', 'El Colgado', 'La Muerte', 'La Templanza', 'El Diablo', 'La Torre', 'La Estrella', 'La Luna', 'El Sol', 'El Juicio', 'El Mundo'],
   en: ['The Fool', 'The Magician', 'The High Priestess', 'The Empress', 'The Emperor', 'The Hierophant', 'The Lovers', 'The Chariot', 'Strength', 'The Hermit', 'Wheel of Fortune', 'Justice', 'The Hanged Man', 'Death', 'Temperance', 'The Devil', 'The Tower', 'The Star', 'The Moon', 'The Sun', 'Judgement', 'The World'],
 };
+// Lectura del mes: cada mes tiene el color de su piedra; tiñe la carta, sus luces y sus partículas
+export const MES_TEMA = [
+  { hex: '#a3123a', es: 'Granate', en: 'Garnet' }, { hex: '#a463f2', es: 'Amatista', en: 'Amethyst' }, { hex: '#46d3c8', es: 'Aguamarina', en: 'Aquamarine' },
+  { hex: '#dfe6ff', es: 'Diamante', en: 'Diamond' }, { hex: '#2fcf78', es: 'Esmeralda', en: 'Emerald' }, { hex: '#e07ad8', es: 'Alejandrita', en: 'Alexandrite' },
+  { hex: '#ff2e6e', es: 'Rubí', en: 'Ruby' }, { hex: '#a6d936', es: 'Peridoto', en: 'Peridot' }, { hex: '#3a72ff', es: 'Zafiro', en: 'Sapphire' },
+  { hex: '#ff7f5c', es: 'Ópalo de fuego', en: 'Fire opal' }, { hex: '#ffc23b', es: 'Topacio', en: 'Topaz' }, { hex: '#36c6f4', es: 'Turquesa', en: 'Turquoise' },
+].map((m) => {
+  const n = parseInt(m.hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  const hue = d ? (mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60 : 265, l = (mx + mn) / 2, sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+  // el reverso es violeta (≈ 265°): se gira al tono del mes; el diamante casi sin color
+  const poco = d < .3; // casi sin color (diamante): plateado
+  const filtro = poco ? 'saturate(.18) brightness(1.18)' : `hue-rotate(${Math.round(hue - 265)}deg) saturate(1.15)`;
+  return { ...m, hue: Math.round(hue), sat: poco ? .25 : 1, filtro };
+});
 const ROMANO = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
 const MESES = { es: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'], en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] };
 
@@ -52,9 +66,18 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     root.querySelectorAll('.l03-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.modo === modo)));
     $('l03-sub').textContent = dia ? tx('l03SubDia', en ? 'Your card for today' : 'Tu carta de hoy') : tx('l03SubMes', en ? 'Your reading for the month' : 'Tu lectura del mes');
     $('l03-revelar-txt').textContent = dia ? tx('l03Revelar', en ? 'Reveal card' : 'Revelar carta') : tx('l03RevelarMes', en ? 'Reveal reading' : 'Revelar lectura'); requestAnimationFrame(ajustaTodo);
+    const tm = MES_TEMA[hoy().getMonth()]; carta.classList.toggle('mes', !dia); carta.style.setProperty('--mes-f', tm.filtro); carta.style.setProperty('--mes-c', tm.hex);
+    pintaReverso(dia ? null : tm);
     pintaBloqueo();
   }
 
+  // reverso de la carta en la pantalla: el original en Día; en Mes, teñido con el color de la piedra del mes (se calcula una vez por mes)
+  const imgCarta = carta.querySelector('.l03-cuerpo img'), srcOrig = imgCarta.getAttribute('src'), urlMes = new Map();
+  function pintaReverso(tm) {
+    if (!tm) { imgCarta.src = srcOrig; return; }
+    const pon = () => { if (modo !== 'mes') return; let u = urlMes.get(tm.hex); if (!u) { try { u = reversoMes(base, tm, 450, 675).toDataURL('image/webp', .92); } catch { u = srcOrig; } urlMes.set(tm.hex, u); } imgCarta.src = u; };
+    const base = new Image(); base.src = srcOrig; if (base.complete) pon(); else base.onload = pon;
+  }
   // carta 3D: flota sola y se inclina hacia el dedo / el giroscopio
   let tilt = [0, 0], dedo = null, t0 = 0;
   const sm = { x: 0, y: 0 };
@@ -144,7 +167,8 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     const g = { tipo: m0, carta: i, base: nacimiento() };
     rev().play({
       i, en, romano: ROMANO[i], nombre: ARCANOS[L()][i], clave: S.k, texto: S.s, af: D.af, sim: D.sim, astro: D.astro, elem: ELEM_SVG[D.el], elemNombre: ELEMENTO[L()][D.el],
-      tipo: m0 === 'dia' ? `${en ? 'Your card for today' : 'Tu carta de hoy'} · ${h.getDate()} ${MESES[L()][h.getMonth()]}` : `${en ? 'Your reading for' : 'Tu lectura de'} ${MESES[L()][h.getMonth()]} ${h.getFullYear()}`,
+      modo: m0, tema: MES_TEMA[h.getMonth()], mesI: h.getMonth(), colores: MES_TEMA.map((x) => x.hex),
+      tipo: m0 === 'dia' ? `${en ? 'Your card for today' : 'Tu carta de hoy'} · ${h.getDate()} ${MESES[L()][h.getMonth()]}` : `${en ? 'Your reading for' : 'Tu lectura de'} ${MESES[L()][h.getMonth()]} ${h.getFullYear()} · ${MES_TEMA[h.getMonth()][L()]}`,
     }, {
       desde: carta.querySelector('.l03-cuerpo'), guardada: yaGuardada(g),
       onGuardar: () => { const ok = alterna(g); sfx?.(ok ? 'guardar' : 'desguardar'); toast?.(ok ? (en ? 'Saved in Saved cards' : 'Guardada en Guardadas') : (en ? 'Removed from Saved' : 'Quitada de Guardadas')); return ok; },

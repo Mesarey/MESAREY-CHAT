@@ -3016,3 +3016,10 @@ body.en-l03 .toast { z-index: 23; }
 .l03-rev-acc button { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .l03-rev-info > *, .l03-rev-nombre span { transition: opacity .3s; filter: none; transform: none; animation: none !important; opacity: 1; } }
 .l03.rev-on .l03-hud { opacity: .1; transition: opacity .6s ease; }
+/* L03 · Mes: la carta toma el color de la piedra del mes (si no está bloqueada) */
+.l03-carta .l03-cuerpo img { transition: filter .9s ease; }
+.l03-carta.mes:not(.bloq) .l03-aura { filter: blur(10px) var(--mes-f); }
+.l03-rev.mes .l03-rev-flash { background: radial-gradient(60% 40% at 50% 34%, #fff, color-mix(in srgb, var(--rev-c) 70%, #fff) 40%, transparent 80%); }
+.l03-rev.mes .l03-rev-nombre span { text-shadow: 0 0 6px #fff, 0 0 18px color-mix(in srgb, var(--rev-c) 80%, #fff), 0 0 40px var(--rev-c); }
+.l03-rev.mes .l03-rev-chips span { border-color: color-mix(in srgb, var(--rev-c) 70%, #fff); background: color-mix(in srgb, var(--rev-c) 14%, transparent); color: color-mix(in srgb, var(--rev-c) 35%, #fff); box-shadow: 0 0 10px color-mix(in srgb, var(--rev-c) 35%, transparent); }
+.l03-rev.mes .l03-rev-tipo { color: color-mix(in srgb, var(--rev-c) 45%, #fff); }
