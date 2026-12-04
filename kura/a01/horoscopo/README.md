@@ -48,7 +48,7 @@ Auditoría de un año (`python3 auditar.py --desde 2026-12-01 --dias 365`), repe
 **Límite honesto:** la combinación del día es nueva cada día, pero las frases sueltas sí vuelven a aparecer (un tema cada ~8 días, una frase de área cada ~12). Para que una frase tarde más en volver hay que ampliar `corpus.json`. Por ejemplo, con 16 temas por signo un tema tardaría ~15 días en volver. Basta con agregar filas: la rotación se ajusta sola. Corre `auditar.py` después de cada ampliación.
 
 ## Voz de Alaira
-- Español neutro latinoamericano, de tú, cálido y concreto. Nada que solo se entienda en un país (fechas patrias, comidas típicas, modismos como «platicar», «mandado», «chamarra», «camión», «colonia»). `auditar.py` lo revisa.
+- Horóscopo clásico (ver `CODEX_REESCRITURA_V3.md`): pronóstico del signo + consejo de vida, nunca escenas con objetos. Español neutro latinoamericano, de tú, cálido y concreto. Nada que solo se entienda en un país (fechas patrias, comidas típicas, modismos como «platicar», «mandado», «chamarra», «camión», «colonia»). `auditar.py` lo revisa.
 - Palabras de todos los días, sin términos rebuscados ni promesas.
 - Cada texto deja una acción pequeña y realista.
 - Amor incluye soltería y cualquier tipo de vínculo, y nunca adivina lo que siente otra persona.

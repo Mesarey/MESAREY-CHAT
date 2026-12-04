@@ -1,3 +1,5 @@
+> ⚠️ **Reemplazado por `CODEX_REESCRITURA_V3.md`** (dic 2026): la clienta rechazó las escenas hipotéticas; ahora es horóscopo clásico con pronósticos y consejos de vida.
+
 # Tarea para Codex · Reescritura completa del horóscopo de Alaira (KURA)
 
 ## Por qué

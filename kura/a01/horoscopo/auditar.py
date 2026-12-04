@@ -100,11 +100,49 @@ def regional(o, donde, rx=REGION):
 regional({k: v for k, v in C.items() if k not in ('calendario', 'version', 'nota')}, '')
 for k, v in C['especiales'].items():
     if v.get('region') not in (None, 'norte'): errores.append(f'especiales.{k}: región «{v.get("region")}» (solo fechas internacionales; «norte» para estaciones)')
+
+# ---------- 1b. estilo «horóscopo de verdad» (python3 auditar.py --estilo): nada de escenas con objetos ----------
+import sys
+if '--estilo' in sys.argv:
+    ARRANQUE = re.compile(r'^\s*(antes de|al |si |cuando |mientras |después de|durante |en el |en la |en un |en una )', re.I)
+    ESCENA = re.compile(r"\b(casilleros?|roscas?|envases?|focos?|bombillas?|l[aá]mparas?|manteles?|canchas?|hielo|sombrillas?|granel|traslados?|veh[ií]culos?|cajas?|circo|formatos?|registros?|muestras?|etiquetas?|recibos?|tickets?|boletos?|rifas?|manojos?|pescado|hierbas?|repuestos?|macetas?|ollas?|recipientes?|congelador|estantes?|bordado|telas?|l[aá]piz|fachadas?|mapas?|callej[oó]n|piezas?|soportes?|porciones?|paquetes?|cupones?|vales?|carteras?|mochilas?|monedas? sueltas|cambio exacto|tornillos?|cables?|cargadores?|llaves?|cajones?|tapas?|frascos?|servilletas?|cubiertos?|platos?|vasos?|jarras?|sillas?|mesas? (?:de|del)|asientos?|bocinas?|aud[ií]fonos?|pantallas? de|tarjetas? de|facturas?|comprobantes?|totales?|precios? por|costo por|por pieza|por hoja|n[uú]mero de circo|ensayo|muestrario|pintura|madera|cuadra|acera|barrio|parque|mercado|tienda|caja registradora)\b", re.I)
+    TEMA = {'dinero': r'dinero|ingreso|ahorr|gast|deuda|pag|presupuesto|finanz|cobr|sueldo|negocio|inver|econom|abundancia|prosperidad|compra|cuenta|recurso',
+            'amor': r'amor|pareja|relaci|v[ií]nculo|cari[ñn]o|coraz[oó]n|solter|amist|familia|alguien|persona|cita|conquista|romance|ternura|afecto',
+            'proyectos': r'proyecto|meta|trabajo|idea|plan|avance|logr|carrera|estudi|objetivo|equipo|propuesta|reto|oportunidad|esfuerzo|ambici',
+            'personal': r'descans|cuerpo|mente|emoci|calma|energ[ií]a|autoestima|bienestar|ti mism|cuid|paz|[aá]nimo|intuici|sue[ñn]o|l[ií]mite|tranquil'}
+    def estilo(donde, txt, arranque=True):
+        if ESCENA.search(txt): errores.append(f'{donde}: escena u objeto concreto «{ESCENA.search(txt).group(0)}» en «{txt[:90]}»')
+        if arranque and ARRANQUE.search(txt): errores.append(f'{donde}: empieza como escena hipotética («{ARRANQUE.search(txt).group(0).strip()}…») «{txt[:70]}»')
+    for s in C['signos']:
+        for n, t in enumerate(s['temas']):
+            for c in 'trcapf': estilo(f"{s['id']}.tema{n}.{c}", t['es'][c], c in 'rc')
+        for n, x in enumerate(s['tonos']['es']):
+            estilo(f"{s['id']}.tono{n}", x, False)
+            if len(x.split()) > 10: errores.append(f"{s['id']}.tono{n}: {len(x.split())} palabras (máximo 10)")
+    for per in ('semana', 'mes'):
+        for el, filas in C[per].items():
+            for n, t in enumerate(filas):
+                for c in 'trcapf': estilo(f'{per}.{el}{n}.{c}', t['es'][c], c in 'rc')
+    for a, filas in C['areas'].items():
+        for n, f in enumerate(filas):
+            for j, x in enumerate(f['es']): estilo(f'areas.{a}{n}.{j}', x, j < 2)
+            if not re.search(TEMA[a], f['es'][0] + ' ' + f['es'][1], re.I): errores.append(f'areas.{a}{n}: no habla de {a} «{f["es"][0]}»')
+    for par, filas in C['parElementos'].items():
+        for n, f in enumerate(filas):
+            for j, x in enumerate(f['es']): estilo(f'parElementos.{par}{n}.{j}', x, j < 2)
+    for n, f in enumerate(C['pareja']):
+        for j, x in enumerate(f['es']): estilo(f'pareja{n}.{j}', x, j < 2)
+    for fase, filas in C['cielo']['luna'].items():
+        for n, f in enumerate(filas): estilo(f'cielo.luna.{fase}{n}', f['es'][1])
+    for n, f in enumerate(C['cielo']['mercurio']): estilo(f'cielo.mercurio{n}', f['es'][1])
+    (Path(__file__).resolve().parent / 'auditoria_estilo.txt').write_text('\n'.join(errores) + '\n', encoding='utf8')  # lista completa
+    print(f'estilo: {sum(1 for e in errores if "escena" in e or "hipotética" in e or "no habla de" in e or "tono" in e)} problemas de estilo (lista completa en auditoria_estilo.txt)')
 print('corpus:', minimos, '· errores:', errores[:12] or 'ninguno')
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--desde', type=date.fromisoformat, default=date.today())
 ap.add_argument('--dias', type=int, default=365)
+ap.add_argument('--estilo', action='store_true', help='revisa el estilo directo (sin escenas con objetos)')
 a = ap.parse_args()
 dias = [a.desde + timedelta(days=t) for t in range(a.dias)]
 fallas, unicas, gap_tema, gap_area = {}, [], [], []

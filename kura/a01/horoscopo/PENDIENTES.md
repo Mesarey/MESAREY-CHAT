@@ -1,4 +1,11 @@
 # Pendientes del Horóscopo (retomar)
+## Reescritura v3 · horóscopo clásico (dic 2026) ← ACTUAL
+- La clienta rechazó los textos de escenas hipotéticas (casillero, hoja de traslado, número de circo, hielo, focos…).
+- Tarea para Codex: `CODEX_REESCRITURA_V3.md` (paquete `entregables/KURA_Horoscopo_Codex_v3.zip`). Reescribe TODO en 4 rondas.
+- `python3 auditar.py --estilo` detecta escenas/objetos, arranques hipotéticos («Antes de / Al / Si / Cuando…»), áreas que no hablan de su tema y tonos largos.
+  Antes de la v3: 1926 problemas en 968 filas (áreas 725, temas 569, semana 285, compatibilidad 170, mes 151…).
+- Al recibirla: auditar con `--estilo`, integrar, subir `version`, exportar JS, publicar.
+
 ## Público internacional (dic 2026, corpus v7)
 - Fuera las 9 fechas solo de México (Grito, Independencia, Batalla de Puebla, Día de Muertos ×2, Candelaria, Día del Niño, Día de las Madres, Guadalupe).
   Quedan solo fechas internacionales; las estaciones siguen marcadas `norte` y no salen en el hemisferio sur.

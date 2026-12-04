@@ -1,3 +1,5 @@
+> ⚠️ **Estilo vigente: `CODEX_REESCRITURA_V3.md`** (horóscopo clásico: pronóstico + consejo de vida, sin escenas con objetos). Donde esta guía diga «sin promesas ni predicciones», manda la v3 (pronósticos positivos permitidos, con los límites de su sección 2). Verifica con `python3 auditar.py --estilo`.
+
 # Cómo alimentar el Horóscopo de Alaira
 
 Guía para ampliar el contenido con Codex (o a mano) sin tocar el código de la app. Todo el texto vive en un solo archivo, `horoscopo/corpus.json`, en español (es-MX) y en inglés.
