@@ -42,7 +42,8 @@ function texBorde() { // resplandor del contorno de la carta
   g.filter = 'blur(4px)'; g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 4; g.stroke();
   return textura(c);
 }
-// reverso teñido con el color del mes: solo cambian los violetas y azules de la imagen; el oro y los blancos se quedan
+// reverso teñido con el color del mes: los violetas y azules toman el color de la piedra
+// y el oro se vuelve platino con un reflejo de ese mismo color (la carta del mes no lleva oro)
 const cacheMes = new Map();
 export function reversoMes(img, tema, W = 600, H = 900) {
   const clave = `${img.src}|${tema.hex}|${W}`; if (cacheMes.has(clave)) return cacheMes.get(clave);
@@ -52,8 +53,15 @@ export function reversoMes(img, tema, W = 600, H = 900) {
     const r = px[k] / 255, gg = px[k + 1] / 255, b = px[k + 2] / 255, mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), d = mx - mn;
     if (d < .06) continue;
     let h = mx === r ? ((gg - b) / d + 6) % 6 : mx === gg ? (b - r) / d + 2 : (r - gg) / d + 4; h *= 60;
-    if (h < 195 || h > 330) continue; // fuera de violetas/azules: oro, cremas
-    const v = mx, sv = d / mx, k2 = cl((h - 195) / 25) * cl((330 - h) / 25); // borde suave del rango
+    const v = mx, sv = d / mx;
+    if (h >= 12 && h <= 72) { // oro y cremas → platino con un reflejo de la piedra
+      const ko = cl((h - 12) / 10) * cl((72 - h) / 10), ns = Math.min(.32, sv * .38) * (poco ? .4 : 1), nv = Math.min(1, v * 1.08 + .04);
+      let nh = H0; const i = Math.floor(nh * 6), f = nh * 6 - i, p = nv * (1 - ns), q = nv * (1 - f * ns), t = nv * (1 - (1 - f) * ns);
+      const [R, G, B] = [[nv, t, p], [q, nv, p], [p, nv, t], [p, q, nv], [t, p, nv], [nv, p, q]][i % 6];
+      px[k] = lerp(px[k], R * 255, ko); px[k + 1] = lerp(px[k + 1], G * 255, ko); px[k + 2] = lerp(px[k + 2], B * 255, ko); continue;
+    }
+    if (h < 195 || h > 330) continue;
+    const k2 = cl((h - 195) / 25) * cl((330 - h) / 25); // borde suave del rango
     let nh = H0 + (h - 265) / 360 * .4, ns = poco ? sv * .12 : Math.min(1, sv * 1.05), nv = poco ? Math.min(1, v * 1.12) : v;
     nh = ((nh % 1) + 1) % 1; const i = Math.floor(nh * 6), f = nh * 6 - i, p = nv * (1 - ns), q = nv * (1 - f * ns), t = nv * (1 - (1 - f) * ns);
     const [R, G, B] = [[nv, t, p], [q, nv, p], [p, nv, t], [p, q, nv], [t, p, nv], [nv, p, q]][i % 6];
@@ -68,8 +76,84 @@ function texReverso(img, tema = null) {
   if (img?.complete && img.naturalWidth) g.drawImage(tema ? reversoMes(img, tema) : img, 0, 0, W, H); else { g.fillStyle = '#2a1660'; g.fillRect(0, 0, W, H); }
   return textura(c);
 }
+// cara de la carta del mes: otro diseño, sin oro. Platino teñido con la piedra del mes, ventana en arco,
+// fases de la luna arriba, una gema facetada (talla brillante) en el centro y la rueda de los 12 meses.
+function texCaraMes(d) {
+  const W = 600, H = 900, c = lienzo(W, H), g = c.getContext('2d');
+  let s = (d.i + 1) * 7919; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+  rrect(g, 0, 0, W, H, 30); g.clip();
+  const HU = d.tema.hue, SA = d.tema.sat ?? 1, hs = (l, sat = 65, a = 1, dh = 0) => `hsla(${HU + dh},${Math.round(sat * SA)}%,${l}%,${a})`;
+  const plat = (y0, y1) => { const o = g.createLinearGradient(0, y0, 0, y1); o.addColorStop(0, '#ffffff'); o.addColorStop(.35, hs(88, 35)); o.addColorStop(.6, hs(62, 22)); o.addColorStop(.8, hs(82, 30)); o.addColorStop(1, '#ffffff'); return o; };
+  const luz = (b = 14, a = .9) => { g.shadowColor = hs(72, 100, a); g.shadowBlur = b; };
+  // fondo: degradado profundo de la piedra con facetas de cristal muy tenues
+  const f = g.createLinearGradient(0, 0, W, H); f.addColorStop(0, hs(22, 70)); f.addColorStop(.5, hs(8, 75)); f.addColorStop(1, hs(16, 70, 1, -12)); g.fillStyle = f; g.fillRect(0, 0, W, H);
+  const pts = Array.from({ length: 34 }, () => [rnd() * W, rnd() * H]);
+  g.lineWidth = 1; for (let k = 0; k < pts.length; k++) for (let j = k + 1; j < pts.length; j++) {
+    const [ax, ay] = pts[k], [bx, by] = pts[j], dd = Math.hypot(ax - bx, ay - by); if (dd > 150) continue;
+    g.strokeStyle = hs(75, 60, .1 * (1 - dd / 150)); g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke();
+  }
+  for (let k = 0; k < 4; k++) { const x = rnd() * W, y = rnd() * H, r = 120 + rnd() * 200, rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, hs(60, 100, .16, [0, 25, -25, 0][k])); rg.addColorStop(1, hs(60, 100, 0)); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
+  for (let k = 0; k < 110; k++) { g.fillStyle = `rgba(255,255,255,${.15 + rnd() * .6})`; g.beginPath(); g.arc(rnd() * W, rnd() * H, .4 + rnd() * 1.2, 0, TAU); g.fill(); }
+  // ventana en arco (marco interior)
+  const arco = (m, rTop) => { const x0 = m, x1 = W - m, y1 = H - m, yA = m + rTop; g.beginPath(); g.moveTo(x0, y1 - 18); g.lineTo(x0, yA); g.arc(W / 2, yA, W / 2 - m, Math.PI, 0); g.lineTo(x1, y1 - 18); g.quadraticCurveTo(x1, y1, x1 - 18, y1); g.lineTo(x0 + 18, y1); g.quadraticCurveTo(x0, y1, x0, y1 - 18); g.closePath(); };
+  const vent = g.createRadialGradient(W / 2, 400, 0, W / 2, 400, 330); vent.addColorStop(0, hs(70, 100, .34)); vent.addColorStop(1, hs(40, 100, 0));
+  arco(46, 254); g.fillStyle = vent; g.fill();
+  luz(12); g.strokeStyle = plat(0, H); g.lineWidth = 2.5; arco(46, 254); g.stroke(); g.lineWidth = 1; arco(58, 242); g.stroke();
+  // marco exterior biselado
+  g.lineWidth = 5; rrect(g, 16, 16, W - 32, H - 32, 24); g.stroke(); g.lineWidth = 1.2; rrect(g, 28, 28, W - 56, H - 56, 16); g.stroke();
+  for (const [x, y] of [[28, 28], [W - 28, 28], [28, H - 28], [W - 28, H - 28]]) { // esquinas: rombos facetados
+    g.save(); g.translate(x, y); g.rotate(Math.PI / 4); g.fillStyle = plat(-10, 10); g.fillRect(-9, -9, 18, 18); g.fillStyle = hs(65, 90); g.fillRect(-4.5, -4.5, 9, 9); g.restore();
+  }
+  // fases de la luna en la cima del arco
+  g.shadowBlur = 0; luz(10);
+  for (let k = 0; k < 5; k++) {
+    const a = Math.PI + (k + 1) / 6 * Math.PI, x = W / 2 + Math.cos(a) * 214, y = 300 + Math.sin(a) * 214, r = k === 2 ? 19 : 13, ph = (k - 2) / 2;
+    g.fillStyle = hs(14, 50, .95); g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    g.save(); g.beginPath(); g.arc(x, y, r, 0, TAU); g.clip(); g.fillStyle = plat(y - r, y + r);
+    if (k === 2) g.fillRect(x - r, y - r, r * 2, r * 2); else { g.beginPath(); g.ellipse(x + ph * r * 1.25, y, r, r, 0, 0, TAU); g.fill(); }
+    g.restore(); g.strokeStyle = plat(y - r, y + r); g.lineWidth = 1; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
+  }
+  // número romano, en platino, bajo la luna llena
+  g.textAlign = 'center'; g.textBaseline = 'middle'; luz(16); g.fillStyle = plat(118, 168); g.font = 'italic 500 56px "Playfair", Georgia, serif'; g.fillText(d.romano, W / 2, 150);
+  // rueda de los 12 meses: el mes actual brilla
+  g.save(); g.translate(W / 2, 430);
+  g.strokeStyle = hs(85, 40, .55); g.lineWidth = 1.2; g.setLineDash([1, 6]); g.beginPath(); g.arc(0, 0, 186, 0, TAU); g.stroke(); g.setLineDash([]);
+  for (let k = 0; k < 16; k++) { const a = k / 16 * TAU + Math.PI / 16, l = k % 2 ? 196 : 240, ra = g.createLinearGradient(0, 0, Math.cos(a) * l, Math.sin(a) * l); // haces de luz de la gema
+    ra.addColorStop(0, hs(85, 90, .32)); ra.addColorStop(1, hs(85, 90, 0)); g.fillStyle = ra; g.beginPath(); g.moveTo(0, 0); g.lineTo(Math.cos(a - .05) * l, Math.sin(a - .05) * l); g.lineTo(Math.cos(a + .05) * l, Math.sin(a + .05) * l); g.closePath(); g.fill(); }
+  for (let k = 0; k < 12; k++) { const a = k / 12 * TAU - Math.PI / 2, yo = k === d.mesI, x = Math.cos(a) * 186, y = Math.sin(a) * 186;
+    if (yo) { luz(26, 1); g.fillStyle = '#fff'; g.beginPath(); for (let j = 0; j < 8; j++) { const b = j / 8 * TAU, r = j % 2 ? 4 : 15; g.lineTo(x + Math.cos(b) * r, y + Math.sin(b) * r); } g.fill(); }
+    else { g.shadowBlur = 0; g.fillStyle = hs(85, 50, .9); g.beginPath(); g.arc(x, y, 3.4, 0, TAU); g.fill(); } }
+  // gema facetada: talla brillante vista desde arriba
+  const R = 150, r = 80, n = 8, ext = [], tab = [];
+  for (let k = 0; k < n; k++) { const a = k / n * TAU - Math.PI / 2 + Math.PI / n; ext.push([Math.cos(a) * R, Math.sin(a) * R]); tab.push([Math.cos(a) * r, Math.sin(a) * r]); }
+  luz(40, .8); g.fillStyle = hs(40, 90); g.beginPath(); ext.forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.fill(); g.shadowBlur = 0;
+  for (let k = 0; k < n; k++) { // facetas de la corona: claras y oscuras alternadas, como luz quebrada
+    const e0 = ext[k], e1 = ext[(k + 1) % n], t0 = tab[k], t1 = tab[(k + 1) % n], m = [(e0[0] + e1[0]) / 2 * 1.0, (e0[1] + e1[1]) / 2 * 1.0];
+    const tri = (A, B, C, l, a) => { g.fillStyle = hs(l, 90, a); g.beginPath(); g.moveTo(...A); g.lineTo(...B); g.lineTo(...C); g.closePath(); g.fill(); };
+    tri(t0, t1, m, 30 + (k % 2) * 22 + (k < 3 ? 18 : 0), .95); tri(e0, t0, m, 55 + (k % 3) * 12, .9); tri(e1, t1, m, 22 + (k % 2) * 14, .95);
+  }
+  const mesa = g.createLinearGradient(-r, -r, r, r); mesa.addColorStop(0, hs(88, 80)); mesa.addColorStop(.5, hs(55, 90)); mesa.addColorStop(1, hs(35, 90));
+  g.fillStyle = mesa; g.beginPath(); tab.forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.fill();
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.2; g.beginPath(); ext.forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.stroke();
+  g.beginPath(); tab.forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.stroke();
+  g.lineWidth = .8; g.strokeStyle = 'rgba(255,255,255,.3)'; for (let k = 0; k < n; k++) { g.beginPath(); g.moveTo(...ext[k]); g.lineTo(...tab[k]); g.stroke(); }
+  const bri = g.createRadialGradient(-34, -40, 0, -34, -40, 60); bri.addColorStop(0, 'rgba(255,255,255,.7)'); bri.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = bri; g.beginPath(); g.arc(-34, -40, 60, 0, TAU); g.fill();
+  // símbolo astral grabado sobre la gema
+  luz(18, 1); g.fillStyle = '#fff'; g.font = '500 92px "Cormorant", "Segoe UI Symbol", serif'; g.fillText(`${d.sim}︎`, 0, 4);
+  g.restore();
+  if (d.elem) { g.save(); g.translate(W / 2 - 24, 642); g.scale(2, 2); luz(10); g.strokeStyle = plat(0, 24); g.lineWidth = 1.3; g.stroke(new Path2D(d.elem)); g.restore(); }
+  // placa del nombre: cinta con puntas
+  const px0 = 64, px1 = W - 64, py0 = 734, py1 = 826, pm = (py0 + py1) / 2;
+  g.shadowBlur = 0; g.fillStyle = hs(10, 70, .85); g.beginPath(); g.moveTo(px0, pm); g.lineTo(px0 + 26, py0); g.lineTo(px1 - 26, py0); g.lineTo(px1, pm); g.lineTo(px1 - 26, py1); g.lineTo(px0 + 26, py1); g.closePath(); g.fill();
+  luz(10); g.strokeStyle = plat(py0, py1); g.lineWidth = 2; g.stroke();
+  const nom = d.nombre.toUpperCase(); let fs = 44; g.font = `600 ${fs}px "Cormorant", Georgia, serif`; if ('letterSpacing' in g) g.letterSpacing = '6px';
+  while (g.measureText(nom).width > W - 200 && fs > 24) { fs -= 2; g.font = `600 ${fs}px "Cormorant", Georgia, serif`; }
+  luz(14, 1); g.fillStyle = plat(py0 + 16, py1 - 16); g.fillText(nom, W / 2, pm + 2);
+  return textura(c);
+}
 // cara de la carta: marco dorado, número romano, sello con el símbolo astral y el elemento, y el nombre
 function texCara(d) {
+  if (d.tema) return texCaraMes(d);
   const W = 600, H = 900, c = lienzo(W, H), g = c.getContext('2d');
   let s = (d.i + 1) * 9301; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280); // misma cara cada vez
   rrect(g, 0, 0, W, H, 30); g.clip();
