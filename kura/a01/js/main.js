@@ -113,7 +113,7 @@ for (const [name, panelId, ctaId] of [['a01', 'panel', 'cta'], ['a02', 'panel-a0
 VIEWS.a12.hud.setIntensity(0, 0); // A12 tampoco: sus funciones van en cristal propio
 VIEWS.l01.hud.setIntensity(0, 0); VIEWS.l01.button.setIntensity(0, 0); // L01: HUD mínimo, el orbe del Ritual brilla por sí mismo
 VIEWS.a11.hud.setIntensity(0, 0); // A11 no tiene panel de cristal: sus banners van sobre la terraza, sin contorno
-let view = VIEWS[location.hash.slice(1)] || (/^#l0(2(\.0[1-4])?|3(\.01)?)$/.test(location.hash) ? VIEWS.l01 : VIEWS.a01); // #l02 / #l02.02 / #l02.03: Horóscopo (y Compatibilidad) sobre la L01
+let view = VIEWS[location.hash.slice(1)] || (/^#l0(2(\.0[1-4])?|3(\.0[1-3])?)$/.test(location.hash) ? VIEWS.l01 : VIEWS.a01); // #l02 / #l02.02 / #l02.03: Horóscopo (y Compatibilidad) sobre la L01
 // Pantallas de la introducción con Alaira: comparten su escenario (A06 Bienvenida, A07 ¿Cómo te llamo?).
 const ALAIRA_VIEWS = new Set(['a06', 'a07', 'a08', 'a09']);
 const inAlaira = (n) => ALAIRA_VIEWS.has(n);
@@ -372,7 +372,7 @@ const recover = recoverForm({
   stage, motion, sfx: (n) => audio.sfx(n), onPrimary: (e) => primaryFx(VIEWS.a03, e),
   onSent: ({ demo }) => { $('sent-demo').hidden = !demo; go('a04'); },
 });
-addEventListener('hashchange', () => { const n = location.hash.slice(1); if (n === 'l03') { showView('l01'); l03?.abrir(); return; } if (n === 'l03.01') { showView('l01'); l03?.guardadas(); return; } if (l03?.abierta()) l03.cerrar(); if (/^l02(\.0[1-4])?$/.test(n)) { showView('l01'); if (n === 'l02') l02?.abrir(); else if (n === 'l02.04') l02?.guardados(); else if (n === 'l02.01') l02?.dia(); else if (n === 'l02.02') l02?.area(); else l02?.compat(); return; } if (VIEWS[n]) { if (l02?.abierta()) l02.cerrar(); showView(n); } });
+addEventListener('hashchange', () => { const n = location.hash.slice(1); if (n === 'l03') { showView('l01'); l03?.abrir(); return; } if (n === 'l03.01') { showView('l01'); l03?.guardadas(); return; } if (n === 'l03.02' || n === 'l03.03') { showView('l01'); l03?.arcano(n === 'l03.02' ? 'nac' : 'anio'); return; } if (l03?.abierta()) l03.cerrar(); if (/^l02(\.0[1-4])?$/.test(n)) { showView('l01'); if (n === 'l02') l02?.abrir(); else if (n === 'l02.04') l02?.guardados(); else if (n === 'l02.01') l02?.dia(); else if (n === 'l02.02') l02?.area(); else l02?.compat(); return; } if (VIEWS[n]) { if (l02?.abierta()) l02.cerrar(); showView(n); } });
 // Vista inicial según la dirección (#a02 abre directamente Crear cuenta).
 for (const v of Object.values(VIEWS)) { v.el.hidden = v !== view; v.el.classList.toggle('is-active', v === view); }
 if (inIntro(view.name)) { stage.classList.toggle('in-a06', inAlaira(view.name)); stage.classList.toggle('in-a07', view.name === 'a07'); stage.classList.toggle('in-a10', view.name === 'a10'); stage.classList.toggle('in-a11', view.name === 'a11'); stage.classList.toggle('in-a12', view.name === 'a12'); stage.classList.toggle('in-l01', view.name === 'l01'); reveal.flareless = view.name === 'a11' || view.name === 'a12' || view.name === 'l01'; if (view.name === 'a11') queueMicrotask(prepareA11); $('voice-row').hidden = view.name === 'l01'; switchScene('obs', sceneOf(view.name), false); }
@@ -600,6 +600,7 @@ l03 = setupL03({ $, t, lang: currentLang, sfx: (n) => audio.sfx(n), motion, toas
 document.addEventListener('kura:tarot', () => l03.abrir());
 if (location.hash === '#l03') setTimeout(() => l03.abrir(), 600);
 else if (location.hash === '#l03.01') setTimeout(() => l03.guardadas(), 600);
+else if (/^#l03\.0[23]$/.test(location.hash)) setTimeout(() => l03.arcano(location.hash === '#l03.02' ? 'nac' : 'anio'), 600);
 /** KURA Visor: simula la fecha del horóscopo (AAAA-MM-DD) o vuelve a la real (''), y avisa para repintar. */
 function fijaFecha(iso) { try { if (iso) localStorage.setItem('kura.fecha.sim', iso); else localStorage.removeItem('kura.fecha.sim'); } catch {} document.dispatchEvent(new CustomEvent('kura:fecha')); }
 // el Horóscopo tapa toda la pantalla: la escena de la L01 y las estrellas se pausan y se ocultan mientras está abierto

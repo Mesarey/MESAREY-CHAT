@@ -86,7 +86,7 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
     hoja.hidden = velo.hidden = false; void hoja.offsetWidth; hoja.classList.add('on'); velo.classList.add('on'); sfx?.('l02Categoria');
   };
   const cierraHoja = () => {
-    if (hoja.hidden) return false; hoja.classList.remove('on'); velo.classList.remove('on'); sfx?.('closeLegal');
+    if (hoja.hidden) return false; if (/^#l03\.0[23]$/.test(location.hash)) history.replaceState(null, '', '#l03'); hoja.classList.remove('on'); velo.classList.remove('on'); sfx?.('closeLegal');
     hojaT = setTimeout(() => { hoja.hidden = velo.hidden = true; }, motion?.reduced ? 0 : 380); return true;
   };
   $('l03-hoja-x').addEventListener('click', cierraHoja); velo.addEventListener('click', cierraHoja);
@@ -125,22 +125,61 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   // botón de cristal fijo al pie de la ficha
   const pie = (...botones) => { const a = el('div', 'l03-acciones l03-pie'); a.append(...botones); return a; };
 
+  // selector del año (L03.03): flechas, año escribible y atajos; no deja ir antes de tu nacimiento ni más de 100 años después
+  const BURLA = {
+    es: ['Alaira admira tu optimismo, pero las cartas solo leen hasta {max}.', 'Ni las estrellas se atreven a predecir tanto. Elige hasta {max}.', 'Alaira se ríe bajito y guarda la baraja: el límite es {max}.', 'Si llegas, te leemos las cartas gratis. Por ahora, hasta {max}.'],
+    en: ['Alaira admires your optimism, but the cards only read up to {max}.', 'Not even the stars dare to predict that far. Choose up to {max}.', 'Alaira laughs softly and puts the deck away: the limit is {max}.', 'If you make it, the reading is on us. For now, up to {max}.'],
+  };
+  let burlaN = 0;
+  function selectorAnio(anio, nac, actual) {
+    const en = L() === 'en', min = nac, max = nac + 100, box = el('div', 'l03-anio-box');
+    const fila = el('div', 'l03-anio-sel'), msg = el('div', 'l03-anio-msg'); msg.setAttribute('aria-live', 'polite');
+    const flecha = (dir) => { const b = el('button', 'l03-anio-f'); b.type = 'button'; b.setAttribute('aria-label', dir < 0 ? (en ? 'Previous year' : 'Año anterior') : (en ? 'Next year' : 'Año siguiente')); b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${dir < 0 ? 'm14.5 6-6 6 6 6' : 'm9.5 6 6 6-6 6'}"/></svg>`; b.addEventListener('click', () => ir(anio + dir)); return b; };
+    const campo = el('label', 'l03-anio-in'), inp = el('input'); inp.type = 'text'; inp.inputMode = 'numeric'; inp.maxLength = 4; inp.value = String(anio); inp.autocomplete = 'off';
+    inp.setAttribute('aria-label', en ? 'Year' : 'Año'); campo.append(inp, el('small', '', en ? 'tap to type' : 'toca para escribir'));
+    fila.append(flecha(-1), campo, flecha(1));
+    let msgT = 0;
+    const avisa = (titulo, linea) => {
+      clearTimeout(msgT); msg.replaceChildren(el('b', '', titulo), el('span', '', linea)); msg.classList.remove('on'); void msg.offsetWidth; msg.classList.add('on');
+      fila.classList.remove('no'); void fila.offsetWidth; fila.classList.add('no'); sfx?.('error'); inp.value = String(anio);
+      msgT = setTimeout(() => msg.classList.remove('on'), 5200);
+    };
+    function ir(y) {
+      if (!Number.isFinite(y) || String(y).length !== 4) { inp.value = String(anio); return; }
+      if (y === anio) { inp.value = String(anio); return; }
+      if (y < min) return avisa(en ? `You weren't here yet in ${y}` : `En ${y} aún no estabas aquí`, en ? `Your story starts in ${min}: choose that year or a later one.` : `Tu historia empieza en ${min}: elige ese año o uno posterior.`);
+      if (y > max) { const l = BURLA[L()]; return avisa(en ? 'Do you really think you will last more than 100 years?' : '¿En serio crees durar más de 100 años?', l[burlaN++ % l.length].replace('{max}', max)); }
+      sfx?.('l02Ruleta'); popArcano('anio', y);
+    }
+    inp.addEventListener('focus', () => inp.select());
+    inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, '').slice(0, 4); if (inp.value.length === 4) { ir(+inp.value); inp.blur(); } });
+    inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ir(+inp.value); inp.blur(); } if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); ir(anio + (e.key === 'ArrowUp' ? 1 : -1)); } });
+    inp.addEventListener('blur', () => { if (inp.value !== String(anio)) ir(+inp.value); });
+    const atajos = el('div', 'l03-anios'); atajos.setAttribute('role', 'tablist');
+    for (const [y, t] of [[min, en ? `Born · ${min}` : `Naciste · ${min}`], [actual, en ? `This year · ${actual}` : `Este año · ${actual}`], [actual + 1, String(actual + 1)]]) {
+      if (y > max || (y === min && min === actual)) continue;
+      const b = el('button', '', t); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(y === anio)); b.addEventListener('click', () => ir(y)); atajos.append(b);
+    }
+    box.append(fila, msg, atajos);
+    return box;
+  }
+
   function popArcano(tipo, anioSel) {
     const f = fechaPartes(); if (!f) { abreFecha(); return; }
     const [d, m, a] = f, actual = hoy().getFullYear(), anio = anioSel || actual, en = L() === 'en';
     const suma = tipo === 'nac' ? d + m + a : d + m + anio, i = reduce(suma), S = SIGNIFICADO[L()][i];
     const c = document.createDocumentFragment();
-    if (tipo === 'anio') { // año actual y el siguiente
-      const sw = el('div', 'l03-anios'); sw.setAttribute('role', 'tablist');
-      for (const y of [actual, actual + 1]) { const b = el('button', '', String(y)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(y === anio)); b.addEventListener('click', () => { if (y !== anio) { sfx?.('l02Area'); popArcano('anio', y); } }); sw.append(b); }
-      c.append(sw);
-    }
+    if (tipo === 'anio') c.append(selectorAnio(anio, a, actual));
     c.append(fichaArcano(i));
     const intro = tipo === 'nac'
       ? (en ? 'Your birth arcana stays with you for life: it speaks of your essence.' : 'Tu arcano de nacimiento te acompaña toda la vida: habla de tu esencia.')
       : (anio === actual
         ? (en ? `Your arcana for ${anio} marks the theme of this year; it changes every year.` : `Tu arcano de ${anio} marca el tema de este año; cambia cada año.`)
-        : (en ? `This will be your arcana for ${anio}: the theme waiting for you next year.` : `Este será tu arcano de ${anio}: el tema que te espera el próximo año.`));
+        : anio < actual
+          ? (en ? `This was your arcana in ${anio}: the theme that marked that year of your life.` : `Este fue tu arcano en ${anio}: el tema que marcó ese año de tu vida.`)
+          : anio === actual + 1
+            ? (en ? `This will be your arcana for ${anio}: the theme waiting for you next year.` : `Este será tu arcano de ${anio}: el tema que te espera el próximo año.`)
+            : (en ? `This will be your arcana in ${anio}: the theme that will guide that year.` : `Este será tu arcano en ${anio}: el tema que guiará ese año.`));
     const p = pasos(suma), cuenta = `${d} + ${m} + ${tipo === 'nac' ? a : anio} = ${p[0]}${p.slice(1).map((x) => ` → ${x}`).join('')}${p.at(-1) === 22 ? ' (0)' : ''}`;
     const calc = el('section', 'l03-sec l03-nota'); calc.append(el('h4', '', en ? 'How it was calculated' : 'Cómo se calculó'), el('p', '', intro), el('p', 'l03-calculo', cuenta)); c.append(calc);
     const g = { tipo, carta: i, base: nacimiento(), ...(tipo === 'anio' ? { anio } : {}) };
@@ -150,6 +189,7 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
     pintaB(); c.append(pie(bg));
     if (!anioSel) { sfx?.('l02Ver'); runa.pulso(.5); }
     const sc = anioSel ? $('l03-hoja-c').scrollTop : 0;
+    if (/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', tipo === 'nac' ? '#l03.02' : '#l03.03');
     abreHoja(tipo === 'nac' ? tx('l03PopNac', en ? 'Your birth arcana' : 'Tu arcano de nacimiento') : `${tx('l03PopAnio', en ? 'Your arcana for' : 'Tu arcano de')} ${anio}`, c, true);
     if (sc) $('l03-hoja-c').scrollTop = sc;
   }
@@ -235,12 +275,12 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
     pinta(); pintaModo(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
     sfx?.('l02Entrar'); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); raf = requestAnimationFrame(anima);
     clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
-    if (!/^#l03(\.01)?$/.test(location.hash)) history.replaceState(null, '', '#l03');
+    if (!/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l03');
   };
   const cerrar = () => {
     if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = pg.hidden = true; pg.classList.remove('on'); root.classList.remove('pg-on'); hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
     sfx?.('entrarMundo'); root.classList.remove('abierta'); cancelAnimationFrame(raf);
-    if (/^#l03(\.01)?$/.test(location.hash)) history.replaceState(null, '', '#l01');
+    if (/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); } }, motion?.reduced ? 0 : 420);
   };
   $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !cierraPagina()) cerrar(); });
@@ -250,6 +290,7 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   return {
     abrir, cerrar, abierta: () => abierta,
     guardadas() { abrir(); if (pg.hidden) abreGuardadas(); },
+    arcano(tipo) { abrir(); if (!pg.hidden) cierraPagina(); popArcano(tipo === 'nac' ? 'nac' : 'anio'); },
     look([x, y]) { tilt = [x, y]; root.style.setProperty('--tx', x.toFixed(3)); root.style.setProperty('--ty', y.toFixed(3)); if (!dedo) runa.look({ x, y }); },
     idioma() { if (abierta) { pinta(); pintaModo(); if (!pg.hidden) pintaPagina(); } },
   };
