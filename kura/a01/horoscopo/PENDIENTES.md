@@ -4,6 +4,7 @@
 - Tarea para Codex: `CODEX_REESCRITURA_V3.md` (paquete `entregables/KURA_Horoscopo_Codex_v3.zip`). Reescribe TODO en 4 rondas.
 - `python3 auditar.py --estilo` detecta escenas/objetos, arranques hipotéticos («Antes de / Al / Si / Cuando…»), áreas que no hablan de su tema y tonos largos.
   Antes de la v3: 1926 problemas en 968 filas (áreas 725, temas 569, semana 285, compatibilidad 170, mes 151…).
+- Primera entrega (KURA_Horoscopo_V3_Final) RECHAZADA: textos armados por script (resumen repetido en el cuerpo 864/864, muletillas en 70 textos, «la optimismo», casi sin pronósticos). Auditor reforzado; sección 8 del prompt explica el rechazo.
 - Al recibirla: auditar con `--estilo`, integrar, subir `version`, exportar JS, publicar.
 
 ## Público internacional (dic 2026, corpus v7)

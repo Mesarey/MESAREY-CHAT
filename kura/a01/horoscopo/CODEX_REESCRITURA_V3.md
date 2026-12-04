@@ -171,3 +171,39 @@ python3 generar.py --exportar-js ../js/horoscopo-corpus.js
 - `horoscopo/corpus.json` y `js/horoscopo-corpus.js` actualizados.
 - Un `RESUMEN.md` con: la salida literal del auditor y **10 ejemplos antes → después** (al menos 3 de Dinero, 2 de Amor, 2 de Proyectos, 1 de Semana, 1 de Mes, 1 tono).
 - Todo en un zip con la misma estructura de carpetas que recibiste.
+
+---
+
+## 8. ⛔ Primera entrega v3 RECHAZADA (léelo antes de volver a empezar)
+
+La entrega «KURA_Horoscopo_V3_Final» pasó el auditor, pero **los textos se armaron con un script que combina fragmentos**. Leída en la app es ilegible. Lo que se encontró:
+
+| Problema | Cuánto | Ejemplo real de la entrega |
+|---|---|---|
+| El cuerpo de Mi día **repite palabra por palabra el resumen** de la tarjeta Hoy | 864 de 864 | Tarjeta: «Tu entusiasmo encuentra espacio: aceptar un cambio puede devolverte libertad…» → Mi día empieza igual. |
+| En Por área, la lectura **repite el resumen** y el consejo **copia** la segunda frase | 384 y 382 de 384 | «Un nuevo ingreso podría aprovecharse con una intención clara. / Un nuevo ingreso podría aprovecharse con una intención clara. Elige qué necesidad cubrirías… / Consejo: Elige qué necesidad cubrirías con dinero extra.» |
+| Muletillas pegadas en decenas de textos | 70–71 textos cada una | «…y puedes mantener presentes tus necesidades mientras consideras un cambio que te interesa», «…con una medida de entusiasmo acorde con el tiempo y la energía que tienes» |
+| Títulos con terminación de plantilla | ~85 cada una | «Ingresos con iniciativa **con claridad**», «Un reto posible **con propósito**», «El ritmo del cuerpo **ritmo**» |
+| Errores de concordancia | 49 | «la optimismo», «la criterio», «la cuidado», «la entusiasmo» |
+| Frases larguísimas y abstractas | 1152 de más de 28 palabras | «Reconoce qué expectativa ya puedes dejar descansar con la intención de cuidar tu tranquilidad cuando algo te afecta mientras sostienes la apertura que ya te ha dado buenos resultados.» |
+| **Casi cero pronósticos** | 69 de 1248 | No hay «se acerca», «llega», «buen momento», «no es momento»… Suena a manual de autoayuda corporativa, no a horóscopo. |
+| Compatibilidad pegada | — | «Límites con cariño **con ternura**.» · «Digan con calma qué necesitan mantener en privado **con ternura**.» |
+
+### Reglas nuevas (obligatorias)
+1. **Escribe cada texto como redactor, uno por uno.** Prohibido generar o «variar» textos con un script, plantillas, bancos de fragmentos o sustitución de palabras (rasgo del signo, sufijos del título, muletillas). Puedes usar código solo para validar el JSON y correr el auditor.
+2. **Cada campo dice algo distinto.** El resumen (`r`) es el gancho; el cuerpo (`c`) desarrolla con otras palabras; el consejo (`a`) es una acción breve que **no** está copiada del cuerpo. En las áreas: resumen ≠ inicio de la lectura, consejo ≠ frase de la lectura.
+3. **Frases de máximo 28 palabras.** Mejor 12–20. Una idea por frase. Nada de cadenas «…y te permite… para que… mientras… sin…».
+4. **Pronóstico primero:** al menos la mitad de los temas y de las áreas abre con un pronóstico de horóscopo («Se acerca…», «Llega…», «Es buen momento para…», «No es momento de…», «Las estrellas favorecen…», «Una sorpresa…»).
+5. Concordancia perfecta (el optimismo, el cuidado, el entusiasmo, el criterio…).
+6. Títulos de horóscopo, cortos y distintos: «Dinero que llega», «Tu brillo atrae», «Paso firme», «Pausa merecida». Sin terminaciones repetidas.
+
+### El lector que manda (prueba final)
+Lee cada texto como **una persona joven adulta, gamer, que quiere mejorar su vida**: entra a la app entre partidas, lee en 10 segundos y quiere sentir «esto es para mí» y saber **qué hacer**. Si tiene que releer, si suena a manual de recursos humanos o si no sabe qué hacer después de leerlo, se rechaza.
+
+| ❌ Lo que entregaste | ✅ Lo que quiere leer |
+|---|---|
+| «Tu entusiasmo encuentra espacio: aceptar un cambio puede devolverte libertad para elegir otra dirección, y te permite valorar los próximos pasos desde la experiencia que ya has ganado.» | «Se viene un cambio de planes y te va a salir bien. Tu optimismo es tu mejor carta: di que sí a lo nuevo.» |
+| «Un nuevo ingreso podría aprovecharse con una intención clara.» | «Llega dinero extra. Date un gusto, pero guarda una parte: tu yo del próximo mes te lo va a agradecer.» |
+| «Tu disciplina puede recuperar fuerza con menos tareas.» | «Estás intentando hacer demasiado. Elige tus tres misiones principales y suelta el resto.» |
+
+`auditar.py --estilo` ya detecta todo lo de la tabla de arriba (repeticiones entre campos, muletillas de plantilla, terminaciones de título, concordancia, frases largas y falta de pronósticos). Debe quedar en `errores: ninguno`.

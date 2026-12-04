@@ -135,8 +135,50 @@ if '--estilo' in sys.argv:
     for fase, filas in C['cielo']['luna'].items():
         for n, f in enumerate(filas): estilo(f'cielo.luna.{fase}{n}', f['es'][1])
     for n, f in enumerate(C['cielo']['mercurio']): estilo(f'cielo.mercurio{n}', f['es'][1])
+    # --- plantillas armadas por código (rechazo de la entrega v3 de Codex) ---
+    MASC = r'(optimismo|cuidado|entusiasmo|impulso|instinto|ingenio|orden|criterio|carisma|magnetismo|equilibrio|sentido|deseo|brillo|valor|talento|humor|afecto|liderazgo|detalle|ritmo|esfuerzo|empuje|coraje|tacto|aplomo|ánimo|enfoque|carácter)'
+    PRONOSTICO = re.compile(r'se acerca|lleg[aóu]|se abre|se abren|buen momento|no es momento|estrellas|astros|sorpresa|noticia|suerte|racha|viene[n]? |trae[n]? |se presenta|aparece|se mueve', re.I)
+    def frases_de(x): return [f for f in re.split(r'(?<=[.!?])\s+', x) if f]
+    def calidad(donde, txt):
+        m = re.search(r'\b(la|una) ' + MASC + r'\b', txt, re.I)
+        if m: errores.append(f'{donde}: concordancia «{m.group(0)}»')
+        m = re.search(r'\b(\w{3,}) \1\b', txt, re.I)
+        if m: errores.append(f'{donde}: palabra repetida «{m.group(0)}»')
+        for f in frases_de(txt):
+            if len(f.split()) > 28: errores.append(f'{donde}: frase de {len(f.split())} palabras (máximo 28) «{f[:60]}…»')
+    todos, tit_fin, con_pron, n_pron = [], collections.Counter(), 0, 0
+    def bloque_tema(donde, t):
+        global con_pron, n_pron
+        e = t['es']
+        for c in 'trcapf': calidad(f'{donde}.{c}', e[c])
+        if e['c'][:35].lower() == e['r'][:35].lower(): errores.append(f'{donde}: el cuerpo repite el resumen')
+        if e['a'].rstrip('.').lower() in e['c'].lower(): errores.append(f'{donde}: el consejo está copiado del cuerpo')
+        tit_fin[' '.join(e['t'].lower().split()[-2:])] += 1
+        todos.append(e['r'] + ' ' + e['c'])
+    for s in C['signos']:
+        for n, t in enumerate(s['temas']):
+            bloque_tema(f"{s['id']}.tema{n}", t); n_pron += 1; con_pron += bool(PRONOSTICO.search(t['es']['r'] + ' ' + t['es']['c']))
+    for per in ('semana', 'mes'):
+        for el, filas in C[per].items():
+            for n, t in enumerate(filas): bloque_tema(f'{per}.{el}{n}', t)
+    for a, filas in C['areas'].items():
+        for n, f in enumerate(filas):
+            r, l, k = f['es']; calidad(f'areas.{a}{n}', ' '.join(f['es']))
+            if l[:35].lower() == r[:35].lower(): errores.append(f'areas.{a}{n}: la lectura repite el resumen')
+            if k.rstrip('.').lower() in l.lower(): errores.append(f'areas.{a}{n}: el consejo está copiado de la lectura')
+            todos.append(l); n_pron += 1; con_pron += bool(PRONOSTICO.search(r + ' ' + l))
+    for par, filas in C['parElementos'].items():
+        for n, f in enumerate(filas): calidad(f'parElementos.{par}{n}', ' '.join(f['es'])); todos.append(f['es'][1])
+    rep = [(k, v) for k, v in tit_fin.items() if v > 12]
+    if rep: errores.append(f'títulos con la misma terminación (plantilla): {sorted(rep, key=lambda x: -x[1])[:5]}')
+    ng = collections.Counter()
+    for x in todos:
+        w = re.findall(r'\w+', x.lower()); ng.update({' '.join(w[i:i + 6]) for i in range(len(w) - 5)})
+    mule = [(k, v) for k, v in ng.most_common(40) if v > 6]
+    for k, v in mule[:10]: errores.append(f'muletilla de plantilla en {v} textos: «{k}…»')
+    if n_pron and con_pron / n_pron < .4: errores.append(f'pronósticos de horóscopo en solo {con_pron} de {n_pron} temas y áreas (mínimo 40 %): usa «se acerca», «llega», «buen momento», «no es momento», «las estrellas»…')
     (Path(__file__).resolve().parent / 'auditoria_estilo.txt').write_text('\n'.join(errores) + '\n', encoding='utf8')  # lista completa
-    print(f'estilo: {sum(1 for e in errores if "escena" in e or "hipotética" in e or "no habla de" in e or "tono" in e)} problemas de estilo (lista completa en auditoria_estilo.txt)')
+    print(f'estilo: {len(errores)} problemas de estilo (lista completa en auditoria_estilo.txt)')
 print('corpus:', minimos, '· errores:', errores[:12] or 'ninguno')
 
 ap = argparse.ArgumentParser()
