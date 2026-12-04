@@ -2951,5 +2951,38 @@ body.en-l03 .toast { z-index: 23; }
 .l03-revelar.bloq { cursor: default; }
 .l03-revelar.bloq .l03-revelar-in { animation: none; filter: grayscale(1); opacity: .78; box-shadow: 0 0 8px rgba(255,255,255,.35), inset 0 0 12px rgba(255,255,255,.18); }
 .l03-revelar.bloq .l03-revelar-in::after { animation: none; opacity: 0; }
-.l03-revelar.bloq .l03-revelar-in span { font-size: 5.6cqw; }
 .l03-revelar.bloq:active .l03-revelar-in { transform: none; }
+
+/* L03: reloj HUD sobre la carta bloqueada. Comparte la inclinación de la carta y flota más al frente (translateZ): se mueve en paralaje */
+.l03-reloj { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; transform: translateY(var(--flota, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.l03-reloj-in { position: absolute; left: 50%; bottom: calc(100% + .2cqh); display: flex; flex-direction: column; align-items: center; gap: 0; padding: .45cqh 3.6cqw .55cqh; border-radius: 3cqw; white-space: nowrap; transform-style: preserve-3d;
+  transform: translateX(-50%) translateZ(44px) scale(.86); opacity: 0; filter: blur(6px); transition: opacity .8s ease, transform 1s cubic-bezier(.2,.9,.25,1.15), filter .8s ease; }
+.l03-reloj.on .l03-reloj-in { opacity: 1; filter: none; transform: translateX(-50%) translateZ(44px) scale(1); transition-delay: .35s; }
+/* placa de vidrio detrás de los números, más atrás que ellos: al inclinar se separan */
+.l03-reloj-in::before { content: ''; position: absolute; inset: 0; border-radius: inherit; transform: translateZ(-26px) scale(1.04); border: 1px solid rgba(255,255,255,.6);
+  background: radial-gradient(120% 160% at 50% 0%, rgba(120,104,180,.6), rgba(34,22,78,.86) 60%, rgba(14,8,40,.92)); box-shadow: 0 0 14px rgba(220,210,255,.35), inset 0 0 12px rgba(255,255,255,.16), inset 0 1px 0 rgba(255,255,255,.5); }
+.l03-reloj-in::after { content: ''; position: absolute; left: 12%; right: 12%; top: -1px; height: 1px; transform: translateZ(-26px); background: linear-gradient(90deg, transparent, #fff, transparent); opacity: .9; }
+.l03-reloj-t { position: relative; font-style: italic; font-size: 2.6cqw; letter-spacing: .06em; color: rgba(236,232,250,.88); text-shadow: 0 0 6px rgba(20,10,50,.9); }
+.l03-reloj-num { position: relative; display: flex; align-items: flex-start; gap: 1cqw; transform: translateZ(12px); }
+.l03-reloj-g { display: flex; flex-direction: column; align-items: center; }
+.l03-reloj-g small { margin-top: -.5cqh; font-size: 1.9cqw; letter-spacing: .14em; text-transform: uppercase; color: rgba(214,208,236,.72); }
+.l03-reloj-d { display: flex; overflow: hidden; }
+.l03-reloj-d b, .l03-reloj-sep { font-weight: 400; font-size: 6cqw; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: #fff;
+  text-shadow: 0 0 6px rgba(255,255,255,.75), 0 0 16px rgba(190,170,255,.6), 0 2px 4px rgba(10,4,30,.8); }
+.l03-reloj-d b { display: inline-block; min-width: .62em; text-align: center; }
+.l03-reloj-d b.rueda { animation: l03-rueda .5s cubic-bezier(.2,.9,.3,1); }
+@keyframes l03-rueda { from { transform: translateY(-55%); opacity: 0; filter: blur(2px); } to { transform: none; opacity: 1; filter: none; } }
+.l03-reloj-sep { opacity: .7; animation: l03-sep 1s steps(2, jump-none) infinite; }
+@keyframes l03-sep { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .l03-reloj-sep { animation: none; } .l03-reloj-in { transition: opacity .3s; } }
+
+/* «Revelar» bloqueado: gris, sin brillo ni órbita, con candado; no se puede picar */
+.l03-revelar:disabled { cursor: default; pointer-events: none; }
+.l03-revelar.bloq .l03-revelar-in { animation: none; filter: grayscale(1); opacity: .55; border-color: rgba(220,220,228,.6); background: linear-gradient(180deg, rgba(150,150,160,.28), rgba(60,60,72,.38)); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 10px rgba(0,0,0,.25); }
+.l03-revelar.bloq .l03-revelar-in::after { animation: none; opacity: 0; }
+.l03-revelar.bloq .l03-revelar-in > i { display: none; }
+.l03-revelar.bloq .l03-revelar-in span { color: rgba(236,236,242,.85); text-shadow: none; }
+.l03-revelar.bloq .l03-orbita { opacity: .18; filter: grayscale(1); }
+.l03-revelar.bloq .l03-orbita circle { display: none; }
+.l03-candado { display: none; width: 5.2cqw; height: 5.2cqw; margin-right: -2.6cqw; fill: none; stroke: rgba(236,236,242,.9); stroke-width: 1.6; stroke-linecap: round; }
+.l03-revelar.bloq .l03-candado { display: block; }

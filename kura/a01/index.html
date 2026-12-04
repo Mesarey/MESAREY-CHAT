@@ -35,6 +35,7 @@
           <button type="button" class="l03-fecha-cambiar" id="l03-cambiar" data-i18n="l03Cambiar">Cambiar fecha</button>
         </div>
         <div class="l03-carta-zona">
+          <div class="l03-reloj" id="l03-reloj" aria-hidden="true"><div class="l03-reloj-in"><small class="l03-reloj-t" id="l03-reloj-t"></small><div class="l03-reloj-num" id="l03-reloj-num" role="timer"></div></div></div>
           <button class="l03-carta" id="l03-carta" type="button" data-i18n-attr="aria-label:l03Revelar" aria-label="Revelar carta">
             <span class="l03-aura" aria-hidden="true"></span>
             <span class="l03-cuerpo" aria-hidden="true">
@@ -56,7 +57,7 @@
           <i class="l03-modo-deco der" aria-hidden="true"></i>
         </div>
         <p class="l03-sub" id="l03-sub">Tu carta de hoy</p>
-        <button class="l03-revelar" id="l03-revelar" type="button"><svg class="l03-orbita" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="200" cy="50" rx="196" ry="40"/><circle r="2.6"><animateMotion dur="8s" repeatCount="indefinite" path="M4,50 a196,40 0 1,0 392,0 a196,40 0 1,0 -392,0"/></circle></svg><span class="l03-revelar-in"><i aria-hidden="true">✦</i><span id="l03-revelar-txt">Revelar carta</span><i aria-hidden="true">✦</i></span></button>
+        <button class="l03-revelar" id="l03-revelar" type="button"><svg class="l03-orbita" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="200" cy="50" rx="196" ry="40"/><circle r="2.6"><animateMotion dur="8s" repeatCount="indefinite" path="M4,50 a196,40 0 1,0 392,0 a196,40 0 1,0 -392,0"/></circle></svg><span class="l03-revelar-in"><svg class="l03-candado" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.2v2.2"/></svg><i aria-hidden="true">✦</i><span id="l03-revelar-txt">Revelar carta</span><i aria-hidden="true">✦</i></span></button>
         <button class="l03-guardadas" id="l03-guardadas" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg><span data-i18n="l03Guardadas">Guardadas</span></button>
       </div>
       <div class="l03-pg" id="l03-pg" hidden role="dialog" aria-modal="true" aria-labelledby="l03-pg-t">

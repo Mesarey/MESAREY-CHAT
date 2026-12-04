@@ -64,10 +64,11 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     const ox = dedo ? dedo[0] : tilt[0], oy = dedo ? dedo[1] : tilt[1];
     sm.x += (ox - sm.x) * .08; sm.y += (oy - sm.y) * .08;
     const fx = quieto ? 0 : Math.sin(s * .8) * 3.2, fy = quieto ? 0 : Math.cos(s * .63) * 2.4;
-    carta.style.setProperty('--ry', `${(sm.x * 16 + fx).toFixed(2)}deg`);
-    carta.style.setProperty('--rx', `${(-sm.y * 14 + fy).toFixed(2)}deg`);
-    carta.style.setProperty('--flota', `${quieto ? 0 : (Math.sin(s * 1.1) * 4).toFixed(2)}px`);
-    carta.style.setProperty('--sx', (sm.x * 40 + fx * 4).toFixed(1)); carta.style.setProperty('--sy', (sm.y * 40).toFixed(1));
+    const z = zona.style; // la carta y el reloj de encima heredan la misma inclinación (el reloj flota más al frente: paralaje)
+    z.setProperty('--ry', `${(sm.x * 16 + fx).toFixed(2)}deg`);
+    z.setProperty('--rx', `${(-sm.y * 14 + fy).toFixed(2)}deg`);
+    z.setProperty('--flota', `${quieto ? 0 : (Math.sin(s * 1.1) * 4).toFixed(2)}px`);
+    z.setProperty('--sx', (sm.x * 40 + fx * 4).toFixed(1)); z.setProperty('--sy', (sm.y * 40).toFixed(1));
   }
   const zona = root.querySelector('.l03-carta-zona');
   const mueve = (e) => { const r = zona.getBoundingClientRect(); dedo = [Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width * .9))), Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height * .9)))]; runa.look({ x: dedo[0] * .6, y: dedo[1] * .6 }); };
@@ -81,17 +82,51 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   const leeRev = () => { try { return JSON.parse(localStorage.getItem(CLAVE_REV) || '{}') || {}; } catch { return {}; } };
   const periodo = (m) => (m === 'dia' ? isoDe(hoy()) : isoDe(hoy()).slice(0, 7));
   const bloqueada = () => leeRev()[modo] === periodo(modo);
+  // tiempo que falta para la siguiente carta (medianoche) o lectura (día 1 del próximo mes)
+  function restante() {
+    const a = new Date(), h = hoy(), d0 = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+    const fin = modo === 'dia' ? new Date(h.getFullYear(), h.getMonth(), h.getDate() + 1) : new Date(h.getFullYear(), h.getMonth() + 1, 1);
+    const med = new Date(a); med.setHours(24, 0, 0, 0);
+    return Math.max(0, (med - a) + (Math.round((fin - d0) / 864e5) - 1) * 864e5);
+  }
   function falta() {
-    const en = L() === 'en';
-    if (modo === 'dia') { const ahora = new Date(), fin = new Date(ahora); fin.setHours(24, 0, 0, 0); const min = Math.max(1, Math.ceil((fin - ahora) / 6e4)), h = Math.floor(min / 60), mm = min % 60;
-      const t = h ? `${h} h ${mm} min` : `${mm} min`; return en ? `New card in ${t}` : `Nueva carta en ${t}`; }
-    const d = hoy(), dias = Math.max(1, Math.ceil((new Date(d.getFullYear(), d.getMonth() + 1, 1) - d) / 864e5));
-    return en ? `New reading in ${dias} ${dias === 1 ? 'day' : 'days'}` : `Nueva lectura en ${dias} ${dias === 1 ? 'día' : 'días'}`;
+    const en = L() === 'en', s = Math.ceil(restante() / 1000), d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+    const t = modo === 'mes' && d ? `${d} ${en ? (d === 1 ? 'day' : 'days') : (d === 1 ? 'día' : 'días')} ${h} h` : `${Math.floor(s / 3600)} h ${m} min`;
+    return modo === 'dia' ? (en ? `New card in ${t}` : `Nueva carta en ${t}`) : (en ? `New reading in ${t}` : `Nueva lectura en ${t}`);
+  }
+  // reloj HUD sobre la carta: horas, minutos y segundos (y días en la lectura del mes)
+  const reloj = $('l03-reloj'), relojNum = $('l03-reloj-num');
+  let relojClave = '';
+  function pintaReloj() {
+    const en = L() === 'en', mes = modo === 'mes', s = Math.ceil(restante() / 1000);
+    const d = Math.floor(s / 86400), h = mes ? Math.floor(s / 3600) % 24 : Math.floor(s / 3600), m = Math.floor(s / 60) % 60, ss = s % 60;
+    const grupos = [...(mes ? [[d, en ? 'days' : 'días']] : []), [h, en ? 'hours' : 'horas'], [m, 'min'], [ss, en ? 'sec' : 'seg']];
+    const clave = `${modo}|${L()}`, nuevo = relojClave !== clave;
+    if (nuevo) {
+      relojClave = clave; relojNum.replaceChildren();
+      grupos.forEach(([, u], i) => {
+        if (i) relojNum.append(el('i', 'l03-reloj-sep', ':'));
+        const g = el('span', 'l03-reloj-g'), dg = el('span', 'l03-reloj-d'); dg.append(el('b'), el('b')); g.append(dg, el('small', '', u)); relojNum.append(g);
+      });
+      $('l03-reloj-t').textContent = mes ? (en ? 'Next reading in' : 'Nueva lectura en') : (en ? 'New card in' : 'Nueva carta en');
+    }
+    relojNum.querySelectorAll('.l03-reloj-d').forEach((dg, i) => {
+      String(Math.min(99, grupos[i][0])).padStart(2, '0').split('').forEach((c, k) => {
+        const b = dg.children[k]; if (b.textContent === c) return; b.textContent = c;
+        if (!nuevo && !motion?.reduced) { b.classList.remove('rueda'); void b.offsetWidth; b.classList.add('rueda'); }
+      });
+    });
+    relojNum.setAttribute('aria-label', falta());
   }
   function pintaBloqueo() {
-    const b = bloqueada(), rv = $('l03-revelar');
-    carta.classList.toggle('bloq', b); rv.classList.toggle('bloq', b); rv.setAttribute('aria-disabled', String(b)); carta.setAttribute('aria-disabled', String(b));
-    if (b) { $('l03-revelar-txt').textContent = falta(); requestAnimationFrame(ajustaTodo); }
+    const b = bloqueada(), rv = $('l03-revelar'), en = L() === 'en';
+    carta.classList.toggle('bloq', b); rv.classList.toggle('bloq', b); rv.disabled = b; carta.setAttribute('aria-disabled', String(b));
+    reloj.classList.toggle('on', b); reloj.setAttribute('aria-hidden', String(!b));
+    if (b) {
+      pintaReloj();
+      $('l03-revelar-txt').textContent = modo === 'dia' ? (en ? 'Card revealed' : 'Carta revelada') : (en ? 'Reading revealed' : 'Lectura revelada');
+      requestAnimationFrame(ajustaTodo);
+    }
   }
   const revela = () => {
     if (bloqueada()) { sfx?.('decline'); carta.classList.remove('l03-no'); void carta.offsetWidth; carta.classList.add('l03-no'); toast?.(falta()); return; }
@@ -100,7 +135,8 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     toast?.(tx('l03Pronto', L() === 'en' ? 'The reveal is coming very soon' : 'La revelación llega muy pronto'));
     setTimeout(pintaBloqueo, motion?.reduced ? 0 : 1200);
   };
-  setInterval(() => { if (abierta) { if (bloqueada()) pintaBloqueo(); else if (carta.classList.contains('bloq')) pintaModo(); } }, 30000);
+  // cada segundo: avanza el reloj; al llegar a cero (o al cambiar el día / el mes) la carta se libera sola
+  setInterval(() => { if (!abierta || !carta.classList.contains('bloq')) return; if (!bloqueada() || restante() <= 0) pintaModo(); else pintaReloj(); }, 1000);
   carta.addEventListener('click', revela);
   $('l03-revelar').addEventListener('click', revela);
   root.querySelectorAll('.l03-tab').forEach((b) => b.addEventListener('click', () => { if (modo === b.dataset.modo) return; modo = b.dataset.modo; sfx?.('l02Area'); runa.pulso(.35); pintaModo(); }));
@@ -355,6 +391,6 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     restablecer() { try { localStorage.removeItem(CLAVE_REV); } catch {} carta.classList.remove('l03-no'); if (abierta) { pintaModo(); runa.pulso(.6); } },
     arcano(tipo) { abrir(); if (!pg.hidden) cierraPagina(); popArcano(tipo === 'nac' ? 'nac' : 'anio'); },
     look([x, y]) { tilt = [x, y]; root.style.setProperty('--tx', x.toFixed(3)); root.style.setProperty('--ty', y.toFixed(3)); if (!dedo) runa.look({ x, y }); },
-    idioma() { if (abierta) { pinta(); pintaModo(); if (!pg.hidden) pintaPagina(); } },
+    idioma() { relojClave = ''; if (abierta) { pinta(); pintaModo(); if (!pg.hidden) pintaPagina(); } },
   };
 }
