@@ -4,6 +4,7 @@
 // los arcanos personales (Nacimiento y Año, método de Mary K. Greer; ver tarot/DISENO.md), Día / Mes y «Revelar carta».
 import { makeRuna } from './l03-runa.js';
 import { makeRevelado, reversoMes } from './l03-revelado.js';
+import { makeGlobos } from './l03-globos.js';
 import { SIGNIFICADO, DETALLE, ELEMENTO } from './l03-arcanos.js';
 // símbolos de los elementos dibujados (los glifos alquímicos no existen en todas las fuentes)
 const ELEM_SVG = { fuego: 'M12 4 20.5 19h-17Z', agua: 'M12 20 3.5 5h17Z', aire: 'M12 4 20.5 19h-17ZM6.6 13.5h10.8', tierra: 'M12 20 3.5 5h17ZM6.6 10.5h10.8' };
@@ -71,6 +72,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     $('l03-revelar-txt').textContent = dia ? tx('l03Revelar', en ? 'Reveal card' : 'Revelar carta') : tx('l03RevelarMes', en ? 'Reveal reading' : 'Revelar lectura'); requestAnimationFrame(ajustaTodo);
     const tm = MES_TEMA[hoy().getMonth()]; carta.classList.toggle('mes', !dia); carta.style.setProperty('--mes-f', tm.filtro); carta.style.setProperty('--mes-c', tm.hex);
     pintaReverso(dia ? null : tm, cum);
+    globos().set(abierta && esCumple()); // en tu cumpleaños suben globos por el fondo (en Día y en Mes)
     pintaBloqueo();
   }
 
@@ -168,6 +170,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     return m === 'dia' ? reduce(h.getDate() + h.getMonth() + 1 + h.getFullYear() + d + mn) : reduce(h.getMonth() + 1 + h.getFullYear() + d + mn);
   }
   let revR = null;
+  let globosR = null; const globos = () => (globosR ||= makeGlobos($('l03-globos'), { reducido: !!motion?.reduced }));
   const rev = () => (revR ||= makeRevelado(root, { reducido: !!motion?.reduced, sfx }));
   const revela = () => {
     if (bloqueada()) { sfx?.('decline'); carta.classList.remove('l03-no'); void carta.offsetWidth; carta.classList.add('l03-no'); toast?.(falta()); return; }
@@ -402,7 +405,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   const abrir = () => {
     if (abierta) return; abierta = true; fechaOtra = ''; modo = 'dia'; t0 = 0;
     pinta(); pintaModo(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta'); document.body.classList.add('en-l03');
-    sfx?.('l02Entrar'); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); ambiente(); raf = requestAnimationFrame(anima);
+    sfx?.('l02Entrar'); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); globos().play(); ambiente(); raf = requestAnimationFrame(anima);
     clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
     if (!/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l03');
   };
@@ -410,11 +413,11 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = pg.hidden = true; pg.classList.remove('on'); root.classList.remove('pg-on'); hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
     sfx?.('entrarMundo'); ambiente(); root.classList.remove('abierta'); document.body.classList.remove('en-l03'); cancelAnimationFrame(raf);
     if (/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l01');
-    setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); } }, motion?.reduced ? 0 : 420);
+    setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); globos().set(false); } }, motion?.reduced ? 0 : 420);
   };
   $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !revR?.cerrar() && !cierraPagina()) cerrar(); });
   addEventListener('keydown', (e) => { if (abierta && e.key === 'Escape' && !cierraHoja() && !cierraPagina()) cerrar(); });
-  document.addEventListener('visibilitychange', () => { if (!abierta) return; ambiente(); if (document.hidden) runa.pause(); else runa.play(); });
+  document.addEventListener('visibilitychange', () => { if (!abierta) return; ambiente(); if (document.hidden) { runa.pause(); globos().pause(); } else { runa.play(); globos().play(); } });
 
   return {
     abrir, cerrar, abierta: () => abierta,
