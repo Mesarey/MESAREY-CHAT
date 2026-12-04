@@ -2,7 +2,8 @@
 // Solo el día del cumpleaños. Globos translúcidos en tonos pastel soñados (sin oro), con brillo,
 // hilo que ondula y profundidad: los lejanos son pequeños, lentos, tenues y un poco desenfocados.
 const TAU = Math.PI * 2;
-const COLORES = ['#c9a7ff', '#ff9ccf', '#8fe3ff', '#efe6ff', '#ffc1a8', '#a8f0d4', '#b4b8ff'];
+// todos los colores en tono pastel soñado: rosa, durazno, mantequilla, lima, menta, aqua, cielo, pervinca, lila, fucsia
+const COLORES = ['#ff9db5', '#ffb894', '#ffe08f', '#cff58f', '#97f0c4', '#8ff0ec', '#99d4ff', '#a9b4ff', '#cda6ff', '#ff9fe6', '#f3eeff'];
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // dibuja un globo una sola vez en un lienzo aparte (luego solo se copia: es barato)
@@ -32,12 +33,14 @@ function sprite(hex, borroso) {
 
 export function makeGlobos(cv, { reducido = false } = {}) {
   const g = cv.getContext('2d'), sprites = new Map(), globos = [];
-  let on = false, siembra = false, jugando = false, raf = 0, last = 0, prox = 0, W = 0, H = 0, dpr = 1;
+  let on = false, lado = Math.random() < .5, siembra = false, jugando = false, raf = 0, last = 0, prox = 0, W = 0, H = 0, dpr = 1;
   const spr = (hex, b) => { const k = hex + b; if (!sprites.has(k)) sprites.set(k, sprite(hex, b)); return sprites.get(k); };
   const mide = () => { dpr = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
   const nuevo = (y) => {
-    const z = Math.random(), s = (.42 + z * .55) * Math.min(1, W / 400); // z: 0 lejos → 1 cerca
-    globos.push({ x: rnd(.06, .94) * W, y: y ?? H + 160 * s, z, s, v: (22 + z * 34) * (H / 870), f: rnd(0, TAU), w: rnd(.5, 1.1), am: rnd(6, 16), col: COLORES[(Math.random() * COLORES.length) | 0], b: z < .35 });
+    const z = Math.random(), s = (.24 + z * .3) * Math.min(1, W / 400); // z: 0 lejos → 1 cerca
+    // salen por los costados, sin tapar la carta
+    lado = !lado; // alterna izquierda y derecha
+    globos.push({ x: (lado ? rnd(.03, .2) : rnd(.8, .97)) * W, y: y ?? H + 160 * s, z, s, v: (11 + z * 15) * (H / 870), f: rnd(0, TAU), w: rnd(.35, .7), am: rnd(4, 9), col: COLORES[(Math.random() * COLORES.length) | 0], b: z < .35 });
     globos.sort((a, b) => b.z - a.z); // se dibujan de atrás hacia adelante (el bucle va al revés)
   };
   function cuadro(now) {
@@ -45,8 +48,8 @@ export function makeGlobos(cv, { reducido = false } = {}) {
     const dt = Math.min(.05, (now - (last || now)) / 1000), t = now / 1000; last = now;
     if (!W || cv.width !== Math.round(cv.getBoundingClientRect().width * dpr)) mide();
     if (!W) return;
-    if (siembra) { siembra = false; globos.length = 0; for (let k = 0; k < 5; k++) nuevo(rnd(.2, 1.05) * H); prox = .8; } // al abrir ya hay globos a media subida
-    if ((prox -= dt) <= 0 && globos.length < 10) { nuevo(); prox = rnd(1.3, 2.8); }
+    if (siembra) { siembra = false; globos.length = 0; for (let k = 0; k < 3; k++) nuevo(rnd(.2, 1.05) * H); prox = 2; } // al abrir ya hay globos a media subida
+    if ((prox -= dt) <= 0 && globos.length < 5) { nuevo(); prox = rnd(3.5, 6.5); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
     for (let i = globos.length - 1; i >= 0; i--) {
       const o = globos[i]; o.y -= o.v * dt;
@@ -59,7 +62,7 @@ export function makeGlobos(cv, { reducido = false } = {}) {
       g.strokeStyle = 'rgba(240,230,255,.55)'; g.lineWidth = Math.max(.6, 1.1 * o.s);
       g.beginPath(); g.moveTo(nx, ny);
       g.bezierCurveTo(nx - sw * 10 * o.s, ny + L * .35, nx + Math.sin(t * o.w * 1.3 + o.f + 1) * 14 * o.s, ny + L * .7, nx - sw * 6 * o.s, ny + L); g.stroke();
-      g.save(); g.translate(x, o.y); g.rotate(sw * .06); g.drawImage(sp, -w / 2, -h / 2 - h * .05, w, h); g.restore();
+      g.save(); g.translate(x, o.y); g.rotate(sw * .04); g.drawImage(sp, -w / 2, -h / 2 - h * .05, w, h); g.restore();
     }
     g.globalAlpha = 1;
   }
