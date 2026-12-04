@@ -126,9 +126,35 @@ const VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMat
 const FS_CARTA = `uniform sampler2D map; uniform float uS, uG; varying vec2 vUv;
 void main(){ vec4 c = texture2D(map, vUv); if (c.a < .02) discard;
   float b = smoothstep(.13, 0., abs(vUv.x * .8 + vUv.y * .6 - uS)); c.rgb += b * vec3(1., .94, .86) * .6 + uG; gl_FragColor = c; }`;
-const VS_P = `attribute float aSize, aAlpha; attribute vec3 aColor; uniform float uPx; varying vec3 vC; varying float vA;
-void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = aSize * uPx / -mv.z; gl_Position = projectionMatrix * mv; vC = aColor; vA = aAlpha; }`;
-const FS_P = `varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .0, d); a *= a; gl_FragColor = vec4(vC * (1. + a), a * vA); }`;
+// Partículas soñadas: tres tipos en un mismo sistema.
+//  0 · polvo de luz: núcleo fino y halo suave.   1 · destello: estrella de 4 rayos que gira y titila.
+//  2 · bokeh: disco grande y difuso con un aro más claro (como luz fuera de foco).
+// Profundidad de campo: lo que está lejos del plano de la carta se ve más grande, difuso y tenue.
+// El color se mezcla con un tornasol pastel que cambia despacio con el tiempo.
+const VS_P = `attribute float aSize, aAlpha, aType, aSeed; attribute vec3 aColor; uniform float uPx, uTime;
+varying vec3 vC; varying float vA, vT, vS, vDof;
+void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.);
+  float dof = clamp(abs(-mv.z - 10.) / 3.5, 0., 1.);
+  float k = aType > 1.5 ? 1. + dof * .6 : (aType > .5 ? 2.4 : 1. + dof * 1.8);
+  gl_PointSize = min(aSize * k * uPx / -mv.z, 120.); gl_Position = projectionMatrix * mv;
+  vC = aColor; vA = aAlpha * (1. - dof * .45); vT = aType; vS = aSeed; vDof = dof; }`;
+const FS_P = `uniform float uTime; varying vec3 vC; varying float vA, vT, vS, vDof;
+void main(){ vec2 p = gl_PointCoord - .5; float d = length(p), a, core;
+  vec3 iri = mix(.5 + .5 * cos(6.2832 * (vS + uTime * .06 + vec3(0., .33, .67))), vec3(1.), .55);
+  vec3 c = mix(vC, iri, .28);
+  if (vT > 1.5) { // bokeh
+    float disco = smoothstep(.5, .4 - vDof * .1, d), aro = smoothstep(.5, .45, d) - smoothstep(.45, .36, d);
+    a = (disco * .07 + aro * .11) * (1. - vDof * .4); core = 0.;
+  } else if (vT > .5) { // destello de 4 rayos
+    float r = uTime * (.5 + vS) + vS * 6.28, cs = cos(r), sn = sin(r); vec2 q = mat2(cs, -sn, sn, cs) * p;
+    float cruz = exp(-abs(q.x) * 46.) * exp(-abs(q.y) * 5.5) + exp(-abs(q.y) * 46.) * exp(-abs(q.x) * 5.5);
+    vec2 g = mat2(.7071, -.7071, .7071, .7071) * q; float diag = (exp(-abs(g.x) * 60.) * exp(-abs(g.y) * 12.) + exp(-abs(g.y) * 60.) * exp(-abs(g.x) * 12.)) * .35;
+    core = exp(-d * d * 260.); float tw = .55 + .45 * sin(uTime * (3. + vS * 4.) + vS * 40.);
+    a = (core * 1.4 + (cruz + diag) * .9 + exp(-d * d * 30.) * .18) * tw;
+  } else { // polvo de luz
+    core = exp(-d * d * 90.); a = core + exp(-d * d * 16.) * .35 + exp(-d * d * 5.) * .06;
+  }
+  gl_FragColor = vec4(c * (1. + core * .8), a * vA); }`;
 const CONFETI = [[1, 1, 1], [1, .84, .4], [1, .5, .76], [.5, .86, 1], [.78, .6, 1], [.6, 1, .76]]; // cumpleaños: confeti de colores
 const COLORES = [[1, 1, 1], [1, .85, .55], [.8, .7, 1], [1, .72, .92], [1, .95, .8]];
 
@@ -170,11 +196,24 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   const geo = new THREE.BufferGeometry();
   const at = (a, n) => { const b = new THREE.BufferAttribute(a, n); b.setUsage(THREE.DynamicDrawUsage); return b; };
   geo.setAttribute('position', at(pos, 3)); geo.setAttribute('aColor', at(col, 3)); geo.setAttribute('aSize', at(tam, 1)); geo.setAttribute('aAlpha', at(alf, 1));
-  const matP = new THREE.ShaderMaterial({ uniforms: { uPx: { value: 1 } }, vertexShader: VS_P, fragmentShader: FS_P, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  // tipo de cada partícula (fijo): 1 de cada 11 es destello, 1 de cada 6 es bokeh, el resto polvo de luz
+  const tipo = new Float32Array(N), semilla = new Float32Array(N);
+  for (let i = 0; i < N; i++) { tipo[i] = i % 11 === 0 ? 1 : i % 14 === 0 ? 2 : 0; semilla[i] = Math.random(); }
+  geo.setAttribute('aType', new THREE.BufferAttribute(tipo, 1)); geo.setAttribute('aSeed', new THREE.BufferAttribute(semilla, 1));
+  const tamDe = (i, f = 1) => f * (tipo[i] === 1 ? .16 + Math.random() * .14 : tipo[i] === 2 ? .1 + Math.random() * .16 : .025 + Math.random() * .06);
+  // corriente suave (campo de flujo hecho con senos): las partículas ondulan en vez de ir en línea recta
+  const flujo = (x, y, z, t, out) => {
+    out[0] = Math.sin(y * 1.3 + t * .7) * Math.cos(z * 1.1 + t * .3) + Math.sin(y * 2.7 - t * .5) * .4;
+    out[1] = Math.sin(z * 1.2 + t * .6) * Math.cos(x * 1.4 - t * .4) + Math.sin(x * 2.3 + t * .9) * .4;
+    out[2] = Math.sin(x * 1.1 - t * .5) * Math.cos(y * 1.3 + t * .5) * .6;
+  };
+  const fl3 = [0, 0, 0];
+  const matP = new THREE.ShaderMaterial({ uniforms: { uPx: { value: 1 }, uTime: { value: 0 } }, vertexShader: VS_P, fragmentShader: FS_P, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   const puntos = new THREE.Points(geo, matP); puntos.frustumCulled = false; scene.add(puntos);
   // lectura del mes: anillo de 12 orbes (uno por mes, cada uno en su color); el del mes actual va al centro de la carta
   const NO = 12, oPos = new Float32Array(NO * 3), oCol = new Float32Array(NO * 3), oTam = new Float32Array(NO), oAlf = new Float32Array(NO), oGeo = new THREE.BufferGeometry();
   oGeo.setAttribute('position', at(oPos, 3)); oGeo.setAttribute('aColor', at(oCol, 3)); oGeo.setAttribute('aSize', at(oTam, 1)); oGeo.setAttribute('aAlpha', at(oAlf, 1));
+  oGeo.setAttribute('aType', new THREE.BufferAttribute(new Float32Array(NO).fill(1), 1)); oGeo.setAttribute('aSeed', new THREE.BufferAttribute(Float32Array.from({ length: NO }, (_, k) => k / NO), 1)); // los orbes de los meses son destellos
   const orbes = new THREE.Points(oGeo, matP); orbes.frustumCulled = false; orbes.renderOrder = 2; scene.add(orbes);
 
   let mes = false, TF = 1.75, mesI = 0; const cTema = new THREE.Color(1, 1, 1), cBlanco = new THREE.Color(1, 1, 1);
@@ -190,7 +229,7 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   function iniciaParticulas() {
     for (let i = 0; i < N; i++) {
       est[i] = 0; r0[i] = 2.2 + Math.random() * 3.2; th[i] = Math.random() * TAU; z0[i] = (Math.random() - .5) * 2; fase[i] = Math.random() * TAU;
-      const c = mes ? paleta[i % paleta.length] : COLORES[i % COLORES.length]; col.set(c, i * 3); tam[i] = .035 + Math.random() * .08; alf[i] = 0;
+      const c = mes ? paleta[i % paleta.length] : COLORES[i % COLORES.length]; col.set(c, i * 3); tam[i] = tamDe(i); alf[i] = 0;
       if (mes) { r0[i] = .9 + Math.pow(Math.random(), .7) * 3; th[i] = (i % 3) * TAU / 3 + r0[i] * 1.25 + (Math.random() - .5) * .7; } // galaxia de 3 brazos
     }    geo.attributes.aColor.needsUpdate = true;
   }
@@ -199,14 +238,14 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   const enDisco = (c, r, a, out, k) => { out[k] = c.x + Math.cos(a) * r; out[k + 1] = c.y + Math.sin(a) * r * .3; out[k + 2] = c.z + Math.sin(a) * r * .9; };
   function estalla(c) {
     for (let i = 0; i < N; i++) {
-      est[i] = 1; vida[i] = .8 + Math.random() * 1.6;
+      est[i] = 1; vida[i] = 1.2 + Math.random() * 2.2;
       const a = Math.random() * TAU, e = Math.acos(2 * Math.random() - 1), v = 1.5 + Math.pow(Math.random(), 1.6) * 7.5;
       if (i % 3 === 0) pos.set([c.x, c.y, c.z], i * 3);
       if (mes) { // espiral: las chispas salen girando en el plano de la galaxia
         const ang = th[i], vr = v * .7, vt = v * .8;
         vel.set([Math.cos(ang) * vr - Math.sin(ang) * vt, (Math.sin(ang) * vr + Math.cos(ang) * vt) * .3 + (Math.random() - .5) * 1.2, (Math.sin(ang) * vr + Math.cos(ang) * vt) * .9], i * 3);
       } else vel.set([Math.sin(e) * Math.cos(a) * v, Math.sin(e) * Math.sin(a) * v, Math.cos(e) * v * .35], i * 3);
-      tam[i] = .04 + Math.random() * .1;
+      tam[i] = tamDe(i, 1.1);
     }
   }
   function particulas(t, dt, c) {
@@ -221,25 +260,30 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
       } else if (est[i] === 0) { // remolino que se cierra sobre la carta
         const r = r0[i] * (1 - eInC(pB)) + .25 + .1 * Math.sin(fase[i] + t * 3);
         th[i] += dt * (1.2 + 5 / (r + .4)) * (i % 2 ? 1 : -1) * .9;
-        pos[k] = c.x + Math.cos(th[i]) * r; pos[k + 1] = c.y + Math.sin(th[i]) * r * .9; pos[k + 2] = z0[i] * (1 - pB) * 1.5;
+        flujo(Math.cos(th[i]) * r, Math.sin(th[i]) * r, z0[i], t, fl3); const ond = .12 * (1 - pB);
+        pos[k] = c.x + Math.cos(th[i]) * r + fl3[0] * ond; pos[k + 1] = c.y + Math.sin(th[i]) * r * .9 + fl3[1] * ond; pos[k + 2] = z0[i] * (1 - pB) * 1.5 + fl3[2] * ond;
         alf[i] = cl(pB * 4 - (i % 7) * .1) * .95;
       } else if (est[i] === 1) { // chispas del estallido
-        const dr = Math.pow(.9, dt * 60);
-        vel[k] *= dr; vel[k + 1] = vel[k + 1] * dr - dt * .9; vel[k + 2] *= dr;
+        // frenan con suavidad y, ya lentas, se dejan llevar por la corriente (como polvo en el agua)
+        const dr = Math.pow(.935, dt * 60), lento = 1 - cl(Math.hypot(vel[k], vel[k + 1]) / 3);
+        flujo(pos[k], pos[k + 1], pos[k + 2], t, fl3);
+        vel[k] = vel[k] * dr + fl3[0] * dt * 1.6 * lento; vel[k + 1] = vel[k + 1] * dr - dt * .25 + fl3[1] * dt * 1.6 * lento; vel[k + 2] = vel[k + 2] * dr + fl3[2] * dt * 1.2 * lento;
         pos[k] += vel[k] * dt; pos[k + 1] += vel[k + 1] * dt; pos[k + 2] += vel[k + 2] * dt;
-        vida[i] -= dt; alf[i] = cl(vida[i] / .6) * (0.7 + .3 * Math.sin(t * 30 + fase[i]));
+        vida[i] -= dt; alf[i] = Math.pow(cl(vida[i] / 1.1), 1.5) * (tipo[i] === 2 ? .6 : 1);
         if (vida[i] <= 0) {
-          if (i < 220) { est[i] = 2; r0[i] = .6 + Math.random() * 2.6; th[i] = Math.random() * TAU; pos[k + 1] = c.y - 2 + Math.random() * 4; vida[i] = 0; tam[i] = .03 + Math.random() * .06; }
+          if (i < 330) { est[i] = 2; r0[i] = .6 + Math.random() * 2.8; th[i] = Math.random() * TAU; pos[k + 1] = c.y - 2 + Math.random() * 4; vida[i] = 0; tam[i] = tamDe(i, .85); }
           else { est[i] = 3; alf[i] = 0; }
         }
       } else if (est[i] === 2 && mes) { // lluvia de estrellas: caen despacio y titilan
         vida[i] = Math.min(1, vida[i] + dt * .7);
-        pos[k] = c.x + Math.cos(th[i]) * r0[i]; pos[k + 2] = Math.sin(th[i]) * .8 - .4;
+        flujo(pos[k], pos[k + 1], fase[i], t * .6, fl3);
+        pos[k] = c.x + Math.cos(th[i]) * r0[i] + fl3[0] * .18; pos[k + 2] = Math.sin(th[i]) * .8 - .4 + fl3[2] * .2;
         pos[k + 1] -= dt * (.1 + (i % 5) * .035); if (pos[k + 1] < c.y - 2.6) pos[k + 1] = c.y + 2.4;
         alf[i] = vida[i] * (.3 + .55 * Math.pow(Math.abs(Math.sin(t * 1.7 + fase[i])), 3));
       } else if (est[i] === 2) { // motas que suben despacio alrededor de la carta
         vida[i] = Math.min(1, vida[i] + dt * .7);
-        pos[k] = c.x + Math.cos(th[i] + t * .12) * r0[i]; pos[k + 2] = Math.sin(th[i] + t * .12) * .8 - .4;
+        flujo(pos[k], pos[k + 1], fase[i], t * .6, fl3);
+        pos[k] = c.x + Math.cos(th[i] + t * .12) * r0[i] + fl3[0] * .18; pos[k + 2] = Math.sin(th[i] + t * .12) * .8 - .4 + fl3[2] * .2;
         pos[k + 1] += dt * (.12 + (i % 5) * .03); if (pos[k + 1] > c.y + 2.6) pos[k + 1] = c.y - 2.4;
         alf[i] = vida[i] * (.35 + .45 * Math.abs(Math.sin(t * 1.3 + fase[i])));
       }
@@ -255,11 +299,11 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
         const ap = cl((t - .35 - k * .06) / .3);
         enDisco(c, R0 * (1 - (yo ? 0 : eInC(pr) * .75)), a, oPos, j);
         if (yo && pr > 0) { const e = eInC(pr); oPos[j] = lerp(oPos[j], c.x, e); oPos[j + 1] = lerp(oPos[j + 1], c.y, e); oPos[j + 2] = lerp(oPos[j + 2], c.z + .3, e); }
-        oAlf[k] = ap * (yo ? 1 : 1 - pr * .9); oTam[k] = (yo ? .22 + pr * .5 : .13) * (.85 + .15 * Math.sin(t * 6 + k));
+        oAlf[k] = ap * (yo ? 1 : 1 - pr * .9); oTam[k] = (yo ? .34 + pr * .7 : .22) * (.85 + .15 * Math.sin(t * 6 + k));
       } else {
         const ap = cl((t - TF - .45) / .9);
         enDisco(c, w * 1.65, t * .22 + (k / NO) * TAU, oPos, j);
-        oAlf[k] = ap * (yo ? 1 : .55); oTam[k] = (yo ? .2 : .09) * (.85 + .15 * Math.sin(t * 2.5 + k));
+        oAlf[k] = ap * (yo ? 1 : .6); oTam[k] = (yo ? .32 : .16) * (.85 + .15 * Math.sin(t * 2.5 + k));
       }
     }
     for (const n of ['position', 'aAlpha', 'aSize']) oGeo.attributes[n].needsUpdate = true;
@@ -312,7 +356,7 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     shake = t >= TF ? .09 * Math.exp(-(t - TF) * 6) : .02 * pB * pB;
     cam.position.x = (Math.random() - .5) * shake; cam.position.y = (Math.random() - .5) * shake;
     particulas(t, dt, c);
-    renderer.render(scene, cam);
+    matP.uniforms.uTime.value = t; renderer.render(scene, cam);
     if (!infoOn && t > TF + .85) muestraInfo();
   }
   function destello(c) {
