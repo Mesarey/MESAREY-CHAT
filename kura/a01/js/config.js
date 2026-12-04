@@ -126,8 +126,9 @@ export const config = {
       horaListo: 'audio/sfx/l01-hora-listo.wav',   // L01: «Listo» en la hoja de la hora
       ritual: 'audio/sfx/l01-ritual.wav',          // L01: tocar el orbe del Ritual
       l03Rueda: 'audio/sfx/l03-rueda.wav',         // L03: la rueda (runa) girando; bucle solo en la pantalla principal de Cartas
-      // pendientes (generadas en ElevenLabs, falta traerlas): l03Bruma 'audio/sfx/l03-bruma.wav' (bucle 20 s),
-      // l03Alinear 'audio/sfx/l03-alinear.wav' (golpe a 1.0 s), l03Destello 'audio/sfx/l03-destello.wav'. Sin archivo no suenan.
+      l03Bruma: 'audio/sfx/l03-bruma.mp3',         // L03: aire celeste de polvo de cristal; bucle de 20 s junto con la rueda (ElevenLabs, toma 2)
+      l03Alinear: 'audio/sfx/l03-alinear.wav',     // L03: la estrella de 9 puntas se alinea; brillo y cuenco en Sol3 con quinta (ElevenLabs, toma 4)
+      l03Destello: 'audio/sfx/l03-destello.wav',   // L03: chispa de un destello dorado, base Re7; se toca en Re, Sol o Si (ElevenLabs, toma 3)
       portal: 'audio/sfx/l01-portal.wav',          // L01: abrir la hoja de los 51 niveles (tocar la medalla del banner)
     },
   },
