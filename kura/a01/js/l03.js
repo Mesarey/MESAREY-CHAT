@@ -3,7 +3,9 @@
 // (flota, se inclina con el dedo o el giroscopio, aura y luz que recorre el borde, todo por código),
 // los arcanos personales (Nacimiento y Año, método de Mary K. Greer; ver tarot/DISENO.md), Día / Mes y «Revelar carta».
 import { makeRuna } from './l03-runa.js';
-import { SIGNIFICADO } from './l03-arcanos.js';
+import { SIGNIFICADO, DETALLE, ELEMENTO } from './l03-arcanos.js';
+// símbolos de los elementos dibujados (los glifos alquímicos no existen en todas las fuentes)
+const ELEM_SVG = { fuego: 'M12 4 20.5 19h-17Z', agua: 'M12 20 3.5 5h17Z', aire: 'M12 4 20.5 19h-17ZM6.6 13.5h10.8', tierra: 'M12 20 3.5 5h17ZM6.6 10.5h10.8' };
 
 export const ARCANOS = {
   es: ['El Loco', 'El Mago', 'La Sacerdotisa', 'La Emperatriz', 'El Emperador', 'El Hierofante', 'Los Enamorados', 'El Carro', 'La Fuerza', 'El Ermitaño', 'La Rueda', 'La Justicia', 'El Colgado', 'La Muerte', 'La Templanza', 'El Diablo', 'La Torre', 'La Estrella', 'La Luna', 'El Sol', 'El Juicio', 'El Mundo'],
@@ -79,8 +81,8 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   // ---------- ventana emergente (arcano, fecha, guardadas) ----------
   const hoja = $('l03-hoja'), velo = $('l03-velo');
   let hojaT = 0;
-  const abreHoja = (titulo, nodo) => {
-    clearTimeout(hojaT); $('l03-hoja-t').textContent = titulo; $('l03-hoja-c').replaceChildren(nodo); $('l03-hoja-c').scrollTop = 0;
+  const abreHoja = (titulo, nodo, full = false) => {
+    clearTimeout(hojaT); hoja.classList.toggle('full', full); $('l03-hoja-t').textContent = titulo; $('l03-hoja-c').replaceChildren(nodo); $('l03-hoja-c').scrollTop = 0;
     hoja.hidden = velo.hidden = false; void hoja.offsetWidth; hoja.classList.add('on'); velo.classList.add('on'); sfx?.('l02Categoria');
   };
   const cierraHoja = () => {
@@ -101,6 +103,28 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   const yaGuardada = (g) => leeGuardadas().some((x) => x.id === idDe(g));
   function alterna(g) { const l = leeGuardadas(), id = idDe(g), i = l.findIndex((x) => x.id === id); if (i >= 0) { l.splice(i, 1); escribe(l); return false; } l.push({ ...g, id, guardada: isoDe(hoy()) }); escribe(l); return true; }
 
+  // ficha completa de un arcano (pantalla completa): carta, datos, significado, luz y sombra, consejo y afirmación
+  function fichaArcano(i) {
+    const en = L() === 'en', S = SIGNIFICADO[L()][i], D = DETALLE[L()][i], c = document.createDocumentFragment();
+    const mini = el('div', 'l03-mini'); mini.innerHTML = '<img src="assets/l03/reverso.webp" alt="">'; const sp = el('span'); sp.append(el('b', '', ROMANO[i]), el('small', '', ARCANOS[L()][i])); mini.append(sp);
+    const chips = el('div', 'l03-chips');
+    const chip = (ico, txt, t) => { const e = el('span', 'l03-chip'); e.title = t; e.append(el('i', '', ico), el('em', '', txt)); return e; };
+    const elIco = el('i'); elIco.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ELEM_SVG[D.el]}"/></svg>`;
+    const chEl = chip('', ELEMENTO[L()][D.el], en ? 'Element' : 'Elemento'); chEl.firstChild.replaceWith(elIco);
+    chips.append(chip(ROMANO[i] || '0', en ? `Arcana ${i}` : `Arcano ${i}`, en ? 'Number' : 'Número'), chip(`${D.sim}\uFE0E`, D.astro, en ? 'Planet or sign' : 'Astro'), chEl);
+    const sec = (cls, titulo, ...nodos) => { const s = el('section', `l03-sec ${cls}`); s.append(el('h4', '', titulo), ...nodos); return s; };
+    const dual = el('div', 'l03-dual');
+    dual.append(sec('luz', en ? 'Its light' : 'Su luz', el('p', '', D.luz)), sec('sombra', en ? 'Its shadow' : 'Su sombra', el('p', '', D.sombra)));
+    const af = el('blockquote', 'l03-af'); af.append(el('small', '', en ? 'Affirmation' : 'Afirmación'), el('p', '', `«${D.af}»`));
+    c.append(mini, el('p', 'l03-clave', S.k), chips,
+      sec('', en ? 'What it means' : 'Qué significa', el('p', '', S.s)), dual,
+      sec('', en ? 'Advice' : 'Consejo', el('p', '', D.consejo)), af,
+      sec('', en ? 'In the world of KURA' : 'En el mundo de KURA', el('p', 'l03-escena', S.e)));
+    return c;
+  }
+  // botón de cristal fijo al pie de la ficha
+  const pie = (...botones) => { const a = el('div', 'l03-acciones l03-pie'); a.append(...botones); return a; };
+
   function popArcano(tipo, anioSel) {
     const f = fechaPartes(); if (!f) { abreFecha(); return; }
     const [d, m, a] = f, actual = hoy().getFullYear(), anio = anioSel || actual, en = L() === 'en';
@@ -111,23 +135,23 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
       for (const y of [actual, actual + 1]) { const b = el('button', '', String(y)); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(y === anio)); b.addEventListener('click', () => { if (y !== anio) { sfx?.('l02Area'); popArcano('anio', y); } }); sw.append(b); }
       c.append(sw);
     }
-    const mini = el('div', 'l03-mini'); mini.innerHTML = '<img src="assets/l03/reverso.webp" alt="">'; const sp = el('span'); sp.append(el('b', '', ROMANO[i]), el('small', '', ARCANOS[L()][i])); mini.append(sp);
-    c.append(mini, el('p', 'l03-clave', S.k), el('p', '', S.s), el('p', 'l03-escena', S.e));
+    c.append(fichaArcano(i));
     const intro = tipo === 'nac'
       ? (en ? 'Your birth arcana stays with you for life: it speaks of your essence.' : 'Tu arcano de nacimiento te acompaña toda la vida: habla de tu esencia.')
       : (anio === actual
         ? (en ? `Your arcana for ${anio} marks the theme of this year; it changes every year.` : `Tu arcano de ${anio} marca el tema de este año; cambia cada año.`)
         : (en ? `This will be your arcana for ${anio}: the theme waiting for you next year.` : `Este será tu arcano de ${anio}: el tema que te espera el próximo año.`));
-    c.append(el('p', '', intro));
     const p = pasos(suma), cuenta = `${d} + ${m} + ${tipo === 'nac' ? a : anio} = ${p[0]}${p.slice(1).map((x) => ` → ${x}`).join('')}${p.at(-1) === 22 ? ' (0)' : ''}`;
-    c.append(el('p', 'l03-calculo', cuenta));
+    const calc = el('section', 'l03-sec l03-nota'); calc.append(el('h4', '', en ? 'How it was calculated' : 'Cómo se calculó'), el('p', '', intro), el('p', 'l03-calculo', cuenta)); c.append(calc);
     const g = { tipo, carta: i, base: nacimiento(), ...(tipo === 'anio' ? { anio } : {}) };
-    const acc = el('div', 'l03-acciones'), bg = el('button', 'pri'); bg.type = 'button';
+    const bg = el('button', 'pri l03-vidrio'); bg.type = 'button';
     const pintaB = () => { const ok = yaGuardada(g); bg.classList.toggle('ok', ok); bg.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg>`; bg.append(ok ? tx('l03Guardada', en ? 'Saved' : 'Guardada') : tx('l03Guardar', en ? 'Save' : 'Guardar')); };
     bg.addEventListener('click', () => { const ok = alterna(g); sfx?.(ok ? 'guardar' : 'desguardar'); runa.pulso(ok ? .6 : .2); toast?.(ok ? (en ? 'Saved in Saved cards' : 'Guardada en Guardadas') : (en ? 'Removed from Saved' : 'Quitada de Guardadas')); pintaB(); if (!pg.hidden) pintaPagina(); });
-    pintaB(); acc.append(bg); c.append(acc);
+    pintaB(); c.append(pie(bg));
     if (!anioSel) { sfx?.('l02Ver'); runa.pulso(.5); }
-    abreHoja(tipo === 'nac' ? tx('l03PopNac', en ? 'Your birth arcana' : 'Tu arcano de nacimiento') : `${tx('l03PopAnio', en ? 'Your arcana for' : 'Tu arcano de')} ${anio}`, c);
+    const sc = anioSel ? $('l03-hoja-c').scrollTop : 0;
+    abreHoja(tipo === 'nac' ? tx('l03PopNac', en ? 'Your birth arcana' : 'Tu arcano de nacimiento') : `${tx('l03PopAnio', en ? 'Your arcana for' : 'Tu arcano de')} ${anio}`, c, true);
+    if (sc) $('l03-hoja-c').scrollTop = sc;
   }
   $('l03-arc-nac').addEventListener('click', () => popArcano('nac'));
   $('l03-arc-anio').addEventListener('click', () => popArcano('anio'));
@@ -188,13 +212,12 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   }
   // detalle de una guardada: su significado y la opción de quitarla
   function detalle(g) {
-    const en = L() === 'en', S = SIGNIFICADO[L()][g.carta], T = TIPOS(), c = document.createDocumentFragment();
-    const mini = el('div', 'l03-mini'); mini.innerHTML = '<img src="assets/l03/reverso.webp" alt="">'; const sp = el('span'); sp.append(el('b', '', ROMANO[g.carta]), el('small', '', ARCANOS[L()][g.carta])); mini.append(sp);
-    c.append(mini, el('p', 'l03-clave', S.k), el('p', '', S.s), el('p', 'l03-escena', S.e), el('p', 'l03-calculo', `${en ? 'Saved on' : 'Guardada el'} ${fechaLarga(new Date(`${g.guardada}T12:00`))}`));
-    const acc = el('div', 'l03-acciones'), q = el('button', '', en ? 'Remove' : 'Quitar'); q.type = 'button';
+    const en = L() === 'en', T = TIPOS(), c = document.createDocumentFragment();
+    c.append(fichaArcano(g.carta), el('p', 'l03-calculo', `${en ? 'Saved on' : 'Guardada el'} ${fechaLarga(new Date(`${g.guardada}T12:00`))}`));
+    const q = el('button', 'l03-vidrio', en ? 'Remove' : 'Quitar'); q.type = 'button';
     q.addEventListener('click', () => { const l = leeGuardadas().filter((x) => x.id !== g.id); escribe(l); sfx?.('desguardar'); cierraHoja(); pintaPagina(); });
-    acc.append(q); c.append(acc); sfx?.('l02Ver');
-    abreHoja(g.tipo === 'anio' ? `${T.anio} · ${g.anio}` : T[g.tipo] || T.dia, c);
+    c.append(pie(q)); sfx?.('l02Ver');
+    abreHoja(g.tipo === 'anio' ? `${T.anio} · ${g.anio}` : T[g.tipo] || T.dia, c, true);
   }
   function abreGuardadas() {
     clearTimeout(pgT); filtro = 'todas'; pintaPagina(); pg.hidden = false; void pg.offsetWidth; pg.classList.add('on'); root.classList.add('pg-on'); $('l03-pg-lista').scrollTop = 0; sfx?.('l02Categoria');

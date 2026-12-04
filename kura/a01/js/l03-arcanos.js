@@ -50,3 +50,62 @@ export const SIGNIFICADO = {
     { k: 'Fulfillment · Achievement · Wholeness', s: 'It represents a complete cycle. Celebrate what you have achieved and learned; you are ready for the next journey.', e: 'A dancer inside a ring of constellations.' },
   ],
 };
+
+// Más detalle de cada arcano para la ficha completa: astro y elemento (correspondencias clásicas de la Golden Dawn),
+// su luz, su sombra, un consejo y una afirmación. Afirmaciones directas, sin metáforas.
+const ASTRO = [['Urano', 'Uranus', '♅'], ['Mercurio', 'Mercury', '☿'], ['Luna', 'Moon', '☽'], ['Venus', 'Venus', '♀'], ['Aries', 'Aries', '♈'], ['Tauro', 'Taurus', '♉'], ['Géminis', 'Gemini', '♊'], ['Cáncer', 'Cancer', '♋'], ['Leo', 'Leo', '♌'], ['Virgo', 'Virgo', '♍'], ['Júpiter', 'Jupiter', '♃'], ['Libra', 'Libra', '♎'], ['Neptuno', 'Neptune', '♆'], ['Escorpio', 'Scorpio', '♏'], ['Sagitario', 'Sagittarius', '♐'], ['Capricornio', 'Capricorn', '♑'], ['Marte', 'Mars', '♂'], ['Acuario', 'Aquarius', '♒'], ['Piscis', 'Pisces', '♓'], ['Sol', 'Sun', '☉'], ['Plutón', 'Pluto', '♇'], ['Saturno', 'Saturn', '♄']];
+const ELEM = ['aire', 'aire', 'agua', 'tierra', 'fuego', 'tierra', 'aire', 'agua', 'fuego', 'tierra', 'fuego', 'aire', 'agua', 'agua', 'fuego', 'tierra', 'fuego', 'aire', 'agua', 'fuego', 'fuego', 'tierra'];
+export const ELEMENTO = { es: { aire: 'Aire', agua: 'Agua', tierra: 'Tierra', fuego: 'Fuego' }, en: { aire: 'Air', agua: 'Water', tierra: 'Earth', fuego: 'Fire' } };
+export const ELEM_ICO = { aire: '🜁', agua: '🜄', tierra: '🜃', fuego: '🜂' };
+const D_ES = [
+  ['Te atreves a empezar, confías y te mueves con ligereza.', 'Saltar sin mirar o evitar compromisos por miedo a perder libertad.', 'Da el primer paso hoy, aunque sea pequeño.', 'Confío en mí para empezar de nuevo.'],
+  ['Conviertes ideas en hechos y usas bien tus talentos.', 'Prometer mucho y hacer poco, o querer controlarlo todo.', 'Elige una idea y llévala a la acción con lo que ya tienes.', 'Tengo todo lo que necesito para lograrlo.'],
+  ['Escuchas tu intuición y sabes guardar silencio.', 'Callar lo que sientes o desconfiar de tu propio criterio.', 'Antes de decidir, date un momento a solas para escucharte.', 'Mi intuición me guía con claridad.'],
+  ['Creas, cuidas y disfrutas de lo que tienes.', 'Descuidarte por cuidar a todos o caer en el exceso.', 'Haz hoy algo que te nutra a ti primero.', 'Merezco cuidado, belleza y abundancia.'],
+  ['Pones orden, sostienes tus decisiones y lideras con firmeza.', 'Rigidez, querer tener siempre la razón o mandar sin escuchar.', 'Organiza un área de tu vida y define un límite claro.', 'Construyo bases firmes para mi vida.'],
+  ['Aprendes, enseñas y te apoyas en valores sólidos.', 'Seguir reglas sin cuestionarlas o juzgar a quien piensa distinto.', 'Busca a alguien que sepa más y pregúntale.', 'Aprendo con humildad y comparto lo que sé.'],
+  ['Eliges con el corazón y creas vínculos sinceros.', 'Indecisión o elegir para agradar a otros.', 'Decide de acuerdo con lo que de verdad valoras.', 'Mis decisiones nacen de mi corazón.'],
+  ['Avanzas con determinación y mantienes el rumbo.', 'Forzar las cosas o avanzar sin saber hacia dónde.', 'Fija una meta concreta y da un paso firme hacia ella.', 'Avanzo con enfoque y voluntad.'],
+  ['Enfrentas lo difícil con calma, paciencia y valentía.', 'Reprimir lo que sientes o dudar de tu propia fuerza.', 'Responde hoy con suavidad donde antes reaccionabas.', 'Mi fuerza es serena y verdadera.'],
+  ['Te das tiempo para pensar y encuentras tus respuestas.', 'Aislarte demasiado o cerrarte a la ayuda de otros.', 'Reserva un rato a solas para aclarar tus ideas.', 'En la calma encuentro mis respuestas.'],
+  ['Aprovechas los cambios y fluyes con los ciclos.', 'Resistirte al cambio o sentir que todo depende de la suerte.', 'Acepta un cambio que ya está en marcha y busca su oportunidad.', 'Fluyo con los ciclos de mi vida.'],
+  ['Eres justo, honesto y decides con equilibrio.', 'Juzgar con dureza o evitar asumir responsabilidades.', 'Antes de decidir, mira la situación desde todos los lados.', 'Actúo con verdad y equilibrio.'],
+  ['Sabes pausar, soltar y mirar desde otro ángulo.', 'Quedarte estancado o sacrificarte de más.', 'Suelta lo que no puedes controlar y observa qué cambia.', 'Suelto con confianza y veo con claridad.'],
+  ['Cierras ciclos y das paso a lo nuevo.', 'Aferrarte a lo que ya terminó por miedo al cambio.', 'Despídete de algo que ya cumplió su tiempo.', 'Cierro ciclos y me abro a lo nuevo.'],
+  ['Encuentras el punto medio y avanzas con paciencia.', 'Ir a los extremos o querer resultados inmediatos.', 'Busca hoy el equilibrio entre trabajo y descanso.', 'Vivo en equilibrio y a mi ritmo.'],
+  ['Reconoces tus apegos y recuperas tu libertad.', 'Dejarte llevar por hábitos que te limitan.', 'Identifica un hábito que te ata y da un paso para soltarlo.', 'Soy libre de elegir lo que me hace bien.'],
+  ['Te liberas de lo falso y ves la verdad.', 'Resistirte a un cambio que ya es inevitable.', 'Deja caer lo que ya no se sostiene y construye sobre lo real.', 'Lo que es verdadero permanece en mí.'],
+  ['Recuperas la esperanza y la inspiración.', 'Perder la fe en ti o esperar sin actuar.', 'Escribe un sueño y una acción pequeña para acercarte a él.', 'Confío en mi luz y en mi camino.'],
+  ['Sientes con profundidad y confías en tu intuición.', 'Dejarte llevar por miedos o confusiones.', 'Nombra lo que sientes antes de actuar.', 'Confío en lo que siento.'],
+  ['Brillas con alegría, éxito y vitalidad.', 'Querer brillar siempre o depender de la aprobación ajena.', 'Celebra un logro, por pequeño que sea.', 'Mi luz brilla tal como es.'],
+  ['Escuchas tu llamado y renaces con claridad.', 'Juzgarte con dureza por el pasado.', 'Revisa lo vivido, perdónate y elige tu siguiente paso.', 'Respondo a mi llamado con valentía.'],
+  ['Completas ciclos y celebras tus logros.', 'No reconocer lo que has alcanzado.', 'Reconoce lo que lograste y prepárate para lo que sigue.', 'Estoy completo y listo para lo que viene.'],
+];
+const D_EN = [
+  ['You dare to begin, you trust and move lightly.', 'Leaping without looking or avoiding commitment out of fear of losing freedom.', 'Take the first step today, even a small one.', 'I trust myself to begin again.'],
+  ['You turn ideas into action and use your talents well.', 'Promising a lot and doing little, or wanting to control everything.', 'Choose one idea and act on it with what you already have.', 'I have everything I need to make it happen.'],
+  ['You listen to your intuition and know when to stay quiet.', 'Holding back what you feel or doubting your own judgment.', 'Before deciding, take a quiet moment to listen to yourself.', 'My intuition guides me clearly.'],
+  ['You create, nurture and enjoy what you have.', 'Neglecting yourself while caring for everyone, or overindulging.', 'Do something today that nourishes you first.', 'I deserve care, beauty and abundance.'],
+  ['You bring order, stand by your decisions and lead firmly.', 'Rigidity, needing to be right or giving orders without listening.', 'Organize one area of your life and set a clear limit.', 'I build solid foundations for my life.'],
+  ['You learn, teach and rely on solid values.', 'Following rules without questioning them or judging those who think differently.', 'Find someone who knows more and ask them.', 'I learn with humility and share what I know.'],
+  ['You choose with your heart and build sincere bonds.', 'Indecision or choosing to please others.', 'Decide according to what you truly value.', 'My choices come from my heart.'],
+  ['You move forward with determination and hold your course.', 'Forcing things or moving without knowing where to.', 'Set a concrete goal and take one firm step toward it.', 'I move forward with focus and will.'],
+  ['You face hard things with calm, patience and courage.', 'Suppressing what you feel or doubting your own strength.', 'Respond gently today where you used to react.', 'My strength is calm and true.'],
+  ['You give yourself time to think and find your answers.', 'Isolating too much or refusing help from others.', 'Set aside some time alone to clear your mind.', 'In calm I find my answers.'],
+  ['You make the most of change and flow with cycles.', 'Resisting change or feeling everything depends on luck.', 'Accept a change already in motion and look for its opportunity.', 'I flow with the cycles of my life.'],
+  ['You are fair, honest and decide with balance.', 'Judging harshly or avoiding responsibility.', 'Before deciding, look at the situation from every side.', 'I act with truth and balance.'],
+  ['You know how to pause, let go and see from another angle.', 'Feeling stuck or sacrificing too much.', 'Let go of what you cannot control and notice what changes.', 'I let go with trust and see clearly.'],
+  ['You close cycles and make way for the new.', 'Clinging to what has ended out of fear of change.', 'Say goodbye to something that has served its time.', 'I close cycles and open to the new.'],
+  ['You find the middle path and move with patience.', 'Going to extremes or wanting instant results.', 'Find balance today between work and rest.', 'I live in balance, at my own pace.'],
+  ['You recognize your attachments and reclaim your freedom.', 'Being carried by habits that limit you.', 'Name one habit that holds you and take a step to release it.', 'I am free to choose what is good for me.'],
+  ['You free yourself from what is false and see the truth.', 'Resisting a change that is already inevitable.', 'Let fall what no longer stands and build on what is real.', 'What is true remains in me.'],
+  ['You regain hope and inspiration.', 'Losing faith in yourself or waiting without acting.', 'Write down a dream and one small action toward it.', 'I trust my light and my path.'],
+  ['You feel deeply and trust your intuition.', 'Being carried by fears or confusion.', 'Name what you feel before you act.', 'I trust what I feel.'],
+  ['You shine with joy, success and vitality.', 'Needing to shine all the time or depending on approval.', 'Celebrate an achievement, however small.', 'My light shines just as it is.'],
+  ['You hear your calling and are reborn with clarity.', 'Judging yourself harshly for the past.', 'Review what you have lived, forgive yourself and choose your next step.', 'I answer my calling with courage.'],
+  ['You complete cycles and celebrate your achievements.', 'Not recognizing what you have achieved.', 'Acknowledge what you achieved and get ready for what comes next.', 'I am whole and ready for what comes.'],
+];
+export const DETALLE = {
+  es: D_ES.map(([luz, sombra, consejo, af], i) => ({ astro: ASTRO[i][0], sim: ASTRO[i][2], el: ELEM[i], luz, sombra, consejo, af })),
+  en: D_EN.map(([luz, sombra, consejo, af], i) => ({ astro: ASTRO[i][1], sim: ASTRO[i][2], el: ELEM[i], luz, sombra, consejo, af })),
+};
