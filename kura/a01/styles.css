@@ -2955,16 +2955,16 @@ body.en-l03 .toast { z-index: 23; }
 
 /* L03: reloj sobre la carta bloqueada, sin fondo: números grandes, blancos y brillantes que flotan por delante de la carta.
    Comparte la inclinación de la carta pero está más al frente (translateZ): se mueve en paralaje */
-.l03-reloj { position: absolute; inset: 0; pointer-events: none; transform-style: preserve-3d; transform: translateY(var(--flota, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
-.l03-reloj-in { position: absolute; left: 50%; bottom: calc(100% + 1.6cqh); display: flex; flex-direction: column; align-items: center; white-space: nowrap; transform-style: preserve-3d;
-  transform: translateX(-50%) translateZ(60px) scale(.8); opacity: 0; filter: blur(8px); transition: opacity .8s ease, transform 1s cubic-bezier(.2,.9,.25,1.15), filter .8s ease; }
-.l03-reloj.on .l03-reloj-in { opacity: 1; filter: none; transform: translateX(-50%) translateZ(60px) scale(1); transition-delay: .35s; }
-.l03-reloj-t { font-style: italic; font-size: 2.8cqw; letter-spacing: .08em; color: rgba(244,240,255,.9); text-shadow: 0 0 6px rgba(255,255,255,.45), 0 1px 4px rgba(10,4,30,.95); }
+.l03-reloj { position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-style: preserve-3d; transform: translateY(var(--flota, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.l03-reloj-in { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; white-space: nowrap; transform-style: preserve-3d;
+  transform: translate(-50%, -50%) translateZ(60px) scale(.8); opacity: 0; filter: blur(8px); transition: opacity .8s ease, transform 1s cubic-bezier(.2,.9,.25,1.15), filter .8s ease; }
+.l03-reloj.on .l03-reloj-in { opacity: 1; filter: none; transform: translate(-50%, -50%) translateZ(60px) scale(1); transition-delay: .35s; }
+.l03-reloj-t { font-style: italic; font-size: 2.8cqw; letter-spacing: .08em; color: rgba(244,240,255,.95); text-shadow: 0 0 6px rgba(255,255,255,.45), 0 1px 4px rgba(0,0,0,.95), 0 0 10px rgba(0,0,0,.8); }
 .l03-reloj-num { display: flex; align-items: flex-start; gap: .6cqw; }
 .l03-reloj-g { display: flex; flex-direction: column; align-items: center; }
-.l03-reloj-g small { margin-top: -.9cqh; font-size: 1.9cqw; letter-spacing: .16em; text-transform: uppercase; color: rgba(236,232,250,.8); text-shadow: 0 1px 4px rgba(10,4,30,.95); }
+.l03-reloj-g small { margin-top: -.9cqh; font-size: 1.9cqw; letter-spacing: .16em; text-transform: uppercase; color: rgba(236,232,250,.88); text-shadow: 0 1px 4px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.8); }
 .l03-reloj-d { display: flex; }
-.l03-reloj-d b, .l03-reloj-sep { font-weight: 400; font-size: 9.6cqw; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: #fff;
+.l03-reloj-d b, .l03-reloj-sep { font-weight: 400; font-size: 8.6cqw; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; color: #fff;
   text-shadow: 0 0 4px #fff, 0 0 12px rgba(255,255,255,.85), 0 0 28px rgba(200,180,255,.8), 0 0 50px rgba(150,120,255,.55), 0 2px 3px rgba(10,4,30,.6); }
 .l03-reloj-d b { display: inline-block; min-width: .6em; text-align: center; }
 .l03-reloj-d b.rueda { animation: l03-rueda .5s cubic-bezier(.2,.9,.3,1); }
