@@ -5,6 +5,9 @@
 - `python3 auditar.py --estilo` detecta escenas/objetos, arranques hipotéticos («Antes de / Al / Si / Cuando…»), áreas que no hablan de su tema y tonos largos.
   Antes de la v3: 1926 problemas en 968 filas (áreas 725, temas 569, semana 285, compatibilidad 170, mes 151…).
 - Primera entrega (KURA_Horoscopo_V3_Final) RECHAZADA: textos armados por script (resumen repetido en el cuerpo 864/864, muletillas en 70 textos, «la optimismo», casi sin pronósticos). Auditor reforzado; sección 8 del prompt explica el rechazo.
+- V3.1 INTEGRADA (corpus v8): las 4 áreas × 96 reescritas a mano, con pronóstico + consejo (≈87 % abre con pronóstico, 0 resúmenes repetidos). También sagitario tema 57, semana fuego 9 y mes fuego 28.
+  Quedan para Codex: temas de Mi día (863), `semana`, `mes`, `tonos` (la frase «Antes de que termine el día…» que se agrega a cada área viene de ahí), `parElementos`, `pareja`, `cielo`, `continuacion`, `ventanas`.
+  Detalle menor: aperturas repetidas en áreas («No es momento…» 42, «Las estrellas favorecen…» 29).
 - Al recibirla: auditar con `--estilo`, integrar, subir `version`, exportar JS, publicar.
 
 ## Público internacional (dic 2026, corpus v7)
