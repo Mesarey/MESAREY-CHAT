@@ -64,19 +64,29 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     const dia = modo === 'dia', en = L() === 'en';
     root.querySelector('.l03-modo-sw').classList.toggle('mes', !dia);
     root.querySelectorAll('.l03-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.modo === modo)));
-    $('l03-sub').textContent = dia ? tx('l03SubDia', en ? 'Your card for today' : 'Tu carta de hoy') : tx('l03SubMes', en ? 'Your reading for the month' : 'Tu lectura del mes');
+    const cum = dia ? esCumple() : esMesCumple(); carta.classList.toggle('cumple', cum);
+    $('l03-sub').textContent = cum
+      ? (dia ? (en ? 'Happy birthday! Your birthday card' : '¡Feliz cumpleaños! Tu carta especial') : (en ? 'Your birthday month reading' : 'Tu lectura del mes de tu cumpleaños'))
+      : dia ? tx('l03SubDia', en ? 'Your card for today' : 'Tu carta de hoy') : tx('l03SubMes', en ? 'Your reading for the month' : 'Tu lectura del mes');
     $('l03-revelar-txt').textContent = dia ? tx('l03Revelar', en ? 'Reveal card' : 'Revelar carta') : tx('l03RevelarMes', en ? 'Reveal reading' : 'Revelar lectura'); requestAnimationFrame(ajustaTodo);
     const tm = MES_TEMA[hoy().getMonth()]; carta.classList.toggle('mes', !dia); carta.style.setProperty('--mes-f', tm.filtro); carta.style.setProperty('--mes-c', tm.hex);
-    pintaReverso(dia ? null : tm);
+    pintaReverso(dia ? null : tm, cum);
     pintaBloqueo();
   }
 
+  // cumpleaños: el día de tu cumpleaños la carta del día usa el reverso de cumpleaños (velas, listones y confeti);
+  // en el mes de tu cumpleaños la lectura del mes también, teñida con el color de la piedra del mes
+  const SRC_CUMPLE = 'assets/l03/reverso-cumple.webp';
+  const esCumple = () => { const f = fechaPartes(), h = hoy(); return !!f && f[0] === h.getDate() && f[1] === h.getMonth() + 1; };
+  const esMesCumple = () => { const f = fechaPartes(); return !!f && f[1] === hoy().getMonth() + 1; };
   // reverso de la carta en la pantalla: el original en Día; en Mes, teñido con el color de la piedra del mes (se calcula una vez por mes)
   const imgCarta = carta.querySelector('.l03-cuerpo img'), srcOrig = imgCarta.getAttribute('src'), urlMes = new Map();
-  function pintaReverso(tm) {
-    if (!tm) { imgCarta.src = srcOrig; return; }
-    const pon = () => { if (modo !== 'mes') return; let u = urlMes.get(tm.hex); if (!u) { try { u = reversoMes(base, tm, 450, 675).toDataURL('image/webp', .92); } catch { u = srcOrig; } urlMes.set(tm.hex, u); } imgCarta.src = u; };
-    const base = new Image(); base.src = srcOrig; if (base.complete) pon(); else base.onload = pon;
+  function pintaReverso(tm, cum = false) {
+    const src = cum ? SRC_CUMPLE : srcOrig;
+    if (!tm) { imgCarta.src = src; return; }
+    const k = `${src}|${tm.hex}`, m0 = modo;
+    const pon = () => { if (modo !== m0) return; let u = urlMes.get(k); if (!u) { try { u = reversoMes(base, tm, 450, 675).toDataURL('image/webp', .92); } catch { u = src; } urlMes.set(k, u); } imgCarta.src = u; };
+    const base = new Image(); base.src = src; if (base.complete) pon(); else base.onload = pon;
   }
   // carta 3D: flota sola y se inclina hacia el dedo / el giroscopio
   let tilt = [0, 0], dedo = null, t0 = 0;
@@ -154,6 +164,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   // carta del día / lectura del mes (de prueba hasta tener el corpus): suma la fecha de hoy (o el mes) con tu día y mes de nacimiento
   function cartaDe(m) {
     const h = hoy(), [d, mn] = fechaPartes() || [0, 0];
+    if (m === 'dia' && esCumple()) return reduce(d + mn + h.getFullYear()); // en tu cumpleaños: el arcano de tu nuevo año personal
     return m === 'dia' ? reduce(h.getDate() + h.getMonth() + 1 + h.getFullYear() + d + mn) : reduce(h.getMonth() + 1 + h.getFullYear() + d + mn);
   }
   let revR = null;
@@ -164,11 +175,13 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     sfx?.('portal'); runa.pulso(1); runa.gira(); carta.classList.remove('l03-tap');
     const r = leeRev(); r[modo] = periodo(modo); try { localStorage.setItem(CLAVE_REV, JSON.stringify(r)); } catch {}
     const en = L() === 'en', i = cartaDe(modo), S = SIGNIFICADO[L()][i], D = DETALLE[L()][i], h = hoy(), m0 = modo;
-    const g = { tipo: m0, carta: i, base: nacimiento() };
+    const g = { tipo: m0, carta: i, base: nacimiento() }, cum = m0 === 'dia' ? esCumple() : esMesCumple();
     rev().play({
       i, en, romano: ROMANO[i], nombre: ARCANOS[L()][i], clave: S.k, texto: S.s, af: D.af, sim: D.sim, astro: D.astro, elem: ELEM_SVG[D.el], elemNombre: ELEMENTO[L()][D.el],
-      modo: m0, tema: MES_TEMA[h.getMonth()], mesI: h.getMonth(), colores: MES_TEMA.map((x) => x.hex),
-      tipo: m0 === 'dia' ? `${en ? 'Your card for today' : 'Tu carta de hoy'} · ${h.getDate()} ${MESES[L()][h.getMonth()]}` : `${en ? 'Your reading for' : 'Tu lectura de'} ${MESES[L()][h.getMonth()]} ${h.getFullYear()} · ${MES_TEMA[h.getMonth()][L()]}`,
+      modo: m0, tema: m0 === 'mes' ? MES_TEMA[h.getMonth()] : null, mesI: h.getMonth(), colores: MES_TEMA.map((x) => x.hex), cumple: cum, reverso: cum ? SRC_CUMPLE : null,
+      tipo: m0 === 'dia'
+        ? `${cum ? (en ? 'Your birthday card' : 'Tu carta de cumpleaños') : (en ? 'Your card for today' : 'Tu carta de hoy')} · ${h.getDate()} ${MESES[L()][h.getMonth()]}`
+        : `${cum ? (en ? 'Your birthday month' : 'Tu mes de cumpleaños') : (en ? 'Your reading for' : 'Tu lectura de')} ${MESES[L()][h.getMonth()]} ${h.getFullYear()} · ${MES_TEMA[h.getMonth()][L()]}`,
     }, {
       desde: carta.querySelector('.l03-cuerpo'), guardada: yaGuardada(g),
       onGuardar: () => { const ok = alterna(g); sfx?.(ok ? 'guardar' : 'desguardar'); toast?.(ok ? (en ? 'Saved in Saved cards' : 'Guardada en Guardadas') : (en ? 'Removed from Saved' : 'Quitada de Guardadas')); return ok; },
@@ -176,6 +189,8 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
       onCerrar: () => { pintaBloqueo(); runa.pulso(.4); },
     });
   };
+  // viaje en el tiempo del visor (fecha simulada): se vuelve a pintar todo (arcano del año, color del mes, bloqueo y reloj)
+  document.addEventListener('kura:fecha', () => { if (!abierta) return; relojClave = ''; pinta(); pintaModo(); });
   // cada segundo: avanza el reloj; al llegar a cero (o al cambiar el día / el mes) la carta se libera sola
   setInterval(() => { if (!abierta || !carta.classList.contains('bloq')) return; if (!bloqueada() || restante() <= 0) pintaModo(); else pintaReloj(); }, 1000);
   carta.addEventListener('click', revela);

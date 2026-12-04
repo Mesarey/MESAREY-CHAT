@@ -45,7 +45,7 @@ function texBorde() { // resplandor del contorno de la carta
 // reverso teñido con el color del mes: solo cambian los violetas y azules de la imagen; el oro y los blancos se quedan
 const cacheMes = new Map();
 export function reversoMes(img, tema, W = 600, H = 900) {
-  const clave = `${tema.hex}|${W}`; if (cacheMes.has(clave)) return cacheMes.get(clave);
+  const clave = `${img.src}|${tema.hex}|${W}`; if (cacheMes.has(clave)) return cacheMes.get(clave);
   const c = lienzo(W, H), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, W, H);
   const im = g.getImageData(0, 0, W, H), px = im.data, poco = tema.sat < .5, H0 = tema.hue / 360;
   for (let k = 0; k < px.length; k += 4) {
@@ -129,6 +129,7 @@ void main(){ vec4 c = texture2D(map, vUv); if (c.a < .02) discard;
 const VS_P = `attribute float aSize, aAlpha; attribute vec3 aColor; uniform float uPx; varying vec3 vC; varying float vA;
 void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.); gl_PointSize = aSize * uPx / -mv.z; gl_Position = projectionMatrix * mv; vC = aColor; vA = aAlpha; }`;
 const FS_P = `varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - .5); float a = smoothstep(.5, .0, d); a *= a; gl_FragColor = vec4(vC * (1. + a), a * vA); }`;
+const CONFETI = [[1, 1, 1], [1, .84, .4], [1, .5, .76], [.5, .86, 1], [.78, .6, 1], [.6, 1, .76]]; // cumpleaños: confeti de colores
 const COLORES = [[1, 1, 1], [1, .85, .55], [.8, .7, 1], [1, .72, .92], [1, .95, .8]];
 
 export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
@@ -156,7 +157,8 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   const tAnillo = texAnillo(), onda1 = plano(1, 1, aditivo(tAnillo, 0), -.3), onda2 = plano(1, 1, aditivo(tAnillo, 0), -.35);
   scene.add(rayos, halo, onda1, onda2);
   const carta = new THREE.Group(); scene.add(carta);
-  const imgRev = new Image(); imgRev.src = 'assets/l03/reverso.webp';
+  const imgs = new Map(), imagen = (src) => { let i = imgs.get(src); if (!i) { i = new Image(); i.src = src; imgs.set(src, i); } return i; };
+  imagen('assets/l03/reverso.webp');
   const matCarta = (map) => new THREE.ShaderMaterial({ uniforms: { map: { value: map }, uS: { value: -2 }, uG: { value: 0 } }, vertexShader: VS, fragmentShader: FS_CARTA, transparent: true });
   const reverso = plano(1, 1.5, matCarta(null), .004), cara = plano(1, 1.5, matCarta(null), -.004); cara.rotation.y = Math.PI;
   const borde = plano(1.333, 1.833, aditivo(texBorde(), 0), 0);
@@ -314,7 +316,7 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     if (!infoOn && t > TF + .85) muestraInfo();
   }
   function destello(c) {
-    estalla(c); sfx?.('granted');
+    estalla(c); sfx?.('granted'); if (datos?.cumple) setTimeout(() => sfx?.('fireworks'), 120);
     const f = q('.l03-rev-flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
     navigator.vibrate?.(30);
   }
@@ -358,14 +360,16 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
       const tono = (dh, s, l) => new THREE.Color().setHSL((hsl.h + dh + 1) % 1, s * Math.min(1, hsl.s * 1.3), l).toArray();
       paleta = [[1, 1, 1], tono(0, 1, .78), tono(0, 1, .62), tono(.08, 1, .75), tono(-.08, 1, .8), [1, .92, .75]];
       (d.colores || []).forEach((hx, k) => oCol.set(new THREE.Color(hx).toArray(), k * 3)); oGeo.attributes.aColor.needsUpdate = true;
-    } else paleta = COLORES;
+    } else paleta = d.cumple ? CONFETI : COLORES;
+    if (mes && d.cumple) paleta = [...paleta, ...CONFETI.slice(1, 4)];
     const luz = mes ? new THREE.Color().setHSL(0, 0, 0).copy(cTema).lerp(cBlanco, .35) : cBlanco;
     for (const m of [halo, rayos, onda1, onda2, borde]) m.material.color.copy(luz);
     capa.style.setProperty('--rev-c', mes ? d.tema.hex : '#b48cff'); capa.classList.toggle('mes', mes);
     reverso.material.uniforms.map.value?.dispose?.(); cara.material.uniforms.map.value?.dispose?.();
     const tema = mes ? d.tema : null;
+    const imgRev = imagen(d.reverso || 'assets/l03/reverso.webp');
     reverso.material.uniforms.map.value = texReverso(imgRev, tema); cara.material.uniforms.map.value = texCara(d);
-    if (!imgRev.complete) imgRev.onload = () => { reverso.material.uniforms.map.value = texReverso(imgRev, tema); };
+    if (!imgRev.complete) imgRev.onload = () => { if (datos === d) reverso.material.uniforms.map.value = texReverso(imgRev, tema); };
     medidas();
     const rr = root.getBoundingClientRect(), r = o.desde?.getBoundingClientRect();
     if (r) { p0 = aMundo(r.left - rr.left + r.width / 2, r.top - rr.top + r.height / 2); w0 = r.width * u; } else { p0 = p1.clone(); w0 = w1 * .6; }

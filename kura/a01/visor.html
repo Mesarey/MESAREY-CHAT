@@ -168,6 +168,7 @@
           <button type="button" data-screen="l03.02" title="Cartas · Arcano de nacimiento">L03.02</button>
           <button type="button" data-screen="l03.03" title="Cartas · Arcano del año (elige el año)">L03.03</button>
         </div>
+        <div class="row"><button type="button" id="l03-cumple" title="Pone la fecha simulada en tu cumpleaños de este año (según la fecha de nacimiento de la A08): sale el reverso de cumpleaños">🎂 Simular mi cumpleaños</button></div>
         <div class="row"><button type="button" id="l03-reset" title="Borra la carta del día y la lectura del mes ya reveladas: la carta vuelve a color y se puede picar otra vez">↺ Restablecer tiempo de carta</button></div>
         <p class="note" id="l03-reset-note">La carta del día se puede revelar una vez cada 24 h y la lectura del mes, una vez al mes. Mientras tanto la carta queda en blanco y negro.</p>
       </details>
@@ -322,10 +323,19 @@
       if (k?.fecha) k.fecha(iso); else { try { if (iso) w.localStorage.setItem('kura.fecha.sim', iso); else w.localStorage.removeItem('kura.fecha.sim'); } catch {} }
       pintaFecha();
       // si el Horóscopo no está abierto, se abre para ver el cambio
-      if (k?.l02?.()?.abierta?.()) return;
+      if (k?.l02?.()?.abierta?.() || k?.l03?.()?.abierta?.()) return; // Cartas (L03) también se actualiza sola
       if (k?.view?.() === 'l01') k.l02()?.abrir(); else if (onStar()) openApp('l02'); else w.location.hash = 'l02';
     }));
     app.addEventListener('load', pintaFecha); pintaFecha();
+    // L03: simula el día de tu cumpleaños (reverso de cumpleaños en la carta del día y en la lectura del mes)
+    $('l03-cumple').addEventListener('click', () => {
+      const w = app.contentWindow; let nac = ''; try { nac = w.localStorage.getItem('kura.nacimiento') || ''; } catch {}
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(nac); if (!m) { $('l03-reset-note').textContent = 'Primero pon una fecha de nacimiento (A08).'; return; }
+      const iso = `${new Date().getFullYear()}-${m[2]}-${m[3]}`, k = w.__kura;
+      if (k?.fecha) k.fecha(iso); else { try { w.localStorage.setItem('kura.fecha.sim', iso); } catch {} }
+      try { w.localStorage.removeItem('kura.l03.revelada'); } catch {}
+      pintaFecha(); const l = k?.l03?.(); if (l) { l.restablecer(); if (!l.abierta()) w.location.hash = 'l03'; } else if (onStar()) openApp('l03'); else w.location.hash = 'l03';
+    });
     // L03: borra el registro de cartas reveladas para volver a probar la revelación y el bloqueo
     $('l03-reset').addEventListener('click', () => {
       const w = app.contentWindow, l = w.__kura?.l03?.();
