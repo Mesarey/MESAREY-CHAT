@@ -219,7 +219,7 @@ function matCinta() {
   });
 }
 
-export function makeRuna(canvas, { reducido = false } = {}) {
+export function makeRuna(canvas, { reducido = false, onAlinea = null, onDestello = null, adelanto = 1 } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, premultipliedAlpha: true });
   renderer.setClearColor(0x000000, 0);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 50); cam.position.set(0, 0, 4.2);
@@ -273,7 +273,7 @@ export function makeRuna(canvas, { reducido = false } = {}) {
   runa.add(polvo);
   const estrella = makeMerkaba(texDestello(128)); runa.add(estrella.grupo);
 
-  let giro = 0, fase = 0, alineada = false;
+  let giro = 0, fase = 0, alineada = false, avisada = -1;
   let W = 1, H = 1, t = 0, last = 0, raf = 0, on = false, look = { x: 0, y: 0 }, lx = 0, ly = 0, pulso = 0;
   function fit() {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
@@ -293,14 +293,17 @@ export function makeRuna(canvas, { reducido = false } = {}) {
     // cada triángulo avanza 120° (o 240°) por ciclo en su sentido, frena y se alinea con los otros en la estrella de 9 puntas
     { const c = Math.floor(fase), q = Math.min(1, Math.max(0, (fase - c - .14) / .86)), e = q * q * q * (q * (q * 6 - 15) + 10);
       const al = 1 - Math.min(1, Math.min(fase - c, c + 1 - fase) * 14); if (al > .6 && !alineada) { alineada = true; pulso = Math.min(1.5, pulso + .35); } else if (al < .2) alineada = false;
-      estrella.tris.forEach((g, i) => { g.rotation.z = giro + [1, -1, 2][i] * (c + e) * TAU / 3; }); } // derecha, izquierda, derecha (más rápido)
+      estrella.tris.forEach((g, i) => { g.rotation.z = giro + [1, -1, 2][i] * (c + e) * TAU / 3; }); // derecha, izquierda, derecha (más rápido)
+      // aviso del sonido de alineación: «adelanto» segundos antes del pulso de luz (el ciclo es determinista)
+      const falta = (c + 1 - 1 / 35 - fase) * 16 / vel; if (onAlinea && falta > 0 && falta <= adelanto && avisada !== c) { avisada = c; onAlinea(); } }
     estrella.mat.uniforms.uT.value = t; estrella.mat.uniforms.uLuz.value = 1 + pulso * .8;
     // respiración: la runa sube y baja su brillo, y cada capa late un poco desfasada
     planos.forEach((m, i) => { m.material.opacity = m.userData.op * (.9 + .1 * Math.sin(t * .9 + i * 1.3)) * (1 + pulso * .6); });
     // destellos 3D: giran sobre su propio eje (las facetas atrapan la luz) y cada tanto lanzan un flash
-    destellos.forEach((d) => {
+    destellos.forEach((d, j) => {
       const ft = t + d.fase, fl = Math.pow(Math.max(0, Math.sin(ft * .9)), 40); // un flash cada ~7 s, desfasados
       const u = d.luzD.material.uniforms; u.uT.value = t; u.uP.value = pulso; u.uFl.value = fl;
+      if (onDestello && fl >= .9 && !(d.prev >= .9)) onDestello(j); d.prev = fl;
     });
     pulso *= Math.pow(.2, dt);
     // inclinación 3D: idle lento + el dedo / giroscopio
@@ -315,6 +318,8 @@ export function makeRuna(canvas, { reducido = false } = {}) {
     pause() { on = false; cancelAnimationFrame(raf); raf = 0; },
     look(o) { look = { x: Math.max(-1, Math.min(1, o.x || 0)), y: Math.max(-1, Math.min(1, o.y || 0)) }; },
     pulso(k = 1) { pulso = Math.min(1.5, pulso + k); },
+    // segundos que faltan para el próximo pulso de alineación
+    hastaAlinear() { const c = Math.floor(fase), f = (c + 1 - 1 / 35 - fase); return (f > 0 ? f : f + 1) * 16 / (reducido ? .25 : 1); },
     fit,
   };
 }

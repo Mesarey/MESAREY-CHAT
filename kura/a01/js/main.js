@@ -596,7 +596,7 @@ const hoy = setupHoy({ $, t, lang: currentLang, toast, sfx: (n) => audio.sfx(n),
 const nivel = setupNivel({ $, t, sfx: (n) => audio.sfx(n), motion });
 l02 = setupL02({ $, t, lang: currentLang, sfx: (n) => audio.sfx(n), motion, toast });
 document.addEventListener('kura:horoscopo', () => l02.abrir());
-l03 = setupL03({ $, t, lang: currentLang, sfx: (n) => audio.sfx(n), loop: (n, on) => audio.loop(n, on), motion, toast });
+l03 = setupL03({ $, t, lang: currentLang, sfx: (n, o) => audio.sfx(n, o), loop: (n, on) => audio.loop(n, on), motion, toast });
 document.addEventListener('kura:tarot', () => l03.abrir());
 if (location.hash === '#l03') setTimeout(() => l03.abrir(), 600);
 else if (location.hash === '#l03.01') setTimeout(() => l03.guardadas(), 600);

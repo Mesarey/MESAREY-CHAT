@@ -163,7 +163,7 @@ export const audio = {
   onChange(fn) { listeners.add(fn); },
   /** Para la transición al mundo de Alaira: desvanece y detiene la música de A01. */
   fadeOutMusic(seconds = 4) { if (ctx) ramp(musicGain.gain, 0, seconds); },
-  sfx: (name) => playSfx(name),
+  sfx: (name, opts) => playSfx(name, opts),
   /** Sonido de ambiente en bucle (p. ej. la estrella de A06): on = true lo enciende con un fundido, false lo apaga. */
   loop(name, on) { wantLoops[name] = on; syncLoops(); },
   /** Siguiente canción de la lista (para el futuro panel de música, M06). */
@@ -257,12 +257,12 @@ const SYNTH = {
   toggle(t) { const d = out(1, .3); bell(NOTE(84), t, { gain: .02, decay: .22, dest: d }); bell(NOTE(91), t + .06, { gain: .02, decay: .3, dest: d }); },
 };
 
-function playSfx(name) {
+function playSfx(name, { rate = 1 } = {}) {
   if (!ctx || !started || !sfxOn || ctx.state !== 'running') return;
   const t = ctx.currentTime + .005;
   lastSfx = samples[name] ? `${name}:archivo` : SYNTH[name] ? `${name}:sintetizado` : `${name}:sin-sonido`;
   history.push(lastSfx); if (history.length > 12) history.shift();
   level = 10 ** ((config.audio.sfxLevels?.[name] ?? 0) / 20);
-  if (samples[name]) { const s = ctx.createBufferSource(); s.buffer = samples[name]; s.connect(out(1, 0)); s.start(t); return; }
+  if (samples[name]) { const s = ctx.createBufferSource(); s.buffer = samples[name]; s.playbackRate.value = rate; s.connect(out(1, 0)); s.start(t); return; } // rate: afinar un mismo archivo (p. ej. la chispa de L03 en Sol, Si o Re)
   SYNTH[name]?.(t); // «acceso concedido» y «acceso fallido» solo suenan con sus archivos
 }
