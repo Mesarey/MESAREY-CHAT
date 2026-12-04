@@ -181,7 +181,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     const g = { tipo: m0, carta: i, base: nacimiento() }, cum = m0 === 'dia' ? esCumple() : esMesCumple();
     rev().play({
       i, en, romano: ROMANO[i], nombre: ARCANOS[L()][i], clave: S.k, texto: S.s, af: D.af, sim: D.sim, astro: D.astro, elem: ELEM_SVG[D.el], elemNombre: ELEMENTO[L()][D.el],
-      modo: m0, tema: m0 === 'mes' ? MES_TEMA[h.getMonth()] : null, mesI: h.getMonth(), colores: MES_TEMA.map((x) => x.hex), cumple: cum, reverso: cum ? SRC_CUMPLE : null,
+      modo: m0, tema: m0 === 'mes' ? MES_TEMA[h.getMonth()] : null, mesI: h.getMonth(), colores: MES_TEMA.map((x) => x.hex), cumple: cum, cumpleHoy: esCumple(), edad: fechaPartes() ? h.getFullYear() - fechaPartes()[2] : 0, reverso: cum ? SRC_CUMPLE : null,
       tipo: m0 === 'dia'
         ? `${cum ? (en ? 'Your birthday card' : 'Tu carta de cumpleaños') : (en ? 'Your card for today' : 'Tu carta de hoy')} · ${h.getDate()} ${MESES[L()][h.getMonth()]}`
         : `${cum ? (en ? 'Your birthday month' : 'Tu mes de cumpleaños') : (en ? 'Your reading for' : 'Tu lectura de')} ${MESES[L()][h.getMonth()]} ${h.getFullYear()} · ${MES_TEMA[h.getMonth()][L()]}`,

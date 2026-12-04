@@ -2995,6 +2995,21 @@ body.en-l03 .toast { z-index: 23; }
 .l03-rev-flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(60% 40% at 50% 34%, #fff, rgba(235,220,255,.75) 40%, rgba(160,120,255,0) 80%); mix-blend-mode: screen; }
 .l03-rev-flash.on { animation: l03-rev-flash .75s ease-out; }
 @keyframes l03-rev-flash { 0% { opacity: 0; } 8% { opacity: 1; } 100% { opacity: 0; } }
+.l03-rev-cumple { position: absolute; left: 0; right: 0; top: 9cqh; z-index: 1; text-align: center; pointer-events: none; display: none; }
+.l03-rev.cumple .l03-rev-cumple { display: block; }
+.l03-rev-cumple-t { margin: 0; font: italic 500 7.6cqw/1.1 'Playfair', Georgia, serif; white-space: nowrap; }
+.l03-rev-cumple-t span { display: inline-block; opacity: 0; transform: translateY(5cqw) scale(.3) rotate(-14deg);
+  background: linear-gradient(100deg, #ff9ccf, #ffe08f, #97f0c4, #99d4ff, #cda6ff, #ff9ccf) 0 0 / 600% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255,220,250,.75)) drop-shadow(0 0 16px rgba(190,150,255,.55)); }
+.l03-rev.fiesta .l03-rev-cumple-t span { animation: l03-letra .7s cubic-bezier(.34,1.8,.5,1) calc(var(--k) * 45ms) forwards, l03-ola 2.4s ease-in-out calc(.8s + var(--k) * 90ms) infinite, l03-arco 6s linear infinite; }
+.l03-rev-cumple-e { margin: .7cqh 0 0; font: 500 3.8cqw/1 'Cormorant', Georgia, serif; letter-spacing: .12em; color: #fff3fb; text-shadow: 0 0 10px rgba(255,170,230,.9); opacity: 0; }
+.l03-rev.fiesta .l03-rev-cumple-e { animation: l03-edad .9s ease-out .9s forwards; }
+@keyframes l03-letra { to { opacity: 1; transform: none; } }
+@keyframes l03-ola { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.1cqw; } }
+@keyframes l03-arco { to { background-position: 600% 0; } }
+@keyframes l03-edad { from { opacity: 0; transform: translateY(2cqw) scale(.9); } to { opacity: 1; transform: none; } }
+.l03-rev.sale .l03-rev-cumple { opacity: 0; transition: opacity .3s; }
+@media (prefers-reduced-motion: reduce) { .l03-rev.fiesta .l03-rev-cumple-t span, .l03-rev.fiesta .l03-rev-cumple-e { animation: none; opacity: 1; transform: none; } }
 .l03-rev-x { position: absolute; z-index: 2; left: 5cqw; top: calc(4.2cqh + var(--safe-top, 0px)); width: 10cqw; height: 10cqw; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.06); display: grid; place-items: center; cursor: pointer; opacity: 0; transition: opacity .5s ease; }
 .l03-rev.listo .l03-rev-x { opacity: 1; }
 .l03-rev-x svg { width: 44%; fill: none; stroke: #fff; stroke-width: 1.6; stroke-linecap: round; }

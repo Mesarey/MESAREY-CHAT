@@ -246,6 +246,7 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   // ---------- capa DOM ----------
   const capa = document.createElement('div'); capa.className = 'l03-rev'; capa.hidden = true;
   capa.innerHTML = `<div class="l03-rev-velo"></div><canvas class="l03-rev-cv"></canvas><div class="l03-rev-flash"></div>
+    <div class="l03-rev-cumple" aria-hidden="true"><p class="l03-rev-cumple-t"></p><p class="l03-rev-cumple-e"></p></div>
     <button type="button" class="l03-rev-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div class="l03-rev-info" role="dialog" aria-modal="true" aria-labelledby="l03-rev-nombre">
       <p class="l03-rev-tipo"></p><p class="l03-rev-num"></p><h3 class="l03-rev-nombre" id="l03-rev-nombre"></h3>
@@ -300,7 +301,54 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   oGeo.setAttribute('aType', new THREE.BufferAttribute(new Float32Array(NO).fill(1), 1)); oGeo.setAttribute('aSeed', new THREE.BufferAttribute(Float32Array.from({ length: NO }, (_, k) => k / NO), 1)); // los orbes de los meses son destellos
   const orbes = new THREE.Points(oGeo, matP); orbes.frustumCulled = false; orbes.renderOrder = 2; scene.add(orbes);
 
-  let mes = false, TF = 1.75, mesI = 0; const cTema = new THREE.Color(1, 1, 1), cBlanco = new THREE.Color(1, 1, 1);
+  // cumpleaños: confeti de papel en 3D (rectángulos y tiras) que gira, destella al voltearse y cae meciéndose
+  const NC = 280, PAPEL = ['#ff7eb6', '#ffd65c', '#6ff0b0', '#6cc8ff', '#b48cff', '#ff9f6e', '#ffffff', '#ff5d8f', '#9dff6c'];
+  const papel = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, transparent: true, depthWrite: false }), NC);
+  papel.instanceMatrix.setUsage(THREE.DynamicDrawUsage); papel.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(NC * 3), 3); papel.instanceColor.setUsage(THREE.DynamicDrawUsage);
+  papel.frustumCulled = false; papel.renderOrder = 3; papel.visible = false; scene.add(papel);
+  const cp = new Float32Array(NC * 3), cvl = new Float32Array(NC * 3), cr = new Float32Array(NC * 3), cw = new Float32Array(NC * 3), cs = new Float32Array(NC * 2), cf = new Float32Array(NC), cOn = new Uint8Array(NC);
+  const cBase = Array.from({ length: NC }, () => new THREE.Color()), mtx = new THREE.Matrix4(), qq = new THREE.Quaternion(), ee = new THREE.Euler(), vv = new THREE.Vector3(), ss = new THREE.Vector3(), cTmp = new THREE.Color();
+  let confeti = false, fiestaT = 0, pops = 0, extra = [];
+  const pieza = (i, x, y, z, vx, vy, vz) => {
+    cp.set([x, y, z], i * 3); cvl.set([vx, vy, vz], i * 3); cr.set([Math.random() * TAU, Math.random() * TAU, Math.random() * TAU], i * 3);
+    cw.set([(Math.random() - .5) * 14, (Math.random() - .5) * 14, (Math.random() - .5) * 6], i * 3); cf[i] = Math.random() * TAU; cOn[i] = 1;
+    const tira = i % 7 === 0; cs.set(tira ? [.022, .17 + Math.random() * .08] : [.05 + Math.random() * .035, .028 + Math.random() * .02], i * 2);
+    cBase[i].set(extra.length && i % 3 === 0 ? extra[i % extra.length] : PAPEL[i % PAPEL.length]);
+  };
+  const borde3 = () => [W / 2 * u, H / 2 * u];
+  function cañones() { // dos cañones desde las esquinas de abajo, hacia el centro y arriba
+    const [bx, by] = borde3();
+    for (let i = 0; i < 190; i++) { const lado = i % 2 ? 1 : -1;
+      pieza(i, lado * bx * (.92 + Math.random() * .1), -by * (.95 + Math.random() * .08), (Math.random() - .5) * 1.4,
+        -lado * (1.2 + Math.random() * 2.6), 6.5 + Math.random() * 4.5, (Math.random() - .5) * 2.2); }
+  }
+  function popper(i0, n, x, y) { // estallido pequeño en el aire
+    for (let i = i0; i < i0 + n; i++) { const a = Math.random() * TAU, v = 1.5 + Math.random() * 3; pieza(i, x, y, (Math.random() - .5), Math.cos(a) * v, Math.sin(a) * v + 1.2, (Math.random() - .5) * 1.5); }
+  }
+  function actualizaConfeti(t, dt) {
+    if (!confeti) return;
+    const [bx, by] = borde3(), te = t - fiestaT, arr = Math.exp(-2.1 * dt);
+    if (pops === 0 && te > .45) { pops = 1; popper(190, 45, -bx * .55, by * .55); sfx?.('granted'); }
+    if (pops === 1 && te > .8) { pops = 2; popper(235, 45, bx * .55, by * .5); }
+    for (let i = 0; i < NC; i++) {
+      const k = i * 3;
+      if (!cOn[i]) { mtx.makeScale(0, 0, 0); papel.setMatrixAt(i, mtx); continue; }
+      cvl[k] *= arr; cvl[k + 2] *= arr; cvl[k + 1] = Math.max(-.85, cvl[k + 1] * arr - 3 * dt); // cae despacio, como papel
+      cf[i] += dt * 2.2;
+      cp[k] += (cvl[k] + Math.sin(cf[i]) * .45) * dt; cp[k + 1] += cvl[k + 1] * dt; cp[k + 2] += cvl[k + 2] * dt;
+      cr[k] += cw[k] * dt; cr[k + 1] += cw[k + 1] * dt; cr[k + 2] += cw[k + 2] * dt;
+      if (cp[k + 1] < -by - .3) { // al salir por abajo vuelve a caer desde arriba un rato (lluvia), luego se apaga
+        if (te < 6.5) pieza(i, (Math.random() - .5) * 2 * bx, by + .2 + Math.random() * .6, (Math.random() - .5) * 1.6, 0, -.3, 0); else { cOn[i] = 0; continue; }
+      }
+      ee.set(cr[k], cr[k + 1], cr[k + 2]); qq.setFromEuler(ee); vv.set(cp[k], cp[k + 1], cp[k + 2]); ss.set(cs[i * 2], cs[i * 2 + 1], 1);
+      mtx.compose(vv, qq, ss); papel.setMatrixAt(i, mtx);
+      const luzP = .4 + .6 * Math.abs(Math.cos(cr[k]) * Math.cos(cr[k + 1])); // destella al quedar de frente
+      cTmp.copy(cBase[i]).multiplyScalar(luzP); papel.setColorAt(i, cTmp);
+    }
+    papel.instanceMatrix.needsUpdate = true; papel.instanceColor.needsUpdate = true;
+  }
+
+  let mes = false, TF = 1.75, mesI = 0, tAct = 0; const cTema = new THREE.Color(1, 1, 1), cBlanco = new THREE.Color(1, 1, 1);
   let W = 1, H = 1, u = 1, t0 = 0, last = 0, activo = false, datos = null, ops = {}, revelada = false, infoOn = false, saltado = false;
   let p0 = new THREE.Vector3(), w0 = 1, p1 = new THREE.Vector3(), w1 = 1, tilt = [0, 0], tiltS = [0, 0], shake = 0;
   function medidas() {
@@ -422,7 +470,7 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     // antes del destello solo se ve el reverso (por los dos lados); la cara aparece al voltearse
     cara.visible = t >= TF; reverso.material.side = t < TF ? THREE.DoubleSide : THREE.FrontSide;
     if (mes) anilloMeses(t, c, w);
-    if (!revelada && t >= TF) { revelada = true; destello(c); }
+    tAct = t; if (!revelada && t >= TF) { revelada = true; destello(c); }
     // luces
     const fl = t >= TF ? Math.exp(-(t - TF) * 5) : 0;
     halo.position.set(c.x, c.y, -.8); halo.scale.setScalar(w * (3.2 + pB * 1.5 + fl * 4 + idle * Math.sin(t * 2) * .25)); halo.material.opacity = cl(pB * .9 + fl) * (t >= TF ? .75 + .25 * Math.sin(t * 2) : 1);
@@ -439,12 +487,16 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     // cámara: temblor del estallido
     shake = t >= TF ? .09 * Math.exp(-(t - TF) * 6) : .02 * pB * pB;
     cam.position.x = (Math.random() - .5) * shake; cam.position.y = (Math.random() - .5) * shake;
-    particulas(t, dt, c);
+    particulas(t, dt, c); actualizaConfeti(t, dt);
     matP.uniforms.uTime.value = t; renderer.render(scene, cam);
     if (!infoOn && t > TF + .85) muestraInfo();
   }
   function destello(c) {
-    estalla(c); sfx?.('granted'); if (datos?.cumple) setTimeout(() => sfx?.('fireworks'), 120);
+    estalla(c); sfx?.('granted');
+    if (datos?.cumple) {
+      setTimeout(() => sfx?.('fireworks'), 120); capa.classList.add('fiesta');
+      if (!reducido) { cOn.fill(0); cañones(); confeti = true; papel.visible = true; fiestaT = tAct; pops = 0; }
+    }
     const f = q('.l03-rev-flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
     navigator.vibrate?.(30);
   }
@@ -493,6 +545,14 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     const luz = mes ? new THREE.Color().setHSL(0, 0, 0).copy(cTema).lerp(cBlanco, .35) : cBlanco;
     for (const m of [halo, rayos, onda1, onda2, borde]) m.material.color.copy(luz);
     capa.style.setProperty('--rev-c', mes ? d.tema.hex : '#b48cff'); capa.classList.toggle('mes', mes);
+    confeti = false; papel.visible = false; cOn.fill(0); extra = mes ? [d.tema.hex] : [];
+    capa.classList.remove('fiesta'); capa.classList.toggle('cumple', !!d.cumple);
+    if (d.cumple) { // banner: «¡Feliz cumpleaños!» letra por letra (o «Tu mes de cumpleaños») y la edad
+      const ti = q('.l03-rev-cumple-t'); ti.replaceChildren();
+      const txt = d.cumpleHoy ? (d.en ? 'Happy birthday!' : '¡Feliz cumpleaños!') : (d.en ? 'Your birthday month!' : '¡Tu mes de cumpleaños!');
+      [...txt].forEach((ch, k) => { const sp = document.createElement('span'); sp.textContent = ch === ' ' ? '\u00a0' : ch; sp.style.setProperty('--k', k); ti.append(sp); });
+      q('.l03-rev-cumple-e').textContent = d.cumpleHoy && d.edad ? (d.en ? `✦ Today you turn ${d.edad} ✦` : `✦ Hoy cumples ${d.edad} ✦`) : '✦ ✦ ✦';
+    }
     reverso.material.uniforms.map.value?.dispose?.(); cara.material.uniforms.map.value?.dispose?.();
     const tema = mes ? d.tema : null;
     const imgRev = imagen(d.reverso || 'assets/l03/reverso.webp');
@@ -511,7 +571,7 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
     if (!activo) return false;
     sfx?.('closeLegal'); capa.classList.add('sale'); capa.classList.remove('on'); root.classList.remove('rev-on');
     setTimeout(() => {
-      activo = false; renderer.setAnimationLoop(null); capa.hidden = true; info.classList.remove('on'); capa.classList.remove('listo', 'sale');
+      activo = false; renderer.setAnimationLoop(null); capa.hidden = true; confeti = false; papel.visible = false; capa.classList.remove('fiesta'); info.classList.remove('on'); capa.classList.remove('listo', 'sale');
       if (desdeEl) desdeEl.style.visibility = ''; ops.onCerrar?.();
     }, reducido ? 0 : 450);
     return true;
