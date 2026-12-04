@@ -19,7 +19,7 @@ const reduce = (n) => { while (n > 22) n = String(n).split('').reduce((a, d) => 
 export function arcanoNacimiento(d, m, a) { return reduce(d + m + a); }
 export function arcanoAnio(d, m, anio) { return reduce(d + m + anio); }
 
-export function setupL03({ $, t, lang, sfx, motion, toast }) {
+export function setupL03({ $, t, lang, sfx, loop, motion, toast }) {
   const root = $('l03'), carta = $('l03-carta'), L = () => (lang() === 'en' ? 'en' : 'es');
   // la runa se crea al abrir Cartas por primera vez (dibujar sus capas cuesta; no se paga si nunca se abre)
   let runaR = null; const NADA = { play() {}, pause() {}, look() {}, pulso() {} };
@@ -273,19 +273,19 @@ export function setupL03({ $, t, lang, sfx, motion, toast }) {
   const abrir = () => {
     if (abierta) return; abierta = true; fechaOtra = ''; modo = 'dia'; t0 = 0;
     pinta(); pintaModo(); root.hidden = false; void root.offsetWidth; root.classList.add('abierta');
-    sfx?.('l02Entrar'); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); raf = requestAnimationFrame(anima);
+    sfx?.('l02Entrar'); loop?.('l03Rueda', true); if (!runaR) runaR = makeRuna($('l03-runa'), { reducido: !!motion?.reduced }); runa.play(); raf = requestAnimationFrame(anima);
     clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
     if (!/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l03');
   };
   const cerrar = () => {
     if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = pg.hidden = true; pg.classList.remove('on'); root.classList.remove('pg-on'); hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
-    sfx?.('entrarMundo'); root.classList.remove('abierta'); cancelAnimationFrame(raf);
+    sfx?.('entrarMundo'); loop?.('l03Rueda', false); root.classList.remove('abierta'); cancelAnimationFrame(raf);
     if (/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); } }, motion?.reduced ? 0 : 420);
   };
   $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !cierraPagina()) cerrar(); });
   addEventListener('keydown', (e) => { if (abierta && e.key === 'Escape' && !cierraHoja() && !cierraPagina()) cerrar(); });
-  document.addEventListener('visibilitychange', () => { if (!abierta) return; if (document.hidden) runa.pause(); else runa.play(); });
+  document.addEventListener('visibilitychange', () => { if (!abierta) return; loop?.('l03Rueda', !document.hidden); if (document.hidden) runa.pause(); else runa.play(); });
 
   return {
     abrir, cerrar, abierta: () => abierta,
