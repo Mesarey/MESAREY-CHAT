@@ -2949,8 +2949,9 @@ body.en-l02 .toast { z-index: 22; }
 .l03-hoja { border-color: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 30px rgba(140,100,255,.28), 0 20px 50px rgba(0,0,0,.5); }
 .l03-hoja.full { left: 0; right: 0; top: 0; bottom: 0; max-height: none; padding: calc(env(safe-area-inset-top, 0px) + 4.6cqh) 0 0; border: 0; border-radius: 0;
   background: radial-gradient(130% 55% at 50% 0%, rgba(110,76,210,.42), transparent 72%), linear-gradient(180deg, rgba(26,13,66,.74), rgba(8,4,26,.93));
-  backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); box-shadow: none; transform: translateY(3%); }
+  backdrop-filter: blur(22px) saturate(1.2); -webkit-backdrop-filter: blur(22px) saturate(1.2); box-shadow: none; transform: none; transition: opacity .45s ease; }
 .l03-hoja.full.on { transform: none; }
+/* L03.02 / L03.03: entra y sale solo con desvanecido, como las páginas de L02 (sin deslizarse ni perder el borde) */
 .l03-hoja.full .l03-hoja-x { top: calc(env(safe-area-inset-top, 0px) + 3.4cqh); right: 5cqw; width: 10cqw; height: 10cqw; border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.07); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .l03-hoja.full .l03-hoja-t { padding: 0 14cqw; font-size: 7cqw; margin-bottom: 0; }
 .l03-hoja.full .l03-hoja-t::after { content: ''; display: block; width: 46cqw; height: 1px; margin: 1.6cqh auto 0; background: linear-gradient(90deg, transparent, rgba(233,199,159,.75), transparent); }

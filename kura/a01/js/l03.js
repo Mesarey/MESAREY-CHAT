@@ -217,7 +217,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   };
   const cierraHoja = () => {
     if (hoja.hidden) return false; if (/^#l03\.0[23]$/.test(location.hash)) history.replaceState(null, '', '#l03'); hoja.classList.remove('on'); velo.classList.remove('on'); sfx?.('closeLegal'); ambiente();
-    hojaT = setTimeout(() => { hoja.hidden = velo.hidden = true; }, motion?.reduced ? 0 : 380); return true;
+    hojaT = setTimeout(() => { hoja.hidden = velo.hidden = true; }, motion?.reduced ? 0 : 480); return true;
   };
   $('l03-hoja-x').addEventListener('click', cierraHoja); velo.addEventListener('click', cierraHoja);
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
