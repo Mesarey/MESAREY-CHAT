@@ -6,7 +6,7 @@ import { makeRuna } from './l03-runa.js';
 import { makeRevelado, reversoMes } from './l03-revelado.js';
 import { makeGlobos } from './l03-globos.js';
 import { SIGNIFICADO, DETALLE, ELEMENTO } from './l03-arcanos.js';
-import { MAZO, CAMINOS, rangoDe, cartaDelDia, cartasDelMes } from './l03-mazo.js';
+import { MAZO, CAMINOS, rangoDe, cartaDelDia, cartasDelMes, idiomaMazo } from './l03-mazo.js';
 // símbolos de los elementos dibujados (los glifos alquímicos no existen en todas las fuentes)
 const ELEM_SVG = { fuego: 'M12 4 20.5 19h-17Z', agua: 'M12 20 3.5 5h17Z', aire: 'M12 4 20.5 19h-17ZM6.6 13.5h10.8', tierra: 'M12 20 3.5 5h17ZM6.6 10.5h10.8' };
 
@@ -38,7 +38,7 @@ export function arcanoAnio(d, m, anio) { return reduce(d + m + anio); }
 
 export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   const sfx = sfx0;
-  const root = $('l03'), carta = $('l03-carta'), L = () => (lang() === 'en' ? 'en' : 'es');
+  const root = $('l03'), carta = $('l03-carta'), L = () => { const l = lang() === 'en' ? 'en' : 'es'; idiomaMazo(l); return l; };
   // la runa se crea al abrir Cartas por primera vez (dibujar sus capas cuesta; no se paga si nunca se abre)
   let runaR = null; const NADA = { play() {}, pause() {}, look() {}, pulso() {}, gira() {} };
   const runa = new Proxy({}, { get: (_, k) => (runaR || NADA)[k] });
@@ -186,7 +186,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     rev().play({
       i: c.id - 1, en, romano: rangoDe(c, L()), nombre: c.nombre, sim: simDe(c), elem: elemDe(c), color: CAMINOS[c.camino].c,
       num: dia ? etiqueta(c) : (en ? `Your focus for ${mesN}` : `Tu foco de ${mesN}`), clave: dia ? c.esencia : '',
-      texto: dia ? c.mensaje : c.accionMes, movT: dia ? (en ? 'Your move today' : 'Movimiento de hoy') : (en ? 'With you' : 'Te acompañan'), mov: dia ? c.accion : lista(cs),
+      texto: dia ? c.mensaje : c.accionMes, movT: dia ? (en ? 'Your move today' : 'Movimiento de hoy') : (en ? 'Along with you' : 'Te acompañan'), mov: dia ? c.accion : lista(cs),
       verT: dia ? (en ? 'Behind the card' : 'Detrás de la carta') : (en ? 'Full reading' : 'Ver lectura completa'),
       modo: m0, tema: m0 === 'mes' ? MES_TEMA[h.getMonth()] : null, mesI: h.getMonth(), colores: MES_TEMA.map((x) => x.hex), cumple: cum, cumpleHoy: esCumple(), edad: fechaPartes() ? h.getFullYear() - fechaPartes()[2] : 0, reverso: cum ? SRC_CUMPLE : null,
       tipo: m0 === 'dia'
@@ -253,11 +253,11 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     return f;
   }
   // Lectura del Mes: tu foco (accion_mes de la carta 2), quién te acompaña y las tres posiciones, cada una con un campo distinto
-  const POS = [['Lo que te toca cuidar', 'What to look after', 'mensaje'], ['Lo que vas a practicar', 'What you will practice', 'accionMes'], ['Lo que conviene ajustar', 'What to adjust', 'cuidado']];
+  const POS = [['Lo que te toca cuidar', 'What to take care of', 'mensaje'], ['Lo que vas a practicar', 'What to practice', 'accionMes'], ['Lo que conviene ajustar', 'What to adjust', 'cuidado']];
   function fichaMes(cs, m) {
     const en = L() === 'en', f = document.createDocumentFragment();
     const foco = el('section', 'l03-sec l03-foco'); foco.style.setProperty('--gc-c', MES_TEMA[m].hex);
-    foco.append(el('h4', '', en ? `Your focus for ${MESES_L.en[m]}` : `Tu foco de ${MESES_L.es[m]}`), el('p', 'l03-foco-t', cs[1].accionMes), el('p', 'l03-escena', `${en ? 'With you: ' : 'Te acompañan '}${lista(cs)}.`));
+    foco.append(el('h4', '', en ? `Your focus for ${MESES_L.en[m]}` : `Tu foco de ${MESES_L.es[m]}`), el('p', 'l03-foco-t', cs[1].accionMes), el('p', 'l03-escena', `${en ? 'Along with you: ' : 'Te acompañan '}${lista(cs)}.`));
     f.append(foco);
     cs.forEach((c, k) => {
       const s = el('section', 'l03-sec l03-pos'); s.style.setProperty('--cam', CAMINOS[c.camino].c);
