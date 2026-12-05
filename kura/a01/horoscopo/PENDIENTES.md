@@ -1,5 +1,7 @@
 # Pendientes del Horóscopo (retomar)
 ## Reescritura V4 · sin repetir ninguna frase ← ACTUAL
+- V4 INTEGRADA (corpus v9, entrega «Ronda16_Especifico_V4.6»): todo el corpus reescrito, `unicas.py` = 0 repeticiones, `auditar.py` sin errores.
+  Restos menores de `--estilo` (321, casi todos falsos positivos: «vale», «muestra», «tienda»); pronóstico explícito en ~37 % de áreas y 35 % de temas.
 - Instrucciones: `REESCRITURA_V4_SIN_REPETIR.md` (10 rondas). Revisor: `python3 unicas.py [--bloque X]` (meta 0; hoy 6484).
 - La app ya no pega frases fijas (ventana + tono en áreas; enlace + continuación en Mi día): `tonos`, `enlaces`, `continuacion`, `ventanas` quedan sin uso.
 
