@@ -3156,3 +3156,50 @@ body.en-l03 .toast { z-index: 23; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .l03-pg-filtros button, .l03-pg-herr, .l03-pg-chip, #l03-pg-atras, .l03-pg-dato, .l03-pg-mes-cab { background-color: rgba(30,18,78,.7); }
   .l03-cal { background-color: rgba(24,12,64,.9); } }
+
+/* =====================================================================================================
+   L03 · Cartas de Alaira: Día, Mes y Lectura rápida (L03.04)
+   ===================================================================================================== */
+/* «Lectura rápida» a la izquierda y «Guardadas» a la derecha, mismo estilo */
+.l03-guardadas { left: 64%; }
+.l03-guardadas.l03-rapida { left: 36%; }
+.l03-rapida { --d: 13; }
+/* revelado: etiqueta del camino con su color y «Movimiento de hoy» */
+.l03-rev:not(.mes) .l03-rev-num { color: color-mix(in srgb, var(--rev-camino, #f4ddb2) 70%, #fff); text-shadow: 0 0 10px color-mix(in srgb, var(--rev-camino, #ffc878) 55%, transparent); }
+.l03-rev-af.mov { display: grid; gap: .6cqh; padding: 1.4cqh 4cqw; border-radius: 3.4cqw; border: 1px solid rgba(255,226,180,.32); background: rgba(255,240,220,.06); font: 400 3.9cqw/1.35 'Outfit', sans-serif; color: #fff4e6; text-shadow: none; }
+.l03-rev-af.mov small { font: italic 500 3.4cqw/1 'Playfair', serif; color: #f4ddb2; letter-spacing: .02em; }
+.l03-rev.mes .l03-rev-af.mov { border-color: color-mix(in srgb, var(--rev-c) 55%, #fff); background: color-mix(in srgb, var(--rev-c) 10%, transparent); }
+/* fichas */
+.l03-mini-al { box-shadow: 0 0 0 1px color-mix(in srgb, var(--cam) 80%, #fff), 0 0 20px color-mix(in srgb, var(--cam) 55%, transparent); }
+.l03-mini b.largo, .l03-hoja.full .l03-mini b.largo { font-size: 6.4cqw; }
+.l03-etiqueta { width: fit-content; margin: 0 auto 2.2cqh !important; padding: .5cqh 3.4cqw; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--cam) 75%, #fff); background: color-mix(in srgb, var(--cam) 16%, transparent);
+  font: italic 500 3.7cqw/1.2 'Playfair', serif !important; color: color-mix(in srgb, var(--cam) 35%, #fff) !important; box-shadow: 0 0 12px color-mix(in srgb, var(--cam) 30%, transparent); }
+.l03-lectura { font: italic 500 5.2cqw/1.3 'Cormorant', serif !important; color: #fff6ea !important; text-align: center; }
+.l03-esencia { font: 600 4.2cqw/1.3 'Outfit', sans-serif !important; color: #ffe9c4 !important; text-align: center; margin-bottom: .6cqh !important; }
+.l03-foco { text-align: center; border: 1px solid color-mix(in srgb, var(--gc-c) 60%, #fff); border-radius: 4cqw; padding: 2cqh 4.5cqw; background: color-mix(in srgb, var(--gc-c) 10%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--gc-c) 25%, transparent); }
+.l03-foco-t { font: italic 500 5.4cqw/1.3 'Cormorant', serif !important; color: #fff6ea !important; }
+.l03-pos { border-left: 2px solid var(--cam); padding-left: 4cqw; }
+.l03-pos-cab { display: flex; align-items: center; gap: 2.4cqw; }
+.l03-pos-cab i { width: 6.4cqw; height: 6.4cqw; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--cam); font: italic 600 3.6cqw/1 'Playfair', serif; color: #fff6ea; box-shadow: 0 0 10px color-mix(in srgb, var(--cam) 50%, transparent); }
+.l03-pos-cab h4 { margin: 0 !important; }
+.l03-pos-nom { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2cqw; margin: .8cqh 0 .6cqh !important; }
+.l03-pos-nom b { font: italic 600 4.8cqw/1.1 'Cormorant', serif; color: #ffe9c4; }
+.l03-pos-nom small { font: 400 3cqw/1 'Outfit', sans-serif; color: color-mix(in srgb, var(--cam) 45%, #fff); }
+/* Lectura rápida: dos tarjetas de cristal (hoy y mes) */
+.l03-rap { margin: 2.2cqh 0 0; padding: 2.2cqh 5cqw 2.4cqh; border-radius: 5cqw; border: 1px solid color-mix(in srgb, var(--cam) 45%, rgba(255,255,255,.2)); background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 22px color-mix(in srgb, var(--cam) 22%, transparent); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); }
+.l03-rap-cab { display: grid; justify-items: center; gap: .7cqh; text-align: center; }
+.l03-rap-cab small { font: 400 3.1cqw/1 'Outfit', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #d9c9f3; }
+.l03-rap-cab h4 { margin: 0; font: italic 600 6.4cqw/1.1 'Cormorant', serif; color: #fff4e2; text-shadow: 0 0 12px rgba(255,210,160,.4); }
+.l03-rap-cab .l03-etiqueta { margin-bottom: .4cqh !important; font-size: 3.3cqw !important; }
+.l03-hoja-c .l03-rap-txt { margin: 1.4cqh 0 1.2cqh; text-align: center; font: italic 500 5cqw/1.3 'Cormorant', serif; color: #fff6ea; }
+.l03-rap-mov { display: grid; gap: .5cqh; margin: 0 0 1.6cqh !important; padding: 1.2cqh 3.6cqw; border-radius: 3cqw; background: rgba(255,240,220,.06); border: 1px solid rgba(255,226,180,.25); }
+.l03-rap-mov small { font: italic 500 3.3cqw/1 'Playfair', serif; color: #f4ddb2; }
+.l03-rap-mov span { font: 400 3.8cqw/1.35 'Outfit', sans-serif; color: #f2eaff; }
+.l03-rap-lista { list-style: none; margin: 0 0 1.6cqh; padding: 0; display: grid; gap: 1.1cqh; }
+.l03-rap-lista li { display: grid; gap: .4cqh; padding-left: 3cqw; border-left: 2px solid var(--cam); }
+.l03-rap-lista small { font: italic 500 3.3cqw/1.2 'Playfair', serif; color: color-mix(in srgb, var(--cam) 40%, #fff); }
+.l03-rap-lista span { font: 400 3.7cqw/1.35 'Outfit', sans-serif; color: #eee4fb; }
+.l03-rap .l03-acciones { margin-top: .4cqh; }
+.l03-gc-tx.largo b { font-size: 70%; }
+.l03-rap .l03-acciones button { font-size: 4.2cqw; white-space: nowrap; padding-left: 2.4cqw; padding-right: 2.4cqw; }

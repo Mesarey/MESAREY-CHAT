@@ -6,6 +6,7 @@ import { makeRuna } from './l03-runa.js';
 import { makeRevelado, reversoMes } from './l03-revelado.js';
 import { makeGlobos } from './l03-globos.js';
 import { SIGNIFICADO, DETALLE, ELEMENTO } from './l03-arcanos.js';
+import { MAZO, CAMINOS, rangoDe, cartaDelDia, cartasDelMes } from './l03-mazo.js';
 // símbolos de los elementos dibujados (los glifos alquímicos no existen en todas las fuentes)
 const ELEM_SVG = { fuego: 'M12 4 20.5 19h-17Z', agua: 'M12 20 3.5 5h17Z', aire: 'M12 4 20.5 19h-17ZM6.6 13.5h10.8', tierra: 'M12 20 3.5 5h17ZM6.6 10.5h10.8' };
 
@@ -163,12 +164,6 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
       requestAnimationFrame(ajustaTodo);
     }
   }
-  // carta del día / lectura del mes (de prueba hasta tener el corpus): suma la fecha de hoy (o el mes) con tu día y mes de nacimiento
-  function cartaDe(m) {
-    const h = hoy(), [d, mn] = fechaPartes() || [0, 0];
-    if (m === 'dia' && esCumple()) return reduce(d + mn + h.getFullYear()); // en tu cumpleaños: el arcano de tu nuevo año personal
-    return m === 'dia' ? reduce(h.getDate() + h.getMonth() + 1 + h.getFullYear() + d + mn) : reduce(h.getMonth() + 1 + h.getFullYear() + d + mn);
-  }
   let revR = null;
   let globosR = null; const globos = () => (globosR ||= makeGlobos($('l03-globos'), { reducido: !!motion?.reduced }));
   // mientras se ve el revelado, lo de atrás (runa, globos, carta flotante) queda quieto: un solo WebGL dibujando a la vez
@@ -184,10 +179,15 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     if (revR?.activo()) return;
     sfx?.('portal'); runa.pulso(1); runa.gira(); carta.classList.remove('l03-tap');
     const r = leeRev(); r[modo] = periodo(modo); try { localStorage.setItem(CLAVE_REV, JSON.stringify(r)); } catch {}
-    const en = L() === 'en', i = cartaDe(modo), S = SIGNIFICADO[L()][i], D = DETALLE[L()][i], h = hoy(), m0 = modo;
-    const g = { tipo: m0, carta: i, base: nacimiento() }, cum = m0 === 'dia' ? esCumple() : esMesCumple();
+    const en = L() === 'en', h = hoy(), m0 = modo, dia = m0 === 'dia', cum = dia ? esCumple() : esMesCumple();
+    // Cartas de Alaira: una carta en Día; tres en Mes (la del centro, «lo que vas a practicar», es la que se voltea y da el foco del mes)
+    const cs = dia ? [lecturaDia()] : lecturaMes(), c = dia ? cs[0] : cs[1], mesN = MESES_L[L()][h.getMonth()];
+    const g = { tipo: m0, mazo: cs.map((x) => x.id), periodo: periodo(m0), base: nacimiento() };
     rev().play({
-      i, en, romano: ROMANO[i], nombre: ARCANOS[L()][i], clave: S.k, texto: S.s, af: D.af, sim: D.sim, astro: D.astro, elem: ELEM_SVG[D.el], elemNombre: ELEMENTO[L()][D.el],
+      i: c.id - 1, en, romano: rangoDe(c, L()), nombre: c.nombre, sim: simDe(c), elem: elemDe(c), color: CAMINOS[c.camino].c,
+      num: dia ? etiqueta(c) : (en ? `Your focus for ${mesN}` : `Tu foco de ${mesN}`), clave: dia ? c.esencia : '',
+      texto: dia ? c.mensaje : c.accionMes, movT: dia ? (en ? 'Your move today' : 'Movimiento de hoy') : (en ? 'With you' : 'Te acompañan'), mov: dia ? c.accion : lista(cs),
+      verT: dia ? (en ? 'Behind the card' : 'Detrás de la carta') : (en ? 'Full reading' : 'Ver lectura completa'),
       modo: m0, tema: m0 === 'mes' ? MES_TEMA[h.getMonth()] : null, mesI: h.getMonth(), colores: MES_TEMA.map((x) => x.hex), cumple: cum, cumpleHoy: esCumple(), edad: fechaPartes() ? h.getFullYear() - fechaPartes()[2] : 0, reverso: cum ? SRC_CUMPLE : null,
       tipo: m0 === 'dia'
         ? `${cum ? (en ? 'Your birthday card' : 'Tu carta de cumpleaños') : (en ? 'Your card for today' : 'Tu carta de hoy')} · ${h.getDate()} ${MESES[L()][h.getMonth()]}`
@@ -195,7 +195,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     }, {
       desde: carta.querySelector('.l03-cuerpo'), guardada: yaGuardada(g),
       onGuardar: () => { const ok = alterna(g); sfx?.(ok ? 'guardar' : 'desguardar'); toast?.(ok ? (en ? 'Saved in Saved cards' : 'Guardada en Guardadas') : (en ? 'Removed from Saved' : 'Quitada de Guardadas')); return ok; },
-      onVer: () => abreHoja(TIPOS()[m0], fichaArcano(i), true),
+      onVer: () => abreHoja(TIPOS()[m0], dia ? fichaCarta(c) : fichaMes(cs, h.getMonth()), true),
       onCerrar: () => { fondoPausa(false); pintaBloqueo(); runa.pulso(.4); },
     });
     clearTimeout(pausaT); pausaT = setTimeout(() => { if (revR?.activo()) fondoPausa(true); }, motion?.reduced ? 0 : 650); // ya cubierto por el velo
@@ -216,7 +216,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     hoja.hidden = velo.hidden = false; void hoja.offsetWidth; hoja.classList.add('on'); velo.classList.add('on'); sfx?.('l02Categoria'); ambiente();
   };
   const cierraHoja = () => {
-    if (hoja.hidden) return false; if (/^#l03\.0[23]$/.test(location.hash)) history.replaceState(null, '', '#l03'); hoja.classList.remove('on'); velo.classList.remove('on'); sfx?.('closeLegal'); ambiente();
+    if (hoja.hidden) return false; if (/^#l03\.0[234]$/.test(location.hash)) history.replaceState(null, '', '#l03'); hoja.classList.remove('on'); velo.classList.remove('on'); sfx?.('closeLegal'); ambiente();
     hojaT = setTimeout(() => { hoja.hidden = velo.hidden = true; }, motion?.reduced ? 0 : 480); return true;
   };
   $('l03-hoja-x').addEventListener('click', cierraHoja); velo.addEventListener('click', cierraHoja);
@@ -229,9 +229,76 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   const CLAVE = 'kura.l03.guardadas', isoDe = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
   const leeGuardadas = () => { let l = []; try { l = JSON.parse(localStorage.getItem(CLAVE) || '[]'); } catch {} return (Array.isArray(l) ? l : []).map((g) => ({ ...g, tipo: g.tipo || g.modo || 'dia', guardada: g.guardada || g.fecha, id: g.id || `${g.tipo || g.modo}-${g.carta}-${g.fecha}` })); };
   const escribe = (l) => { try { localStorage.setItem(CLAVE, JSON.stringify(l)); } catch {} };
-  const idDe = (g) => [g.tipo, g.carta, g.anio || '', g.base || ''].join('|');
+  const idDe = (g) => [g.tipo, g.mazo ? g.mazo.join('-') : g.carta, g.anio || '', g.base || '', g.periodo || ''].join('|');
   const yaGuardada = (g) => leeGuardadas().some((x) => x.id === idDe(g));
   function alterna(g) { const l = leeGuardadas(), id = idDe(g), i = l.findIndex((x) => x.id === id); if (i >= 0) { l.splice(i, 1); escribe(l); return false; } l.push({ ...g, id, guardada: isoDe(hoy()) }); escribe(l); return true; }
+
+  // ---------- Cartas de Alaira: contenido de Día y Mes (tarot/pantallas-carta-dia-y-mes.md) ----------
+  const etiqueta = (c) => CAMINOS[c.camino][L()];
+  const simDe = (c) => (c.camino === 'mayor' ? DETALLE.es[c.id - 1].sim : '✦');
+  const elemDe = (c) => ELEM_SVG[c.camino === 'mayor' ? DETALLE.es[c.id - 1].el : CAMINOS[c.camino].el];
+  const lecturaDia = () => MAZO[cartaDelDia(isoDe(hoy()), nacimiento())];
+  const lecturaMes = () => cartasDelMes(isoDe(hoy()).slice(0, 7), nacimiento()).map((i) => MAZO[i]);
+  const principal = (g) => MAZO[g.mazo[g.tipo === 'mes' ? 1 : 0] - 1];
+  const lista = (cs) => (L() === 'en' ? `${cs[0].nombre}, ${cs[1].nombre} and ${cs[2].nombre}` : `${cs[0].nombre}, ${cs[1].nombre} y ${cs[2].nombre}`);
+  const secc = (cls, titulo, ...nodos) => { const s = el('section', `l03-sec ${cls}`); s.append(el('h4', '', titulo), ...nodos); return s; };
+  const miniCarta = (c) => { const m = el('div', 'l03-mini l03-mini-al'); m.style.setProperty('--cam', CAMINOS[c.camino].c); m.innerHTML = '<img src="assets/l03/reverso.webp" alt="">'; const sp = el('span'); const r = rangoDe(c, L()); sp.append(el('b', r.length > 4 ? 'largo' : '', r), el('small', '', c.nombre)); m.append(sp); return m; };
+  const etiq = (c) => { const e = el('p', 'l03-etiqueta', etiqueta(c)); e.style.setProperty('--cam', CAMINOS[c.camino].c); return e; };
+  const detras = (c) => secc('l03-detras', L() === 'en' ? 'Behind the card' : 'Detrás de la carta', el('p', 'l03-esencia', c.esencia), el('p', 'l03-escena', c.lore));
+  // Carta del Día: nombre, etiqueta, lectura (mensaje), movimiento de hoy (accion) y «Detrás de la carta» (esencia + lore)
+  function fichaCarta(c) {
+    const en = L() === 'en', f = document.createDocumentFragment();
+    f.append(miniCarta(c), etiq(c), secc('', en ? 'Reading' : 'Lectura', el('p', 'l03-lectura', c.mensaje)),
+      secc('l03-mov', en ? 'Your move today' : 'Movimiento de hoy', el('p', '', c.accion)), detras(c));
+    return f;
+  }
+  // Lectura del Mes: tu foco (accion_mes de la carta 2), quién te acompaña y las tres posiciones, cada una con un campo distinto
+  const POS = [['Lo que te toca cuidar', 'What to look after', 'mensaje'], ['Lo que vas a practicar', 'What you will practice', 'accionMes'], ['Lo que conviene ajustar', 'What to adjust', 'cuidado']];
+  function fichaMes(cs, m) {
+    const en = L() === 'en', f = document.createDocumentFragment();
+    const foco = el('section', 'l03-sec l03-foco'); foco.style.setProperty('--gc-c', MES_TEMA[m].hex);
+    foco.append(el('h4', '', en ? `Your focus for ${MESES_L.en[m]}` : `Tu foco de ${MESES_L.es[m]}`), el('p', 'l03-foco-t', cs[1].accionMes), el('p', 'l03-escena', `${en ? 'With you: ' : 'Te acompañan '}${lista(cs)}.`));
+    f.append(foco);
+    cs.forEach((c, k) => {
+      const s = el('section', 'l03-sec l03-pos'); s.style.setProperty('--cam', CAMINOS[c.camino].c);
+      const cab = el('div', 'l03-pos-cab'); cab.append(el('i', '', String(k + 1)), el('h4', '', POS[k][en ? 1 : 0]));
+      const nom = el('p', 'l03-pos-nom'); nom.append(el('b', '', c.nombre), el('small', '', etiqueta(c)));
+      s.append(cab, nom, el('p', '', c[POS[k][2]])); f.append(s);
+    });
+    return f;
+  }
+  // botón Guardar / Guardada para una lectura
+  function botonGuardar(g) {
+    const en = L() === 'en', b = el('button', 'l03-vidrio'); b.type = 'button';
+    const pinta = () => { const ok = yaGuardada(g); b.classList.toggle('ok', ok); b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17l-5-3.6-5 3.6Z"/></svg>'; b.append(ok ? (en ? 'Saved' : 'Guardada') : (en ? 'Save' : 'Guardar')); };
+    b.addEventListener('click', () => { const ok = alterna(g); sfx?.(ok ? 'guardar' : 'desguardar'); toast?.(ok ? (en ? 'Saved in Saved cards' : 'Guardada en Guardadas') : (en ? 'Removed from Saved' : 'Quitada de Guardadas')); pinta(); if (!pg.hidden) pintaPagina(); });
+    pinta(); return b;
+  }
+  // Lectura rápida (L03.04): la carta de hoy y la lectura del mes de un vistazo, sin animación. Al verlas, cuentan como reveladas.
+  function abreRapida() {
+    const en = L() === 'en', h = hoy(), c = lecturaDia(), cs = lecturaMes(), f = document.createDocumentFragment(), m = h.getMonth();
+    const r = leeRev(); r.dia = periodo('dia'); r.mes = periodo('mes'); try { localStorage.setItem(CLAVE_REV, JSON.stringify(r)); } catch {} pintaModo();
+    const gD = { tipo: 'dia', mazo: [c.id], periodo: periodo('dia'), base: nacimiento() }, gM = { tipo: 'mes', mazo: cs.map((x) => x.id), periodo: periodo('mes'), base: nacimiento() };
+    const ir = (txt, fn) => { const b = el('button', 'pri l03-vidrio', txt); b.type = 'button'; b.addEventListener('click', () => { sfx?.('l02Ver'); fn(); }); return b; };
+    const volver = () => { const b = el('button', 'l03-vidrio', en ? 'Back to quick reading' : 'Volver a lectura rápida'); b.type = 'button'; b.addEventListener('click', () => { sfx?.('l02Volver'); abreRapida(); }); return b; };
+    // hoy
+    const d = el('section', 'l03-rap'); d.style.setProperty('--cam', CAMINOS[c.camino].c);
+    const dCab = el('div', 'l03-rap-cab'); dCab.append(el('small', '', `${en ? 'Today' : 'Hoy'} · ${h.getDate()} ${MESES[L()][m]}`), el('h4', '', c.nombre), etiq(c));
+    const mov = el('p', 'l03-rap-mov'); mov.append(el('small', '', en ? 'Your move today' : 'Movimiento de hoy'), el('span', '', c.accion));
+    const dAcc = el('div', 'l03-acciones'); dAcc.append(botonGuardar(gD), ir(en ? 'Behind the card' : 'Detrás de la carta', () => { const x = fichaCarta(c); x.append(pie(volver())); abreHoja(TIPOS().dia, x, true); }));
+    d.append(dCab, el('p', 'l03-rap-txt', c.mensaje), mov, dAcc);
+    // mes
+    const ms = el('section', 'l03-rap mes'); ms.style.setProperty('--cam', MES_TEMA[m].hex);
+    const mCab = el('div', 'l03-rap-cab'); mCab.append(el('small', '', `${en ? 'Month' : 'Mes'} · ${MESES_L[L()][m]} · ${MES_TEMA[m][L()]}`), el('h4', '', en ? `Your focus for ${MESES_L.en[m]}` : `Tu foco de ${MESES_L.es[m]}`));
+    const ol = el('ol', 'l03-rap-lista');
+    cs.forEach((x, k) => { const li = el('li'); li.style.setProperty('--cam', CAMINOS[x.camino].c); li.append(el('small', '', `${POS[k][en ? 1 : 0]} · ${x.nombre}`), el('span', '', x[POS[k][2]])); ol.append(li); });
+    const mAcc = el('div', 'l03-acciones'); mAcc.append(botonGuardar(gM), ir(en ? 'Full reading' : 'Ver lectura completa', () => { const x = fichaMes(cs, m); x.append(pie(volver())); abreHoja(TIPOS().mes, x, true); }));
+    ms.append(mCab, el('p', 'l03-rap-txt foco', cs[1].accionMes), ol, mAcc);
+    f.append(d, ms); sfx?.('l02Ver'); runa.pulso(.4);
+    abreHoja(en ? 'Quick reading' : 'Lectura rápida', f, true);
+    if (/^#l03(\.0[1-4])?$/.test(location.hash)) history.replaceState(null, '', '#l03.04');
+  }
+  $('l03-rapida').addEventListener('click', () => abreRapida());
 
   // ficha completa de un arcano (pantalla completa): carta, datos, significado, luz y sombra, consejo y afirmación
   function fichaArcano(i) {
@@ -407,11 +474,12 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     const lista = $('l03-pg-lista'); pgIO?.disconnect(); lista.replaceChildren(); lista.scrollTop = 0;
     // tablero: total, este mes y la carta que más se repite
     if (l.length && !mesSel) {
-      const cuenta = new Map(); l.forEach((g) => cuenta.set(g.carta, (cuenta.get(g.carta) || 0) + 1));
+      const cuenta = new Map(), cl = (g) => (g.mazo ? `m${principal(g).id}` : `a${g.carta}`); l.forEach((g) => cuenta.set(cl(g), (cuenta.get(cl(g)) || 0) + 1));
       const [top, veces] = [...cuenta].sort((a, b) => b[1] - a[1])[0], km = isoDe(hoy()).slice(0, 7), esteMes = l.filter((g) => (g.guardada || '').startsWith(km)).length;
       const tab = el('div', 'l03-pg-tablero'), dato = (n, t) => { const d = el('div', 'l03-pg-dato'); d.append(el('b', '', n), el('small', '', t)); return d; };
       tab.append(dato(String(l.length), en ? 'Saved' : 'Guardadas'), dato(String(esteMes), en ? 'This month' : 'Este mes'),
-        dato(veces > 1 ? `${ROMANO[top]} ×${veces}` : ROMANO[top], veces > 1 ? (en ? `Most repeated · ${ARCANOS.en[top]}` : `Más repetida · ${ARCANOS.es[top]}`) : ARCANOS[L()][top]));
+        ...(() => { const al = top[0] === 'm', n = +top.slice(1), c = al ? MAZO[n - 1] : null, cor = al ? rangoDe(c, L()) : ROMANO[n], nom = al ? c.nombre : ARCANOS[L()][n];
+          return [dato(veces > 1 ? `${cor} ×${veces}` : cor, veces > 1 ? (en ? `Most repeated · ${nom}` : `Más repetida · ${nom}`) : nom)]; })());
       lista.append(tab);
     }
     let gi = 0, anim = 0; const sentinela = el('div', 'l03-pg-mas');
@@ -420,11 +488,12 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
       if (anim < 12) b.style.animationDelay = `${anim++ * 40}ms`; else b.classList.add('ya');
       const d = new Date(`${g.guardada}T12:00`), et = g.tipo === 'dia' ? `${d.getDate()} ${MESES[L()][d.getMonth()]}` : g.tipo === 'mes' ? MESES[L()][d.getMonth()] : g.tipo === 'anio' ? String(g.anio || d.getFullYear()) : (en ? 'Birth' : 'Nac.');
       const cc = el('span', 'l03-gc-carta'); const im = el('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = miniDe(g); cc.append(im);
-      const tx2 = el('span', 'l03-gc-tx'); tx2.append(el('b', '', ROMANO[g.carta]), el('small', '', ARCANOS[L()][g.carta])); cc.append(tx2);
+      const pc = g.mazo ? principal(g) : null, cor = pc ? rangoDe(pc, L()) : ROMANO[g.carta], nom = pc ? pc.nombre : ARCANOS[L()][g.carta];
+      const tx2 = el('span', 'l03-gc-tx' + (cor.length > 4 ? ' largo' : '')); tx2.append(el('b', '', cor), el('small', '', nom)); cc.append(tx2);
       const ic = el('i', 'l03-gc-ico'); ic.innerHTML = ICO[g.tipo === 'nac' || g.tipo === 'anio' ? 'arc' : g.tipo] || ICO.dia; cc.append(ic, el('em', 'l03-gc-et', et));
       if (g.tipo === 'mes') cc.style.setProperty('--gc-c', MES_TEMA[d.getMonth()].hex);
       b.append(cc);
-      b.setAttribute('aria-label', `${g.tipo === 'anio' ? T.anio : T[g.tipo] || T.dia} · ${ROMANO[g.carta]} ${ARCANOS[L()][g.carta]} · ${fechaLarga(d)}`);
+      b.setAttribute('aria-label', `${g.tipo === 'anio' ? T.anio : T[g.tipo] || T.dia} · ${cor} ${nom} · ${fechaLarga(d)}`);
       b.addEventListener('click', () => detalle(g)); return b;
     };
     const mas = () => { // agrega meses hasta ~36 cartas por tanda
@@ -483,7 +552,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   // detalle de una guardada: su significado y la opción de quitarla
   function detalle(g) {
     const en = L() === 'en', T = TIPOS(), c = document.createDocumentFragment();
-    c.append(fichaArcano(g.carta), el('p', 'l03-calculo', `${en ? 'Saved on' : 'Guardada el'} ${fechaLarga(new Date(`${g.guardada}T12:00`))}`));
+    c.append(!g.mazo ? fichaArcano(g.carta) : g.tipo === 'mes' ? fichaMes(g.mazo.map((id) => MAZO[id - 1]), +(g.periodo || g.guardada).slice(5, 7) - 1) : fichaCarta(principal(g)), el('p', 'l03-calculo', `${en ? 'Saved on' : 'Guardada el'} ${fechaLarga(new Date(`${g.guardada}T12:00`))}`));
     const q = el('button', 'l03-vidrio', en ? 'Remove' : 'Quitar'); q.type = 'button';
     q.addEventListener('click', () => { const l = leeGuardadas().filter((x) => x.id !== g.id); escribe(l); sfx?.('desguardar'); cierraHoja(); pintaPagina(); });
     c.append(pie(q)); sfx?.('l02Ver');
@@ -511,12 +580,12 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
     // el revelado (WebGL + shaders) se prepara en un momento libre, no al tocar la carta: así el primer toque no se traba
     if (!revR) { const prep = () => { if (abierta && !revR) rev().calienta(); }; 'requestIdleCallback' in window ? requestIdleCallback(prep, { timeout: 1500 }) : setTimeout(prep, 900); }
     clearTimeout(tapaT); tapaT = setTimeout(() => { if (abierta) document.dispatchEvent(new CustomEvent('kura:l02', { detail: true })); }, motion?.reduced ? 0 : 460);
-    if (!/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l03');
+    if (!/^#l03(\.0[1-4])?$/.test(location.hash)) history.replaceState(null, '', '#l03');
   };
   const cerrar = () => {
     if (!abierta) return; abierta = false; clearTimeout(tapaT); hoja.hidden = velo.hidden = pg.hidden = true; pg.classList.remove('on'); root.classList.remove('pg-on'); hoja.classList.remove('on'); velo.classList.remove('on'); document.dispatchEvent(new CustomEvent('kura:l02', { detail: false }));
     sfx?.('entrarMundo'); ambiente(); root.classList.remove('abierta'); document.body.classList.remove('en-l03'); cancelAnimationFrame(raf);
-    if (/^#l03(\.0[1-3])?$/.test(location.hash)) history.replaceState(null, '', '#l01');
+    if (/^#l03(\.0[1-4])?$/.test(location.hash)) history.replaceState(null, '', '#l01');
     setTimeout(() => { if (!abierta) { root.hidden = true; runa.pause(); globos().set(false); } }, motion?.reduced ? 0 : 420);
   };
   $('l03-atras').addEventListener('click', () => { if (!cierraHoja() && !revR?.cerrar() && !cierraPagina()) cerrar(); });
@@ -526,6 +595,7 @@ export function setupL03({ $, t, lang, sfx: sfx0, loop, motion, toast }) {
   return {
     abrir, cerrar, abierta: () => abierta,
     guardadas() { abrir(); if (pg.hidden) abreGuardadas(); },
+    rapida() { abrir(); if (!pg.hidden) cierraPagina(); abreRapida(); },
     /** Visor: borra el registro de cartas reveladas (día y mes) para volver a probar la revelación. */
     restablecer() { try { localStorage.removeItem(CLAVE_REV); } catch {} carta.classList.remove('l03-no'); if (abierta) { pintaModo(); runa.pulso(.6); } },
     arcano(tipo) { abrir(); if (!pg.hidden) cierraPagina(); popArcano(tipo === 'nac' ? 'nac' : 'anio'); },

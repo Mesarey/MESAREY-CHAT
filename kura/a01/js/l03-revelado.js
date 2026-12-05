@@ -116,7 +116,7 @@ function texCaraMes(d) {
     g.restore(); g.strokeStyle = plat(y - r, y + r); g.lineWidth = 1; g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
   }
   // número romano, en platino, bajo la luna llena
-  g.textAlign = 'center'; g.textBaseline = 'middle'; luz(16); g.fillStyle = plat(118, 168); g.font = 'italic 500 56px "Playfair", Georgia, serif'; g.fillText(d.romano, W / 2, 150);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; luz(16); g.fillStyle = plat(118, 168); g.font = 'italic 500 56px "Playfair", Georgia, serif'; if (g.measureText(d.romano).width > 300) g.font = 'italic 500 40px "Playfair", Georgia, serif'; g.fillText(d.romano, W / 2, 150);
   // rueda de los 12 meses: el mes actual brilla
   g.save(); g.translate(W / 2, 430);
   g.strokeStyle = hs(85, 40, .55); g.lineWidth = 1.2; g.setLineDash([1, 6]); g.beginPath(); g.arc(0, 0, 186, 0, TAU); g.stroke(); g.setLineDash([]);
@@ -195,7 +195,7 @@ function texCara(d) {
   }
   // número romano
   g.textAlign = 'center'; g.textBaseline = 'middle'; brilla(14); g.fillStyle = oro(70, 130);
-  g.font = 'italic 500 66px "Playfair", Georgia, serif'; g.fillText(d.romano, W / 2, 104);
+  g.font = 'italic 500 66px "Playfair", Georgia, serif'; if (g.measureText(d.romano).width > 300) g.font = 'italic 500 46px "Playfair", Georgia, serif'; g.fillText(d.romano, W / 2, 104);
   g.lineWidth = 1.5; g.strokeStyle = oro(0, H);
   for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(W / 2 + sx * 70, 106); g.lineTo(W / 2 + sx * 170, 106); g.stroke(); g.fillStyle = '#ffe9b5'; g.beginPath(); g.arc(W / 2 + sx * 176, 106, 3.5, 0, TAU); g.fill(); }
   // placa del nombre
@@ -510,13 +510,17 @@ export function makeRevelado(root, { reducido = false, sfx = null } = {}) {
   // ---------- información ----------
   function pintaInfo() {
     const d = datos, en = d.en;
-    q('.l03-rev-tipo').textContent = d.tipo; q('.l03-rev-num').textContent = `${d.romano} · ${d.astro} · ${d.elemNombre}`;
+    q('.l03-rev-tipo').textContent = d.tipo; q('.l03-rev-num').textContent = d.num ?? `${d.romano} · ${d.astro} · ${d.elemNombre}`;
+    capa.style.setProperty('--rev-camino', d.color || '');
     const nom = q('.l03-rev-nombre'); nom.replaceChildren();
     [...d.nombre].forEach((ch, k) => { const s = document.createElement('span'); s.textContent = ch === ' ' ? ' ' : ch; s.style.setProperty('--k', k); nom.append(s); });
     const chips = q('.l03-rev-chips'); chips.replaceChildren();
-    d.clave.split(' · ').forEach((x, k) => { const s = document.createElement('span'); s.textContent = x; s.style.setProperty('--k', k); chips.append(s); });
-    q('.l03-rev-txt').textContent = d.texto; q('.l03-rev-af').textContent = `«${d.af}»`;
-    q('.l03-rev-ver').textContent = en ? 'Full meaning' : 'Ver significado'; pintaGuardar(ops.guardada);
+    (d.clave ? d.clave.split(' · ') : []).forEach((x, k) => { const s = document.createElement('span'); s.textContent = x; s.style.setProperty('--k', k); chips.append(s); });
+    q('.l03-rev-txt').textContent = d.texto;
+    // Cartas de Alaira: en lugar de la afirmación va «Movimiento de hoy» (Día) o el foco del mes, con su etiqueta encima
+    const af = q('.l03-rev-af'); af.classList.toggle('mov', !!d.movT);
+    if (d.movT) { const sm = document.createElement('small'), sp = document.createElement('span'); sm.textContent = d.movT; sp.textContent = d.mov; af.replaceChildren(sm, sp); } else af.textContent = `«${d.af}»`;
+    q('.l03-rev-ver').textContent = d.verT || (en ? 'Full meaning' : 'Ver significado'); pintaGuardar(ops.guardada);
     q('.l03-rev-x').setAttribute('aria-label', en ? 'Close' : 'Cerrar');
   }
   function pintaGuardar(ok) {
