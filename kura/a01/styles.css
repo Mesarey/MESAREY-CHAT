@@ -2324,7 +2324,8 @@ body.en-l02 .toast { z-index: 22; }
    ===================================================================================================== */
 /* la estrella del centro se mueve exactamente como el cielo, los castillos y las nubes (parte del fondo);
    la rueda y el HUD van por encima con su propio paralaje. Sin transición en el paralaje: sigue al teléfono al instante */
-#l02 .l02-escena .l02-estrella { translate: calc(-50% + var(--px) * -6px) calc(-50% + var(--py) * -4px); }
+/* …pero su rayo vertical cae sobre el eje de la rueda: se mueve igual que la rueda para que nunca se vean dos líneas / dos estrellas al inclinar */
+#l02 .l02-escena .l02-estrella { translate: calc(-50% + var(--px) * -4px) calc(-50% + var(--py) * -2px); }
 #l02 :is(.l02-rueda, .l02-estrella) { transition: opacity .3s ease, scale .42s cubic-bezier(.2,.8,.2,1), top .42s cubic-bezier(.2,.8,.2,1); }
 .l023-estrella { translate: calc(-50% + var(--px) * -2px) calc(-50% + var(--py) * -2px); }
 /* el HUD con paralaje va en su propia capa de GPU (movimiento fluido) */
