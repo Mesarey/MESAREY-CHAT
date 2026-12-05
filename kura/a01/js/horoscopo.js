@@ -145,19 +145,18 @@ export function lectura(i, p, l = 'es', d = fechaActual()) {
   // Hoy usa los temas del signo; Semana y Mes, sus propios textos según el elemento del signo (nunca coinciden con Hoy)
   const [banco, sal] = p === 'hoy' ? [s.temas, i * 7] : [C[p][ELEMENTOS[i % 4]], i * 5];
   const T = banco[rotacion(banco.length, d, sal, p)[p]], tema = T[l];
-  const ventana = C.ventanas[p][l][(k + i) % 3];
   // las estrellas siguen al texto: Energía, Amor y Enfoque según las etiquetas del tema
   const ind = { energia: estrellas(key, 'energia', T.energia), amor: estrellas(key, 'amor', T.amor, undefined, undefined, [1, 5]), enfoque: estrellas(key, 'enfoque', T.enfoque) };
   const areas = {};
   ORDEN_AREAS.forEach((a, j) => {
     const filas = C.areas[a], [resumen, texto, consejo] = filas[rotacion(filas.length, d, i * 3 + j * 5, p)[p]][l];
-    areas[a] = { id: `${key}:${a}`, resumen, lectura: [texto, `${ventana} ${s.tonos[l][num(s.tonos[l].length, key, a, 'tono')]}`], consejo, nivel: a === 'amor' ? ind.amor : 1 + num(5, key, a) };
+    areas[a] = { id: `${key}:${a}`, resumen, lectura: [texto], consejo, nivel: a === 'amor' ? ind.amor : 1 + num(5, key, a) };
   });
-  const elegida = ORDEN_AREAS[(k + i) % 4], t0 = areas[elegida].lectura[0];
+  // sin frases fijas pegadas (ventana, tono, enlace, continuación): se repetían todos los días
   const espC = p === 'hoy' ? C.especiales[`${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`] : null;
   const esp = espC && (espC.region !== 'norte' || !zona().sur) ? espC : null;
   const r = { id: key, signo: s.id, periodo: p, inicio: iso(inicio), fin: iso(fin), titulo: tema.t, resumen: tema.r, moraleja: p === 'hoy' ? (tema.m || null) : null,
-    lectura: [tema.c, `${C.enlaces[elegida][l]} ${t0[0].toLowerCase()}${t0.slice(1)}`, C.continuacion[p][l]],
+    lectura: [tema.c],
     indicadores: ind, consejo: tema.a, pregunta: tema.p, afirmacion: tema.f, areas, cielo: cieloDe(d, p, l, key),
     especial: esp ? { titulo: esp[l][0], texto: esp[l][1] } : null, revision: REVISION };
   cache.set(ck, r); return r;

@@ -125,7 +125,6 @@ def reading(d, p, i, lang):
     else: banco, sal = C[p][ELEMENTS[i % 4]], i * 5
     T = banco[rotacion(len(banco), d, sal, p)[p]]
     tema = T[lang]
-    window = C['ventanas'][p][lang][(k + i) % 3]
     # las estrellas siguen al texto: Energía, Amor y Enfoque según las etiquetas del tema
     metrics = {'energia': estrellas(key, 'energia', T.get('energia')),
                'amor': estrellas(key, 'amor', T.get('amor'), medio=(1, 5)),
@@ -134,14 +133,11 @@ def reading(d, p, i, lang):
     for j, a in enumerate(ORDER):
         rows = C['areas'][a]
         resumen, lectura, consejo = rows[rotacion(len(rows), d, i * 3 + j * 5, p)[p]][lang]
-        areas[a] = {'id': f'{key}:{a}', 'resumen': resumen, 'lectura': [lectura, f"{window} {s['tonos'][lang][num(key, a, 'tono') % len(s['tonos'][lang])]}"], 'consejo': consejo,
+        areas[a] = {'id': f'{key}:{a}', 'resumen': resumen, 'lectura': [lectura], 'consejo': consejo,
                     'nivel': metrics['amor'] if a == 'amor' else 1 + num(key, a) % 5}
-    elegida = ORDER[(k + i) % 4]
-    puente = areas[elegida]['lectura'][0]
-    puente = f"{C['enlaces'][elegida][lang]} {puente[0].lower()}{puente[1:]}"
     esp = C['especiales'].get(f'{d.month:02d}-{d.day:02d}') if p == 'hoy' else None
     return {'id': key, 'signo': s['id'], 'periodo': p, 'inicio': str(start), 'fin': str(end),
-            'titulo': tema['t'], 'resumen': tema['r'], 'lectura': [tema['c'], puente, C['continuacion'][p][lang]],
+            'titulo': tema['t'], 'resumen': tema['r'], 'lectura': [tema['c']],
             'indicadores': metrics, 'consejo': tema['a'], 'pregunta': tema['p'], 'afirmacion': tema['f'],
             'areas': areas, 'cielo': cielo(d, p, lang, key),
             'especial': {'titulo': esp[lang][0], 'texto': esp[lang][1]} if esp else None, 'revision': VERSION}

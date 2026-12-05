@@ -1,5 +1,9 @@
 # Pendientes del Horóscopo (retomar)
-## Reescritura v3 · horóscopo clásico (dic 2026) ← ACTUAL
+## Reescritura V4 · sin repetir ninguna frase ← ACTUAL
+- Instrucciones: `REESCRITURA_V4_SIN_REPETIR.md` (10 rondas). Revisor: `python3 unicas.py [--bloque X]` (meta 0; hoy 6484).
+- La app ya no pega frases fijas (ventana + tono en áreas; enlace + continuación en Mi día): `tonos`, `enlaces`, `continuacion`, `ventanas` quedan sin uso.
+
+## Reescritura v3 · horóscopo clásico (dic 2026)
 - La clienta rechazó los textos de escenas hipotéticas (casillero, hoja de traslado, número de circo, hielo, focos…).
 - Tarea para Codex: `CODEX_REESCRITURA_V3.md` (paquete `entregables/KURA_Horoscopo_Codex_v3.zip`). Reescribe TODO en 4 rondas.
 - `python3 auditar.py --estilo` detecta escenas/objetos, arranques hipotéticos («Antes de / Al / Si / Cuando…»), áreas que no hablan de su tema y tonos largos.
